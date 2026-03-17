@@ -46,16 +46,20 @@ function nav_active(string $key, string $active_nav): string {
         </div>
       </a>
 
-      <nav class="nav">
-        <a href="<?= $base_url ?>solutions.php"<?= nav_active("solutions",$active_nav) ?>><i class="fas fa-lightbulb"></i>Solutions</a>
-        <a href="<?= $base_url ?>tours.php"<?= nav_active("tours",$active_nav) ?>><i class="fas fa-map-marked-alt"></i>Tours</a>
-        <a href="<?= $base_url ?>travel.php"<?= nav_active("travel",$active_nav) ?>><i class="fas fa-compass"></i>Travel</a>
-        <a href="<?= $base_url ?>calendar.php"<?= nav_active("calendar",$active_nav) ?>><i class="fas fa-calendar-alt"></i>Calendar</a>
-        <a href="https://shop.iforeveryoungtours.com" target="_blank" rel="noopener"><i class="fas fa-shopping-bag"></i>Shop</a>
-        <a href="<?= $base_url ?>membership.php"<?= nav_active("membership",$active_nav) ?>><i class="fas fa-crown"></i>Membership</a>
+      <nav class="nav desktop-nav">
+        <a href="<?= $base_url ?>solutions.php"<?= nav_active("solutions",$active_nav) ?>>Solutions</a>
+        <a href="<?= $base_url ?>tours.php"<?= nav_active("tours",$active_nav) ?>>Tours</a>
+        <a href="<?= $base_url ?>travel.php"<?= nav_active("travel",$active_nav) ?>>Travel</a>
+        <a href="<?= $base_url ?>calendar.php"<?= nav_active("calendar",$active_nav) ?>>Calendar</a>
+        <a href="https://shop.iforeveryoungtours.com" target="_blank" rel="noopener">Shop</a>
+        <a href="<?= $base_url ?>membership.php"<?= nav_active("membership",$active_nav) ?>>Membership</a>
       </nav>
 
-      <div class="header-actions">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="header-actions desktop-actions">
         <a class="btn btn-primary" href="<?= $base_url ?>login.php">Login</a>
         <button type="button" class="icon-btn" aria-label="Choose country / language" title="Languages">
           <i class="fas fa-globe"></i>
@@ -63,6 +67,26 @@ function nav_active(string $key, string $active_nav): string {
         <a class="icon-btn" href="<?= $base_url ?>contact.php" aria-label="Email" title="Contact">
           <i class="fas fa-envelope"></i>
         </a>
+      </div>
+
+      <div class="mobile-nav" id="mobileNav">
+        <nav>
+          <a href="<?= $base_url ?>solutions.php"<?= nav_active("solutions",$active_nav) ?>>Solutions</a>
+          <a href="<?= $base_url ?>tours.php"<?= nav_active("tours",$active_nav) ?>>Tours</a>
+          <a href="<?= $base_url ?>travel.php"<?= nav_active("travel",$active_nav) ?>>Travel</a>
+          <a href="<?= $base_url ?>calendar.php"<?= nav_active("calendar",$active_nav) ?>>Calendar</a>
+          <a href="https://shop.iforeveryoungtours.com" target="_blank" rel="noopener">Shop</a>
+          <a href="<?= $base_url ?>membership.php"<?= nav_active("membership",$active_nav) ?>>Membership</a>
+        </nav>
+        <div class="mobile-actions">
+          <a class="btn btn-primary" href="<?= $base_url ?>login.php">Login</a>
+          <a class="icon-btn" href="<?= $base_url ?>contact.php" aria-label="Email" title="Contact">
+            <i class="fas fa-envelope"></i>
+          </a>
+          <button type="button" class="icon-btn" aria-label="Choose country / language" title="Languages">
+            <i class="fas fa-globe"></i>
+          </button>
+        </div>
       </div>
     </div>
   </div>

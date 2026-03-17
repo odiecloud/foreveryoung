@@ -90,44 +90,46 @@ include 'includes/header.php';
 ?>
 
 <style>
-:root {
-    --primary-gold: #DAA520;
-    --secondary-gold: #F1C40F;
-    --dark-gold: #B8860B;
-    --light-gold: #FFD700;
-    --primary-green: #228B22;
-    --secondary-green: #32CD32;
-}
-
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0px);
-    }
-    50% {
-        transform: translateY(-20px);
-    }
-}
-
 .hero-section {
     background: #ffffff;
-    padding: 60px 24px;
+    padding: 24px;
     margin-bottom: 0;
+    margin-top: 86px;
     min-height: auto;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    overflow: hidden;
+    overflow: visible;
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 24px;
+        margin-top: 76px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .hero-section {
+        padding: 48px;
+    }
+}
+
+@media (min-width: 1025px) {
+    .hero-section {
+        padding: 64px;
+    }
 }
 
 .hero-container {
-    background: linear-gradient(to bottom right, #1e3a8a 0%, #1e40af 50%, #06b6d4 100%);
+    background: linear-gradient(to right, #1e3a8a 0%, #1e40af 50%, #06b6d4 100%);
     border-radius: 24px;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.15);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
     position: relative;
-    max-width: 1300px;
+    max-width: 100%;
     width: 100%;
     transition: all 0.3s ease;
 }
@@ -138,34 +140,79 @@ include 'includes/header.php';
 
 .hero-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
+    grid-template-columns: 1fr;
+    gap: 24px;
     align-items: center;
-    padding: 50px 60px;
+    padding: 24px;
     position: relative;
     z-index: 10;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .hero-grid {
+        padding: 48px;
+    }
+}
+
+@media (min-width: 1025px) {
+    .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 24px;
+        padding: 64px;
+    }
 }
 
 .hero-content {
     width: 100%;
 }
 
+.hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 8px 18px;
+    margin-bottom: 20px;
+    letter-spacing: 0.02em;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
 .hero-content h1 {
-    font-size: 3.2rem;
+    font-size: 1.875rem;
     font-weight: 900;
     color: #ffffff;
     margin-bottom: 20px;
-    line-height: 1.15;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    line-height: 1.2;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (min-width: 1025px) {
+    .hero-content h1 {
+        font-size: 3rem;
+    }
 }
 
 .hero-content p {
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: rgba(255, 255, 255, 0.95);
     margin-bottom: 32px;
     line-height: 1.7;
     font-weight: 500;
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .hero-content p {
+        font-size: 1.125rem;
+    }
 }
 
 .btn-row {
@@ -175,128 +222,70 @@ include 'includes/header.php';
     flex-wrap: wrap;
 }
 
-.hero-visual {
+.hero-right-section {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 280px;
-    animation: float 3s ease-in-out infinite;
-}
-
-.circular-container {
-    position: relative;
-    width: 100%;
-    max-width: 280px;
-    aspect-ratio: 1;
-}
-
-.circle-main {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.05) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.26);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: visible;
-}
-
-.circle-border {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    border: 22px solid rgba(255, 255, 255, 0.28);
-    border-top-color: rgba(255, 255, 255, 0.85);
-    border-right-color: rgba(255, 255, 255, 0.55);
-    transform: rotate(34deg);
-    transition: transform 0.5s ease;
-}
-
-.circle-main:hover .circle-border {
-    transform: rotate(44deg);
-}
-
-.orb {
-    position: absolute;
-    border-radius: 50%;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.24) 100%);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    transition: all 0.3s ease;
-}
-
-.orb-large {
-    width: 48px;
-    height: 48px;
-    right: -24px;
-    top: 33.33%;
-}
-
-.orb-small {
-    width: 32px;
-    height: 32px;
-    left: 8px;
-    top: -16px;
-}
-
-.circle-main:hover .orb {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-}
-
-.circle-main:hover .orb:hover {
-    transform: scale(1.1);
-}
-
-.stat-item {
-    display: none;
+    flex-direction: column;
+    gap: 20px;
 }
 
 .hero-stats {
-    display: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
 }
 
-@media (max-width: 1024px) {
-    .hero-grid {
-        grid-template-columns: 1fr;
-        padding: 40px 40px;
-        gap: 30px;
-    }
-    
-    .hero-content h1 {
-        font-size: 2.5rem;
-    }
-    
-    .hero-visual {
-        min-height: 280px;
-    }
+.stat-item {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 24px 16px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-value {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    line-height: 1.4;
 }
 
 @media (max-width: 768px) {
     .hero-section {
-        padding: 40px 16px;
-        min-height: auto;
+        padding: 24px;
+        margin-top: 76px;
     }
     
     .hero-container {
-        border-radius: 16px;
+        border-radius: 24px;
     }
     
     .hero-grid {
         grid-template-columns: 1fr;
-        padding: 30px 20px;
+        padding: 24px;
         gap: 20px;
     }
     
     .hero-content h1 {
-        font-size: 2rem;
+        font-size: 1.75rem;
     }
     
     .hero-content p {
-        font-size: 1rem;
+        font-size: 0.95rem;
         margin-bottom: 24px;
+    }
+    
+    .hero-badge {
+        font-size: 0.75rem;
+        padding: 6px 14px;
     }
     
     .btn-row {
@@ -308,12 +297,65 @@ include 'includes/header.php';
         text-align: center;
     }
     
-    .hero-visual {
-        min-height: 200px;
+    .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
     }
     
-    .circular-container {
-        max-width: 220px;
+    .stat-value {
+        font-size: 1.6rem;
+    }
+    
+    .stat-label {
+        font-size: 0.75rem;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .hero-section {
+        padding: 48px;
+    }
+    
+    .hero-container {
+        border-radius: 24px;
+    }
+    
+    .hero-grid {
+        grid-template-columns: 1fr;
+        padding: 48px;
+        gap: 30px;
+    }
+    
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1025px) {
+    .hero-section {
+        padding: 64px;
+    }
+    
+    .hero-container {
+        border-radius: 24px;
+    }
+    
+    .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        padding: 64px;
+        gap: 24px;
+    }
+    
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+    
+    .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 </style>
@@ -321,22 +363,34 @@ include 'includes/header.php';
 <main class="main">
     <section class="hero-section">
         <div class="hero-container">
+            <div style="position: absolute; inset: 0; background-image: url('<?= $base_url ?>public/images/AIEnhancer_download (1).png'); background-size: cover; background-position: center; opacity: 0.4; z-index: 1;"></div>
             <div class="hero-grid">
                 <div class="hero-content">
-                    <h1>Live Bold. Stay Forever Young.</h1>
+                    <div class="hero-badge">Member of ODIECLOUD²π Ecosystem</div>
+                    <h1>Live Bold. Stay Forever Young. Explore the World Without Limits.</h1>
                     <p>Curated travel experiences, tours, cruises, cultural exchanges, conferences, and premium group journeys across Africa, the Caribbean, Europe, and beyond.</p>
                     <div class="btn-row">
                         <a href="<?= $base_url ?>pages/packages.php" class="btn primary">Plan Your Next Trip</a>
                         <a href="<?= $base_url ?>auth/register.php" class="btn secondary">Join Our Community</a>
                     </div>
                 </div>
-                <div class="hero-visual">
-                    <div class="circular-container">
-                        <div class="circle-main">
-                            <div class="circle-border">
-                                <div class="orb orb-large"></div>
-                                <div class="orb orb-small"></div>
-                            </div>
+                <div class="hero-right-section">
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-value"><?= $total_tours ?></div>
+                            <div class="stat-label">Active Tours</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value"><?= $total_countries ?></div>
+                            <div class="stat-label">Destinations</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value"><?= $total_users ?></div>
+                            <div class="stat-label">Travelers & Advisors</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value"><?= $total_bookings ?></div>
+                            <div class="stat-label">Bookings Managed</div>
                         </div>
                     </div>
                 </div>

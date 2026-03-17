@@ -1,24 +1,28 @@
-function toggleLangMenu() {
-  const menu = document.getElementById('langMenu');
-  if (menu) {
-    menu.classList.toggle('hidden');
-  }
-}
-
-function setLang(lang) {
-  localStorage.setItem('language', lang);
-  toggleLangMenu();
-  // Reload page or trigger translation
-  location.reload();
-}
-
 document.addEventListener('DOMContentLoaded', function() {
-  // Close language menu when clicking outside
-  document.addEventListener('click', function(e) {
-    const menu = document.getElementById('langMenu');
-    const btn = document.querySelector('[aria-label="Choose country / language"]');
-    if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
-      menu.classList.add('hidden');
+    const hamburger = document.getElementById('hamburgerBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    
+    if (hamburger && mobileNav) {
+        hamburger.addEventListener('click', function() {
+            const isOpen = mobileNav.classList.contains('open');
+            
+            if (isOpen) {
+                mobileNav.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            } else {
+                mobileNav.classList.add('open');
+                hamburger.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+            }
+        });
+        
+        mobileNav.addEventListener('click', function(e) {
+            if (e.target.tagName === 'A') {
+                mobileNav.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            }
+        });
     }
-  });
 });

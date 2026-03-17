@@ -37,8 +37,9 @@ require __DIR__ . "/includes/header.php";
     <p>Choose the tier that matches your travel frequency and lifestyle.</p>
   </div>
 
-  <div class="grid cards-2">
-    <div class="card">
+  <div class="grid cards-2 membership-tiers">
+    <div class="card tier-card">
+      <div class="tier-img"><img src="<?= $base_url ?>public/images/news letter 1.jpg" alt="Explorer"></div>
       <h3>Explorer (Free)</h3>
       <p><strong>Best for:</strong> staying informed and getting started</p>
       <ul class="list">
@@ -49,7 +50,8 @@ require __DIR__ . "/includes/header.php";
       <a class="btn secondary" href="<?= $base_url ?>contact.php">Join Free</a>
     </div>
 
-    <div class="card">
+    <div class="card tier-card">
+      <div class="tier-img"><img src="<?= $base_url ?>public/images/adventure tours 1.jpg" alt="Traveler"></div>
       <h3>Traveler</h3>
       <p><strong>Best for:</strong> frequent travelers</p>
       <ul class="list">
@@ -61,7 +63,8 @@ require __DIR__ . "/includes/header.php";
       <a class="btn primary" href="<?= $base_url ?>contact.php">Become a Traveler</a>
     </div>
 
-    <div class="card">
+    <div class="card tier-card">
+      <div class="tier-img"><img src="<?= $base_url ?>public/images/Cruises.jpg" alt="Ambassador"></div>
       <h3>Ambassador</h3>
       <p><strong>Best for:</strong> premium travel lifestyle</p>
       <ul class="list">
@@ -73,7 +76,8 @@ require __DIR__ . "/includes/header.php";
       <a class="btn primary" href="<?= $base_url ?>contact.php">Become an Ambassador</a>
     </div>
 
-    <div class="card">
+    <div class="card tier-card">
+      <div class="tier-img"><img src="<?= $base_url ?>public/images/Conferences & Expos.jpg" alt="Global Ambassador"></div>
       <h3>Global Ambassador (Invitation)</h3>
       <p><strong>Best for:</strong> VIP and private travel circles</p>
       <ul class="list">
@@ -86,9 +90,9 @@ require __DIR__ . "/includes/header.php";
     </div>
   </div>
 
-  <div class="card section">
+  <div class="card section" style="text-align: center; margin-top: 4rem;">
     <h2>Ready to travel with the community behind you?</h2>
-    <div class="btn-row">
+    <div class="btn-row" style="justify-content: center;">
       <a class="btn primary" href="<?= $base_url ?>contact.php">Become a Member</a>
       <a class="btn secondary" href="<?= $base_url ?>tours.php">Browse Tours</a>
     </div>
