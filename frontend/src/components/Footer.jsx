@@ -94,7 +94,7 @@ const Footer = () => {
                 src="/images/Powered_By_ODIEBOARD.png"
                 alt="Powered by ODIEBOARD"
                 style={{
-                  height: '60px',
+                  height: '150px',
                   width: 'auto',
                   marginTop: '0.5rem'
                 }}

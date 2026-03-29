@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { HiGlobeAlt, HiMail, HiMenu, HiX } from 'react-icons/hi'
+import { HiMenu, HiX } from 'react-icons/hi'
 import { Link } from 'react-router-dom'
 
 const Navbar = ({ topbarVisible }) => {
@@ -11,9 +11,10 @@ const Navbar = ({ topbarVisible }) => {
         className={`fixed ${topbarVisible ? 'top-[32px]' : 'top-0'} left-0 right-0 z-[1000] transition-all duration-300`}
         style={{
           background: 'rgba(255, 255, 255, 0.7)',
-          backdropFilter: 'blur(12px)',
-          borderBottom: '2px solid rgba(125, 211, 252, 0.4)',
-          boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)'
+          backdropFilter: 'blur(10px)',
+          WebkitBackdropFilter: 'blur(10px)',
+          borderBottom: '1px solid rgba(125,211,252,0.2)',
+          boxShadow: '0 2px 20px rgba(14,165,233,0.1)'
         }}
       >
         <div className="max-w-7xl mx-auto px-4 md:px-6">
@@ -26,24 +27,24 @@ const Navbar = ({ topbarVisible }) => {
                 className="w-16 h-auto"
               />
               <div>
-                <div className="text-xs md:text-sm font-black text-gray-900 leading-tight" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontWeight: 900 }}>Forever Young Tours</div>
-                <div className="text-[10px] font-medium text-gray-500 mt-0.5" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontWeight: 500 }}>Live Bold. Stay Forever Young.</div>
+                <div className="text-sm md:text-base font-black text-gray-900 leading-tight" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontWeight: 900 }}>Forever Young Tours</div>
+                <div className="text-[11px] md:text-xs font-medium text-gray-600 mt-0.5" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontWeight: 500 }}>Live Bold. Stay Forever Young.</div>
               </div>
             </Link>
 
             {/* DESKTOP NAVIGATION */}
             <nav className="hidden md:flex gap-2 flex-1 items-center justify-center">
-              <Link to="/solutions" className="transition-colors px-3 py-2 rounded-lg hover:bg-sky-50" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: 'clamp(13px, 1vw, 15px)', fontWeight: 600, color: '#374151' }} onMouseEnter={(e) => e.target.style.color = '#0369a1'} onMouseLeave={(e) => e.target.style.color = '#374151'}>Solutions</Link>
-              <Link to="/tours" className="transition-colors px-3 py-2 rounded-lg hover:bg-sky-50" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: 'clamp(13px, 1vw, 15px)', fontWeight: 600, color: '#374151' }} onMouseEnter={(e) => e.target.style.color = '#0369a1'} onMouseLeave={(e) => e.target.style.color = '#374151'}>Tours</Link>
-              <Link to="/travel" className="transition-colors px-3 py-2 rounded-lg hover:bg-sky-50" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: 'clamp(13px, 1vw, 15px)', fontWeight: 600, color: '#374151' }} onMouseEnter={(e) => e.target.style.color = '#0369a1'} onMouseLeave={(e) => e.target.style.color = '#374151'}>Travel</Link>
-              <Link to="/calendar" className="transition-colors px-3 py-2 rounded-lg hover:bg-sky-50" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: 'clamp(13px, 1vw, 15px)', fontWeight: 600, color: '#374151' }} onMouseEnter={(e) => e.target.style.color = '#0369a1'} onMouseLeave={(e) => e.target.style.color = '#374151'}>Calendar</Link>
-              <Link to="/shop" className="transition-colors px-3 py-2 rounded-lg hover:bg-sky-50" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: 'clamp(13px, 1vw, 15px)', fontWeight: 600, color: '#374151' }} onMouseEnter={(e) => e.target.style.color = '#0369a1'} onMouseLeave={(e) => e.target.style.color = '#374151'}>Shop</Link>
-              <Link to="/membership" className="transition-colors px-3 py-2 rounded-lg hover:bg-sky-50" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: 'clamp(13px, 1vw, 15px)', fontWeight: 600, color: '#374151' }} onMouseEnter={(e) => e.target.style.color = '#0369a1'} onMouseLeave={(e) => e.target.style.color = '#374151'}>Membership</Link>
+              <Link to="/solutions" className="transition-colors px-3 py-2 rounded-lg" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: 'clamp(13px, 1vw, 15px)', fontWeight: 600, color: '#374151' }} onMouseEnter={(e) => { e.target.style.color = '#0369a1'; e.target.style.background = 'rgba(14,165,233,0.12)' }} onMouseLeave={(e) => { e.target.style.color = '#374151'; e.target.style.background = 'transparent' }}>Solutions</Link>
+              <Link to="/tours" className="transition-colors px-3 py-2 rounded-lg" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: 'clamp(13px, 1vw, 15px)', fontWeight: 600, color: '#374151' }} onMouseEnter={(e) => { e.target.style.color = '#0369a1'; e.target.style.background = 'rgba(14,165,233,0.12)' }} onMouseLeave={(e) => { e.target.style.color = '#374151'; e.target.style.background = 'transparent' }}>Tours</Link>
+              <Link to="/travel" className="transition-colors px-3 py-2 rounded-lg" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: 'clamp(13px, 1vw, 15px)', fontWeight: 600, color: '#374151' }} onMouseEnter={(e) => { e.target.style.color = '#0369a1'; e.target.style.background = 'rgba(14,165,233,0.12)' }} onMouseLeave={(e) => { e.target.style.color = '#374151'; e.target.style.background = 'transparent' }}>Travel</Link>
+              <Link to="/calendar" className="transition-colors px-3 py-2 rounded-lg" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: 'clamp(13px, 1vw, 15px)', fontWeight: 600, color: '#374151' }} onMouseEnter={(e) => { e.target.style.color = '#0369a1'; e.target.style.background = 'rgba(14,165,233,0.12)' }} onMouseLeave={(e) => { e.target.style.color = '#374151'; e.target.style.background = 'transparent' }}>Calendar</Link>
+              <a href="https://shop.iforeveryoungtours.com/" target="_blank" rel="noopener noreferrer" className="transition-colors px-3 py-2 rounded-lg" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: 'clamp(13px, 1vw, 15px)', fontWeight: 600, color: '#374151' }} onMouseEnter={(e) => { e.target.style.color = '#0369a1'; e.target.style.background = 'rgba(14,165,233,0.12)' }} onMouseLeave={(e) => { e.target.style.color = '#374151'; e.target.style.background = 'transparent' }}>Shop</a>
+              <Link to="/membership" className="transition-colors px-3 py-2 rounded-lg" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: 'clamp(13px, 1vw, 15px)', fontWeight: 600, color: '#374151' }} onMouseEnter={(e) => { e.target.style.color = '#0369a1'; e.target.style.background = 'rgba(14,165,233,0.12)' }} onMouseLeave={(e) => { e.target.style.color = '#374151'; e.target.style.background = 'transparent' }}>Membership</Link>
             </nav>
 
             {/* DESKTOP ACTIONS */}
             <div className="hidden md:flex items-center gap-3 flex-shrink-0">
-              <Link to="/membership" className="px-6 py-2.5 rounded-full border-2 border-sky-500 text-sky-600 hover:bg-sky-50 transition-all font-bold" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: '14px', fontWeight: 700 }}>Become a Member</Link>
+              <Link to="/membership" className="px-6 py-2.5 rounded-full border-2 border-sky-500 text-sky-600 transition-all font-bold" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: '14px', fontWeight: 700 }} onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(14,165,233,0.15)'; e.currentTarget.style.borderColor = '#0369a1' }} onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = '#0ea5e9' }}>Become a Member</Link>
               <Link to="/login" className="px-6 py-2.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 text-white hover:shadow-lg transition-all" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: '14px', fontWeight: 700 }}>Login</Link>
             </div>
 
@@ -72,7 +73,7 @@ const Navbar = ({ topbarVisible }) => {
               <Link to="/tours" className="text-white py-2 transition-colors hover:text-yellow-300" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: '15px', fontWeight: 600 }} onClick={() => setMobileMenuOpen(false)}>Tours</Link>
               <Link to="/travel" className="text-white py-2 transition-colors hover:text-yellow-300" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: '15px', fontWeight: 600 }} onClick={() => setMobileMenuOpen(false)}>Travel</Link>
               <Link to="/calendar" className="text-white py-2 transition-colors hover:text-yellow-300" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: '15px', fontWeight: 600 }} onClick={() => setMobileMenuOpen(false)}>Calendar</Link>
-              <Link to="/shop" className="text-white py-2 transition-colors hover:text-yellow-300" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: '15px', fontWeight: 600 }} onClick={() => setMobileMenuOpen(false)}>Shop</Link>
+              <a href="https://shop.iforeveryoungtours.com/" target="_blank" rel="noopener noreferrer" className="text-white py-2 transition-colors hover:text-yellow-300" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: '15px', fontWeight: 600 }} onClick={() => setMobileMenuOpen(false)}>Shop</a>
               <Link to="/membership" className="text-white py-2 transition-colors hover:text-yellow-300" style={{ fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", fontSize: '15px', fontWeight: 600 }} onClick={() => setMobileMenuOpen(false)}>Membership</Link>
             </nav>
             <div className="flex flex-col gap-3 border-t border-white border-opacity-20 pt-6 mt-6">

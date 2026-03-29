@@ -32,14 +32,23 @@ const Contact = () => {
     <div>
       {/* HERO SECTION */}
       <section
-        className="text-white py-24 md:py-32 text-center"
+        className="text-white text-center"
         style={{
-          background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)'
+          paddingTop: 'calc(7rem + 48px)',
+          paddingBottom: '80px',
+          paddingLeft: '24px',
+          paddingRight: '24px',
+          background: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 60%, #0ea5e9 100%)',
+          position: 'relative',
+          overflow: 'hidden'
         }}
       >
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="absolute inset-0 opacity-20">
+          <img src="/images/World Landmarks & Travel Inspiration.jpg" alt="" className="w-full h-full object-cover" />
+        </div>
+        <div className="max-w-6xl mx-auto px-6 relative z-10">
           <h1 className="text-5xl font-black mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>Get in Touch</h1>
-          <p className="text-xl max-w-3xl mx-auto font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <p className="text-xl max-w-3xl mx-auto font-semibold text-sky-100" style={{ fontFamily: 'Inter, sans-serif' }}>
             Contact Forever Young Tours for inquiries, bookings, custom tours, and travel support. We're here to help plan your perfect journey.
           </p>
         </div>

@@ -55,14 +55,23 @@ const Travel = () => {
     <div>
       {/* HERO SECTION */}
       <section style={{
-        padding: '60px 20px',
-        background: 'linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(14, 165, 233, 0.08) 100%)'
+        height: '100vh',
+        minHeight: '600px',
+        background: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 60%, #0ea5e9 100%)',
+        position: 'relative',
+        overflow: 'hidden',
+        display: 'flex',
+        alignItems: 'center'
       }}>
-        <div className="max-w-6xl mx-auto text-center">
-          <h1 className="text-5xl md:text-6xl font-black text-gray-900 mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
-            Travel Support <span className="text-sky-600">Beyond the Tour</span>
+        <div className="absolute inset-0">
+          <img src="/images/al-soot-IhAlTrwJyrE-unsplash.jpg" alt="" className="w-full h-full object-cover" style={{ opacity: 0.6 }} />
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.45) 0%, rgba(3,105,161,0.38) 60%, rgba(14,165,233,0.3) 100%)' }} />
+        </div>
+        <div className="max-w-6xl mx-auto w-full text-center relative z-10" style={{ paddingTop: 'calc(7rem + 20px)', paddingLeft: '20px', paddingRight: '20px' }}>
+          <h1 className="text-5xl md:text-6xl font-black text-white mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
+            Travel Support <span style={{ color: '#7dd3fc' }}>Beyond the Tour</span>
           </h1>
-          <p className="text-xl text-gray-700 mb-8 max-w-3xl mx-auto font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <p className="text-xl text-white/85 mb-8 max-w-3xl mx-auto font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
             Planning assistance, concierge services, and comprehensive resources to help you travel smoothly—before, during, and after your journey.
           </p>
         </div>

@@ -7,16 +7,25 @@ const About = () => {
     <div>
       {/* HERO SECTION */}
       <section
-        className="text-white py-24 md:py-32"
+        className="text-white text-center"
         style={{
-          background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)'
+          paddingTop: 'calc(7rem + 48px)',
+          paddingBottom: '80px',
+          paddingLeft: '24px',
+          paddingRight: '24px',
+          background: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 60%, #0ea5e9 100%)',
+          position: 'relative',
+          overflow: 'hidden'
         }}
       >
+        <div className="absolute inset-0 opacity-20">
+          <img src="/images/World Landmarks & Travel Inspiration.jpg" alt="" className="w-full h-full object-cover" />
+        </div>
         <div className="max-w-6xl mx-auto px-6 text-center">
-          <h1 className="text-5xl md:text-6xl font-black mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <h1 className="text-5xl md:text-6xl font-black mb-6 relative z-10" style={{ fontFamily: 'Inter, sans-serif' }}>
             About Forever Young Tours
           </h1>
-          <p className="text-xl max-w-3xl mx-auto font-semibold text-sky-100" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <p className="text-xl max-w-3xl mx-auto font-semibold text-sky-100 relative z-10" style={{ fontFamily: 'Inter, sans-serif' }}>
             We're a global community dedicated to creating unforgettable travel experiences that connect people, cultures, and opportunities across continents.
           </p>
         </div>

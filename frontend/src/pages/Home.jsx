@@ -73,7 +73,9 @@ const Home = () => {
         }
         @media (max-width: 900px) {
           .home-hero-section {
-            padding: 20px 20px !important;
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+            padding-bottom: 40px !important;
           }
           .home-hero-content {
             padding: 30px 30px !important;
@@ -83,7 +85,9 @@ const Home = () => {
         }
         @media (max-width: 768px) {
           .home-hero-section {
-            padding: 15px 16px !important;
+            padding-left: 16px !important;
+            padding-right: 16px !important;
+            padding-bottom: 30px !important;
           }
           .home-hero-content {
             padding: 20px 20px !important;
@@ -93,7 +97,9 @@ const Home = () => {
         }
         @media (max-width: 480px) {
           .home-hero-section {
-            padding: 12px 12px !important;
+            padding-left: 12px !important;
+            padding-right: 12px !important;
+            padding-bottom: 20px !important;
           }
           .home-hero-content {
             padding: 15px 16px !important;
@@ -111,10 +117,11 @@ const Home = () => {
         }
       `}</style>
       
-      {/* HERO SECTION - CLOSER TO NAVBAR */}
+      {/* HERO SECTION - FLUSH WITH NAVBAR */}
       <section className="home-hero-section" style={{
-        padding: '20px 20px 40px',
-        background: 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)',
+        padding: '0 20px 40px',
+        paddingTop: 'calc(7rem + 20px)',
+        background: 'linear-gradient(135deg, rgba(14, 165, 233, 0.18) 0%, rgba(3, 105, 161, 0.22) 100%)',
         position: 'relative'
       }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
@@ -134,18 +141,18 @@ const Home = () => {
           >
             <div className="absolute inset-0 opacity-50">
               <img
-                src="/images/Private Jet Charter Explained_.png"
+                src="/images/brian-jin-bD2cumAB4-I-unsplash.jpg"
                 alt="Hero Background"
                 className="w-full h-full object-cover"
               />
             </div>
 
-            <div className="home-hero-content relative z-10 w-full" style={{ padding: '40px 60px', display: 'flex', alignItems: 'center', gap: '60px' }}>
-              <div style={{ flex: '1', minWidth: '300px', textAlign: 'left' }}>
+            <div className="home-hero-content relative z-10 w-full" style={{ padding: '50px 70px', display: 'flex', alignItems: 'center', gap: '60px' }}>
+              <div style={{ flex: '1', minWidth: '320px', textAlign: 'left' }}>
                 <h1
                   className="font-black text-white leading-tight mb-6"
                   style={{
-                    fontSize: 'clamp(2rem, 4vw, 2.5rem)',
+                    fontSize: 'clamp(2.2rem, 4.5vw, 3rem)',
                     textShadow: '0 2px 8px rgba(0, 0, 0, 0.3)',
                     fontFamily: 'Inter, system-ui, -apple-system, sans-serif'
                   }}
@@ -155,7 +162,7 @@ const Home = () => {
                 <p
                   className="text-white mb-10 leading-relaxed"
                   style={{
-                    fontSize: '1rem',
+                    fontSize: '1.15rem',
                     color: 'rgba(255, 255, 255, 0.95)',
                     textShadow: '0 1px 4px rgba(0, 0, 0, 0.2)'
                   }}
@@ -191,36 +198,74 @@ const Home = () => {
                 </div>
               </div>
 
-              {/* CIRCLE ANIMATION ON RIGHT */}
-              <div className="flex-1 hidden lg:flex justify-center items-center" style={{animation: 'float 3s ease-in-out infinite', minHeight: '350px', overflow: 'hidden'}}>
-                <div className="w-full max-w-[240px] aspect-square rounded-full" style={{
-                  background: 'linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 100%)',
-                  boxShadow: '0 20px 60px rgba(0,0,0,0.2)',
-                  border: '1px solid rgba(255, 255, 255, 0.26)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center'
+              {/* CIRCLE ANIMATION ON RIGHT - bigger, no icon */}
+              <div className="flex-1 hidden lg:flex justify-center items-center" style={{ animation: 'float 3s ease-in-out infinite' }}>
+                <div style={{
+                  position: 'relative',
+                  width: '360px',
+                  height: '360px',
+                  flexShrink: 0
                 }}>
-                  <div className="absolute inset-0 rounded-full border-2" style={{
-                    borderColor: 'rgba(255, 255, 255, 0.28)',
-                    borderTop: '2px solid rgba(255, 255, 255, 0.85)',
-                    borderRight: '2px solid rgba(255, 255, 255, 0.55)',
-                    animation: 'spin 8s linear infinite',
-                    transform: 'rotate(34deg)'
+                  {/* Outer spinning ring */}
+                  <div style={{
+                    position: 'absolute',
+                    inset: 0,
+                    borderRadius: '50%',
+                    border: '2px solid rgba(255,255,255,0.15)',
+                    borderTop: '2px solid rgba(255,255,255,0.85)',
+                    borderRight: '2px solid rgba(255,255,255,0.55)',
+                    animation: 'spin 8s linear infinite'
                   }}>
-                    <div className="absolute w-12 h-12 rounded-full" style={{
-                      background: 'linear-gradient(135deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.24) 100%)',
-                      boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
-                      right: '-24px',
-                      top: '33%'
+                    {/* Orbiting dot - right */}
+                    <div style={{
+                      position: 'absolute',
+                      width: '44px',
+                      height: '44px',
+                      borderRadius: '50%',
+                      background: 'linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.4) 100%)',
+                      boxShadow: '0 4px 20px rgba(0,0,0,0.25)',
+                      right: '-22px',
+                      top: 'calc(50% - 22px)'
                     }}></div>
-                    <div className="absolute w-8 h-8 rounded-full" style={{
-                      background: 'linear-gradient(135deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.24) 100%)',
-                      boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
-                      left: '8px',
-                      top: '-16px'
+                    {/* Orbiting dot - top */}
+                    <div style={{
+                      position: 'absolute',
+                      width: '30px',
+                      height: '30px',
+                      borderRadius: '50%',
+                      background: 'linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.4) 100%)',
+                      boxShadow: '0 4px 14px rgba(0,0,0,0.2)',
+                      top: '-15px',
+                      left: 'calc(50% - 15px)'
                     }}></div>
                   </div>
+                  {/* Second inner ring */}
+                  <div style={{
+                    position: 'absolute',
+                    inset: '40px',
+                    borderRadius: '50%',
+                    border: '1.5px solid rgba(255,255,255,0.25)',
+                    borderBottom: '1.5px solid rgba(255,255,255,0.7)',
+                    animation: 'spin 5s linear infinite reverse'
+                  }}>
+                    <div style={{
+                      position: 'absolute',
+                      width: '22px',
+                      height: '22px',
+                      borderRadius: '50%',
+                      background: 'rgba(255,255,255,0.8)',
+                      bottom: '-11px',
+                      left: 'calc(50% - 11px)'
+                    }}></div>
+                  </div>
+                  {/* Inner filled circle */}
+                  <div style={{
+                    position: 'absolute',
+                    inset: '90px',
+                    borderRadius: '50%',
+                    background: 'linear-gradient(135deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.08) 100%)',
+                    border: '1px solid rgba(255,255,255,0.3)'
+                  }}></div>
                 </div>
               </div>
             </div>
@@ -228,40 +273,55 @@ const Home = () => {
         </div>
       </section>
 
-      {/* WHAT WE DO SECTION */}
-      <section className="py-20 px-6" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
+      {/* WHAT WE DO SECTION - REDESIGNED */}
+      <section className="py-24 px-6" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-5xl font-black text-center text-gray-900 mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>What We Do</h2>
-          <p className="text-xl text-center max-w-3xl mx-auto mb-4 text-gray-700" style={{ fontFamily: 'Inter, sans-serif' }}>
-            Forever Young Tours delivers <strong>curated travel experiences</strong> across every continent, designed for individuals, groups, organizations, and investors seeking more than tourism.
-          </p>
-          <p className="text-xl text-center max-w-3xl mx-auto mb-16 font-semibold text-sky-600" style={{ fontFamily: 'Inter, sans-serif' }}>
-            We connect travel with business opportunities, investment access, cultural exchange, global networking, and economic participation.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="text-center mb-16">
+            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-4" style={{ background: 'rgba(14,165,233,0.12)', color: '#0369a1' }}>Our Platform</span>
+            <h2 className="text-5xl font-black text-gray-900 mb-5" style={{ fontFamily: 'Inter, sans-serif' }}>What We Do</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
+              Forever Young Tours is a <strong className="text-gray-900">multi-dimensional global travel platform</strong> — connecting travel with business, investment, culture, and opportunity.
+            </p>
+          </div>
+
+          {/* Large feature row */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <div className="rounded-3xl p-8 flex gap-5 items-start group hover:-translate-y-1 transition-all" style={{ background: 'white', border: '2px solid rgba(14,165,233,0.15)', boxShadow: '0 10px 40px rgba(14,165,233,0.08)' }}>
+              <div className="p-3 rounded-2xl flex-shrink-0" style={{ background: 'linear-gradient(135deg, #e0f2fe, #bae6fd)' }}>
+                <Globe className="w-7 h-7 text-sky-600" />
+              </div>
+              <div>
+                <h3 className="text-xl font-black text-gray-900 mb-2" style={{ fontFamily: 'Inter, sans-serif' }}>Curated Travel Experiences</h3>
+                <p className="text-gray-600 font-medium leading-relaxed" style={{ fontFamily: 'Inter, sans-serif' }}>Handpicked destinations and journeys across Africa, the Caribbean, Europe, Asia, and beyond — designed for maximum impact and discovery.</p>
+              </div>
+            </div>
+            <div className="rounded-3xl p-8 flex gap-5 items-start group hover:-translate-y-1 transition-all" style={{ background: 'white', border: '2px solid rgba(14,165,233,0.15)', boxShadow: '0 10px 40px rgba(14,165,233,0.08)' }}>
+              <div className="p-3 rounded-2xl flex-shrink-0" style={{ background: 'linear-gradient(135deg, #e0f2fe, #bae6fd)' }}>
+                <Briefcase className="w-7 h-7 text-sky-600" />
+              </div>
+              <div>
+                <h3 className="text-xl font-black text-gray-900 mb-2" style={{ fontFamily: 'Inter, sans-serif' }}>Business & Investment Access</h3>
+                <p className="text-gray-600 font-medium leading-relaxed" style={{ fontFamily: 'Inter, sans-serif' }}>Every journey connects you to real trade, investment, and business opportunities through the ODIECLOUD²π Ecosystem.</p>
+              </div>
+            </div>
+          </div>
+
+          {/* 4-column row */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { title: 'Curated Travel Experiences', icon: Globe, color: 'from-sky-400 to-sky-600' },
-              { title: 'Business Opportunities', icon: Briefcase, color: 'from-cyan-400 to-cyan-600' },
-              { title: 'Investment Access', icon: TrendingUp, color: 'from-blue-400 to-blue-600' },
-              { title: 'Cultural Exchange', icon: Users, color: 'from-sky-400 to-blue-600' },
-              { title: 'Global Networking', icon: Zap, color: 'from-cyan-400 to-sky-600' },
-              { title: 'Economic Participation', icon: Star, color: 'from-blue-400 to-sky-600' }
+              { icon: Users, title: 'Group & Corporate Travel', desc: 'Expert coordination for corporate retreats, delegations, and group expeditions.' },
+              { icon: TrendingUp, title: 'Trade Missions', desc: 'Organized cross-border travel for trade, partnerships, and market access.' },
+              { icon: Lightbulb, title: 'Cultural & Educational', desc: 'Learning-based travel, exchange programs, and cultural immersion.' },
+              { icon: Star, title: 'Custom Curated Tours', desc: 'Fully personalized travel design for individuals and organizations.' }
             ].map((item, i) => (
-              <div
-                key={i}
-                className="rounded-3xl p-8 text-center transition-all hover:shadow-2xl hover:-translate-y-3 group"
-                style={{
-                  background: 'linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(224, 242, 254, 0.9) 100%)',
-                  border: '2px solid rgba(14, 165, 233, 0.2)',
-                  boxShadow: '0 10px 40px rgba(14, 165, 233, 0.1)'
-                }}
-              >
+              <div key={i} className="rounded-3xl p-6 text-center group hover:-translate-y-1 transition-all" style={{ background: 'white', border: '2px solid rgba(14,165,233,0.15)', boxShadow: '0 10px 40px rgba(14,165,233,0.06)' }}>
                 <div className="flex justify-center mb-4">
-                  <div className={`bg-gradient-to-br ${item.color} p-4 rounded-2xl group-hover:scale-110 transition-transform`}>
-                    <item.icon className="w-8 h-8 text-white" />
+                  <div className="p-3 rounded-2xl" style={{ background: 'linear-gradient(135deg, #e0f2fe, #bae6fd)' }}>
+                    <item.icon className="w-6 h-6 text-sky-600" />
                   </div>
                 </div>
-                <p className="font-black text-gray-900 text-xl" style={{ fontFamily: 'Inter, sans-serif' }}>{item.title}</p>
+                <h3 className="font-black text-gray-900 text-base mb-2" style={{ fontFamily: 'Inter, sans-serif' }}>{item.title}</h3>
+                <p className="text-gray-500 text-sm font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>{item.desc}</p>
               </div>
             ))}
           </div>

@@ -1,408 +1,182 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { CheckCircle, Gift, Users, Crown, Zap, ArrowRight } from 'lucide-react'
+import { CheckCircle, Lock, Globe, TrendingUp, Star, Users, Zap, ArrowRight, Shield } from 'lucide-react'
+
+const benefits = [
+  { icon: Globe, title: 'Access to All Tours', desc: 'Unlock the full catalog of global tours, destinations, and travel experiences.' },
+  { icon: Star, title: 'Exclusive Pricing', desc: 'Member-only rates and discounts across all tours and travel packages.' },
+  { icon: Zap, title: 'Early Access to New Destinations', desc: 'Be first to know and book when new destinations and departures are announced.' },
+  { icon: Shield, title: 'Private Tours', desc: 'Access invitation-only and private group travel experiences.' },
+  { icon: TrendingUp, title: 'Investment Insights', desc: 'Receive curated investment intelligence and market opportunity briefings.' },
+  { icon: Users, title: 'ODIECLOUD²π Opportunities', desc: 'Full access to the ODIECLOUD²π ecosystem — trade, business, and investment opportunities.' },
+]
+
+const gatedItems = [
+  { icon: Lock, label: 'Tour Pricing & Booking', desc: 'View full pricing and book tours directly through the member portal.' },
+  { icon: Lock, label: 'Exclusive Tours', desc: 'Private, invitation-only, and members-first tour departures.' },
+  { icon: Lock, label: 'Investment Opportunities', desc: 'Vetted investment projects and market access through ODIECLOUD²π.' },
+]
 
 const Membership = () => {
-  const tiers = [
-    {
-      name: "Explorer",
-      subtitle: "(Free)",
-      price: "Free",
-      description: "Perfect for staying informed",
-      best: "staying informed and getting started",
-      features: [
-        "Community preview access",
-        "Curated newsletter + tour updates",
-        "Early announcements (limited)",
-        "Access to public tours"
-      ],
-      button: "Join Free",
-      link: "/register",
-      icon: Zap,
-      highlight: false
-    },
-    {
-      name: "Traveler",
-      price: "$299",
-      period: "/year",
-      description: "For frequent explorers",
-      best: "frequent travelers",
-      features: [
-        "15% member pricing on all tours",
-        "Early access to new departures",
-        "Private travel group invitations",
-        "Referral rewards program",
-        "Member portal dashboard"
-      ],
-      button: "Become a Traveler",
-      link: "/contact",
-      icon: Users,
-      highlight: true
-    },
-    {
-      name: "Ambassador",
-      price: "$799",
-      period: "/year",
-      description: "Premium travel lifestyle",
-      best: "premium travel lifestyle",
-      features: [
-        "25% member pricing on all tours",
-        "24/7 priority support",
-        "Exclusive trip invitations",
-        "Member-only briefings & events",
-        "Enhanced referral rewards",
-        "Concierge assistance"
-      ],
-      button: "Become an Ambassador",
-      link: "/contact",
-      icon: Gift,
-      highlight: false
-    },
-    {
-      name: "Global Ambassador",
-      subtitle: "(By Invitation)",
-      price: "Custom",
-      description: "VIP travel circle",
-      best: "VIP and private travel circles",
-      features: [
-        "VIP concierge 24/7 handling",
-        "Priority access to private delegations",
-        "Curated introductions via verified channels",
-        "Invitation-only experiences worldwide",
-        "Bespoke itinerary planning",
-        "ODIECLOUD²π ecosystem access"
-      ],
-      button: "Request Invitation",
-      link: "/contact",
-      icon: Crown,
-      highlight: false
-    }
-  ]
-
   return (
     <div>
-      {/* HERO SECTION */}
+      {/* HERO */}
       <section style={{
-        padding: '60px 20px',
-        background: 'linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(14, 165, 233, 0.08) 100%)'
+        height: '100vh',
+        minHeight: '600px',
+        background: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 60%, #0ea5e9 100%)',
+        position: 'relative',
+        overflow: 'hidden',
+        display: 'flex',
+        alignItems: 'center'
       }}>
-        <div className="max-w-6xl mx-auto text-center">
-          <h1 className="text-5xl md:text-6xl font-black text-gray-900 mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
-            Join the Forever Young <span className="text-sky-600">Community</span>
+        <div className="absolute inset-0">
+          <img src="/images/chuttersnap-rPY6tF0TTCE-unsplash.jpg" alt="" className="w-full h-full object-cover" style={{ opacity: 0.6 }} />
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.45) 0%, rgba(3,105,161,0.38) 60%, rgba(14,165,233,0.3) 100%)' }} />
+        </div>
+        <div className="max-w-4xl mx-auto w-full text-center relative z-10" style={{ paddingTop: 'calc(7rem + 20px)', paddingLeft: '20px', paddingRight: '20px' }}>
+          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-5" style={{ background: 'rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.9)' }}>
+            Members Only
+          </span>
+          <h1 className="text-5xl md:text-6xl font-black text-white mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
+            Unlock the Full<br /><span style={{ color: '#7dd3fc' }}>FYT Experience</span>
           </h1>
-          <p className="text-xl text-gray-700 mb-8 max-w-3xl mx-auto font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
-            Membership unlocks exclusive access, better pricing, private events, and a global community of bold explorers.
+          <p className="text-xl text-white/80 mb-10 max-w-2xl mx-auto font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
+            Membership gates access to pricing, booking, exclusive tours, and investment opportunities. Join the community of bold global explorers.
           </p>
           <Link
             to="/register"
-            className="inline-flex items-center gap-2 py-4 px-8 rounded-full text-white font-bold text-lg transition-all hover:shadow-lg hover:-translate-y-0.5"
-            style={{
-              background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
-              boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
-            }}
+            className="inline-flex items-center gap-2 py-4 px-10 rounded-full font-bold text-lg transition-all hover:shadow-lg hover:-translate-y-0.5"
+            style={{ background: 'white', color: '#0369a1', boxShadow: '0 4px 20px rgba(0,0,0,0.2)' }}
           >
-            Start Free Membership
+            Become a Member
             <ArrowRight className="w-5 h-5" />
           </Link>
         </div>
       </section>
 
-      {/* WHY MEMBERSHIP SECTION */}
-      <section className="py-20 px-6" style={{ background: 'linear-gradient(180deg, #cffafe 0%, #e0f2fe 100%)' }}>
+      {/* GATED ACCESS SECTION */}
+      <section className="py-20 px-6" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-5xl font-black text-center text-gray-900 mb-16" style={{ fontFamily: 'Inter, sans-serif' }}>
-            Why Become a Member?
-          </h2>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            <div
-              className="rounded-3xl border p-8"
-              style={{
-                background: 'linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(240, 249, 255, 0.9) 100%)',
-                border: '2px solid rgba(14, 165, 233, 0.15)',
-                boxShadow: '0 10px 40px rgba(14, 165, 233, 0.08)'
-              }}
-            >
-              <h3 className="text-3xl font-black text-gray-900 mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
-                Member Benefits
-              </h3>
-              <p className="text-gray-700 text-lg mb-8 leading-relaxed font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
-                Membership brings structure, community, and opportunity to your travel lifestyle.
-              </p>
-              <ul className="space-y-4">
-                <li className="flex gap-3 items-start">
-                  <CheckCircle className="w-6 h-6 text-sky-600 flex-shrink-0 mt-1" />
-                  <span className="text-gray-700 font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
-                    <strong>Member Pricing:</strong> Save on tours and exclusive packages
-                  </span>
-                </li>
-                <li className="flex gap-3 items-start">
-                  <CheckCircle className="w-6 h-6 text-sky-600 flex-shrink-0 mt-1" />
-                  <span className="text-gray-700 font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
-                    <strong>Early Access:</strong> Get first dibs on new departures
-                  </span>
-                </li>
-                <li className="flex gap-3 items-start">
-                  <CheckCircle className="w-6 h-6 text-sky-600 flex-shrink-0 mt-1" />
-                  <span className="text-gray-700 font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
-                    <strong>Community Events:</strong> Connect with fellow travelers
-                  </span>
-                </li>
-                <li className="flex gap-3 items-start">
-                  <CheckCircle className="w-6 h-6 text-sky-600 flex-shrink-0 mt-1" />
-                  <span className="text-gray-700 font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
-                    <strong>Referral Rewards:</strong> Earn credits for inviting friends
-                  </span>
-                </li>
-                <li className="flex gap-3 items-start">
-                  <CheckCircle className="w-6 h-6 text-sky-600 flex-shrink-0 mt-1" />
-                  <span className="text-gray-700 font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
-                    <strong>Priority Support:</strong> Dedicated help (higher tiers)
-                  </span>
-                </li>
-              </ul>
-            </div>
-
-            <div
-              className="rounded-3xl border p-8"
-              style={{
-                background: 'linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(240, 249, 255, 0.9) 100%)',
-                border: '2px solid rgba(14, 165, 233, 0.15)',
-                boxShadow: '0 10px 40px rgba(14, 165, 233, 0.08)'
-              }}
-            >
-              <h3 className="text-3xl font-black text-gray-900 mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
-                Member Portal
-              </h3>
-              <p className="text-gray-700 text-lg mb-8 leading-relaxed font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
-                Access your personal dashboard to manage:
-              </p>
-              <ul className="space-y-4 mb-8">
-                <li className="flex gap-3 items-start">
-                  <CheckCircle className="w-6 h-6 text-sky-600 flex-shrink-0 mt-0.5" />
-                  <span className="text-gray-700 font-medium">Saved tours and wishlists</span>
-                </li>
-                <li className="flex gap-3 items-start">
-                  <CheckCircle className="w-6 h-6 text-sky-600 flex-shrink-0 mt-0.5" />
-                  <span className="text-gray-700 font-medium">Referral links & QR codes</span>
-                </li>
-                <li className="flex gap-3 items-start">
-                  <CheckCircle className="w-6 h-6 text-sky-600 flex-shrink-0 mt-0.5" />
-                  <span className="text-gray-700 font-medium">Event invitations & RSVPs</span>
-                </li>
-                <li className="flex gap-3 items-start">
-                  <CheckCircle className="w-6 h-6 text-sky-600 flex-shrink-0 mt-0.5" />
-                  <span className="text-gray-700 font-medium">Member-only special offers</span>
-                </li>
-                <li className="flex gap-3 items-start">
-                  <CheckCircle className="w-6 h-6 text-sky-600 flex-shrink-0 mt-0.5" />
-                  <span className="text-gray-700 font-medium">Testimonial submissions</span>
-                </li>
-              </ul>
-              <Link
-                to="/login"
-                className="py-3 px-6 rounded-full text-white font-black text-lg transition-all hover:shadow-lg hover:-translate-y-0.5 w-full text-center block"
+          <div className="text-center mb-14">
+            <h2 className="text-4xl font-black text-gray-900 mb-4" style={{ fontFamily: 'Inter, sans-serif' }}>What Membership Unlocks</h2>
+            <p className="text-lg text-gray-600 font-medium max-w-2xl mx-auto" style={{ fontFamily: 'Inter, sans-serif' }}>
+              These features are exclusively available to registered members.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+            {gatedItems.map((item, i) => (
+              <div
+                key={i}
+                className="rounded-3xl p-8 text-center"
                 style={{
-                  background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
-                  boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
+                  background: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%)',
+                  boxShadow: '0 10px 40px rgba(14,165,233,0.2)'
                 }}
               >
-                Access Your Portal
+                <div className="flex justify-center mb-4">
+                  <div className="p-3 rounded-2xl" style={{ background: 'rgba(255,255,255,0.15)' }}>
+                    <item.icon className="w-7 h-7 text-white" />
+                  </div>
+                </div>
+                <h3 className="text-xl font-black text-white mb-2" style={{ fontFamily: 'Inter, sans-serif' }}>{item.label}</h3>
+                <p className="text-white/75 font-medium text-sm" style={{ fontFamily: 'Inter, sans-serif' }}>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* BENEFITS GRID */}
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-black text-gray-900 mb-4" style={{ fontFamily: 'Inter, sans-serif' }}>Member Benefits</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {benefits.map((benefit, i) => (
+              <div
+                key={i}
+                className="rounded-3xl p-7 flex gap-5 items-start group hover:-translate-y-1 transition-all"
+                style={{
+                  background: 'white',
+                  border: '2px solid rgba(14,165,233,0.12)',
+                  boxShadow: '0 4px 20px rgba(14,165,233,0.07)'
+                }}
+              >
+                <div className="p-3 rounded-2xl flex-shrink-0" style={{ background: 'linear-gradient(135deg, #e0f2fe, #bae6fd)' }}>
+                  <benefit.icon className="w-6 h-6 text-sky-600" />
+                </div>
+                <div>
+                  <h3 className="text-base font-black text-gray-900 mb-1" style={{ fontFamily: 'Inter, sans-serif' }}>{benefit.title}</h3>
+                  <p className="text-gray-600 text-sm font-medium leading-relaxed" style={{ fontFamily: 'Inter, sans-serif' }}>{benefit.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* MEMBERSHIP CTA BANNER */}
+      <section className="py-20 px-6" style={{ background: 'linear-gradient(180deg, #cffafe 0%, #e0f2fe 100%)' }}>
+        <div className="max-w-4xl mx-auto">
+          <div
+            className="rounded-3xl p-12 text-center"
+            style={{
+              background: 'linear-gradient(135deg, rgba(255,255,255,0.98) 0%, rgba(240,249,255,0.95) 100%)',
+              border: '2px solid rgba(14,165,233,0.2)',
+              boxShadow: '0 20px 60px rgba(14,165,233,0.12)'
+            }}
+          >
+            <div className="flex justify-center mb-6">
+              <div className="p-4 rounded-3xl" style={{ background: 'linear-gradient(135deg, #0ea5e9, #0369a1)' }}>
+                <Users className="w-10 h-10 text-white" />
+              </div>
+            </div>
+            <h2 className="text-4xl font-black text-gray-900 mb-4" style={{ fontFamily: 'Inter, sans-serif' }}>
+              Ready to Join?
+            </h2>
+            <p className="text-lg text-gray-600 font-medium mb-8 max-w-xl mx-auto" style={{ fontFamily: 'Inter, sans-serif' }}>
+              Become a member today and unlock full access to tours, pricing, booking, exclusive destinations, and investment opportunities.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link
+                to="/register"
+                className="inline-flex items-center justify-center gap-2 py-4 px-8 rounded-full text-white font-bold text-lg transition-all hover:shadow-lg hover:-translate-y-0.5"
+                style={{ background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', boxShadow: '0 4px 20px rgba(14,165,233,0.3)' }}
+              >
+                Become a Member
+                <ArrowRight className="w-5 h-5" />
+              </Link>
+              <Link
+                to="/login"
+                className="inline-flex items-center justify-center gap-2 py-4 px-8 rounded-full font-bold text-lg transition-all hover:shadow-lg hover:-translate-y-0.5 border-2"
+                style={{ borderColor: 'rgba(14,165,233,0.4)', color: '#0369a1' }}
+              >
+                Already a Member? Login
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* PRICING TIERS SECTION */}
-      <section className="py-20 px-6" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-5xl font-black text-gray-900 mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
-              Membership Tiers
-            </h2>
-            <p className="text-xl text-gray-700 max-w-3xl mx-auto font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
-              Choose the tier that matches your travel frequency and lifestyle. Upgrade anytime as your travel plans evolve.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {tiers.map((tier, i) => {
-              const IconComponent = tier.icon
-              return (
-                <div
-                  key={i}
-                  className={`rounded-3xl border overflow-hidden transition-all duration-300 flex flex-col h-full ${
-                    tier.highlight ? 'ring-2 ring-sky-500 transform scale-105' : ''
-                  }`}
-                  style={{
-                    background: tier.highlight 
-                      ? 'linear-gradient(135deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.95) 100%)'
-                      : 'linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(240, 249, 255, 0.9) 100%)',
-                    border: tier.highlight
-                      ? '2px solid #0ea5e9'
-                      : '2px solid rgba(14, 165, 233, 0.15)',
-                    boxShadow: tier.highlight
-                      ? '0 20px 60px rgba(14, 165, 233, 0.15)'
-                      : '0 10px 40px rgba(14, 165, 233, 0.08)'
-                  }}
-                >
-                  <div className="p-8 flex-1 flex flex-col">
-                    <div className="mb-4 flex items-center gap-2">
-                      <div className="p-2 rounded-lg bg-gradient-to-br from-sky-100 to-blue-100">
-                        <IconComponent className="w-6 h-6 text-sky-600" />
-                      </div>
-                      {tier.highlight && (
-                        <span className="ml-auto text-xs font-black text-sky-600 bg-sky-100 px-3 py-1 rounded-full">
-                          POPULAR
-                        </span>
-                      )}
-                    </div>
-
-                    <h3 className="text-2xl font-black text-gray-900 mb-2" style={{ fontFamily: 'Inter, sans-serif' }}>
-                      {tier.name}
-                      {tier.subtitle && <span className="text-xs text-gray-500 font-semibold block mt-1">{tier.subtitle}</span>}
-                    </h3>
-
-                    <p className="text-gray-600 text-sm mb-4 font-medium">{tier.description}</p>
-
-                    <div className="mb-6">
-                      <p className="text-4xl font-black text-gray-900" style={{ fontFamily: 'Inter, sans-serif' }}>
-                        {tier.price}
-                        {tier.period && <span className="text-lg text-gray-500 font-semibold">{tier.period}</span>}
-                      </p>
-                    </div>
-
-                    <div className="mb-8 border-t border-gray-200 pt-6 flex-1">
-                      <p className="text-xs font-bold text-gray-600 mb-4 uppercase">Features:</p>
-                      <ul className="space-y-3">
-                        {tier.features.map((feature, j) => (
-                          <li key={j} className="flex gap-2 text-sm text-gray-700">
-                            <CheckCircle className="w-4 h-4 text-sky-600 flex-shrink-0 mt-0.5" />
-                            <span className="font-medium">{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <Link
-                      to={tier.link}
-                      className={`py-3 px-6 rounded-full font-black text-center transition-all hover:shadow-lg hover:-translate-y-0.5 w-full inline-flex items-center justify-center gap-2 ${
-                        tier.highlight ? 'text-white' : 'text-gray-900 border-2'
-                      }`}
-                      style={
-                        tier.highlight
-                          ? {
-                              background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
-                              boxShadow: '0 4px 15px rgba(14, 165, 233, 0.3)'
-                            }
-                          : {
-                              borderColor: 'rgba(14, 165, 233, 0.3)',
-                              backgroundColor: 'transparent'
-                            }
-                      }
-                    >
-                      {tier.button}
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* COMPARISON SECTION */}
-      <section className="py-20 px-6" style={{ background: 'linear-gradient(180deg, #cffafe 0%, #e0f2fe 100%)' }}>
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-5xl font-black text-center text-gray-900 mb-16" style={{ fontFamily: 'Inter, sans-serif' }}>
-            Feature Comparison
-          </h2>
-          <div
-            className="rounded-3xl border p-8 overflow-x-auto"
-            style={{
-              background: 'linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(240, 249, 255, 0.9) 100%)',
-              border: '2px solid rgba(14, 165, 233, 0.15)',
-              boxShadow: '0 10px 40px rgba(14, 165, 233, 0.08)'
-            }}
-          >
-            <table className="w-full">
-              <thead>
-                <tr className="border-b border-gray-200">
-                  <th className="text-left py-4 px-4 font-black text-gray-900">Feature</th>
-                  <th className="text-center py-4 px-4 font-black text-sky-600">Explorer</th>
-                  <th className="text-center py-4 px-4 font-black text-sky-600">Traveler</th>
-                  <th className="text-center py-4 px-4 font-black text-sky-600">Ambassador</th>
-                  <th className="text-center py-4 px-4 font-black text-sky-600">Global</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr className="border-b border-gray-100">
-                  <td className="py-3 px-4 font-semibold text-gray-700">Member Pricing</td>
-                  <td className="text-center py-3 px-4">—</td>
-                  <td className="text-center py-3 px-4"><CheckCircle className="w-5 h-5 text-sky-600 mx-auto" /></td>
-                  <td className="text-center py-3 px-4"><CheckCircle className="w-5 h-5 text-sky-600 mx-auto" /></td>
-                  <td className="text-center py-3 px-4"><CheckCircle className="w-5 h-5 text-sky-600 mx-auto" /></td>
-                </tr>
-                <tr className="border-b border-gray-100">
-                  <td className="py-3 px-4 font-semibold text-gray-700">Priority Support</td>
-                  <td className="text-center py-3 px-4">—</td>
-                  <td className="text-center py-3 px-4">—</td>
-                  <td className="text-center py-3 px-4"><CheckCircle className="w-5 h-5 text-sky-600 mx-auto" /></td>
-                  <td className="text-center py-3 px-4"><CheckCircle className="w-5 h-5 text-sky-600 mx-auto" /></td>
-                </tr>
-                <tr className="border-b border-gray-100">
-                  <td className="py-3 px-4 font-semibold text-gray-700">Referral Rewards</td>
-                  <td className="text-center py-3 px-4">—</td>
-                  <td className="text-center py-3 px-4"><CheckCircle className="w-5 h-5 text-sky-600 mx-auto" /></td>
-                  <td className="text-center py-3 px-4"><CheckCircle className="w-5 h-5 text-sky-600 mx-auto" /></td>
-                  <td className="text-center py-3 px-4"><CheckCircle className="w-5 h-5 text-sky-600 mx-auto" /></td>
-                </tr>
-                <tr className="border-b border-gray-100">
-                  <td className="py-3 px-4 font-semibold text-gray-700">Private Events</td>
-                  <td className="text-center py-3 px-4">—</td>
-                  <td className="text-center py-3 px-4"><CheckCircle className="w-5 h-5 text-sky-600 mx-auto" /></td>
-                  <td className="text-center py-3 px-4"><CheckCircle className="w-5 h-5 text-sky-600 mx-auto" /></td>
-                  <td className="text-center py-3 px-4"><CheckCircle className="w-5 h-5 text-sky-600 mx-auto" /></td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-4 font-semibold text-gray-700">Concierge Service</td>
-                  <td className="text-center py-3 px-4">—</td>
-                  <td className="text-center py-3 px-4">—</td>
-                  <td className="text-center py-3 px-4"><CheckCircle className="w-5 h-5 text-sky-600 mx-auto" /></td>
-                  <td className="text-center py-3 px-4"><CheckCircle className="w-5 h-5 text-sky-600 mx-auto" /></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
       {/* FINAL CTA */}
-      <section className="py-24 px-6" style={{
-        background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)'
-      }}>
+      <section className="py-24 px-6" style={{ background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)' }}>
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-5xl font-black text-white mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
-            Ready to Travel with Us?
+            Travel Bold. Stay Forever Young.
           </h2>
-          <p className="text-xl text-white mb-12 opacity-95 font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
-            Join thousands of explorers in the Forever Young community. Start with a free membership and upgrade when you're ready.
+          <p className="text-xl text-white mb-12 opacity-90 font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
+            Join thousands of explorers discovering the world while unlocking business and investment opportunities.
           </p>
           <div className="flex flex-col md:flex-row gap-4 justify-center flex-wrap">
             <Link
               to="/register"
               className="inline-flex items-center gap-2 py-4 px-8 rounded-full text-sky-600 font-bold text-lg transition-all hover:shadow-lg hover:-translate-y-0.5 bg-white"
-              style={{
-                boxShadow: '0 4px 15px rgba(0, 0, 0, 0.2)'
-              }}
+              style={{ boxShadow: '0 4px 15px rgba(0,0,0,0.2)' }}
             >
-              Start Free Membership
+              Become a Member
               <ArrowRight className="w-5 h-5" />
             </Link>
             <Link
               to="/tours"
-              className="inline-flex items-center gap-2 py-4 px-8 rounded-full font-bold text-lg transition-all hover:shadow-lg hover:-translate-y-0.5 border-2 border-white text-white bg-transparent hover:bg-white hover:bg-opacity-10"
+              className="inline-flex items-center gap-2 py-4 px-8 rounded-full font-bold text-lg transition-all hover:shadow-lg hover:-translate-y-0.5 border-2 border-white text-white"
             >
               Browse All Tours
             </Link>

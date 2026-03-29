@@ -32,19 +32,30 @@ const Tours = () => {
     <div>
       {/* HERO SECTION */}
       <section
-        className="text-white py-24 md:py-32 text-center"
         style={{
-          background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)'
+          height: '100vh',
+          minHeight: '600px',
+          background: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 60%, #0ea5e9 100%)',
+          position: 'relative',
+          overflow: 'hidden',
+          display: 'flex',
+          alignItems: 'center'
         }}
       >
-        <div className="max-w-6xl mx-auto px-6">
-          <h1 className="text-5xl md:text-6xl font-black mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
-            Explore Our Tours
+        <div className="absolute inset-0">
+          <img src="/images/aj-robsin-BuQ1RZckYW4-unsplash.jpg" alt="" className="w-full h-full object-cover" style={{ opacity: 0.6 }} />
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.45) 0%, rgba(3,105,161,0.38) 60%, rgba(14,165,233,0.3) 100%)' }} />
+        </div>
+        <div className="max-w-6xl mx-auto w-full text-center relative z-10" style={{ paddingTop: 'calc(7rem + 20px)', paddingLeft: '20px', paddingRight: '20px' }}>
+          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-5" style={{ background: 'rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.9)' }}>
+            Explore the World
+          </span>
+          <h1 className="text-5xl md:text-6xl font-black text-white mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
+            Discover Our <span style={{ color: '#7dd3fc' }}>Global Tours</span>
           </h1>
-          <p className="text-xl md:text-2xl max-w-3xl mx-auto text-sky-100 mb-10 font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
-            Discover curated travel experiences across continents. Adventure tours, cultural exchanges, cruises, city breaks, and premium group journeys tailored to explorers.
+          <p className="text-xl text-white/80 mb-10 max-w-3xl mx-auto font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
+            Curated travel experiences across continents — adventure tours, cultural exchanges, cruises, city breaks, and premium group journeys tailored to explorers.
           </p>
-
           {/* SEARCH BAR */}
           <div className="max-w-2xl mx-auto">
             <div className="relative">
@@ -54,10 +65,7 @@ const Tours = () => {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="w-full px-6 py-4 rounded-full text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-sky-300 font-semibold"
-                style={{
-                  boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)',
-                  fontFamily: 'Inter, sans-serif'
-                }}
+                style={{ boxShadow: '0 4px 20px rgba(0,0,0,0.15)', fontFamily: 'Inter, sans-serif' }}
               />
               <Search className="absolute right-6 top-4 text-gray-400 w-6 h-6" />
             </div>
