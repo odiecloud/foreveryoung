@@ -1,8 +1,36 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Plane, MapPin, Shield, Users, Globe, Heart, ArrowRight, CheckCircle } from 'lucide-react'
+import { getRegions } from '../utils/api'
 
 const Travel = () => {
+  const [regions, setRegions] = useState([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const fetchRegions = async () => {
+      try {
+        setLoading(true)
+        const response = await getRegions()
+        setRegions(response.data.data || [])
+      } catch (error) {
+        console.error('Error fetching regions:', error)
+        // Fallback to default regions if API fails
+        setRegions([
+          { name: 'Africa', description: 'Explore the cradle of humanity', imageUrl: '/images/africa.jpg' },
+          { name: 'Caribbean', description: 'Island paradise and vibrant culture', imageUrl: '/images/caribbean.jpg' },
+          { name: 'Europe', description: 'Historic cities and timeless beauty', imageUrl: '/images/europe.jpg' },
+          { name: 'Asia', description: 'Ancient traditions meet modern innovation', imageUrl: '/images/asia.jpg' },
+          { name: 'Americas', description: 'Diverse landscapes and rich heritage', imageUrl: '/images/americas 1.jpg' },
+          { name: 'Middle East', description: 'Extraordinary experiences and luxury', imageUrl: '/images/middleEast.jpg' }
+        ])
+      } finally {
+        setLoading(false)
+      }
+    }
+    fetchRegions()
+  }, [])
+
   const services = [
     {
       icon: Plane,
@@ -42,15 +70,6 @@ const Travel = () => {
     }
   ]
 
-  const destinations = [
-    { region: 'Africa', desc: 'Explore the cradle of humanity', img: 'africa.jpg' },
-    { region: 'Caribbean', desc: 'Island paradise and vibrant culture', img: 'caribbean.jpg' },
-    { region: 'Europe', desc: 'Historic cities and timeless beauty', img: 'europe.jpg' },
-    { region: 'Asia', desc: 'Ancient traditions meet modern innovation', img: 'asia.jpg' },
-    { region: 'Americas', desc: 'Diverse landscapes and rich heritage', img: 'americas 1.jpg' },
-    { region: 'Middle East', desc: 'Extraordinary experiences and luxury', img: 'middleEast.jpg' }
-  ]
-
   return (
     <div>
       {/* HERO SECTION */}
@@ -64,8 +83,8 @@ const Travel = () => {
         alignItems: 'center'
       }}>
         <div className="absolute inset-0">
-          <img src="/images/al-soot-IhAlTrwJyrE-unsplash.jpg" alt="" className="w-full h-full object-cover" style={{ opacity: 0.6 }} />
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.45) 0%, rgba(3,105,161,0.38) 60%, rgba(14,165,233,0.3) 100%)' }} />
+          <img src="/images/al-soot-IhAlTrwJyrE-unsplash.jpg" alt="" className="w-full h-full object-cover" style={{ opacity: 0.85 }} />
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.25) 0%, rgba(3,105,161,0.2) 60%, rgba(14,165,233,0.15) 100%)' }} />
         </div>
         <div className="max-w-6xl mx-auto w-full text-center relative z-10" style={{ paddingTop: 'calc(7rem + 20px)', paddingLeft: '20px', paddingRight: '20px' }}>
           <h1 className="text-5xl md:text-6xl font-black text-white mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
@@ -80,7 +99,7 @@ const Travel = () => {
       {/* TRAVEL SERVICES */}
       <section className="py-20 px-6" style={{ background: 'linear-gradient(180deg, #cffafe 0%, #e0f2fe 100%)' }}>
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-5xl font-black text-center text-gray-900 mb-16" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3.15rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', textAlign: 'center', marginBottom: '64px' }}>
             Comprehensive Travel Services
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -97,17 +116,17 @@ const Travel = () => {
                 <div className="bg-sky-100 p-4 rounded-xl w-fit mb-6 group-hover:bg-sky-200 transition-colors">
                   <service.icon className="w-8 h-8 text-sky-600" />
                 </div>
-                <h3 className="text-2xl font-black text-gray-900 mb-2" style={{ fontFamily: 'Inter, sans-serif' }}>
+                <h3 style={{ fontSize: '1.18rem', fontWeight: 800, color: '#10243d', letterSpacing: '-0.02em', fontFamily: 'Inter, sans-serif', marginBottom: '8px' }}>
                   {service.title}
                 </h3>
-                <p className="text-gray-700 font-medium mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
+                <p style={{ fontSize: '0.98rem', color: '#587089', fontFamily: 'Inter, sans-serif', marginBottom: '12px', fontWeight: 500 }}>
                   {service.desc}
                 </p>
                 <div className="space-y-2">
                   {service.features.map((feature, fidx) => (
                     <div key={fidx} className="flex items-center gap-2 text-gray-700 font-medium">
                       <CheckCircle className="w-4 h-4 text-sky-600 flex-shrink-0" />
-                      <span>{feature}</span>
+                      <span style={{ fontSize: '0.98rem', color: '#587089' }}>{feature}</span>
                     </div>
                   ))}
                 </div>
@@ -120,11 +139,11 @@ const Travel = () => {
       {/* DESTINATIONS SECTION */}
       <section className="py-20 px-6" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-5xl font-black text-center text-gray-900 mb-16" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3.15rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', textAlign: 'center', marginBottom: '64px' }}>
             We Plan Travel Globally
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {destinations.map((dest, idx) => (
+            {regions.map((region, idx) => (
               <div
                 key={idx}
                 className="rounded-3xl border overflow-hidden group transition-all hover:shadow-2xl hover:-translate-y-3"
@@ -136,18 +155,19 @@ const Travel = () => {
               >
                 <div className="h-40 overflow-hidden bg-gray-200 relative">
                   <img
-                    src={`/images/${dest.img}`}
-                    alt={dest.region}
+                    src={region.imageUrl || region.heroImage || `/images/${region.name.toLowerCase()}.jpg`}
+                    alt={region.name}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    onError={(e) => e.target.src = '/images/default-region.jpg'}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
                 </div>
                 <div className="p-6">
-                  <h3 className="text-2xl font-black text-gray-900 mb-2" style={{ fontFamily: 'Inter, sans-serif' }}>
-                    {dest.region}
+                  <h3 style={{ fontSize: '1.18rem', fontWeight: 800, color: '#10243d', letterSpacing: '-0.02em', fontFamily: 'Inter, sans-serif', marginBottom: '8px' }}>
+                    {region.name}
                   </h3>
-                  <p className="text-gray-700 font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
-                    {dest.desc}
+                  <p style={{ fontSize: '0.98rem', color: '#587089', fontFamily: 'Inter, sans-serif' }}>
+                    {region.description || 'Explore this beautiful region'}
                   </p>
                 </div>
               </div>

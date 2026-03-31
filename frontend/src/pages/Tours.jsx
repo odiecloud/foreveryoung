@@ -13,7 +13,7 @@ const Tours = () => {
       try {
         setLoading(true)
         const response = await getTours({ limit: 50 })
-        setTours(response.data || [])
+        setTours(response.data.data || [])
       } catch (error) {
         console.error('Error fetching tours:', error)
       } finally {
@@ -24,8 +24,8 @@ const Tours = () => {
   }, [])
 
   const filteredTours = tours.filter(tour =>
-    tour.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    tour.description?.toLowerCase().includes(searchTerm.toLowerCase())
+    (tour.name || tour.title || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (tour.description || '').toLowerCase().includes(searchTerm.toLowerCase())
   )
 
   return (
@@ -43,8 +43,8 @@ const Tours = () => {
         }}
       >
         <div className="absolute inset-0">
-          <img src="/images/aj-robsin-BuQ1RZckYW4-unsplash.jpg" alt="" className="w-full h-full object-cover" style={{ opacity: 0.6 }} />
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.45) 0%, rgba(3,105,161,0.38) 60%, rgba(14,165,233,0.3) 100%)' }} />
+          <img src="/images/aj-robsin-BuQ1RZckYW4-unsplash.jpg" alt="" className="w-full h-full object-cover" style={{ opacity: 0.85 }} />
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.25) 0%, rgba(3,105,161,0.2) 60%, rgba(14,165,233,0.15) 100%)' }} />
         </div>
         <div className="max-w-6xl mx-auto w-full text-center relative z-10" style={{ paddingTop: 'calc(7rem + 20px)', paddingLeft: '20px', paddingRight: '20px' }}>
           <span className="inline-block px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-5" style={{ background: 'rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.9)' }}>
@@ -106,7 +106,7 @@ const Tours = () => {
       {/* TOUR TYPES SECTION */}
       <section className="py-20 px-6 bg-gray-50">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-5xl font-black text-center text-gray-900 mb-16" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3.15rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', textAlign: 'center', marginBottom: '64px' }}>
             Types of Tours
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -125,10 +125,10 @@ const Tours = () => {
                     <type.icon className="w-8 h-8 text-sky-600" />
                   </div>
                 </div>
-                <h4 className="text-xl font-black text-gray-900 mb-3" style={{ fontFamily: 'Inter, sans-serif' }}>
+                <h4 style={{ fontSize: '1.18rem', fontWeight: 800, color: '#10243d', letterSpacing: '-0.02em', fontFamily: 'Inter, sans-serif', marginBottom: '12px' }}>
                   {type.title}
                 </h4>
-                <p className="text-gray-600 text-sm leading-relaxed font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
+                <p style={{ fontSize: '0.98rem', color: '#587089', fontFamily: 'Inter, sans-serif', lineHeight: 1.6 }}>
                   {type.desc}
                 </p>
               </div>

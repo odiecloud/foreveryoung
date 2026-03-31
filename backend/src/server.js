@@ -10,6 +10,7 @@ import userRoutes from './routes/users.js'
 import bookingRoutes from './routes/bookings.js'
 import countryRoutes from './routes/countries.js'
 import regionRoutes from './routes/regions.js'
+import blogRoutes from './routes/blogs.js'
 import adminRoutes from './routes/admin.js'
 
 dotenv.config()
@@ -30,6 +31,7 @@ app.use('/api/users', userRoutes)
 app.use('/api/bookings', bookingRoutes)
 app.use('/api/countries', countryRoutes)
 app.use('/api/regions', regionRoutes)
+app.use('/api/blogs', blogRoutes)
 app.use('/api/admin', adminRoutes)
 
 // Health check

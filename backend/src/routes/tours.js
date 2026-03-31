@@ -12,23 +12,18 @@ router.get('/featured', async (req, res) => {
   try {
     const tours = await Tour.findAll({
       where: { featured: true, status: 'active' },
-      include: [
-        { 
-          model: Country,
-          as: 'country',
-          include: [{ model: Region, as: 'region' }] 
-        }
-      ],
-      limit: 6,
-      order: [['createdAt', 'DESC']]
+      attributes: ['id', 'name', 'slug', 'description', 'imageUrl', 'coverImage', 'price', 'durationDays', 'category', 'featured', 'averageRating', 'reviewCount'],
+      limit: 8,
+      order: [['id', 'DESC']]
     })
     
     res.json({
       success: true,
       count: tours.length,
-      tours
+      data: tours
     })
   } catch (error) {
+    console.error('Featured tours error:', error)
     res.status(500).json({ error: error.message })
   }
 })
@@ -36,47 +31,50 @@ router.get('/featured', async (req, res) => {
 // Get all tours with filtering
 router.get('/', async (req, res) => {
   try {
-    const { countryId, regionId, type, featured, limit = 50 } = req.query
+    const { countryId, category, limit = 50, page = 1, sort = 'latest' } = req.query
     const where = { status: 'active' }
     
-    if (featured === 'true') {
-      where.featured = true
+    if (category) {
+      where.category = category
     }
     
-    if (type) {
-      where.type = type
-    }
-
-    let options = {
-      where,
-      include: [
-        { 
-          model: Country,
-          as: 'country',
-          include: [{ model: Region, as: 'region' }]
-        }
-      ],
-      limit: Math.min(parseInt(limit), 100),
-      order: [['createdAt', 'DESC']]
-    }
-
     if (countryId) {
-      options.where.countryId = countryId
+      where.countryId = countryId
     }
 
-    if (regionId) {
-      options.include[0].where = { regionId }
-      options.include[0].required = true
+    let orderBy = [['id', 'DESC']]
+    if (sort === 'popularity') {
+      orderBy = [['popularityScore', 'DESC']]
+    } else if (sort === 'rating') {
+      orderBy = [['averageRating', 'DESC']]
+    } else if (sort === 'price-asc') {
+      orderBy = [['price', 'ASC']]
+    } else if (sort === 'price-desc') {
+      orderBy = [['price', 'DESC']]
     }
 
-    const tours = await Tour.findAll(options)
+    const pageNum = Math.max(1, parseInt(page) || 1)
+    const pageSize = Math.min(100, Math.max(1, parseInt(limit) || 50))
+    const offset = (pageNum - 1) * pageSize
+
+    const { count, rows } = await Tour.findAndCountAll({
+      where,
+      attributes: ['id', 'name', 'slug', 'description', 'imageUrl', 'coverImage', 'price', 'durationDays', 'category', 'featured', 'averageRating', 'reviewCount'],
+      limit: pageSize,
+      offset: offset,
+      order: orderBy
+    })
     
     res.json({
       success: true,
-      count: tours.length,
-      tours
+      count: rows.length,
+      total: count,
+      page: pageNum,
+      pages: Math.ceil(count / pageSize),
+      data: rows
     })
   } catch (error) {
+    console.error('Tours list error:', error)
     res.status(500).json({ error: error.message })
   }
 })
@@ -89,7 +87,10 @@ router.get('/:id', async (req, res) => {
         { 
           model: Country,
           as: 'country',
-          include: [{ model: Region, as: 'region' }] 
+          include: [{ 
+            model: Region, 
+            as: 'region'
+          }] 
         },
         { 
           model: TourSchedule,
@@ -107,7 +108,7 @@ router.get('/:id', async (req, res) => {
     
     res.json({
       success: true,
-      tour
+      data: tour
     })
   } catch (error) {
     res.status(500).json({ error: error.message })
@@ -125,7 +126,11 @@ router.get('/schedule/upcoming', async (req, res) => {
       include: [{ 
         model: Tour,
         as: 'tour',
-        include: [{ model: Country, as: 'country' }] 
+        include: [{ 
+          model: Country, 
+          as: 'country',
+          attributes: ['id', 'name', 'slug']
+        }] 
       }],
       order: [['scheduledDate', 'ASC']],
       limit: 8
@@ -134,7 +139,7 @@ router.get('/schedule/upcoming', async (req, res) => {
     res.json({
       success: true,
       count: schedules.length,
-      schedules
+      data: schedules
     })
   } catch (error) {
     res.status(500).json({ error: error.message })
@@ -142,3 +147,4 @@ router.get('/schedule/upcoming', async (req, res) => {
 })
 
 export default router
+ 

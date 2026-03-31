@@ -17,11 +17,11 @@ const TourCard = ({ tour }) => {
       )}
 
       <h3 className="text-xl font-black text-gray-900 mb-2" style={{ fontFamily: 'Inter, sans-serif' }}>
-        {tour.title}
+        {tour.name || tour.title}
       </h3>
 
       <p className="text-gray-600 text-sm mb-4 leading-relaxed font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
-        {tour.description?.slice(0, 80)}...
+        {(tour.description || '').slice(0, 80)}...
       </p>
 
       {/* TOUR INFO GRID */}

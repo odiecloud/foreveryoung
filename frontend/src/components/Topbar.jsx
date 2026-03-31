@@ -30,7 +30,7 @@ const Topbar = () => {
     <>
       <style>{`
         .topbar-container {
-          min-height: 32px;
+          min-height: 36px;
           display: flex;
           align-items: center;
           justify-content: center;

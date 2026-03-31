@@ -79,8 +79,8 @@ const Solutions = () => {
         alignItems: 'center'
       }}>
         <div className="absolute inset-0">
-          <img src="/images/global-residence-index-9l0N1zyo_sA-unsplash.jpg" alt="" className="w-full h-full object-cover" style={{ opacity: 0.6 }} />
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.45) 0%, rgba(3,105,161,0.38) 60%, rgba(14,165,233,0.3) 100%)' }} />
+          <img src="/images/global-residence-index-9l0N1zyo_sA-unsplash.jpg" alt="" className="w-full h-full object-cover" style={{ opacity: 0.85 }} />
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.25) 0%, rgba(3,105,161,0.2) 60%, rgba(14,165,233,0.15) 100%)' }} />
         </div>
         <div className="max-w-6xl mx-auto text-center relative z-10" style={{ paddingTop: 'calc(7rem + 20px)', paddingLeft: '20px', paddingRight: '20px' }}>
           <span className="inline-block px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-5" style={{ background: 'rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.9)' }}>
@@ -107,8 +107,8 @@ const Solutions = () => {
       <section className="py-20 px-6" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-5xl font-black text-gray-900 mb-4" style={{ fontFamily: 'Inter, sans-serif' }}>Our Solutions</h2>
-            <p className="text-lg text-gray-600 font-medium max-w-2xl mx-auto" style={{ fontFamily: 'Inter, sans-serif' }}>
+            <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3.15rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', marginBottom: '16px' }}>Our Solutions</h2>
+            <p style={{ fontSize: '1.05rem', color: '#587089', fontFamily: 'Inter, sans-serif', fontWeight: 500, maxWidth: '512px', margin: '0 auto', lineHeight: 1.6 }}>
               Six core pillars that define how we serve travelers, businesses, and organizations worldwide.
             </p>
           </div>
@@ -135,20 +135,20 @@ const Solutions = () => {
                   </div>
                 </div>
                 <div className="p-6 flex flex-col flex-1">
-                  <h3 className="text-xl font-black text-gray-900 mb-1" style={{ fontFamily: 'Inter, sans-serif' }}>
+                  <h3 style={{ fontSize: '1.18rem', fontWeight: 800, color: '#10243d', letterSpacing: '-0.02em', fontFamily: 'Inter, sans-serif', marginBottom: '4px' }}>
                     {solution.title}
                   </h3>
-                  <p className="text-sky-600 font-semibold text-sm mb-3" style={{ fontFamily: 'Inter, sans-serif' }}>
+                  <p style={{ color: '#0284c7', fontWeight: 600, fontSize: '0.875rem', marginBottom: '12px', fontFamily: 'Inter, sans-serif' }}>
                     {solution.desc}
                   </p>
-                  <p className="text-gray-600 font-medium mb-5 text-sm leading-relaxed flex-1" style={{ fontFamily: 'Inter, sans-serif' }}>
+                  <p style={{ fontSize: '0.98rem', color: '#587089', fontFamily: 'Inter, sans-serif', marginBottom: '20px', flex: 1, lineHeight: 1.6 }}>
                     {solution.details}
                   </p>
                   <div className="space-y-2 border-t border-gray-100 pt-4">
                     {solution.features.map((feature, idx) => (
-                      <div key={idx} className="flex items-center gap-2 text-gray-700 text-sm font-medium">
+                      <div key={idx} className="flex items-center gap-2 text-sm font-medium" style={{ color: '#587089' }}>
                         <CheckCircle className="w-4 h-4 text-sky-500 flex-shrink-0" />
-                        <span>{feature}</span>
+                        <span style={{ fontSize: '0.98rem' }}>{feature}</span>
                       </div>
                     ))}
                   </div>
