@@ -1,5 +1,4 @@
 import React, { createContext, useState, useEffect } from 'react'
-import { auth, setAuthToken, clearAuthToken, getAuthToken } from '../utils/api'
 
 export const AuthContext = createContext()
 
@@ -8,30 +7,26 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
-  // Check if user is already logged in on mount
+  // Check if user is already logged in on mount (use localStorage instead of API)
   useEffect(() => {
-    const verifyToken = async () => {
-      const token = getAuthToken()
-      if (token) {
-        try {
-          const response = await auth.verify()
-          if (response.data.success && response.data.user) {
-            setUser(response.data.user)
-            setError(null)
-          } else {
-            clearAuthToken()
-            setUser(null)
-          }
-        } catch (err) {
-          clearAuthToken()
-          setUser(null)
-          setError(err.message)
-        }
+    const checkAuthStatus = () => {
+      const authToken = localStorage.getItem('authToken')
+      const userRole = localStorage.getItem('userRole')
+      const userEmail = localStorage.getItem('userEmail')
+
+      if (authToken && userRole) {
+        setUser({
+          email: userEmail,
+          role: userRole
+        })
+        setError(null)
+      } else {
+        setUser(null)
       }
       setLoading(false)
     }
 
-    verifyToken()
+    checkAuthStatus()
   }, [])
 
   const login = async (email, password, role = 'client') => {

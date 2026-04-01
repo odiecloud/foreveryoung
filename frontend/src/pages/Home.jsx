@@ -1,12 +1,13 @@
-import React, { useEffect, useState } from 'react'
-import { getFeaturedTours, getFeaturedCountries } from '../utils/api'
+import React, { useState } from 'react'
+import { useFeaturedTours, useFeaturedCountries, useRegionsWithCountries } from '../hooks/useConvex'
 import TourCard from '../components/TourCard'
 import FeaturedDestination from '../components/FeaturedDestination'
 import { CheckCircle, Zap, Globe, Star, ArrowRight, Briefcase, Lightbulb, Users, TrendingUp } from 'lucide-react'
 
 const Home = () => {
-  const [featuredTours, setFeaturedTours] = useState([])
-  const [featuredCountries, setFeaturedCountries] = useState([])
+  const featuredTours = useFeaturedTours() ?? []
+  const featuredCountries = useFeaturedCountries() ?? []
+  const regionsWithCountries = useRegionsWithCountries('active') ?? []
   const [selectedRegion, setSelectedRegion] = useState('Africa')
 
   const regions = ['Africa', 'Caribbean', 'Europe', 'Asia', 'Middle East', 'Americas']
@@ -19,7 +20,7 @@ const Home = () => {
     { title: 'Sports Tourism', desc: 'Travel around global sporting events, training camps, and competitions.', img: 'Sports Tourism.jpg' },
     { title: 'Conferences & Expos', desc: 'Participate in international trade shows, exhibitions, and business summits.', img: 'Conferences & Expos.jpg' },
     { title: 'Cruises', desc: 'Luxury and experiential journeys across oceans, rivers, and coastal regions.', img: 'Cruises.jpg' },
-    { title: 'Motorcoach Tours', desc: 'Structured group travel across multiple destinations.', img: 'Motorcoach Tours.jpg' },
+    { title: 'Motorcoach Tours', desc: 'Structured group travel across multiple destinations.', img: 'motorcoach tours (2).jpg' },
     { title: 'Rail Tours', desc: 'Scenic and immersive journeys by rail.', img: 'Rail Tours.jpg' }
   ]
 
@@ -27,7 +28,7 @@ const Home = () => {
     { title: 'Global Curated Experiences', desc: 'Handpicked destinations and journeys designed for maximum impact', img: 'Global Curated Experiences.jpg', icon: Globe },
     { title: 'Group Travel Specialization', desc: 'Expert coordination for corporate, educational, and social groups', img: 'Group Travel Specialization.jpg', icon: Users },
     { title: 'Integrated Travel + Business', desc: 'Tourism combined with real trade and investment opportunities', img: 'Integrated Travel + Business.jpg', icon: Briefcase },
-    { title: 'Access to Trade Networks', desc: 'Connect with suppliers, distributors, and market leaders worldwide', img: 'Access to Trade Networks.jpg', icon: TrendingUp },
+    { title: 'Access to Trade Networks', desc: 'Connect with suppliers, distributors, and market leaders worldwide', img: 'aidan-tottori-J-38P6-oIeQ-unsplash.jpg', icon: TrendingUp },
     { title: 'Premium Travel Planning', desc: 'Luxury accommodations, seamless logistics, VIP experiences', img: 'Premium Travel Planning.jpg', icon: Star },
     { title: 'Reliable Operations', desc: 'Decades of excellence in travel coordination and execution', img: 'Reliable Operations.jpg', icon: CheckCircle }
   ]
@@ -44,28 +45,6 @@ const Home = () => {
     { title: 'Manufacturing Partnerships', desc: 'Identify production opportunities', icon: Lightbulb },
     { title: 'Business Expansion', desc: 'Enter new markets through our networks', icon: Users }
   ]
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const [toursRes, countriesRes] = await Promise.all([
-          getFeaturedTours().catch(err => {
-            console.error('Error fetching tours:', err)
-            return { data: { data: [] } }
-          }),
-          getFeaturedCountries().catch(err => {
-            console.error('Error fetching countries:', err)
-            return { data: { data: [] } }
-          })
-        ])
-        setFeaturedTours(toursRes.data.data || [])
-        setFeaturedCountries(countriesRes.data.data || [])
-      } catch (error) {
-        console.error('Error fetching data:', error)
-      }
-    }
-    fetchData()
-  }, [])
 
   return (
     <div>
@@ -93,29 +72,57 @@ const Home = () => {
           margin: 0 auto;
           width: 100%;
         }
-        @media (max-width: 1024px) {
+        /* iPad / medium screens: hide circle, reduce padding */
+        @media (max-width: 1280px) {
           .home-hero-content {
             padding-left: 40px !important;
             padding-right: 40px !important;
             gap: 40px !important;
           }
+          .hero-circle { display: none !important; }
         }
+        /* Tablet portrait */
+        @media (max-width: 1024px) {
+          .home-hero-content {
+            padding-left: 32px !important;
+            padding-right: 32px !important;
+            gap: 0 !important;
+          }
+          .hero-circle { display: none !important; }
+        }
+        /* Mobile landscape / small tablet */
         @media (max-width: 768px) {
           .home-hero-content {
-            padding-top: calc(7rem + 16px) !important;
-            padding-left: 24px !important;
-            padding-right: 24px !important;
+            padding-top: calc(5.5rem + 12px) !important;
+            padding-left: 20px !important;
+            padding-right: 20px !important;
             flex-direction: column !important;
-            gap: 32px !important;
+            gap: 24px !important;
             align-items: flex-start !important;
+          }
+          .hero-circle { display: none !important; }
+        }
+        /* Small phones */
+        @media (max-width: 480px) {
+          .home-hero-content {
+            padding-top: calc(5rem + 8px) !important;
+            padding-left: 16px !important;
+            padding-right: 16px !important;
+          }
+        }
+        /* Responsive hero height — not 100vh on tablets */
+        @media (max-width: 1024px) and (min-width: 481px) {
+          .home-hero-section {
+            height: auto !important;
+            min-height: 100vh !important;
+            padding-bottom: 48px;
           }
         }
         @media (max-width: 480px) {
-          .home-hero-content {
-            padding-top: calc(7rem + 12px) !important;
-            padding-left: 16px !important;
-            padding-right: 16px !important;
-            gap: 24px !important;
+          .home-hero-section {
+            height: auto !important;
+            min-height: 100svh !important;
+            padding-bottom: 40px;
           }
         }
       `}</style>
@@ -123,7 +130,7 @@ const Home = () => {
       {/* HERO SECTION - FULL BLEED WITH PARALLAX */}
       <section className="home-hero-section" style={{
         height: '100vh',
-        minHeight: '600px',
+        minHeight: '560px',
         position: 'relative',
         overflow: 'hidden',
         display: 'flex',
@@ -133,7 +140,7 @@ const Home = () => {
         <div style={{
           position: 'absolute',
           inset: 0,
-          backgroundImage: 'url(/images/emediong-umoh-1he7_WOpRxo-unsplash.jpg)',
+          backgroundImage: 'url(/images/tholaal-mohamed-0VGDSqt_-Ew-unsplash.jpg)',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundAttachment: 'fixed',
@@ -142,12 +149,12 @@ const Home = () => {
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.25) 0%, rgba(3,105,161,0.2) 60%, rgba(14,165,233,0.15) 100%)' }} />
 
         <div className="home-hero-content relative z-10">
-          <div style={{ flex: '1', minWidth: '320px', textAlign: 'left' }}>
+          <div style={{ flex: '1', minWidth: 0, textAlign: 'left' }}>
             <h1
               className="font-black text-white leading-tight mb-6"
               style={{
-                fontSize: 'clamp(2rem, 5vw, 3.5rem)',
-                lineHeight: '1',
+                fontSize: 'clamp(1.75rem, 5vw, 3.5rem)',
+                lineHeight: '1.05',
                 letterSpacing: '-0.02em',
                 textShadow: '0 2px 8px rgba(0, 0, 0, 0.3)',
                 fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
@@ -168,14 +175,15 @@ const Home = () => {
             >
               Curated global travel experiences combined with access to business, trade, and investment opportunities across Africa, the Caribbean, and beyond.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 flex-wrap">
+            <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
               <a
                 href="/tours"
-                className="inline-flex items-center gap-2 py-3 px-6 rounded-full text-white font-bold transition-all hover:shadow-lg hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 rounded-full text-white font-bold transition-all hover:shadow-lg hover:-translate-y-0.5"
                 style={{
                   background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
                   boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)',
-                  fontSize: '0.95rem'
+                  fontSize: 'clamp(0.82rem, 2vw, 0.95rem)',
+                  padding: 'clamp(10px, 2vw, 12px) clamp(18px, 3vw, 24px)'
                 }}
               >
                 Plan Your Next Journey
@@ -183,12 +191,13 @@ const Home = () => {
               </a>
               <a
                 href="/membership"
-                className="inline-flex items-center gap-2 py-3 px-6 rounded-full font-bold transition-all hover:shadow-lg hover:-translate-y-0.5 border-2"
+                className="inline-flex items-center justify-center gap-2 rounded-full font-bold transition-all hover:shadow-lg hover:-translate-y-0.5 border-2"
                 style={{
                   background: 'rgba(255, 255, 255, 0.15)',
                   borderColor: 'rgba(255, 255, 255, 0.4)',
                   color: 'white',
-                  fontSize: '0.95rem'
+                  fontSize: 'clamp(0.82rem, 2vw, 0.95rem)',
+                  padding: 'clamp(10px, 2vw, 12px) clamp(18px, 3vw, 24px)'
                 }}
               >
                 Join Our Community
@@ -197,8 +206,8 @@ const Home = () => {
             </div>
           </div>
 
-          {/* CIRCLE ANIMATION ON RIGHT - bigger, no icon */}
-          <div className="flex-1 hidden lg:flex justify-center items-center" style={{ animation: 'float 3s ease-in-out infinite' }}>
+          {/* CIRCLE ANIMATION — only on xl screens (1280px+) */}
+          <div className="hero-circle flex-1 hidden xl:flex justify-center items-center" style={{ animation: 'float 3s ease-in-out infinite' }}>
             <div style={{
               position: 'relative',
               width: '360px',
@@ -271,9 +280,9 @@ const Home = () => {
       </section>
 
       {/* WHAT WE DO SECTION - REDESIGNED */}
-      <section className="py-24 px-6" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
+      <section className="py-24 px-6 reveal-section" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-16 reveal-item">
             <span className="inline-block px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-4" style={{ background: 'rgba(14,165,233,0.12)', color: '#0369a1' }}>Our Platform</span>
             <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3.15rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', marginBottom: '20px' }}>What We Do</h2>
             <p style={{ fontSize: '1.05rem', color: '#587089', maxWidth: '640px', margin: '0 auto', fontFamily: 'Inter, sans-serif', fontWeight: 500, lineHeight: 1.6 }}>
@@ -282,8 +291,8 @@ const Home = () => {
           </div>
 
           {/* Large feature row */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-            <div className="rounded-3xl p-8 flex gap-5 items-start group hover:-translate-y-1 transition-all" style={{ background: 'white', border: '2px solid rgba(14,165,233,0.15)', boxShadow: '0 10px 40px rgba(14,165,233,0.08)' }}>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6 reveal-section">
+            <div className="rounded-3xl p-8 flex gap-5 items-start group hover:-translate-y-1 transition-all reveal-item" style={{ background: 'white', border: '2px solid rgba(14,165,233,0.15)', boxShadow: '0 10px 40px rgba(14,165,233,0.08)' }}>
               <div className="p-3 rounded-2xl flex-shrink-0" style={{ background: 'linear-gradient(135deg, #e0f2fe, #bae6fd)' }}>
                 <Globe className="w-7 h-7 text-sky-600" />
               </div>
@@ -292,7 +301,7 @@ const Home = () => {
                 <p style={{ fontSize: '0.98rem', color: '#587089', fontFamily: 'Inter, sans-serif', lineHeight: 1.6 }}>Handpicked destinations and journeys across Africa, the Caribbean, Europe, Asia, and beyond — designed for maximum impact and discovery.</p>
               </div>
             </div>
-            <div className="rounded-3xl p-8 flex gap-5 items-start group hover:-translate-y-1 transition-all" style={{ background: 'white', border: '2px solid rgba(14,165,233,0.15)', boxShadow: '0 10px 40px rgba(14,165,233,0.08)' }}>
+            <div className="rounded-3xl p-8 flex gap-5 items-start group hover:-translate-y-1 transition-all reveal-item" style={{ background: 'white', border: '2px solid rgba(14,165,233,0.15)', boxShadow: '0 10px 40px rgba(14,165,233,0.08)' }}>
               <div className="p-3 rounded-2xl flex-shrink-0" style={{ background: 'linear-gradient(135deg, #e0f2fe, #bae6fd)' }}>
                 <Briefcase className="w-7 h-7 text-sky-600" />
               </div>
@@ -304,14 +313,14 @@ const Home = () => {
           </div>
 
           {/* 4-column row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal-section">
             {[
               { icon: Users, title: 'Group & Corporate Travel', desc: 'Expert coordination for corporate retreats, delegations, and group expeditions.' },
               { icon: TrendingUp, title: 'Trade Missions', desc: 'Organized cross-border travel for trade, partnerships, and market access.' },
               { icon: Lightbulb, title: 'Cultural & Educational', desc: 'Learning-based travel, exchange programs, and cultural immersion.' },
               { icon: Star, title: 'Custom Curated Tours', desc: 'Fully personalized travel design for individuals and organizations.' }
             ].map((item, i) => (
-              <div key={i} className="rounded-3xl p-6 text-center group hover:-translate-y-1 transition-all" style={{ background: 'white', border: '2px solid rgba(14,165,233,0.15)', boxShadow: '0 10px 40px rgba(14,165,233,0.06)' }}>
+              <div key={i} className="rounded-3xl p-6 text-center group hover:-translate-y-1 transition-all reveal-item" style={{ background: 'white', border: '2px solid rgba(14,165,233,0.15)', boxShadow: '0 10px 40px rgba(14,165,233,0.06)' }}>
                 <div className="flex justify-center mb-4">
                   <div className="p-3 rounded-2xl" style={{ background: 'linear-gradient(135deg, #e0f2fe, #bae6fd)' }}>
                     <item.icon className="w-6 h-6 text-sky-600" />
@@ -326,14 +335,14 @@ const Home = () => {
       </section>
 
       {/* TOUR CATEGORIES SECTION */}
-      <section className="py-20 px-6" style={{ background: 'linear-gradient(180deg, #cffafe 0%, #e0f2fe 100%)' }}>
+      <section className="py-20 px-6 reveal-section" style={{ background: 'linear-gradient(180deg, #cffafe 0%, #e0f2fe 100%)' }}>
         <div className="max-w-6xl mx-auto">
-          <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3.15rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', textAlign: 'center', marginBottom: '64px' }}>Tour Categories</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <h2 className="reveal-item" style={{ fontSize: 'clamp(2rem, 3vw, 3.15rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', textAlign: 'center', marginBottom: '64px' }}>Tour Categories</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 reveal-section">
             {tourCategories.map((category, i) => (
               <div
                 key={i}
-                className="rounded-3xl border overflow-hidden group transition-all hover:shadow-2xl hover:-translate-y-3"
+                className="rounded-3xl border overflow-hidden group transition-all hover:shadow-2xl hover:-translate-y-3 reveal-item"
                 style={{
                   background: 'linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(240, 249, 255, 0.9) 100%)',
                   border: '2px solid rgba(14, 165, 233, 0.15)',
@@ -381,34 +390,59 @@ const Home = () => {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
-            {featuredCountries
-              .filter(country => {
-                // Filter by region - match based on tour's country region
-                if (selectedRegion === 'Africa') return true // Default: show all for Africa
-                // In a real scenario, match country.region with selectedRegion
-                return true
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
+            {(() => {
+              // Find the selected region in the regionsWithCountries data
+              const region = regionsWithCountries.find(r => r.name === selectedRegion)
+              
+              // Get unique featured countries from selected region by name
+              if (region && region.countries) {
+                const uniqueCountries = {}
+                region.countries
+                  .filter(country => country.featured === true && country.status === 'active')
+                  .forEach(country => {
+                    if (!uniqueCountries[country.name]) {
+                      uniqueCountries[country.name] = country
+                    }
+                  })
+                
+                return Object.values(uniqueCountries)
+                  .slice(0, 9)
+                  .map(country => (
+                    <FeaturedDestination key={country._id} country={country} />
+                  ))
+              }
+              
+              // Fallback: show unique featured countries by name
+              const uniqueCountries = {}
+              featuredCountries.forEach(c => {
+                if (!uniqueCountries[c.name]) {
+                  uniqueCountries[c.name] = c
+                }
               })
-              .slice(0, 8)
-              .map(country => (
-                <FeaturedDestination key={country.id} country={country} />
-              ))}
+              
+              return Object.values(uniqueCountries)
+                .slice(0, 9)
+                .map(country => (
+                  <FeaturedDestination key={country._id || country.id} country={country} />
+                ))
+            })()}
           </div>
         </div>
       </section>
 
       {/* WHY FOREVER YOUNG TOURS SECTION - ENHANCED WITH CARDS */}
-      <section className="py-20 px-6" style={{ background: 'linear-gradient(180deg, #cffafe 0%, #e0f2fe 100%)' }}>
+      <section className="py-20 px-6 reveal-section" style={{ background: 'linear-gradient(180deg, #cffafe 0%, #e0f2fe 100%)' }}>
         <div className="max-w-6xl mx-auto">
-          <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3.15rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', textAlign: 'center', marginBottom: '16px' }}>Why Forever Young Tours</h2>
-          <p style={{ fontSize: '1.05rem', color: '#587089', textAlign: 'center', marginBottom: '64px', fontFamily: 'Inter, sans-serif', fontWeight: 500, maxWidth: '100%' }}>
+          <h2 className="reveal-item" style={{ fontSize: 'clamp(2rem, 3vw, 3.15rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', textAlign: 'center', marginBottom: '16px' }}>Why Forever Young Tours</h2>
+          <p className="reveal-item" style={{ fontSize: '1.05rem', color: '#587089', textAlign: 'center', marginBottom: '64px', fontFamily: 'Inter, sans-serif', fontWeight: 500, maxWidth: '100%' }}>
             Discover what makes our platform extraordinary
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal-section">
             {whyChooseUs.map((reason, i) => (
               <div
                 key={i}
-                className="rounded-3xl border overflow-hidden group transition-all hover:shadow-2xl hover:-translate-y-3"
+                className="rounded-3xl border overflow-hidden group transition-all hover:shadow-2xl hover:-translate-y-3 reveal-item"
                 style={{
                   background: 'linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(240, 249, 255, 0.9) 100%)',
                   border: '2px solid rgba(14, 165, 233, 0.15)',
@@ -439,19 +473,19 @@ const Home = () => {
       </section>
 
       {/* ECONOMIC GATEWAY SECTION - CRITICAL */}
-      <section className="py-20 px-6" style={{
+      <section className="py-20 px-6 reveal-section" style={{
         background: 'linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(14, 165, 233, 0.08) 50%, rgba(30, 64, 175, 0.08) 100%)'
       }}>
         <div className="max-w-6xl mx-auto">
-          <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3.15rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', textAlign: 'center', marginBottom: '16px' }}>Travel That Opens Doors</h2>
-          <p style={{ fontSize: '1.05rem', color: '#587089', textAlign: 'center', marginBottom: '64px', fontFamily: 'Inter, sans-serif', fontWeight: 500, lineHeight: 1.6, maxWidth: '768px', margin: '0 auto 64px' }}>
+          <h2 className="reveal-item" style={{ fontSize: 'clamp(2rem, 3vw, 3.15rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', textAlign: 'center', marginBottom: '16px' }}>Travel That Opens Doors</h2>
+          <p className="reveal-item" style={{ fontSize: '1.05rem', color: '#587089', textAlign: 'center', marginBottom: '64px', fontFamily: 'Inter, sans-serif', fontWeight: 500, lineHeight: 1.6, maxWidth: '768px', margin: '0 auto 64px' }}>
             Every journey with Forever Young Tours connects you to transformative opportunities through the <span className="text-sky-600">ODIECLOUD²π Ecosystem</span>:
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 reveal-section">
             {economicGatewayItems.map((item, i) => (
               <div
                 key={i}
-                className="rounded-3xl p-8 text-center transition-all hover:shadow-xl hover:-translate-y-2 group"
+                className="rounded-3xl p-8 text-center transition-all hover:shadow-xl hover:-translate-y-2 group reveal-item"
                 style={{
                   background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
                   boxShadow: '0 10px 30px rgba(14, 165, 233, 0.2)'
@@ -469,10 +503,10 @@ const Home = () => {
       </section>
 
       {/* FEATURED TOURS SECTION */}
-      <section className="py-20 px-6" style={{ background: 'linear-gradient(180deg, #cffafe 0%, #e0f2fe 100%)' }}>
+      <section className="py-20 px-6 reveal-section" style={{ background: 'linear-gradient(180deg, #cffafe 0%, #e0f2fe 100%)' }}>
         <div className="max-w-6xl mx-auto">
-          <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3.15rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', textAlign: 'center', marginBottom: '64px' }}>Featured Tours</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <h2 className="reveal-item" style={{ fontSize: 'clamp(2rem, 3vw, 3.15rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', textAlign: 'center', marginBottom: '64px' }}>Featured Tours</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12 reveal-section">
             {featuredTours.slice(0, 6).map(tour => (
               <TourCard key={tour.id} tour={tour} />
             ))}
@@ -494,14 +528,14 @@ const Home = () => {
       </section>
 
       {/* TESTIMONIALS SECTION */}
-      <section className="py-20 px-6" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
+      <section className="py-20 px-6 reveal-section" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
         <div className="max-w-6xl mx-auto">
-          <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3.15rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', textAlign: 'center', marginBottom: '64px' }}>Global Travelers & Business Leaders</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <h2 className="reveal-item" style={{ fontSize: 'clamp(2rem, 3vw, 3.15rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', textAlign: 'center', marginBottom: '64px' }}>Global Travelers & Business Leaders</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 reveal-section">
             {testimonials.map((testimonial, i) => (
               <div
                 key={i}
-                className="rounded-3xl border p-8 transition-all hover:shadow-xl hover:-translate-y-2"
+                className="rounded-3xl border p-8 transition-all hover:shadow-xl hover:-translate-y-2 reveal-item"
                 style={{
                   background: 'linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(240, 249, 255, 0.9) 100%)',
                   border: '2px solid rgba(14, 165, 233, 0.15)',

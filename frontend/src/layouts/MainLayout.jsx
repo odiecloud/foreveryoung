@@ -2,9 +2,12 @@ import React, { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import SubscribePopup from '../components/SubscribePopup'
+import useReveal from '../hooks/useReveal'
 
 const MainLayout = () => {
   const location = useLocation()
+  useReveal() // global scroll-reveal on all pages
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -16,6 +19,7 @@ const MainLayout = () => {
       <main className="flex-1">
         <Outlet />
       </main>
+      <SubscribePopup />
       <Footer />
     </div>
   )

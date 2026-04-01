@@ -1,51 +1,30 @@
-import React, { useState, useEffect } from 'react'
-import { getBlogs, getBlogCategories } from '../utils/api'
+import React, { useState } from 'react'
+import { useRecentBlogPosts, useBlogPostsByCategory } from '../hooks/useConvex'
 
 const Blog = () => {
-  const [posts, setPosts] = useState([])
-  const [categories, setCategories] = useState([])
-  const [loading, setLoading] = useState(true)
+  const recentPosts = useRecentBlogPosts() ?? []
   const [selectedCategory, setSelectedCategory] = useState(null)
   const [searchTerm, setSearchTerm] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
-  const [totalPages, setTotalPages] = useState(1)
 
-  useEffect(() => {
-    fetchData()
-  }, [selectedCategory, currentPage])
+  // Get posts based on selected category
+  const categoryPosts = selectedCategory ? useBlogPostsByCategory(selectedCategory) ?? [] : []
+  const posts = selectedCategory ? categoryPosts : recentPosts
 
-  const fetchData = async () => {
-    try {
-      setLoading(true)
-      // Fetch categories
-      const categoriesRes = await getBlogCategories()
-      setCategories(categoriesRes.data.data || [])
-
-      // Fetch posts
-      const params = {
-        limit: 9,
-        page: currentPage,
-        ...(selectedCategory && { category: selectedCategory }),
-        ...(searchTerm && { search: searchTerm })
-      }
-      const postsRes = await getBlogs(params)
-      setPosts(postsRes.data.data || [])
-      setTotalPages(postsRes.data.pages || 1)
-    } catch (error) {
-      console.error('Error fetching blog data:', error)
-    } finally {
-      setLoading(false)
-    }
-  }
+  // Filter posts by search term
+  const filteredPosts = posts.filter(post => 
+    (post.title || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (post.excerpt || '').toLowerCase().includes(searchTerm.toLowerCase())
+  )
 
   const handleSearch = (e) => {
     e.preventDefault()
+    // Search filter is already applied via filteredPosts above
     setCurrentPage(1)
-    fetchData()
   }
 
   const handleCategoryFilter = (categoryId) => {
-    setSelectedCategory(categoryId === selectedCategory ? null : categoryId)
+    setSelectedCategory(categoryId)
     setCurrentPage(1)
   }
 
@@ -106,25 +85,6 @@ const Blog = () => {
               >
                 All Categories
               </button>
-              {categories.map((category) => (
-                <button
-                  key={category.id}
-                  onClick={() => handleCategoryFilter(category.id)}
-                  className={`px-4 py-2 rounded-full font-semibold transition-all ${
-                    selectedCategory === category.id
-                      ? 'text-white'
-                      : 'text-slate-600'
-                  }`}
-                  style={{
-                    background: selectedCategory === category.id 
-                      ? (category.color || '#3B82F6')
-                      : '#f1f5f9',
-                    color: selectedCategory === category.id ? 'white' : '#475569'
-                  }}
-                >
-                  {category.name}
-                </button>
-              ))}
             </div>
           </div>
         </div>
@@ -133,29 +93,14 @@ const Blog = () => {
       {/* Blog Posts Section */}
       <div className="py-20 px-6" style={{ background: 'white' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          {loading ? (
-            <div className="text-center py-12">
-              <div className="inline-block">
-                <div className="animate-spin">
-                  <div style={{
-                    width: '40px',
-                    height: '40px',
-                    border: '4px solid #e0e7ff',
-                    borderTop: '4px solid #0ea5e9',
-                    borderRadius: '50%'
-                  }}></div>
-                </div>
-              </div>
-              <p className="text-gray-500 mt-4">Loading blog posts...</p>
-            </div>
-          ) : posts.length === 0 ? (
+          {filteredPosts.length === 0 ? (
             <div className="text-center py-12">
               <p className="text-gray-500 text-lg">No blog posts found. Check back soon!</p>
             </div>
           ) : (
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-                {posts.map((post) => (
+                {filteredPosts.map((post) => (
                   <a
                     key={post.id}
                     href={`#/blog/${post.slug}`}

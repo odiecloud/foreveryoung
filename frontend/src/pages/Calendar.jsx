@@ -1,69 +1,42 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Calendar, MapPin, Clock, Tag, ArrowRight, List, LayoutGrid, Filter, ChevronLeft, ChevronRight } from 'lucide-react'
-import { getTours } from '../utils/api'
+import { useTours } from '../hooks/useConvex'
 
-// Helper function to map database category enum to display category
-const mapCategory = (dbCategory) => {
-  const categoryMap = {
-    'motorcoach tours': 'Motorcoach',
-    'rail tours': 'Rail',
-    'cruises tours': 'Cruise',
-    'city_break tours': 'City Break',
-    'agro tours': 'Agro',
-    'adventure tours': 'Adventure',
-    'sports tours': 'Sports',
-    'cultural tours': 'Cultural',
-    'conference tours': 'Conference'
+// Map category enum to display label
+const mapCategory = (cat) => {
+  const map = {
+    motorcoach_tours: 'Motorcoach', rail_tours: 'Rail', cruises_tours: 'Cruise',
+    city_break_tours: 'City Break', agro_tours: 'Agro', adventure_tours: 'Adventure',
+    sports_tours: 'Sports', cultural_tours: 'Cultural', conference_tours: 'Conference'
   }
-  return categoryMap[dbCategory] || 'General'
+  return map[cat] || cat?.replace(/_/g, ' ') || 'General'
 }
 
-// Helper to generate tour events with dates spanning their duration
-const generateTourEvents = (tours) => {
-  const events = []
-  
-  tours.forEach((tour, index) => {
-    // Distribute tours across months 4-11 of 2026
-    const months = [4, 5, 6, 7, 8, 9, 10, 11]
-    const startMonth = months[index % months.length]
-    const startDay = ((index % 27) + 1) // Day 1-27 to avoid month overflow
-    const durationDays = tour.durationDays || 7
-    
-    // Create the start date
-    const startDate = new Date(2026, startMonth - 1, startDay) // Month is 0-indexed
-    const startDateStr = startDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
-    
-    // Create event for each day of the tour
-    for (let i = 0; i < durationDays; i++) {
-      const eventDate = new Date(2026, startMonth - 1, startDay + i)
-      const eventMonth = eventDate.getMonth() + 1
-      const eventDay = eventDate.getDate()
-      
-      // Only add event if it's within 2026
-      if (eventDate.getFullYear() === 2026) {
-        events.push({
-          id: `${tour.id}-${i}`,
-          tourId: tour.id,
-          name: tour.name,
-          country: tour.country?.name || 'Various',
-          region: tour.country?.name || 'Africa',
-          category: mapCategory(tour.category),
-          duration: `${tour.durationDays} days`,
-          durationDays: tour.durationDays,
-          month: eventMonth,
-          year: 2026,
-          day: eventDay,
-          startDate: startDateStr,
-          isFirstDay: i === 0,
-          isLastDay: i === durationDays - 1,
-          dayInTour: i + 1
-        })
+// Convert tours to calendar events using real startDate when available
+const toEvents = (tours) => {
+  return tours
+    .filter(t => t.startDate) // only tours with a start date set
+    .map(t => {
+      const d = new Date(t.startDate)
+      if (isNaN(d.getTime())) return null
+      return {
+        id: t._id,
+        tourId: t._id,
+        name: t.name,
+        country: t.destinationCountry || t.destination || 'Various',
+        region: t.destinationCountry || 'Global',
+        category: mapCategory(t.category),
+        duration: `${t.durationDays || 1} days`,
+        durationDays: t.durationDays || 1,
+        month: d.getMonth() + 1,
+        year: d.getFullYear(),
+        day: d.getDate(),
+        startDate: d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
+        isFirstDay: true
       }
-    }
-  })
-  
-  return events
+    })
+    .filter(Boolean)
 }
 
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
@@ -148,31 +121,15 @@ const CalendarGrid = ({ month, year, tours, categoryColor }) => {
 
 const CalendarPage = () => {
   const [view, setView] = useState('list') // 'list' | 'calendar'
-  const [tours, setTours] = useState([])
-  const [loading, setLoading] = useState(true)
   const [filters, setFilters] = useState({ country: '', category: 'All', month: 'All', region: 'All' })
   const [calendarMonth, setCalendarMonth] = useState(4) // April
   const [calendarYear, setCalendarYear] = useState(2026)
 
-  // Fetch real tours from database
-  useEffect(() => {
-    const fetchTours = async () => {
-      try {
-        setLoading(true)
-        const response = await getTours({ limit: 100 })
-        const tourData = response.data.data || []
-        const events = generateTourEvents(tourData)
-        setTours(events)
-      } catch (error) {
-        console.error('Error fetching tours:', error)
-      } finally {
-        setLoading(false)
-      }
-    }
-    fetchTours()
-  }, [])
-
-  const filtered = tours.filter(t => {
+  // Use Convex hook to fetch real tours data
+  const allTours = useTours(undefined) ?? []
+  const events = toEvents(allTours)
+  
+  const filtered = events.filter(t => {
     if (filters.category !== 'All' && t.category !== filters.category) return false
     if (filters.region !== 'All' && t.region !== filters.region) return false
     if (filters.month !== 'All' && t.month !== parseInt(filters.month)) return false
@@ -207,14 +164,14 @@ const CalendarPage = () => {
           <img src="/images/towfiqu-barbhuiya-bwOAixLG0uc-unsplash.jpg" alt="" className="w-full h-full object-cover" style={{ opacity: 0.85 }} />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.25) 0%, rgba(3,105,161,0.2) 60%, rgba(14,165,233,0.15) 100%)' }} />
         </div>
-        <div className="max-w-6xl mx-auto w-full text-center relative z-10" style={{ paddingTop: 'calc(7rem + 20px)', paddingLeft: '20px', paddingRight: '20px' }}>
+        <div className="max-w-6xl mx-auto w-full text-center relative z-10" style={{ paddingTop: 'clamp(5rem, 12vw, 9rem)', paddingLeft: '20px', paddingRight: '20px', paddingBottom: '3rem' }}>
           <span className="inline-block px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-5" style={{ background: 'rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.9)' }}>
             Global Schedule
           </span>
-          <h1 className="text-5xl md:text-6xl font-black text-white mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <h1 className="font-black text-white mb-6" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(1.8rem, 5vw, 3.5rem)', lineHeight: 1.05, letterSpacing: '-0.02em' }}>
             Upcoming Tours<br /><span style={{ color: '#7dd3fc' }}>& Events</span>
           </h1>
-          <p className="text-xl text-white/80 mb-10 max-w-3xl mx-auto font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <p className="text-white/80 mb-10 max-w-3xl mx-auto font-medium" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(0.95rem, 2vw, 1.2rem)' }}>
             Display all upcoming tours and events globally. Browse by month, region, country, or category.
           </p>
           <Link

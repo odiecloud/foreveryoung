@@ -6,7 +6,7 @@ const FeaturedDestination = ({ country }) => {
   return (
     <div className="card overflow-hidden hover:shadow-2xl transition-all duration-300 group h-full flex flex-col rounded-2xl" style={{ border: '2px solid rgba(14, 165, 233, 0.15)', background: 'white', boxShadow: '0 4px 15px rgba(14, 165, 233, 0.08)' }}>
       {country.imageUrl ? (
-        <div className="w-full h-64 bg-gray-300 overflow-hidden relative flex-shrink-0">
+        <div className="w-full h-80 bg-gray-300 overflow-hidden relative flex-shrink-0">
           <img
             src={country.imageUrl}
             alt={country.name}
@@ -16,18 +16,18 @@ const FeaturedDestination = ({ country }) => {
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
         </div>
       ) : (
-        <div className="w-full h-64 bg-gradient-to-br from-sky-400 to-blue-500 flex items-center justify-center flex-shrink-0">
+        <div className="w-full h-80 bg-gradient-to-br from-sky-400 to-blue-500 flex items-center justify-center flex-shrink-0">
           <MapPin className="w-16 h-16 text-white opacity-50" />
         </div>
       )}
 
       <div className="p-8 flex flex-col flex-grow">
-        <h3 className="text-2xl font-black text-gray-900 mb-2" style={{ fontFamily: 'Inter, sans-serif' }}>
+        <h3 className="text-2xl font-black text-gray-900 mb-3" style={{ fontFamily: 'Inter, sans-serif', letterSpacing: '-0.01em' }}>
           {country.name}
         </h3>
 
         <p className="text-gray-600 text-sm mb-6 leading-relaxed font-medium flex-1">
-          {(country.touristicDescription || country.tourismDescription || 'Explore this beautiful destination').slice(0, 100)}...
+          {(country.touristicDescription || country.tourismDescription || country.description || 'Explore this beautiful destination').slice(0, 120)}...
         </p>
 
         <Link
