@@ -71,59 +71,53 @@ const About = () => {
         </div>
       </section>
 
-      {/* VALUES SECTION */}
+      {/* CORE VALUES & MISSION COMBINED SECTION */}
       <section className="py-20 px-6 bg-gray-50">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-5xl font-black text-center text-gray-900 mb-16" style={{ fontFamily: 'Inter, sans-serif' }}>
-            Our Core Values
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: Globe,
-                title: 'Global Perspective',
-                desc: 'We embrace diversity and celebrate the richness of cultures worldwide, creating bridges between travelers and destinations.'
-              },
-              {
-                icon: Target,
-                title: 'Excellence',
-                desc: 'Every detail matters. We maintain the highest standards in planning, service delivery, and traveler satisfaction.'
-              },
-              {
-                icon: Award,
-                title: 'Integrity',
-                desc: 'Transparency and honesty guide our relationships with travelers, partners, and communities we serve.'
-              },
-              {
-                icon: Users,
-                title: 'Community',
-                desc: 'We foster meaningful connections among our travelers, creating a global community of bold explorers.'
-              },
-              {
-                icon: Heart,
-                title: 'Responsibility',
-                desc: 'We operate sustainably and support local communities, ensuring positive impact on destinations we visit.'
-              },
-              {
-                icon: Zap,
-                title: 'Innovation',
-                desc: 'We continuously evolve our offerings, leveraging technology and partnerships to enhance the travel experience.'
-              }
-            ].map((value, i) => (
-              <div key={i} className="card text-center hover:shadow-2xl transition-all duration-300">
-                <div className="flex justify-center mb-4">
-                  <div className="p-4 rounded-xl bg-gradient-to-br from-sky-100 to-blue-100">
-                    <value.icon className="w-8 h-8 text-sky-600" />
-                  </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Left: Combined Text Content */}
+            <div>
+              <h2 className="text-5xl font-black text-gray-900 mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
+                Our Core Values & Vision
+              </h2>
+              <p className="text-lg text-gray-700 mb-6 leading-relaxed font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
+                Forever Young Tours operates on six foundational values that guide every decision we make.
+              </p>
+              
+              <div className="space-y-5">
+                <div>
+                  <h3 className="text-xl font-black text-gray-900 mb-2" style={{ fontFamily: 'Inter, sans-serif' }}>Global Perspective & Excellence</h3>
+                  <p className="text-gray-600 leading-relaxed font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
+                    We embrace diversity and celebrate the richness of cultures worldwide. Every detail matters, and we maintain the highest standards in planning, service delivery, and traveler satisfaction across all destinations.
+                  </p>
                 </div>
-                <h3 className="text-2xl font-black text-gray-900 mb-3" style={{ fontFamily: 'Inter, sans-serif' }}>
-                  {value.title}
-                </h3>
-                <p className="text-gray-600 leading-relaxed font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
-                  {value.desc}
-                </p>
+
+                <div>
+                  <h3 className="text-xl font-black text-gray-900 mb-2" style={{ fontFamily: 'Inter, sans-serif' }}>Integrity & Community</h3>
+                  <p className="text-gray-600 leading-relaxed font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
+                    Transparency and honesty guide our relationships with travelers, partners, and communities. We foster meaningful connections among our travelers, creating a global community of bold explorers united by shared experiences.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="text-xl font-black text-gray-900 mb-2" style={{ fontFamily: 'Inter, sans-serif' }}>Responsibility & Innovation</h3>
+                  <p className="text-gray-600 leading-relaxed font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
+                    We operate sustainably and support local communities, ensuring positive impact on destinations. Through continuous innovation and leveraging technology, we enhance every aspect of your travel experience.
+                  </p>
+                </div>
               </div>
-            ))}
+            </div>
+
+            {/* Right: Image Card */}
+            <div>
+              <div className="rounded-3xl overflow-hidden h-fit bg-gradient-to-br from-sky-400 to-blue-500 hover:shadow-2xl transition-all duration-300">
+                <img
+                  src="/images/Global Curated Experiences.jpg"
+                  alt="Our Core Values"
+                  className="w-full h-96 object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>

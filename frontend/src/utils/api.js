@@ -47,6 +47,11 @@ export const home = {
 }
 
 // ============ TOURS ENDPOINTS ============
+export const getTours = (params) => apiClient.get('/tours', { params })
+export const getFeaturedTours = () => apiClient.get('/tours/featured')
+export const getTourById = (id) => apiClient.get(`/tours/${id}`)
+export const getUpcomingTours = () => apiClient.get('/tours/schedule/upcoming')
+
 export const tours = {
   getAll: (params) => apiClient.get('/tours', { params }),
   getFeatured: () => apiClient.get('/tours/featured'),
@@ -55,6 +60,10 @@ export const tours = {
 }
 
 // ============ COUNTRIES ENDPOINTS ============
+export const getCountries = (params) => apiClient.get('/countries', { params })
+export const getFeaturedCountries = () => apiClient.get('/countries/featured')
+export const getCountryById = (id) => apiClient.get(`/countries/${id}`)
+
 export const countries = {
   getAll: (params) => apiClient.get('/countries', { params }),
   getFeatured: () => apiClient.get('/countries/featured'),
@@ -62,8 +71,13 @@ export const countries = {
 }
 
 // ============ REGIONS ENDPOINTS ============
+export const getRegions = () => apiClient.get('/regions')
+export const getFeaturedRegions = () => apiClient.get('/regions/featured')
+export const getRegionById = (id) => apiClient.get(`/regions/${id}`)
+
 export const regions = {
   getAll: () => apiClient.get('/regions'),
+  getFeatured: () => apiClient.get('/regions/featured'),
   getById: (id) => apiClient.get(`/regions/${id}`),
 }
 
@@ -84,6 +98,19 @@ export const bookings = {
   getById: (id) => apiClient.get(`/bookings/${id}`),
   update: (id, data) => apiClient.put(`/bookings/${id}`, data),
   cancel: (id) => apiClient.delete(`/bookings/${id}`),
+}
+
+// ============ BLOGS ENDPOINTS ============
+export const getBlogs = (params) => apiClient.get('/blogs', { params })
+export const getFeaturedBlogs = () => apiClient.get('/blogs/featured')
+export const getBlogBySlug = (slug) => apiClient.get(`/blogs/${slug}`)
+export const getBlogCategories = () => apiClient.get('/blogs/categories/all')
+
+export const blogs = {
+  getAll: (params) => apiClient.get('/blogs', { params }),
+  getFeatured: () => apiClient.get('/blogs/featured'),
+  getBySlug: (slug) => apiClient.get(`/blogs/${slug}`),
+  getCategories: () => apiClient.get('/blogs/categories/all'),
 }
 
 // ============ ADMIN ENDPOINTS ============
@@ -135,10 +162,6 @@ export const isAuthenticated = () => {
 }
 
 // ============ LEGACY NAMED EXPORTS (for backwards compatibility) ============
-export const getFeaturedTours = () => tours.getFeatured()
-export const getFeaturedCountries = () => countries.getFeatured()
-export const getTours = (params) => tours.getAll(params)
-export const getCountries = (params) => countries.getAll(params)
 export const registerUser = (data) => users.register(data)
 export const loginUser = (data) => users.login(data)
 export const getUserById = (id) => users.getById(id)

@@ -1,27 +1,43 @@
 import React from 'react'
 import { Star, MapPin, Clock, TrendingUp } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { useRequireSubscription } from '../hooks/useRequireSubscription'
 
 const TourCard = ({ tour }) => {
+  const navigate = useNavigate()
+  const { requireSubscription } = useRequireSubscription()
+
+  const handleViewDetails = () => {
+    if (requireSubscription()) {
+      navigate(`/tour/${tour._id}`)
+    }
+  }
+
   return (
     <div className="card overflow-hidden hover:shadow-2xl transition-all duration-300 group">
-      {tour.imageUrl && (
-        <div className="w-full h-56 bg-gray-300 rounded-2xl overflow-hidden mb-6 relative">
+      {/* IMAGE — show for both URL and base64 */}
+      <div className="w-full h-56 rounded-2xl overflow-hidden mb-6 relative" style={{ background: 'linear-gradient(135deg, #0c4a6e, #0ea5e9)' }}>
+        {tour.imageUrl ? (
           <img
             src={tour.imageUrl}
-            alt={tour.title}
+            alt={tour.name || tour.title}
             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            onError={e => { e.currentTarget.style.display = 'none' }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-        </div>
-      )}
+        ) : (
+          <div className="w-full h-full flex items-center justify-center">
+            <span style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.85rem', fontFamily: 'Inter, sans-serif' }}>No image</span>
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+      </div>
 
       <h3 className="text-xl font-black text-gray-900 mb-2" style={{ fontFamily: 'Inter, sans-serif' }}>
-        {tour.title}
+        {tour.name || tour.title}
       </h3>
 
       <p className="text-gray-600 text-sm mb-4 leading-relaxed font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
-        {tour.description?.slice(0, 80)}...
+        {(tour.description || '').slice(0, 80)}...
       </p>
 
       {/* TOUR INFO GRID */}
@@ -65,8 +81,8 @@ const TourCard = ({ tour }) => {
           </p>
           <p className="text-xs text-gray-500 font-medium">per person</p>
         </div>
-        <Link
-          to={`/tour/${tour.id}`}
+        <button
+          onClick={handleViewDetails}
           className="inline-flex items-center gap-2 py-3 px-4 rounded-full text-white font-black text-sm transition-all hover:shadow-lg hover:-translate-y-0.5"
           style={{
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
@@ -75,7 +91,7 @@ const TourCard = ({ tour }) => {
         >
           View
           <TrendingUp className="w-4 h-4" />
-        </Link>
+        </button>
       </div>
     </div>
   )

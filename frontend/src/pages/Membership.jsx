@@ -31,23 +31,23 @@ const Membership = () => {
         alignItems: 'center'
       }}>
         <div className="absolute inset-0">
-          <img src="/images/chuttersnap-rPY6tF0TTCE-unsplash.jpg" alt="" className="w-full h-full object-cover" style={{ opacity: 0.6 }} />
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.45) 0%, rgba(3,105,161,0.38) 60%, rgba(14,165,233,0.3) 100%)' }} />
+          <img src="/images/chuttersnap-rPY6tF0TTCE-unsplash.jpg" alt="" className="w-full h-full object-cover" style={{ opacity: 0.85 }} />
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.25) 0%, rgba(3,105,161,0.2) 60%, rgba(14,165,233,0.15) 100%)' }} />
         </div>
-        <div className="max-w-4xl mx-auto w-full text-center relative z-10" style={{ paddingTop: 'calc(7rem + 20px)', paddingLeft: '20px', paddingRight: '20px' }}>
+        <div className="max-w-4xl mx-auto w-full text-center relative z-10" style={{ paddingTop: 'clamp(5rem, 12vw, 9rem)', paddingLeft: '20px', paddingRight: '20px', paddingBottom: '3rem' }}>
           <span className="inline-block px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-5" style={{ background: 'rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.9)' }}>
             Members Only
           </span>
-          <h1 className="text-5xl md:text-6xl font-black text-white mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <h1 className="font-black text-white mb-6" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(1.8rem, 5vw, 3.5rem)', lineHeight: 1.05, letterSpacing: '-0.02em' }}>
             Unlock the Full<br /><span style={{ color: '#7dd3fc' }}>FYT Experience</span>
           </h1>
-          <p className="text-xl text-white/80 mb-10 max-w-2xl mx-auto font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <p className="text-white/80 mb-10 max-w-2xl mx-auto font-medium" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(0.95rem, 2vw, 1.2rem)' }}>
             Membership gates access to pricing, booking, exclusive tours, and investment opportunities. Join the community of bold global explorers.
           </p>
           <Link
             to="/register"
-            className="inline-flex items-center gap-2 py-4 px-10 rounded-full font-bold text-lg transition-all hover:shadow-lg hover:-translate-y-0.5"
-            style={{ background: 'white', color: '#0369a1', boxShadow: '0 4px 20px rgba(0,0,0,0.2)' }}
+            className="inline-flex items-center gap-2 rounded-full font-bold transition-all hover:shadow-lg hover:-translate-y-0.5"
+            style={{ background: 'white', color: '#0369a1', boxShadow: '0 4px 20px rgba(0,0,0,0.2)', fontSize: 'clamp(0.875rem, 2vw, 1rem)', padding: 'clamp(10px, 2vw, 14px) clamp(20px, 4vw, 36px)' }}
           >
             Become a Member
             <ArrowRight className="w-5 h-5" />
@@ -56,19 +56,19 @@ const Membership = () => {
       </section>
 
       {/* GATED ACCESS SECTION */}
-      <section className="py-20 px-6" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
+      <section className="py-20 px-6 reveal-section" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-14">
+          <div className="text-center mb-14 reveal-item">
             <h2 className="text-4xl font-black text-gray-900 mb-4" style={{ fontFamily: 'Inter, sans-serif' }}>What Membership Unlocks</h2>
             <p className="text-lg text-gray-600 font-medium max-w-2xl mx-auto" style={{ fontFamily: 'Inter, sans-serif' }}>
               These features are exclusively available to registered members.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16 reveal-section">
             {gatedItems.map((item, i) => (
               <div
                 key={i}
-                className="rounded-3xl p-8 text-center"
+                className="rounded-3xl p-8 text-center reveal-item"
                 style={{
                   background: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%)',
                   boxShadow: '0 10px 40px rgba(14,165,233,0.2)'
@@ -89,11 +89,11 @@ const Membership = () => {
           <div className="text-center mb-12">
             <h2 className="text-4xl font-black text-gray-900 mb-4" style={{ fontFamily: 'Inter, sans-serif' }}>Member Benefits</h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-section">
             {benefits.map((benefit, i) => (
               <div
                 key={i}
-                className="rounded-3xl p-7 flex gap-5 items-start group hover:-translate-y-1 transition-all"
+                className="rounded-3xl p-7 flex gap-5 items-start group hover:-translate-y-1 transition-all reveal-item"
                 style={{
                   background: 'white',
                   border: '2px solid rgba(14,165,233,0.12)',
