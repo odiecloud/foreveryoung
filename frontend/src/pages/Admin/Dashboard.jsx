@@ -5,6 +5,7 @@ import AdminLayout from '../../layouts/AdminLayout'
 import TourManagement from './TourManagement'
 import BookingManagement from './BookingManagement'
 import SystemStats from './SystemStats'
+import AdminSettings from './AdminSettings'
 import { BarChart3, Calendar, Package, Settings, LogOut, Menu, X } from 'lucide-react'
 
 const FONT = "'Inter', system-ui, sans-serif"
@@ -13,9 +14,10 @@ const Dashboard = () => {
   const { user, logout } = useAuth()
   const [activeTab, setActiveTab] = useState('dashboard')
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const bookings = useBookings() ?? []
+  // Get ALL bookings regardless of status for dashboard stats
+  const bookings = useBookings(undefined) ?? []
 
-  if (!user || user.role !== 'super_admin') {
+  if (!user || (user.role !== 'super_admin' && user.role !== 'admin')) {
     return (
       <div style={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
         <div style={{ textAlign: 'center', maxWidth: '400px' }}>
@@ -220,12 +222,7 @@ const Dashboard = () => {
             {activeTab === 'dashboard' && <SystemStats bookings={bookings} />}
             {activeTab === 'tours' && <TourManagement />}
             {activeTab === 'bookings' && <BookingManagement />}
-            {activeTab === 'settings' && (
-              <div style={{ padding: '24px', background: 'white', borderRadius: '16px', border: '2px solid rgba(14,165,233,0.12)' }}>
-                <h2 style={{ fontSize: '1.5rem', fontWeight: 900, color: '#0c1f32', marginBottom: '16px', fontFamily: FONT }}>Settings</h2>
-                <p style={{ color: '#587089', fontFamily: FONT }}>Settings page coming soon...</p>
-              </div>
-            )}
+            {activeTab === 'settings' && <AdminSettings />}
           </div>
         </div>
       </div>

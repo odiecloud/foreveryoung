@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { ConvexProvider, ConvexReactClient } from 'convex/react'
+import { ToastContainer } from 'react-toastify'
+import 'react-toastify/dist/ReactToastify.css'
 import { AuthProvider } from './context/AuthContext'
 import { SubscribeProvider } from './context/SubscribeContext'
 import MainLayout from './layouts/MainLayout'
+import ProtectedRoute from './components/ProtectedRoute'
 
 const convex = new ConvexReactClient(import.meta.env.VITE_CONVEX_URL)
 import Home from './pages/Home'
@@ -27,6 +30,7 @@ import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
 import Disclaimers from './pages/Disclaimers'
 import AdminDashboard from './pages/Admin/Dashboard'
+import UserDashboard from './pages/User/UserDashboard'
 import Africa from './pages/subdomains/africa/Africa'
 import Rwanda from './pages/subdomains/africa/rwanda/index'
 import Kenya from './pages/subdomains/africa/kenya/index'
@@ -50,6 +54,18 @@ function App() {
         <SubscribeProvider>
           <BrowserRouter>
             <ScrollToTop />
+            <ToastContainer
+              position="top-right"
+              autoClose={4000}
+              hideProgressBar={false}
+              newestOnTop={false}
+              closeOnClick
+              rtl={false}
+              pauseOnFocusLoss
+              draggable
+              pauseOnHover
+              theme="light"
+            />
             <Routes>
               <Route element={<MainLayout />}>
                 <Route path="/" element={<Home />} />
@@ -74,6 +90,9 @@ function App() {
                 <Route path="/terms" element={<Terms />} />
                 <Route path="/disclaimers" element={<Disclaimers />} />
               </Route>
+              {/* Dashboard — no navbar/footer */}
+              <Route path="/dashboard" element={<ProtectedRoute><UserDashboard /></ProtectedRoute>} />
+              {/* Admin Dashboard */}
               <Route path="/admin/dashboard" element={<AdminDashboard />} />
               {/* SUBDOMAIN PAGES — no navbar, own layout */}
               <Route path="/subdomains/africa" element={<Africa />} />

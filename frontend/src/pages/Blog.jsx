@@ -38,13 +38,32 @@ const Blog = () => {
 
   return (
     <div>
-      {/* Hero Section */}
-      <div style={{ paddingTop: 'calc(7rem + 48px)', paddingBottom: '60px', paddingLeft: '24px', paddingRight: '24px', background: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 60%, #0ea5e9 100%)' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <h1 className="text-5xl font-black text-white mb-4" style={{ fontFamily: 'Inter, sans-serif' }}>Travel Blog</h1>
-          <p className="text-sky-100 text-lg font-medium">Travel stories, tips, and insights from Forever Young Tours.</p>
+      {/* Hero Section - Full Page with Image */}
+      <section style={{
+        height: '100vh',
+        minHeight: '600px',
+        background: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 60%, #0ea5e9 100%)',
+        position: 'relative',
+        overflow: 'hidden',
+        display: 'flex',
+        alignItems: 'center'
+      }}>
+        <div className="absolute inset-0">
+          <img src="/images/lauren-mancke-aOC7TSLb1o8-unsplash.jpg" alt="" className="w-full h-full object-cover" style={{ opacity: 0.85 }} />
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.25) 0%, rgba(3,105,161,0.2) 60%, rgba(14,165,233,0.15) 100%)' }} />
         </div>
-      </div>
+        <div className="max-w-4xl mx-auto w-full text-center relative z-10" style={{ paddingTop: 'clamp(5rem, 12vw, 9rem)', paddingLeft: '20px', paddingRight: '20px', paddingBottom: '3rem' }}>
+          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-5" style={{ background: 'rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.9)', fontFamily: 'Inter, sans-serif' }}>
+            Travel Insights & Stories
+          </span>
+          <h1 className="font-black text-white mb-6" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(1.8rem, 5vw, 3.5rem)', lineHeight: 1.05, letterSpacing: '-0.02em' }}>
+            Travel Stories &<br /><span style={{ color: '#7dd3fc' }}>Global Insights</span>
+          </h1>
+          <p className="text-white/80 mb-10 max-w-2xl mx-auto font-medium" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(0.95rem, 2vw, 1.2rem)' }}>
+            Discover travel tips, destination guides, and behind-the-scenes stories from Forever Young Tours. Explore the world through our curated blog.
+          </p>
+        </div>
+      </section>
 
       {/* Search Section */}
       <div style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)', paddingTop: '40px', paddingBottom: '40px', paddingLeft: '24px', paddingRight: '24px' }}>

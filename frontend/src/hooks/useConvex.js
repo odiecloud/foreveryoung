@@ -19,11 +19,17 @@ export const useTourBySlug = (slug) => {
 };
 
 export const useToursByCountry = (countryId) => {
-  return useQuery(api.tours.getByCountry, { countryId }) ?? [];
+  return useQuery(
+    api.tours.getByCountry,
+    countryId && countryId !== 'undefined' ? { countryId } : 'skip'
+  ) ?? []
 };
 
 export const useToursByRegion = (regionId) => {
-  return useQuery(api.tours.getByRegion, { regionId }) ?? [];
+  return useQuery(
+    api.tours.getByRegion,
+    regionId && regionId !== 'undefined' ? { regionId } : 'skip'
+  ) ?? []
 };
 
 export const useCreateTour = () => {
@@ -52,7 +58,10 @@ export const useCountryById = (countryId) => {
 };
 
 export const useCountriesByRegion = (regionId) => {
-  return useQuery(api.countries.getByRegion, { regionId }) ?? [];
+  return useQuery(
+    api.countries.getByRegion,
+    regionId && regionId !== 'undefined' ? { regionId } : 'skip'
+  ) ?? []
 };
 
 // ===== REGIONS HOOKS =====
@@ -82,11 +91,19 @@ export const useBookingById = (bookingId) => {
 };
 
 export const useUserBookings = (userId) => {
-  return useQuery(api.bookings.getByUser, { userId }) ?? [];
+  // Use Convex "skip" sentinel to safely skip the query when userId is not available
+  // This avoids calling hooks conditionally which violates React rules
+  return useQuery(
+    api.bookings.getByUser,
+    userId && userId !== 'undefined' && userId !== 'null' ? { userId } : 'skip'
+  ) ?? []
 };
 
 export const useAdvisorBookings = (advisorId) => {
-  return useQuery(api.bookings.getByAdvisor, { advisorId }) ?? [];
+  return useQuery(
+    api.bookings.getByAdvisor,
+    advisorId && advisorId !== 'undefined' ? { advisorId } : 'skip'
+  ) ?? []
 };
 
 export const useCreateBooking = () => {
@@ -102,7 +119,10 @@ export const useCancelBooking = () => {
 };
 
 export const useAdvisorBookingStats = (advisorId) => {
-  return useQuery(api.bookings.getStatsForAdvisor, { advisorId });
+  return useQuery(
+    api.bookings.getStatsForAdvisor,
+    advisorId && advisorId !== 'undefined' ? { advisorId } : 'skip'
+  )
 };
 
 // ===== BLOG HOOKS =====
@@ -196,7 +216,31 @@ export const useUpdateUser = () => {
   return useMutation(api.users.update);
 };
 
+export const useDeleteUser = () => {
+  return useMutation(api.users.remove);
+};
+
+// ===== AUTHENTICATION HOOKS =====
+export const useRegister = () => {
+  return useMutation(api.users.register);
+};
+
+export const useLogin = () => {
+  return useQuery(api.users.login, { email: "", password: "" }).then?.(() => null) ?? null;
+};
+
+export const useLoginMutation = () => {
+  return useMutation(api.users.login);
+};
+
+export const useGetCurrentUser = (userId) => {
+  return userId ? useQuery(api.users.getCurrentUser, { userId }) : null;
+};
+
 // ===== NOTIFICATIONS HOOKS =====
 export const useNotifications = (userId) => {
-  return useQuery(api.notifications.getByUser, { userId }) ?? [];
+  return useQuery(
+    api.notifications.getByUser,
+    userId && userId !== 'undefined' ? { userId } : 'skip'
+  ) ?? []
 };

@@ -21,8 +21,8 @@ const useReveal = () => {
         })
       },
       {
-        threshold: 0.12,      // trigger when 12% of element is visible
-        rootMargin: '0px 0px -40px 0px'  // slight offset from bottom
+        threshold: 0.08,      // trigger when 8% of element is visible (lower = earlier reveal)
+        rootMargin: '0px 0px -20px 0px'  // reduced offset for earlier appearance
       }
     )
 

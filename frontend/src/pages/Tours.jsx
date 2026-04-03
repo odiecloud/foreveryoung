@@ -71,8 +71,8 @@ const Tours = () => {
           ) : (
             <div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-                {filteredTours.map(tour => (
-                  <TourCard key={tour.id} tour={tour} />
+                {filteredTours.map((tour, idx) => (
+                  <TourCard key={tour._id || tour.id || idx} tour={tour} />
                 ))}
               </div>
             </div>

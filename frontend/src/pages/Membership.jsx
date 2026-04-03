@@ -31,8 +31,8 @@ const Membership = () => {
         alignItems: 'center'
       }}>
         <div className="absolute inset-0">
-          <img src="/images/chuttersnap-rPY6tF0TTCE-unsplash.jpg" alt="" className="w-full h-full object-cover" style={{ opacity: 0.6 }} />
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.45) 0%, rgba(3,105,161,0.38) 60%, rgba(14,165,233,0.3) 100%)' }} />
+          <img src="/images/chuttersnap-rPY6tF0TTCE-unsplash.jpg" alt="" className="w-full h-full object-cover" style={{ opacity: 0.85 }} />
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.25) 0%, rgba(3,105,161,0.2) 60%, rgba(14,165,233,0.15) 100%)' }} />
         </div>
         <div className="max-w-4xl mx-auto w-full text-center relative z-10" style={{ paddingTop: 'clamp(5rem, 12vw, 9rem)', paddingLeft: '20px', paddingRight: '20px', paddingBottom: '3rem' }}>
           <span className="inline-block px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-5" style={{ background: 'rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.9)' }}>

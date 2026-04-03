@@ -1,12 +1,14 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useContext } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useTours } from '../hooks/useConvex'
 import { useRequireSubscription } from '../hooks/useRequireSubscription'
-import { MapPin, Clock, Users, Star, ChevronLeft, Calendar, DollarSign } from 'lucide-react'
+import { AuthContext } from '../context/AuthContext'
+import { MapPin, Clock, Users, Star, Calendar, DollarSign, Zap, AlertCircle, CheckCircle } from 'lucide-react'
 
 const TourDetail = () => {
   const { tourId } = useParams()
   const navigate = useNavigate()
+  const { user } = useContext(AuthContext)
   const tours = useTours() ?? []
   const { subscription } = useRequireSubscription()
   const [tour, setTour] = useState(null)
@@ -34,7 +36,6 @@ const TourDetail = () => {
             onClick={() => navigate('/tours')}
             className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
           >
-            <ChevronLeft size={20} />
             Back to Tours
           </button>
         </div>
@@ -42,16 +43,16 @@ const TourDetail = () => {
     )
   }
 
+  const handleBookNow = () => {
+    if (user) {
+      navigate('/login')
+    } else {
+      navigate('/register')
+    }
+  }
+
   return (
     <div>
-      {/* HEADER */}
-      <button
-        onClick={() => navigate('/tours')}
-        className="flex items-center gap-2 text-blue-600 hover:text-blue-700 font-semibold m-8 transition-colors"
-      >
-        <ChevronLeft size={20} />
-        Back to Tours
-      </button>
 
       {/* HERO SECTION */}
       {tour.imageUrl && (
@@ -180,11 +181,17 @@ const TourDetail = () => {
                   </p>
                 </div>
 
-                <button className="w-full bg-gradient-to-r from-blue-600 to-blue-800 text-white font-black py-4 rounded-lg hover:shadow-lg hover:scale-105 transition-all">
+                <button 
+                  onClick={handleBookNow}
+                  className="w-full bg-gradient-to-r from-blue-600 to-blue-800 text-white font-black py-4 rounded-lg hover:shadow-lg hover:scale-105 transition-all"
+                >
                   Book Now
                 </button>
 
-                <button className="w-full bg-white text-blue-600 font-black py-3 rounded-lg border-2 border-blue-600 hover:bg-blue-50 transition-all">
+                <button 
+                  onClick={() => navigate('/contact')}
+                  className="w-full bg-white text-blue-600 font-black py-3 rounded-lg border-2 border-blue-600 hover:bg-blue-50 transition-all"
+                >
                   Contact Us
                 </button>
               </div>

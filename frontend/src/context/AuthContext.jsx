@@ -4,44 +4,35 @@ export const AuthContext = createContext()
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
 
-  // Check if user is already logged in on mount (use localStorage instead of API)
+  // Check if user is already logged in on mount
   useEffect(() => {
-    const checkAuthStatus = () => {
-      const authToken = localStorage.getItem('authToken')
-      const userRole = localStorage.getItem('userRole')
-      const userEmail = localStorage.getItem('userEmail')
-
-      if (authToken && userRole) {
-        setUser({
-          email: userEmail,
-          role: userRole
-        })
+    const userDataStr = localStorage.getItem('fyt_user')
+    if (userDataStr) {
+      try {
+        const userData = JSON.parse(userDataStr)
+        setUser(userData)
         setError(null)
-      } else {
-        setUser(null)
+      } catch (err) {
+        console.error('Error parsing user data:', err)
+        localStorage.removeItem('fyt_user')
+        localStorage.removeItem('fyt_userId')
       }
-      setLoading(false)
     }
-
-    checkAuthStatus()
   }, [])
 
-  const login = async (email, password, role = 'client') => {
+  const login = async (email, password) => {
     try {
       setLoading(true)
       setError(null)
-      const response = await auth.login({ email, password, role })
-
-      if (response.data.success && response.data.token) {
-        setAuthToken(response.data.token)
-        setUser(response.data.user)
-        return response.data
-      }
+      
+      // This will be called via mutation from the Register/Login pages
+      // We'll receive the user data directly from the Convex mutation
+      return true
     } catch (err) {
-      const errorMessage = err.response?.data?.error || err.message || 'Login failed'
+      const errorMessage = err.message || 'Login failed'
       setError(errorMessage)
       throw new Error(errorMessage)
     } finally {
@@ -49,25 +40,22 @@ export const AuthProvider = ({ children }) => {
     }
   }
 
-  const register = async (email, password, firstName, lastName, role = 'client') => {
+  const register = async (userData) => {
     try {
       setLoading(true)
       setError(null)
-      const response = await auth.register({
-        email,
-        password,
-        firstName,
-        lastName,
-        role
-      })
-
-      if (response.data.success && response.data.token) {
-        setAuthToken(response.data.token)
-        setUser(response.data.user)
-        return response.data
-      }
+      
+      // Store user data
+      setUser(userData)
+      localStorage.setItem(
+        'fyt_user',
+        JSON.stringify(userData)
+      )
+      localStorage.setItem('fyt_userId', userData.id)
+      
+      return userData
     } catch (err) {
-      const errorMessage = err.response?.data?.error || err.message || 'Registration failed'
+      const errorMessage = err.message || 'Registration failed'
       setError(errorMessage)
       throw new Error(errorMessage)
     } finally {
@@ -75,16 +63,19 @@ export const AuthProvider = ({ children }) => {
     }
   }
 
-  const logout = async () => {
-    try {
-      await auth.logout()
-    } catch (err) {
-      console.error('Logout error:', err)
-    } finally {
-      clearAuthToken()
-      setUser(null)
-      setError(null)
-    }
+  const logout = () => {
+    setUser(null)
+    setError(null)
+    localStorage.removeItem('fyt_user')
+    localStorage.removeItem('fyt_userId')
+    // Redirect to home immediately
+    window.location.href = '/'
+  }
+
+  const loginUser = (userData) => {
+    setUser(userData)
+    localStorage.setItem('fyt_user', JSON.stringify(userData))
+    localStorage.setItem('fyt_userId', userData._id || userData.id)
   }
 
   const value = {
@@ -94,6 +85,7 @@ export const AuthProvider = ({ children }) => {
     login,
     register,
     logout,
+    loginUser,
     isAuthenticated: !!user,
     setError,
     clearError: () => setError(null)

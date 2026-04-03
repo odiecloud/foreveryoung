@@ -1,58 +1,95 @@
-import React, { useState } from 'react'
+import React, { useState, useContext } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Eye, EyeOff, LogIn } from 'lucide-react'
+import { toast } from 'react-toastify'
+import { AuthContext } from '../context/AuthContext'
+import { useLoginMutation } from '../hooks/useConvex'
 
 const Login = () => {
   const navigate = useNavigate()
-  const [loginMode, setLoginMode] = useState('admin') // 'admin' or 'member'
+  const { loginUser } = useContext(AuthContext)
+  const loginMutation = useLoginMutation()
+  
+  const [loginMode, setLoginMode] = useState('member') // 'admin' or 'member'
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
-  const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
   const handleLogin = async (e) => {
     e.preventDefault()
-    setError('')
     setLoading(true)
 
     try {
-      // Validate inputs
-      if (!email || !password) {
-        setError('Please enter email and password')
-        setLoading(false)
-        return
-      }
-
-      // Admin login - hardcoded credentials kept secure
+      // Admin login - hardcoded credentials
       if (loginMode === 'admin') {
         if (email === 'admin@foreveryoung.com' && password === 'AdminPass123!') {
-          localStorage.setItem('authToken', 'admin-token-demo')
-          localStorage.setItem('userRole', 'super_admin')
-          localStorage.setItem('userEmail', email)
-          
-          navigate('/admin/dashboard')
+          const adminUser = {
+            _id: 'admin_' + Date.now(),
+            email: 'admin@foreveryoung.com',
+            firstName: 'Admin',
+            lastName: 'User',
+            role: 'super_admin'
+          }
+          loginUser(adminUser)
+          toast.success('Admin login successful! Redirecting to dashboard...', { position: 'top-right' })
+          setTimeout(() => navigate('/admin/dashboard'), 1500)
           return
         } else {
-          setError('Invalid admin credentials')
+          toast.error('Invalid admin email or password', { position: 'top-right' })
           setLoading(false)
           return
         }
       }
 
-      // Member login - accept any email/password
-      if (email && password.length >= 6) {
-        localStorage.setItem('authToken', `user-token-${Date.now()}`)
-        localStorage.setItem('userRole', 'client')
-        localStorage.setItem('userEmail', email)
-        
-        navigate('/')
+      // Member login - use Convex database
+      if (loginMode === 'member') {
+        if (!email.trim()) {
+          toast.warning('Please enter your email', { position: 'top-right' })
+          setLoading(false)
+          return
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          toast.error('Please enter a valid email address', { position: 'top-right' })
+          setLoading(false)
+          return
+        }
+
+        if (!password) {
+          toast.warning('Please enter your password', { position: 'top-right' })
+          setLoading(false)
+          return
+        }
+
+        // Call Convex login mutation
+        const user = await loginMutation({
+          email: email.trim(),
+          password: password
+        })
+
+        if (!user) {
+          toast.error('Invalid email or password', { position: 'top-right' })
+          setLoading(false)
+          return
+        }
+
+        // Success - store user in AuthContext and localStorage
+        loginUser({
+          _id: user._id || user.id,
+          email: user.email,
+          firstName: user.firstName,
+          lastName: user.lastName,
+          role: user.role || 'client'
+        })
+
+        toast.success(`Welcome back, ${user.firstName}!`, { position: 'top-right' })
+        setTimeout(() => navigate('/dashboard'), 1500)
         return
-      } else {
-        setError('Password must be at least 6 characters')
       }
     } catch (err) {
-      setError(err.message || 'Login failed. Please try again.')
+      toast.error(err.message || 'Login failed. Please try again.', { position: 'top-right' })
+      console.error('Login error:', err)
     } finally {
       setLoading(false)
     }
@@ -113,31 +150,7 @@ const Login = () => {
           }}>
             <button
               onClick={() => {
-                setLoginMode('admin')
-                setError('')
-                setEmail('')
-                setPassword('')
-              }}
-              style={{
-                flex: 1,
-                padding: '12px 16px',
-                border: 'none',
-                borderRadius: '8px',
-                fontFamily: 'Inter, sans-serif',
-                fontSize: '0.95rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                background: loginMode === 'admin' ? 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)' : 'transparent',
-                color: loginMode === 'admin' ? 'white' : '#0369a1',
-                transition: 'all 0.3s ease'
-              }}
-            >
-              Admin Login
-            </button>
-            <button
-              onClick={() => {
                 setLoginMode('member')
-                setError('')
                 setEmail('')
                 setPassword('')
               }}
@@ -157,25 +170,31 @@ const Login = () => {
             >
               Member Login
             </button>
+            <button
+              onClick={() => {
+                setLoginMode('admin')
+                setEmail('')
+                setPassword('')
+              }}
+              style={{
+                flex: 1,
+                padding: '12px 16px',
+                border: 'none',
+                borderRadius: '8px',
+                fontFamily: 'Inter, sans-serif',
+                fontSize: '0.95rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                background: loginMode === 'admin' ? 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)' : 'transparent',
+                color: loginMode === 'admin' ? 'white' : '#0369a1',
+                transition: 'all 0.3s ease'
+              }}
+            >
+              Admin Login
+            </button>
           </div>
 
           {/* INFO MESSAGE */}
-          {loginMode === 'admin' && (
-            <div style={{
-              background: 'rgba(14, 165, 233, 0.1)',
-              border: '2px solid rgba(14, 165, 233, 0.3)',
-              borderRadius: '12px',
-              padding: '16px',
-              marginBottom: '24px',
-              fontFamily: 'Inter, sans-serif',
-              fontSize: '0.9rem',
-              color: '#0369a1',
-              fontWeight: 500
-            }}>
-              🛡️ Admin Portal - Secured Access
-            </div>
-          )}
-
           {loginMode === 'member' && (
             <div style={{
               background: 'rgba(14, 165, 233, 0.1)',
@@ -188,26 +207,32 @@ const Login = () => {
               color: '#0369a1',
               fontWeight: 500
             }}>
-              ✈️ Members - Create an account to manage bookings
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span>Members - Sign in to manage bookings and access your dashboard</span>
+              </div>
+            </div>
+          )}
+
+          {loginMode === 'admin' && (
+            <div style={{
+              background: 'rgba(14, 165, 233, 0.1)',
+              border: '2px solid rgba(14, 165, 233, 0.3)',
+              borderRadius: '12px',
+              padding: '16px',
+              marginBottom: '24px',
+              fontFamily: 'Inter, sans-serif',
+              fontSize: '0.9rem',
+              color: '#0369a1',
+              fontWeight: 500
+            }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span>Admin Portal - Secured Access for Authorized Administrators</span>
+              </div>
             </div>
           )}
 
           {/* LOGIN FORM */}
           <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            {error && (
-              <div style={{
-                background: '#fee2e2',
-                border: '2px solid #fecaca',
-                color: '#991b1b',
-                padding: '12px 16px',
-                borderRadius: '10px',
-                fontSize: '0.9rem',
-                fontFamily: 'Inter, sans-serif',
-                fontWeight: 600
-              }}>
-                ❌ {error}
-              </div>
-            )}
 
             {/* EMAIL */}
             <div>
@@ -225,7 +250,7 @@ const Login = () => {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email"
+                placeholder={loginMode === 'admin' ? 'admin@foreveryoung.com' : 'your@email.com'}
                 required
                 disabled={loading}
                 style={{
@@ -261,7 +286,7 @@ const Login = () => {
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your password"
+                  placeholder={loginMode === 'admin' ? 'AdminPass123!' : 'Your password'}
                   required
                   disabled={loading}
                   style={{
@@ -295,7 +320,8 @@ const Login = () => {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    opacity: loading ? 0.5 : 1
+                    opacity: loading ? 0.5 : 1,
+                    padding: '4px'
                   }}
                 >
                   {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
@@ -319,8 +345,7 @@ const Login = () => {
                 cursor: loading ? 'not-allowed' : 'pointer',
                 transition: 'all 0.3s ease',
                 fontFamily: 'Inter, sans-serif',
-                marginTop: '8px',
-                transform: loading ? 'translateY(0)' : 'translateY(0)'
+                marginTop: '8px'
               }}
               onMouseEnter={(e) => !loading && (e.target.style.transform = 'translateY(-2px)')}
               onMouseLeave={(e) => !loading && (e.target.style.transform = 'translateY(0)')}
@@ -354,7 +379,7 @@ const Login = () => {
             lineHeight: 1.6
           }}>
             {loginMode === 'admin' ? (
-              <p>For authorized administrators only</p>
+              <p>For authorized administrators only. Contact support for access.</p>
             ) : (
               <div>
                 <p style={{ marginBottom: '8px' }}>New to Forever Young?</p>

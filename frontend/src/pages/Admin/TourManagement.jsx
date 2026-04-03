@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react'
 import { useTours, useCreateTour, useCountries, useRegions, useUpdateTour, useUsers, useDeleteTour } from '../../hooks/useConvex'
 import { useAuth } from '../../hooks/useAuth'
+import { toast } from 'react-toastify'
 import { Plus, Edit2, Trash2, Upload, X } from 'lucide-react'
 
 const FONT = "'Inter', system-ui, sans-serif"
@@ -61,20 +62,84 @@ const TourManagement = () => {
     setFormData(prev => ({ ...prev, regionId: e.target.value, countryId: '' }))
   }
 
+  const compressImage = (file, callback) => {
+    const reader = new FileReader()
+    reader.onload = (e) => {
+      const img = new Image()
+      img.onload = () => {
+        const canvas = document.createElement('canvas')
+        let width = img.width
+        let height = img.height
+        
+        // Maintain aspect ratio while resizing
+        const maxWidth = 1200
+        const maxHeight = 1200
+        
+        if (width > height) {
+          if (width > maxWidth) {
+            height = (height * maxWidth) / width
+            width = maxWidth
+          }
+        } else {
+          if (height > maxHeight) {
+            width = (width * maxHeight) / height
+            height = maxHeight
+          }
+        }
+        
+        canvas.width = width
+        canvas.height = height
+        const ctx = canvas.getContext('2d')
+        ctx.drawImage(img, 0, 0, width, height)
+        
+        // For images beyond 1MB: compress to stay between 800KB - 900KB
+        const targetMin = 800 * 1024  // 800KB
+        const targetMax = 900 * 1024  // 900KB
+        
+        let quality = 0.85
+        let compressed = canvas.toDataURL('image/jpeg', quality)
+        let compressedSize = (compressed.length * 3) / 4
+        
+        // Adjust quality to hit target range
+        while (compressedSize > targetMax && quality > 0.3) {
+          quality -= 0.05
+          compressed = canvas.toDataURL('image/jpeg', quality)
+          compressedSize = (compressed.length * 3) / 4
+        }
+        
+        // If somehow still too large, fail gracefully
+        if (compressedSize > 1024 * 1024) {
+          callback(null, 'Image could not be compressed to fit database limits. Try a smaller image.')
+          return
+        }
+        
+        callback(compressed, null)
+      }
+      img.src = e.target.result
+    }
+    reader.readAsDataURL(file)
+  }
+
   const handleImageFile = (e) => {
     const file = e.target.files[0]
     if (!file) return
-    // Check file size — Convex documents have a 1MB limit, keep images small
-    if (file.size > 800 * 1024) {
-      alert('Image too large. Please use an image under 800KB, or paste a URL instead.')
-      return
+    
+    // Check file size
+    if (file.size > 5 * 1024 * 1024) {
+      toast.warning('Large image detected. Compressing to 800-900KB...', { position: 'top-right' })
     }
-    const reader = new FileReader()
-    reader.onloadend = () => {
-      setImagePreview(reader.result)
-      set('imageUrl', reader.result) // store base64 — will be saved to Convex
-    }
-    reader.readAsDataURL(file)
+    
+    compressImage(file, (compressed, error) => {
+      if (error) {
+        toast.error(error, { position: 'top-right' })
+        return
+      }
+      
+      setImagePreview(compressed)
+      set('imageUrl', compressed)
+      const sizeInKB = ((compressed.length * 3) / 4 / 1024).toFixed(0)
+      toast.success(`Image optimized to ${sizeInKB}KB - ready to upload! ✓`, { position: 'top-right' })
+    })
   }
 
   const resetForm = () => {
@@ -88,8 +153,9 @@ const TourManagement = () => {
     if (!window.confirm(`Delete "${tourName}"? This cannot be undone.`)) return
     try {
       await deleteTour({ id: tourId })
+      toast.success(`Tour "${tourName}" deleted successfully!`, { position: 'top-right' })
     } catch (err) {
-      alert('Error deleting tour: ' + err.message)
+      toast.error('Error deleting tour: ' + err.message, { position: 'top-right' })
     }
   }
 
@@ -119,9 +185,12 @@ const TourManagement = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    if (!createdByUserId) { alert('Admin user not found.'); return }
+    if (!createdByUserId) { 
+      toast.error('Admin user not found.', { position: 'top-right' })
+      return 
+    }
     if (!formData.name || !formData.slug || !formData.destination || !formData.durationDays || !formData.price) {
-      alert('Please fill in all required fields.')
+      toast.warning('Please fill in all required fields.', { position: 'top-right' })
       return
     }
     setLoading(true)
@@ -156,6 +225,7 @@ const TourManagement = () => {
           status: formData.status,
           featured: false,
         })
+        toast.success('Tour updated successfully! ✨', { position: 'top-right' })
       } else {
         await createTour({
           name: formData.name,
@@ -178,12 +248,12 @@ const TourManagement = () => {
           createdBy: createdByUserId,
           status: formData.status,
         })
+        toast.success('Tour created successfully! 🎉', { position: 'top-right' })
       }
       resetForm()
-      alert(editingId ? 'Tour updated!' : 'Tour created!')
     } catch (err) {
       console.error('Error saving tour:', err)
-      alert('Error: ' + (err.message || 'Unknown error'))
+      toast.error('Error: ' + (err.message || 'Unknown error'), { position: 'top-right' })
     } finally {
       setLoading(false)
     }
@@ -379,8 +449,8 @@ const TourManagement = () => {
                 {tours.map(tour => (
                   <tr key={tour._id} style={{ borderBottom: '1px solid rgba(14,165,233,0.08)' }}>
                     <td style={{ padding: '10px 12px' }}>
-                      {tour.imageUrl && !tour.imageUrl.startsWith('data:') ? (
-                        <img src={tour.imageUrl} alt={tour.name} style={{ width: '56px', height: '40px', objectFit: 'cover', borderRadius: '6px' }} onError={e => e.currentTarget.style.display = 'none'} />
+                      {tour.imageUrl ? (
+                        <img src={tour.imageUrl} alt={tour.name} style={{ width: '56px', height: '40px', objectFit: 'cover', borderRadius: '6px' }} onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.parentElement.innerHTML = '<div style="width: 56px; height: 40px; background: #e0f2fe; border-radius: 6px; display: flex; align-items: center; justify-content: center;"><span style="font-size: 0.65rem; color: #94a3b8;">No img</span></div>' }} />
                       ) : (
                         <div style={{ width: '56px', height: '40px', background: '#e0f2fe', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           <span style={{ fontSize: '0.65rem', color: '#94a3b8' }}>No img</span>

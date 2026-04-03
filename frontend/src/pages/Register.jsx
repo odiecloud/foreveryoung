@@ -1,11 +1,14 @@
-import React, { useState } from 'react'
+import React, { useState, useContext } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
-import { useCreateUser } from '../hooks/useConvex'
+import { useRegister } from '../hooks/useConvex'
 import { Eye, EyeOff, UserPlus } from 'lucide-react'
+import { toast } from 'react-toastify'
+import { AuthContext } from '../context/AuthContext'
 
 const Register = () => {
   const navigate = useNavigate()
-  const createUser = useCreateUser()
+  const { loginUser } = useContext(AuthContext)
+  const register = useRegister()
 
   const [formData, setFormData] = useState({
     email: '',
@@ -16,9 +19,7 @@ const Register = () => {
   })
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
-  const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
-  const [success, setSuccess] = useState(false)
 
   const handleChange = (e) => {
     setFormData({
@@ -29,32 +30,31 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    setError('')
 
     // Validation
     if (!formData.firstName || !formData.lastName) {
-      setError('First name and last name are required')
+      toast.warning('First name and last name are required', { position: 'top-right' })
       return
     }
 
     if (!formData.email) {
-      setError('Email is required')
+      toast.warning('Email is required', { position: 'top-right' })
       return
     }
 
     if (formData.password.length < 8) {
-      setError('Password must be at least 8 characters')
+      toast.warning('Password must be at least 8 characters', { position: 'top-right' })
       return
     }
 
     if (formData.password !== formData.confirmPassword) {
-      setError('Passwords do not match')
+      toast.error('Passwords do not match', { position: 'top-right' })
       return
     }
 
     setLoading(true)
     try {
-      await createUser({
+      const newUser = await register({
         email: formData.email,
         firstName: formData.firstName,
         lastName: formData.lastName,
@@ -63,12 +63,25 @@ const Register = () => {
         status: 'active'
       })
 
-      setSuccess(true)
+      // Store user in AuthContext and localStorage
+      if (newUser) {
+        const userData = {
+          _id: newUser._id || newUser.id,
+          email: newUser.email,
+          firstName: newUser.firstName,
+          lastName: newUser.lastName,
+          role: newUser.role || 'client'
+        }
+        loginUser(userData)
+      }
+
+      toast.success(`Welcome ${formData.firstName}!`, { position: 'top-right' })
       setTimeout(() => {
-        navigate('/login?registered=true')
-      }, 2000)
+        navigate('/dashboard')
+      }, 1500)
     } catch (err) {
-      setError(err.message || 'Registration failed. Please try again.')
+      const errorMsg = err.message || 'Registration failed. Please try again.'
+      toast.error(errorMsg, { position: 'top-right' })
     } finally {
       setLoading(false)
     }
@@ -116,37 +129,7 @@ const Register = () => {
           maxWidth: '500px',
           width: '100%'
         }}>
-          {success && (
-            <div style={{
-              background: '#d1fae5',
-              border: '2px solid #6ee7b7',
-              color: '#065f46',
-              padding: '16px',
-              borderRadius: '10px',
-              marginBottom: '20px',
-              textAlign: 'center',
-              fontSize: '0.95rem',
-              fontFamily: 'Inter, sans-serif',
-              fontWeight: 600
-            }}>
-              ✅ Account created successfully! Redirecting to login...
-            </div>
-          )}
-
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            {error && (
-              <div style={{
-                background: '#fee2e2',
-                border: '1px solid #fecaca',
-                color: '#991b1b',
-                padding: '12px',
-                borderRadius: '8px',
-                fontSize: '0.9rem',
-                fontFamily: 'Inter, sans-serif'
-              }}>
-                {error}
-              </div>
-            )}
 
             {/* FIRST NAME */}
             <div>

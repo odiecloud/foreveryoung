@@ -161,7 +161,7 @@ const CalendarPage = () => {
         alignItems: 'center'
       }}>
         <div className="absolute inset-0">
-          <img src="/images/towfiqu-barbhuiya-bwOAixLG0uc-unsplash.jpg" alt="" className="w-full h-full object-cover" style={{ opacity: 0.85 }} />
+          <img src="/images/de-an-sun-yT3f9kVeLYM-unsplash.jpg" alt="" className="w-full h-full object-cover" style={{ opacity: 0.85 }} />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.25) 0%, rgba(3,105,161,0.2) 60%, rgba(14,165,233,0.15) 100%)' }} />
         </div>
         <div className="max-w-6xl mx-auto w-full text-center relative z-10" style={{ paddingTop: 'clamp(5rem, 12vw, 9rem)', paddingLeft: '20px', paddingRight: '20px', paddingBottom: '3rem' }}>

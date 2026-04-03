@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { useBookings, useUpdateBooking } from '../../hooks/useConvex'
+import { toast } from 'react-toastify'
 import { CheckCircle, Clock, XCircle, Eye } from 'lucide-react'
 
 const BookingManagement = () => {
@@ -23,8 +24,16 @@ const BookingManagement = () => {
     try {
       await updateBooking({ id: bookingId, status: newStatus })
       setSelectedBooking(null)
+      const statusLabels = {
+        pending: 'Pending',
+        confirmed: 'Confirmed',
+        completed: 'Completed',
+        cancelled: 'Cancelled'
+      }
+      toast.success(`Booking status updated to ${statusLabels[newStatus]}! ✅`, { position: 'top-right' })
     } catch (error) {
       console.error('Error updating booking:', error)
+      toast.error('Error updating booking status: ' + error.message, { position: 'top-right' })
     }
   }
 
