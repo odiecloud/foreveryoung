@@ -41,13 +41,13 @@ const Home = () => {
   const regions = ['Africa', 'Caribbean', 'Europe', 'Asia', 'Middle East', 'Americas']
 
   const tourCategories = [
-    { title: 'Adventure Tours', desc: 'Explore the world\'s most breathtaking landscapes through curated adventure experiences.', img: 'adventure tours.jpg' },
+    { title: 'Adventure Tours', desc: 'Explore the world\'s most breathtaking landscapes through curated adventure experiences.', img: 'Adventure Tours.jpg' },
     { title: 'Agro Tours', desc: 'Discover agricultural innovation, agribusiness opportunities, and sustainable practices.', img: 'rowan-simpson-Bo7aDZlq270-unsplash.jpg' },
     { title: 'City Breaks', desc: 'Experience the energy of global cities through curated short-stay experiences.', img: 'city breaks.jpg' },
     { title: 'Cultural Exchanges', desc: 'Engage deeply with local communities, traditions, and heritage.', img: 'cultural exchange.jpg' },
     { title: 'Sports Tourism', desc: 'Travel around global sporting events, training camps, and competitions.', img: 'Sports Tourism.jpg' },
     { title: 'Conferences & Expos', desc: 'Participate in international trade shows, exhibitions, and business summits.', img: 'Conferences & Expos.jpg' },
-    { title: 'Cruises', desc: 'Luxury and experiential journeys across oceans, rivers, and coastal regions.', img: 'cruises.jpg' },
+    { title: 'Cruises', desc: 'Luxury and experiential journeys across oceans, rivers, and coastal regions.', img: 'Cruises.jpg' },
     { title: 'Motorcoach Tours', desc: 'Structured group travel across multiple destinations.', img: 'motorcoach tours (2).jpg' },
     { title: 'Rail Tours', desc: 'Scenic and immersive journeys by rail.', img: 'Rail Tours.jpg' }
   ]
@@ -116,23 +116,26 @@ const Home = () => {
           margin: 0 auto;
           width: 100%;
         }
-        /* iPad / medium screens: hide circle, reduce padding */
+        /* iPad / medium screens: show smaller circle, reduce padding */
         @media (max-width: 1280px) {
           .home-hero-content {
             padding-left: 40px !important;
             padding-right: 40px !important;
             gap: 40px !important;
           }
-          .hero-circle { display: none !important; }
+          /* Show circle on iPad range but smaller */
+          .hero-circle { display: flex !important; }
+          .hero-circle-inner { width: 220px !important; height: 220px !important; }
         }
         /* Tablet portrait */
         @media (max-width: 1024px) {
           .home-hero-content {
             padding-left: 32px !important;
             padding-right: 32px !important;
-            gap: 0 !important;
+            gap: 32px !important;
           }
-          .hero-circle { display: none !important; }
+          .hero-circle { display: flex !important; }
+          .hero-circle-inner { width: 180px !important; height: 180px !important; }
         }
         /* Mobile landscape / small tablet */
         @media (max-width: 768px) {
@@ -153,6 +156,7 @@ const Home = () => {
             padding-left: 16px !important;
             padding-right: 16px !important;
           }
+          .hero-circle { display: none !important; }
         }
         /* Responsive hero height — not 100vh on tablets */
         @media (max-width: 1024px) and (min-width: 481px) {
@@ -223,7 +227,8 @@ const Home = () => {
                 fontFamily: 'Inter, system-ui, -apple-system, sans-serif'
               }}
             >
-              Curated global travel experiences combined with access to business, trade, and investment opportunities across Africa, the Caribbean, and beyond.
+              Experience curated global travel that bridges the gap between luxury and professional growth.
+              Every journey is a strategic gateway for meaningful connections and sustainable impact.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
               <a
@@ -256,9 +261,9 @@ const Home = () => {
             </div>
           </div>
 
-          {/* CIRCLE ANIMATION — only on xl screens (1280px+) */}
-          <div className="hero-circle flex-1 hidden xl:flex justify-center items-center" style={{ animation: 'float 3s ease-in-out infinite' }}>
-            <div style={{
+          {/* CIRCLE ANIMATION — visible on tablet+ (hidden on phones via CSS) */}
+          <div className="hero-circle flex-1 flex justify-center items-center" style={{ animation: 'float 3s ease-in-out infinite' }}>
+            <div className="hero-circle-inner" style={{
               position: 'relative',
               width: '360px',
               height: '360px',
@@ -372,7 +377,7 @@ const Home = () => {
       </section>
 
       {/* TOUR CATEGORIES SECTION - CLEAN CARD GRID */}
-      <section className="py-24 px-6 reveal-section" style={{ background: 'linear-gradient(180deg, #fafbfc 0%, #f3f8fb 100%)' }}>
+      <section className="py-24 px-6 reveal-section" style={{ background: 'linear-gradient(160deg, #f0f9ff 0%, #dbeafe 100%)' }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16 reveal-item">
             <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', marginBottom: '12px' }}>
@@ -430,156 +435,147 @@ const Home = () => {
         </div>
       </section>
 
-      {/* FEATURED DESTINATIONS SECTION - INTERACTIVE GRID REDESIGN */}
-      <section className="py-24 px-6 reveal-section" style={{ background: '#ffffff' }}>
+      {/* FEATURED DESTINATIONS SECTION */}
+      <section className="py-24 px-6 reveal-section" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
         <div className="max-w-7xl mx-auto">
+
           {/* SECTION HEADER */}
-          <div className="text-center mb-20 reveal-item">
-            <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', marginBottom: '12px', marginTop: '8px' }}>Featured Destinations</h2>
+          <div className="text-center mb-14 reveal-item">
+            <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', marginBottom: '12px' }}>Featured Destinations</h2>
             <p style={{ fontSize: '1.05rem', color: '#587089', textAlign: 'center', fontFamily: 'Inter, sans-serif', fontWeight: 500, maxWidth: '700px', margin: '0 auto' }}>Explore handpicked destinations across Africa and beyond, curated for unforgettable adventures</p>
           </div>
 
-          {/* Region Filter */}
-          <div className="flex flex-wrap justify-center gap-2 mb-16">
-            {regions.map(region => (
-              <button
-                key={region}
-                onClick={() => setSelectedRegion(region)}
-                className="px-4 py-2 rounded-lg font-semibold transition-all text-sm"
-                style={{
-                  background: selectedRegion === region ? 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)' : '#f0f9ff',
-                  color: selectedRegion === region ? 'white' : '#0369a1',
-                  border: selectedRegion === region ? 'none' : '2px solid #0ea5e9',
-                  fontFamily: 'Inter, sans-serif'
-                }}
-              >
-                {region}
-              </button>
-            ))}
+          {/* Region Tabs — all same style, active = blue bg + white text */}
+          <div className="flex flex-wrap justify-center gap-3 mb-14 reveal-item">
+            {['Africa', 'Caribbean', 'Europe', 'Asia', 'Middle East', 'Americas'].map(region => {
+              const isActive = selectedRegion === region
+              return (
+                <button
+                  key={region}
+                  onClick={() => setSelectedRegion(region)}
+                  style={{
+                    padding: '9px 24px',
+                    borderRadius: '9999px',
+                    fontFamily: 'Inter, sans-serif',
+                    fontSize: '0.9rem',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    transition: 'all 0.2s ease',
+                    border: isActive ? 'none' : '2px solid #d1d5db',
+                    background: isActive ? 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)' : '#f9fafb',
+                    color: isActive ? '#ffffff' : '#374151',
+                    boxShadow: isActive ? '0 4px 14px rgba(14,165,233,0.35)' : 'none',
+                    transform: isActive ? 'translateY(-1px)' : 'translateY(0)'
+                  }}
+                >
+                  {region}
+                </button>
+              )
+            })}
           </div>
 
-          {/* Destination Grid - Masonry Style */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px', gridAutoRows: 'auto' }}>
-            {(() => {
-              const region = regionsWithCountries.find(r => r.name === selectedRegion)
-              
-              if (region && region.countries && region.countries.length > 0) {
-                const uniqueCountries = {}
-                region.countries
-                  .filter(country => country.featured === true && country.status === 'active')
-                  .forEach(country => {
-                    if (!uniqueCountries[country.name]) {
-                      uniqueCountries[country.name] = country
-                    }
-                  })
-                
-                if (Object.keys(uniqueCountries).length > 0) {
-                  return Object.values(uniqueCountries)
-                    .slice(0, 9)
-                    .map((country, idx) => (
-                      <div 
-                        key={country._id} 
-                        className="reveal-item group h-full cursor-pointer"
-                        style={{ 
-                          animationDelay: `${idx * 100}ms`,
-                          gridColumn: idx === 0 ? 'span 2' : idx === 1 ? 'span 1' : 'span 1',
-                          gridRow: idx === 0 ? 'span 1' : `span 1`,
-                          '@media (max-width: 1024px)': {
-                            gridColumn: 'span 1'
-                          }
-                        }}
+          {/* Country Cards */}
+          {(() => {
+            const FONT = "'Inter', system-ui, sans-serif"
+
+            const staticCountries = {
+              Africa: [
+                { name: 'Rwanda',       img: 'Rwanda.jpg',      desc: 'Land of a thousand hills — gorillas, culture, and breathtaking landscapes.' },
+                { name: 'Kenya',        img: 'Kenya.jpg',       desc: 'Safari capital of the world — the Maasai Mara and coastal paradise.' },
+                { name: 'Ghana',        img: 'Ghana.jpg',       desc: 'Gateway to West Africa — rich history, vibrant culture, warm hospitality.' },
+                { name: 'Morocco',      img: 'Morroco.jpg',     desc: 'Where the Sahara meets the Atlantic — ancient medinas and golden dunes.' },
+                { name: 'Tanzania',     img: 'Tanzania.jpg',    desc: 'Serengeti, Kilimanjaro, and Zanzibar — Africa\'s crown jewel.' },
+              ],
+              Caribbean:   [{ name: 'Caribbean',  img: 'caribbean.jpg',  desc: 'Island paradise — turquoise waters, vibrant culture, and luxury escapes.' }],
+              Europe:      [{ name: 'Europe',      img: 'europe.jpg',     desc: 'Historic cities, timeless beauty, and world-class cuisine.' }],
+              Asia:        [{ name: 'Asia',        img: 'asia.jpg',       desc: 'Ancient traditions meet modern innovation across the world\'s largest continent.' }],
+              'Middle East':[{ name: 'Middle East',img: 'middleEast.jpg', desc: 'Extraordinary experiences, luxury, and millennia of history.' }],
+              Americas:    [{ name: 'Americas',    img: 'americas.jpg',   desc: 'Diverse landscapes and rich heritage from the Arctic to Patagonia.' }],
+            }
+
+            const countries = staticCountries[selectedRegion] || []
+
+            const CardContent = ({ country, titleSize = '1.25rem', showFullDesc = false }) => (
+              <>
+                <img
+                  src={`/images/${country.img}`}
+                  alt={country.name}
+                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.7s ease' }}
+                  onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'}
+                  onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
+                />
+                {/* Gradient */}
+                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.12) 55%, transparent 100%)' }} />
+                {/* Text */}
+                <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '20px 22px' }}>
+                  <h3 style={{ fontSize: titleSize, fontWeight: 900, color: 'white', fontFamily: FONT, marginBottom: '6px', letterSpacing: '-0.02em', textShadow: '0 2px 8px rgba(0,0,0,0.4)' }}>
+                    {country.name}
+                  </h3>
+                  <p style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.88)', fontFamily: FONT, lineHeight: 1.5, marginBottom: '14px', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: showFullDesc ? 3 : 2, WebkitBoxOrient: 'vertical' }}>
+                    {country.desc}
+                  </p>
+                  <a
+                    href="/tours"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '7px 16px', borderRadius: '9999px', background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.35)', color: 'white', fontSize: '0.8rem', fontWeight: 700, fontFamily: FONT, textDecoration: 'none', transition: 'background 0.2s' }}
+                    onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.32)'}
+                    onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.18)'}
+                  >
+                    Explore
+                    <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>
+                  </a>
+                </div>
+              </>
+            )
+
+            // AFRICA: Rwanda (left, tall) + 2x2 grid of 4 countries (right)
+            if (selectedRegion === 'Africa' && countries.length === 5) {
+              const [featured, ...rest] = countries
+              return (
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                  {/* Rwanda — left column, full height */}
+                  <div
+                    className="reveal-item group"
+                    style={{ position: 'relative', borderRadius: '20px', overflow: 'hidden', boxShadow: '0 10px 32px rgba(0,0,0,0.14)', gridRow: 'span 2', minHeight: '540px' }}
+                  >
+                    <CardContent country={featured} titleSize="2rem" showFullDesc />
+                  </div>
+
+                  {/* Right column: 2x2 grid of 4 countries */}
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                    {rest.map((country, i) => (
+                      <div
+                        key={country.name}
+                        className="reveal-item group"
+                        style={{ position: 'relative', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 6px 20px rgba(0,0,0,0.12)', height: '260px' }}
                       >
-                        <div
-                          className="relative h-72 md:h-80 rounded-2xl overflow-hidden transition-all duration-500 hover:shadow-2xl"
-                          style={{
-                            background: 'white',
-                            boxShadow: '0 10px 30px rgba(14, 165, 233, 0.1)',
-                            border: '1px solid rgba(14, 165, 233, 0.1)',
-                            height: idx === 0 ? '400px' : '280px'
-                          }}
-                        >
-                          {/* Image Container */}
-                          <div className="absolute inset-0">
-                            <img
-                              src={country.imageUrl || country.image || `/images/${country.name}.jpg`}
-                              alt={country.name}
-                              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                              onError={(e) => { 
-                                e.target.src = '/images/Premium Travel Planning.jpg'
-                                e.target.style.opacity = '0.8'
-                              }}
-                            />
-                            {/* Dark Overlay Gradient */}
-                            <div style={{
-                              position: 'absolute',
-                              inset: 0,
-                              background: 'linear-gradient(135deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.5) 100%)'
-                            }}></div>
-                          </div>
-
-                          {/* Content - Positioned at Bottom */}
-                          <div style={{
-                            position: 'absolute',
-                            bottom: 0,
-                            left: 0,
-                            right: 0,
-                            padding: '24px',
-                            background: 'linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0))',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            justifyContent: 'flex-end',
-                            height: '100%'
-                          }}>
-                            <h3 style={{ fontSize: idx === 0 ? '2rem' : '1.3rem', fontWeight: 900, color: 'white', fontFamily: 'Inter, sans-serif', marginBottom: '8px', letterSpacing: '-0.01em' }}>
-                              {country.name}
-                            </h3>
-                            <p style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.85)', fontFamily: 'Inter, sans-serif', marginBottom: '12px', lineHeight: 1.5 }}>
-                              {(country.description || country.tourismDescription || 'Discover this remarkable destination').slice(0, 80)}...
-                            </p>
-
-                            {/* Quick Stats */}
-                            <div style={{ display: 'flex', gap: '16px', marginBottom: '12px', fontSize: '0.75rem' }}>
-                              <div>
-                                <p style={{ color: 'rgba(255,255,255,0.6)', fontFamily: 'Inter, sans-serif', fontWeight: 600, marginBottom: '2px', textTransform: 'uppercase' }}>Region</p>
-                                <p style={{ color: 'white', fontFamily: 'Inter, sans-serif', fontWeight: 700 }}>{selectedRegion}</p>
-                              </div>
-                              <div>
-                                <p style={{ color: 'rgba(255,255,255,0.6)', fontFamily: 'Inter, sans-serif', fontWeight: 600, marginBottom: '2px', textTransform: 'uppercase' }}>Best Time</p>
-                                <p style={{ color: 'white', fontFamily: 'Inter, sans-serif', fontWeight: 700 }}>May - Oct</p>
-                              </div>
-                            </div>
-
-                            {/* CTA Button */}
-                            <a
-                              href={`/tours?country=${country.id || country._id}`}
-                              className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-white font-bold text-sm transition-all hover:shadow-lg group/btn"
-                              style={{
-                                background: 'rgba(255,255,255,0.2)',
-                                backdropFilter: 'blur(10px)',
-                                border: '1px solid rgba(255,255,255,0.3)',
-                                width: 'fit-content'
-                              }}
-                            >
-                              Explore
-                              <svg className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                              </svg>
-                            </a>
-                          </div>
-                        </div>
+                        <CardContent country={country} titleSize="1.1rem" />
                       </div>
-                    ))
-                }
-              }
-              
-              return null
-            })()}
-          </div>
+                    ))}
+                  </div>
+                </div>
+              )
+            }
+
+            // OTHER REGIONS: single full-width card
+            return (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
+                {countries.map((country, idx) => (
+                  <div
+                    key={country.name}
+                    className="reveal-item group"
+                    style={{ position: 'relative', borderRadius: '20px', overflow: 'hidden', boxShadow: '0 8px 28px rgba(0,0,0,0.13)', height: '380px' }}
+                  >
+                    <CardContent country={country} titleSize="1.6rem" showFullDesc />
+                  </div>
+                ))}
+              </div>
+            )
+          })()}
         </div>
       </section>
 
       {/* WHY FOREVER YOUNG TOURS SECTION - UNIQUE SPLIT DESIGN */}
-      <section className="py-24 px-6 reveal-section" style={{ background: '#f8fafc' }}>
+      <section className="py-24 px-6 reveal-section" style={{ background: 'linear-gradient(160deg, #f0fdf4 0%, #dcfce7 100%)' }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-20 reveal-item">
             <h2 style={{ fontSize: 'clamp(2rem, 3vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.1, letterSpacing: '-0.02em', fontFamily: 'Inter, sans-serif', marginBottom: '12px' }}>
@@ -626,7 +622,7 @@ const Home = () => {
       </section>
 
       {/* FEATURED TOURS SECTION */}
-      <section className="py-24 px-6 reveal-section" style={{ background: 'linear-gradient(180deg, #fafbfc 0%, #f3f8fb 100%)' }}>
+      <section className="py-24 px-6 reveal-section" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16 reveal-item">
             <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', marginBottom: '12px' }}>
@@ -681,7 +677,7 @@ const Home = () => {
       </section>
 
       {/* TESTIMONIALS SECTION */}
-      <section className="py-24 px-6 reveal-section" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
+      <section className="py-24 px-6 reveal-section" style={{ background: '#ffffff' }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16 reveal-item">
             <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', marginBottom: '12px' }}>

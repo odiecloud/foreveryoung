@@ -108,7 +108,7 @@ const Dashboard = () => {
       {/* LOGOUT */}
       <div style={{ paddingTop: '20px', borderTop: '1px solid rgba(255,255,255,0.15)', marginTop: '20px' }}>
         <button
-          onClick={() => { logout(); window.location.href = '/' }}
+          onClick={() => { window.location.href = '/'; logout() }}
           style={{
             width: '100%', padding: '11px 14px',
             background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)',
@@ -136,66 +136,56 @@ const Dashboard = () => {
           position: fixed;
           top: 0; left: 0; bottom: 0;
           overflow-y: auto;
-          z-index: 200;
+          z-index: 300;
           display: flex;
           flex-direction: column;
-          box-shadow: 4px 0 20px rgba(12,74,110,0.15);
-          transition: transform 0.3s ease;
+          box-shadow: 4px 0 24px rgba(12,74,110,0.18);
+          transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
         }
         .admin-main {
           margin-left: 260px;
           flex: 1;
-          padding: 24px;
+          padding: 28px;
           min-height: 100vh;
           background: #f0f9ff;
+          overflow-x: hidden;
         }
-        .admin-topbar {
+        .admin-topbar { display: none; }
+        .admin-overlay {
           display: none;
+          position: fixed; inset: 0;
+          background: rgba(12,31,50,0.45);
+          backdrop-filter: blur(2px);
+          -webkit-backdrop-filter: blur(2px);
+          z-index: 299;
+          transition: opacity 0.3s ease;
         }
-        /* Tablet and below */
         @media (max-width: 1024px) {
-          .admin-sidebar {
-            transform: translateX(-100%);
-          }
-          .admin-sidebar.open {
-            transform: translateX(0);
-          }
-          .admin-main {
-            margin-left: 0;
-            padding: 16px;
-          }
+          .admin-sidebar { transform: translateX(-100%); }
+          .admin-sidebar.open { transform: translateX(0); }
+          .admin-main { margin-left: 0; padding: 16px; }
           .admin-topbar {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 16px; margin-bottom: 16px;
             background: linear-gradient(135deg, #0c4a6e, #0369a1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            border-radius: 12px;
           }
-          .admin-overlay {
-            display: block;
-          }
-        }
-        @media (min-width: 1025px) {
-          .admin-overlay { display: none !important; }
+          .admin-overlay { display: block; }
         }
         @media (max-width: 640px) {
-          .admin-main { padding: 12px; }
+          .admin-main { padding: 10px; }
+          .admin-sidebar { width: min(260px, 85vw); }
         }
       `}</style>
 
       <div style={{ display: 'flex', minHeight: '100vh', background: '#f0f9ff' }}>
 
         {/* MOBILE OVERLAY */}
-        {sidebarOpen && (
-          <div
-            className="admin-overlay"
-            onClick={() => setSidebarOpen(false)}
-            style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 199 }}
-          />
-        )}
+        <div
+          className="admin-overlay"
+          onClick={() => setSidebarOpen(false)}
+          style={{ opacity: sidebarOpen ? 1 : 0, pointerEvents: sidebarOpen ? 'all' : 'none' }}
+        />
 
         {/* SIDEBAR */}
         <div className={`admin-sidebar ${sidebarOpen ? 'open' : ''}`}>

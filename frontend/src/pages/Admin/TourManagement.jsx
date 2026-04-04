@@ -62,84 +62,76 @@ const TourManagement = () => {
     setFormData(prev => ({ ...prev, regionId: e.target.value, countryId: '' }))
   }
 
-  const compressImage = (file, callback) => {
-    const reader = new FileReader()
-    reader.onload = (e) => {
-      const img = new Image()
-      img.onload = () => {
-        const canvas = document.createElement('canvas')
-        let width = img.width
-        let height = img.height
-        
-        // Maintain aspect ratio while resizing
-        const maxWidth = 1200
-        const maxHeight = 1200
-        
-        if (width > height) {
-          if (width > maxWidth) {
-            height = (height * maxWidth) / width
-            width = maxWidth
-          }
-        } else {
-          if (height > maxHeight) {
-            width = (width * maxHeight) / height
-            height = maxHeight
-          }
-        }
-        
-        canvas.width = width
-        canvas.height = height
-        const ctx = canvas.getContext('2d')
-        ctx.drawImage(img, 0, 0, width, height)
-        
-        // For images beyond 1MB: compress to stay between 800KB - 900KB
-        const targetMin = 800 * 1024  // 800KB
-        const targetMax = 900 * 1024  // 900KB
-        
-        let quality = 0.85
-        let compressed = canvas.toDataURL('image/jpeg', quality)
-        let compressedSize = (compressed.length * 3) / 4
-        
-        // Adjust quality to hit target range
-        while (compressedSize > targetMax && quality > 0.3) {
-          quality -= 0.05
-          compressed = canvas.toDataURL('image/jpeg', quality)
-          compressedSize = (compressed.length * 3) / 4
-        }
-        
-        // If somehow still too large, fail gracefully
-        if (compressedSize > 1024 * 1024) {
-          callback(null, 'Image could not be compressed to fit database limits. Try a smaller image.')
-          return
-        }
-        
-        callback(compressed, null)
-      }
-      img.src = e.target.result
-    }
-    reader.readAsDataURL(file)
-  }
-
   const handleImageFile = (e) => {
     const file = e.target.files[0]
     if (!file) return
-    
-    // Check file size
-    if (file.size > 5 * 1024 * 1024) {
-      toast.warning('Large image detected. Compressing to 800-900KB...', { position: 'top-right' })
+
+    const MAX_FILE_SIZE = 5 * 1024 * 1024 // 5MB hard limit
+    const CONVEX_LIMIT = 950 * 1024       // target: stay under 950KB in Convex
+
+    if (file.size > MAX_FILE_SIZE) {
+      toast.error('Image must be under 5MB.', { position: 'top-right' })
+      return
     }
-    
-    compressImage(file, (compressed, error) => {
-      if (error) {
-        toast.error(error, { position: 'top-right' })
-        return
+
+    const reader = new FileReader()
+    reader.onloadend = () => {
+      const img = new Image()
+      img.onload = () => {
+        // If already small enough, use as-is
+        const rawBase64 = reader.result
+        const rawSize = (rawBase64.length * 3) / 4
+        if (rawSize <= CONVEX_LIMIT) {
+          setImagePreview(rawBase64)
+          set('imageUrl', rawBase64)
+          toast.success(`Image ready (${Math.round(rawSize / 1024)}KB) ✓`, { position: 'top-right' })
+          return
+        }
+
+        // Need to compress — use canvas, start at high quality and step down
+        const canvas = document.createElement('canvas')
+        // Scale down dimensions proportionally if very large
+        let w = img.width
+        let h = img.height
+        const MAX_DIM = 1920
+        if (w > MAX_DIM || h > MAX_DIM) {
+          const ratio = Math.min(MAX_DIM / w, MAX_DIM / h)
+          w = Math.round(w * ratio)
+          h = Math.round(h * ratio)
+        }
+        canvas.width = w
+        canvas.height = h
+        const ctx = canvas.getContext('2d')
+        ctx.drawImage(img, 0, 0, w, h)
+
+        // Try quality levels from 0.92 down until under CONVEX_LIMIT
+        let quality = 0.92
+        let result = canvas.toDataURL('image/jpeg', quality)
+        let resultSize = (result.length * 3) / 4
+
+        while (resultSize > CONVEX_LIMIT && quality > 0.5) {
+          quality = Math.round((quality - 0.05) * 100) / 100
+          result = canvas.toDataURL('image/jpeg', quality)
+          resultSize = (result.length * 3) / 4
+        }
+
+        if (resultSize > CONVEX_LIMIT) {
+          // Last resort: scale dimensions down further
+          canvas.width = Math.round(w * 0.7)
+          canvas.height = Math.round(h * 0.7)
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+          result = canvas.toDataURL('image/jpeg', 0.85)
+          resultSize = (result.length * 3) / 4
+        }
+
+        setImagePreview(result)
+        set('imageUrl', result)
+        const finalKB = Math.round(resultSize / 1024)
+        toast.success(`Image optimised to ${finalKB}KB ✓`, { position: 'top-right' })
       }
-      
-      setImagePreview(compressed)
-      set('imageUrl', compressed)
-      const sizeInKB = ((compressed.length * 3) / 4 / 1024).toFixed(0)
-      toast.success(`Image optimized to ${sizeInKB}KB - ready to upload! ✓`, { position: 'top-right' })
-    })
+      img.src = reader.result
+    }
+    reader.readAsDataURL(file)
   }
 
   const resetForm = () => {
@@ -402,7 +394,7 @@ const TourManagement = () => {
                   <div>
                     <Upload style={{ width: '40px', height: '40px', color: '#0ea5e9', margin: '0 auto 8px' }} />
                     <p style={{ color: '#587089', fontSize: '0.9rem', fontFamily: FONT, marginBottom: '4px' }}>Click to upload tour image</p>
-                    <p style={{ color: '#94a3b8', fontSize: '0.8rem', fontFamily: FONT }}>PNG, JPG, WEBP (max 5MB)</p>
+                    <p style={{ color: '#94a3b8', fontSize: '0.8rem', fontFamily: FONT }}>PNG, JPG, WEBP up to 5MB — auto-optimised for storage</p>
                   </div>
                 )}
                 <input ref={fileInputRef} type="file" accept="image/*" onChange={handleImageFile} style={{ display: 'none' }} />

@@ -6,10 +6,8 @@ const Header = () => {
   const [topbarVisible, setTopbarVisible] = useState(true)
 
   useEffect(() => {
-    const handleScroll = () => {
-      setTopbarVisible(window.scrollY < 100)
-    }
-    window.addEventListener('scroll', handleScroll)
+    const handleScroll = () => setTopbarVisible(window.scrollY < 80)
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 

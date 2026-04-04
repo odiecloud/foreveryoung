@@ -120,66 +120,56 @@ const UserDashboardLayout = ({ children, activeTab, setActiveTab }) => {
           position: fixed;
           top: 0; left: 0; bottom: 0;
           overflow-y: auto;
-          z-index: 200;
+          z-index: 300;
           display: flex;
           flex-direction: column;
-          box-shadow: 4px 0 20px rgba(12,74,110,0.15);
-          transition: transform 0.3s ease;
+          box-shadow: 4px 0 24px rgba(12,74,110,0.18);
+          transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
         }
         .dashboard-main {
           margin-left: 260px;
           flex: 1;
-          padding: 24px;
+          padding: 28px;
           min-height: 100vh;
           background: #f0f9ff;
+          overflow-x: hidden;
         }
-        .dashboard-topbar {
+        .dashboard-topbar { display: none; }
+        .dashboard-overlay {
           display: none;
+          position: fixed; inset: 0;
+          background: rgba(12,31,50,0.45);
+          backdrop-filter: blur(2px);
+          -webkit-backdrop-filter: blur(2px);
+          z-index: 299;
+          transition: opacity 0.3s ease;
         }
-        /* Tablet and below */
         @media (max-width: 1024px) {
-          .dashboard-sidebar {
-            transform: translateX(-100%);
-          }
-          .dashboard-sidebar.open {
-            transform: translateX(0);
-          }
-          .dashboard-main {
-            margin-left: 0;
-            padding: 16px;
-          }
+          .dashboard-sidebar { transform: translateX(-100%); }
+          .dashboard-sidebar.open { transform: translateX(0); }
+          .dashboard-main { margin-left: 0; padding: 16px; }
           .dashboard-topbar {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 16px; margin-bottom: 16px;
             background: linear-gradient(135deg, #0c4a6e, #0369a1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            border-radius: 12px;
           }
-          .dashboard-overlay {
-            display: block;
-          }
-        }
-        @media (min-width: 1025px) {
-          .dashboard-overlay { display: none !important; }
+          .dashboard-overlay { display: block; }
         }
         @media (max-width: 640px) {
-          .dashboard-main { padding: 12px; }
+          .dashboard-main { padding: 10px; }
+          .dashboard-sidebar { width: min(260px, 85vw); }
         }
       `}</style>
 
       <div style={{ display: 'flex', minHeight: '100vh', background: '#f0f9ff' }}>
 
         {/* MOBILE OVERLAY */}
-        {sidebarOpen && (
-          <div
-            className="dashboard-overlay"
-            onClick={() => setSidebarOpen(false)}
-            style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 199 }}
-          />
-        )}
+        <div
+          className="dashboard-overlay"
+          onClick={() => setSidebarOpen(false)}
+          style={{ opacity: sidebarOpen ? 1 : 0, pointerEvents: sidebarOpen ? 'all' : 'none' }}
+        />
 
         {/* SIDEBAR */}
         <div className={`dashboard-sidebar ${sidebarOpen ? 'open' : ''}`}>

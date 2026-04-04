@@ -1,108 +1,96 @@
 import React, { useState, useEffect } from 'react'
 
+const messages = [
+  {
+    full: 'Explore amazing tours coming to Africa next season!',
+    short: 'Africa tours coming soon!'
+  },
+  {
+    full: 'Join thousands of travelers on premium curated experiences.',
+    short: 'Join premium travel experiences.'
+  },
+  {
+    full: 'Book your adventure today and unlock exclusive member benefits.',
+    short: 'Book now. Unlock member benefits.'
+  },
+  {
+    full: 'Limited spots available — secure your journey now.',
+    short: 'Limited spots — book now!'
+  }
+]
+
 const Topbar = () => {
-  const [topbarVisible, setTopbarVisible] = useState(true)
+  const [visible, setVisible] = useState(true)
   const [messageIndex, setMessageIndex] = useState(0)
-
-  const topbarMessages = [
-    'Explore amazing tours coming to Africa next season!',
-    'Join thousands of travelers on premium curated experiences.',
-    'Book your adventure today and unlock exclusive member benefits.',
-    'Limited spots available—secure your journey now.'
-  ]
+  const [isSmall, setIsSmall] = useState(window.innerWidth < 480)
 
   useEffect(() => {
-    const messageInterval = setInterval(() => {
-      setMessageIndex((prev) => (prev + 1) % topbarMessages.length)
+    const interval = setInterval(() => {
+      setMessageIndex(prev => (prev + 1) % messages.length)
     }, 4000)
-    return () => clearInterval(messageInterval)
+    return () => clearInterval(interval)
   }, [])
 
   useEffect(() => {
-    const handleScroll = () => {
-      setTopbarVisible(window.scrollY < 100)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    const onScroll = () => setVisible(window.scrollY < 80)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  useEffect(() => {
+    const onResize = () => setIsSmall(window.innerWidth < 480)
+    window.addEventListener('resize', onResize, { passive: true })
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  const msg = isSmall ? messages[messageIndex].short : messages[messageIndex].full
 
   return (
-    <>
+    <div
+      style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 1001,
+        height: '32px',
+        background: 'linear-gradient(90deg, #0d2438 0%, #081827 100%)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        overflow: 'hidden',
+        transition: 'transform 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.4s ease',
+        transform: visible ? 'translateY(0)' : 'translateY(-100%)',
+        opacity: visible ? 1 : 0,
+        pointerEvents: visible ? 'auto' : 'none'
+      }}
+    >
+      <p
+        key={messageIndex}
+        style={{
+          color: 'white',
+          fontSize: isSmall ? '0.72rem' : '0.82rem',
+          fontWeight: 600,
+          fontFamily: "'Inter', system-ui, sans-serif",
+          margin: 0,
+          padding: '0 16px',
+          textAlign: 'center',
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          maxWidth: '100%',
+          animation: 'topbarFade 0.5s ease'
+        }}
+      >
+        {msg}
+      </p>
       <style>{`
-        .topbar-container {
-          min-height: 36px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          padding: 0 24px;
-        }
-        
-        .topbar-message-container {
-          height: 32px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          text-align: center;
-          position: relative;
-        }
-
-        .topbar-message {
-          position: absolute;
-          white-space: nowrap;
-          animation: fadeInOut 4s ease-in-out;
-        }
-
-        .topbar-message.hidden {
-          display: none;
-        }
-
-        @keyframes fadeInOut {
-          0% {
-            opacity: 0;
-          }
-          10% {
-            opacity: 1;
-          }
-          90% {
-            opacity: 1;
-          }
-          100% {
-            opacity: 0;
-          }
-        }
-
-        @media (max-width: 768px) {
-          .topbar-container {
-            min-height: 28px;
-            padding: 0 16px;
-          }
-          
-          .topbar-message-container {
-            height: 28px;
-            font-size: 0.75rem;
-          }
+        @keyframes topbarFade {
+          from { opacity: 0; transform: translateY(4px); }
+          to   { opacity: 1; transform: translateY(0); }
         }
       `}</style>
-      
-      {topbarVisible && (
-        <div className="fixed top-0 left-0 right-0 z-[1001] bg-gradient-to-r from-[#0d2438] to-[#081827]">
-          <div className="topbar-container">
-            <div className="topbar-message-container">
-              {topbarMessages.map((msg, i) => (
-                <div
-                  key={i}
-                  className={`topbar-message text-sm font-semibold text-white transition-opacity duration-500 ${
-                    i === messageIndex ? 'opacity-100' : 'opacity-0 hidden'
-                  }`}
-                >
-                  {msg}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-    </>
+    </div>
   )
 }
 
