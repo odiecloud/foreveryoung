@@ -341,8 +341,7 @@ const Home = () => {
               
               <div style={{ fontSize: '1.05rem', color: '#587089', fontFamily: 'Inter, sans-serif', lineHeight: 1.8, marginBottom: '16px' }}>
                 <p style={{ marginBottom: '16px' }}>
-                  Gemini said
-Forever Young Tours provides premium, curated travel through exclusive partnerships with elite resorts and vetted global destinations. Their expert team handles all logistics and personalized itineraries, ensuring a seamless experience for luxury, culture, or business travel. By blending high-end comfort with authentic exploration, they remove the stress of planning so you can focus on making memories and unlocking new opportunities.
+                 Forever Young Tours provides premium, curated travel through exclusive partnerships with elite resorts and vetted global destinations. Their expert team handles all logistics and personalized itineraries, ensuring a seamless experience for luxury, culture, or business travel. By blending high-end comfort with authentic exploration, they remove the stress of planning so you can focus on making memories and unlocking new opportunities.
                 </p>
               </div>
             </div>
@@ -436,8 +435,7 @@ Forever Young Tours provides premium, curated travel through exclusive partnersh
         <div className="max-w-7xl mx-auto">
           {/* SECTION HEADER */}
           <div className="text-center mb-20 reveal-item">
-            <span style={{ fontSize: '0.85rem', color: '#0369a1', fontFamily: 'Inter, sans-serif', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>WORLD DESTINATIONS</span>
-            <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', marginBottom: '12px', marginTop: '8px' }}>Popular Destinations</h2>
+            <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', marginBottom: '12px', marginTop: '8px' }}>Featured Destinations</h2>
             <p style={{ fontSize: '1.05rem', color: '#587089', textAlign: 'center', fontFamily: 'Inter, sans-serif', fontWeight: 500, maxWidth: '700px', margin: '0 auto' }}>Explore handpicked destinations across Africa and beyond, curated for unforgettable adventures</p>
           </div>
 
@@ -733,7 +731,7 @@ Forever Young Tours provides premium, curated travel through exclusive partnersh
           >
             {/* Background Image */}
             <img
-              src="/images/shai-pal-2z41T7DXDkU-unsplash.jpg"
+              src="/images/nathalie-lays-746phvt-D9w-unsplash.jpg"
               alt="Ready to Explore"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
