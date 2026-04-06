@@ -78,11 +78,15 @@ export const create = mutation({
     ),
     authorName: v.optional(v.string()),
     authorEmail: v.optional(v.string()),
+    authorAvatar: v.optional(v.string()),
+    featuredImage: v.optional(v.string()),
+    featured: v.optional(v.boolean()),
+    publishedAt: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
     return await ctx.db.insert("blogPosts", {
       ...args,
-      featured: false,
+      featured: args.featured ?? false,
       views: 0,
       likes: 0,
       rating: 0,
@@ -96,7 +100,9 @@ export const update = mutation({
   args: {
     id: v.id("blogPosts"),
     title: v.optional(v.string()),
+    slug: v.optional(v.string()),
     content: v.optional(v.string()),
+    excerpt: v.optional(v.string()),
     status: v.optional(
       v.union(
         v.literal("draft"),
@@ -106,7 +112,11 @@ export const update = mutation({
       )
     ),
     featured: v.optional(v.boolean()),
-    excerpt: v.optional(v.string()),
+    authorName: v.optional(v.string()),
+    authorEmail: v.optional(v.string()),
+    authorAvatar: v.optional(v.string()),
+    featuredImage: v.optional(v.string()),
+    publishedAt: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
     const { id, ...updates } = args;

@@ -82,8 +82,9 @@ export const useRegionsWithCountries = (status = "active") => {
 };
 
 // ===== BOOKINGS HOOKS =====
-export const useBookings = (status = "pending") => {
-  return useQuery(api.bookings.getAll, { status }) ?? [];
+export const useBookings = (status) => {
+  // If no status provided, get all bookings
+  return useQuery(api.bookings.getAll, status ? { status } : {}) ?? [];
 };
 
 export const useBookingById = (bookingId) => {

@@ -5,7 +5,8 @@ import { AuthContext } from '../context/AuthContext'
 import { useUserBookings, useTours, useCreateBooking, useUpdateBooking } from '../hooks/useConvex'
 import UserDashboardLayout from '../layouts/UserDashboardLayout'
 import UserSettings from './UserSettings'
-import { MapPin, Users, DollarSign, CheckCircle, Clock, AlertCircle, Package, Star, Calendar, ArrowLeft } from 'lucide-react'
+import TourDetailModal from '../components/TourDetailModal'
+import { MapPin, Users, DollarSign, CheckCircle, Clock, AlertCircle, Package, Star, Calendar, ArrowLeft, X } from 'lucide-react'
 
 const FONT = "'Inter', system-ui, sans-serif"
 
@@ -31,6 +32,8 @@ const UserDashboard = () => {
   const [bookingError, setBookingError] = useState(null)
   const [selectedBookingForDetails, setSelectedBookingForDetails] = useState(null)
   const [editingBookingData, setEditingBookingData] = useState(null)
+  const [selectedTourForDetails, setSelectedTourForDetails] = useState(null)
+  const [searchTerm, setSearchTerm] = useState('')
 
   // Redirect if not logged in
   useEffect(() => {
@@ -93,7 +96,7 @@ const UserDashboard = () => {
         specialRequests: bookingFormData.specialRequests,
       })
 
-      toast.success('🎉 Booking confirmed!')
+      toast.success('Booking confirmed')
       setSelectedTourForBooking(null)
       setBookingFormData({ participants: 1, travelDate: '', specialRequests: '' })
       setActiveTab('bookings')
@@ -559,113 +562,113 @@ const UserDashboard = () => {
       )}
       {activeTab === 'browse' && (
         <div>
-          <div className="mb-12">
-            <h1 style={{ fontSize: '2.5rem', fontWeight: 900, color: '#0c1f32', fontFamily: FONT, marginBottom: '4px' }}>
+          <div style={{ marginBottom: '28px' }}>
+            <h1 style={{ fontSize: '2rem', fontWeight: 900, color: '#0c1f32', fontFamily: FONT, marginBottom: '4px' }}>
               Browse Tours
             </h1>
             <p style={{ fontSize: '1rem', color: '#587089', fontFamily: FONT }}>
-              Book your next adventure
+              Click any tour to view full details, then book your adventure
             </p>
           </div>
 
+          {/* Search */}
+          <div style={{ position: 'relative', marginBottom: '24px', maxWidth: '420px' }}>
+            <input
+              type="text"
+              placeholder="Search tours by name or destination..."
+              value={searchTerm}
+              onChange={e => setSearchTerm(e.target.value)}
+              style={{ width: '100%', padding: '11px 16px 11px 40px', border: '2px solid #e0f2fe', borderRadius: '10px', fontSize: '0.9rem', fontFamily: FONT, boxSizing: 'border-box', outline: 'none' }}
+              onFocus={e => e.target.style.borderColor = '#0ea5e9'}
+              onBlur={e => e.target.style.borderColor = '#e0f2fe'}
+            />
+            <svg style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" strokeWidth="2" /><path d="m21 21-4.35-4.35" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          </div>
+
           {/* Tours Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
-            {tours && tours.map((tour) => (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '20px' }}>
+            {(tours || []).filter(t =>
+              !searchTerm ||
+              (t.name || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+              (t.destination || '').toLowerCase().includes(searchTerm.toLowerCase())
+            ).map((tour) => (
               <div
                 key={tour._id}
-                className="rounded-2xl overflow-hidden hover:shadow-xl transition-all"
-                style={{
-                  background: 'white',
-                  border: '1px solid rgba(14, 165, 233, 0.1)',
-                  boxShadow: '0 4px 12px rgba(14, 165, 233, 0.05)',
-                }}
+                className="rounded-2xl overflow-hidden transition-all"
+                style={{ background: 'white', border: '1px solid rgba(14,165,233,0.12)', boxShadow: '0 4px 16px rgba(14,165,233,0.07)', cursor: 'pointer' }}
+                onClick={() => setSelectedTourForDetails(tour)}
+                onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 10px 32px rgba(14,165,233,0.16)'; e.currentTarget.style.transform = 'translateY(-3px)' }}
+                onMouseLeave={e => { e.currentTarget.style.boxShadow = '0 4px 16px rgba(14,165,233,0.07)'; e.currentTarget.style.transform = 'translateY(0)' }}
               >
                 {/* Tour Image */}
-                {tour.imageUrl && (
-                  <div style={{ width: '100%', height: '200px', overflow: 'hidden', background: '#e0f2fe' }}>
-                    <img
-                      src={tour.imageUrl}
-                      alt={tour.name}
-                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                    />
-                  </div>
-                )}
+                <div style={{ width: '100%', height: '180px', overflow: 'hidden', background: 'linear-gradient(135deg, #0c4a6e, #0ea5e9)', position: 'relative' }}>
+                  {tour.imageUrl && (
+                    <img src={tour.imageUrl} alt={tour.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => e.currentTarget.style.display = 'none'} />
+                  )}
+                  {tour.category && (
+                    <div style={{ position: 'absolute', top: '10px', left: '10px', padding: '3px 10px', borderRadius: '9999px', background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.3)', color: 'white', fontSize: '0.7rem', fontWeight: 700, fontFamily: FONT, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                      {tour.category.replace(/_/g, ' ')}
+                    </div>
+                  )}
+                </div>
 
                 {/* Tour Info */}
                 <div style={{ padding: '16px' }}>
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '8px' }}>
+                  <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '6px', lineHeight: 1.3 }}>
                     {tour.name}
                   </h3>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-                    <MapPin size={16} style={{ color: '#0ea5e9' }} />
-                    <p style={{ fontSize: '0.9rem', color: '#587089', fontFamily: FONT }}>
-                      {tour.destination}
-                    </p>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '10px' }}>
+                    <MapPin size={14} style={{ color: '#0ea5e9', flexShrink: 0 }} />
+                    <p style={{ fontSize: '0.85rem', color: '#587089', fontFamily: FONT }}>{tour.destination || tour.destinationCountry}</p>
                   </div>
 
-                  <div style={{ display: 'flex', gap: '12px', marginBottom: '12px', fontSize: '0.85rem' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#587089', fontFamily: FONT }}>
-                      <Clock size={14} />
-                      {tour.durationDays || 5} Days
-                    </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#587089', fontFamily: FONT }}>
-                      <Users size={14} />
-                      {tour.minParticipants || 2}-{tour.maxParticipants || 12}
-                    </div>
-                  </div>
-
-                  {/* Rating */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '12px' }}>
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={14} className="fill-yellow-500 text-yellow-500" />
-                    ))}
-                    <span style={{ fontSize: '0.85rem', color: '#587089', fontFamily: FONT }}>
-                      4.8 (148)
+                  <div style={{ display: 'flex', gap: '12px', marginBottom: '12px' }}>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem', color: '#587089', fontFamily: FONT }}>
+                      <Clock size={13} style={{ color: '#0ea5e9' }} />{tour.durationDays || 5} days
+                    </span>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem', color: '#587089', fontFamily: FONT }}>
+                      <Users size={13} style={{ color: '#0ea5e9' }} />{tour.minParticipants || 1}–{tour.maxParticipants || 12}
                     </span>
                   </div>
 
-                  {/* Price */}
-                  <div style={{ marginBottom: '16px', borderTop: '1px solid #e0f2fe', paddingTop: '12px' }}>
-                    <p style={{ fontSize: '0.75rem', color: '#999', fontFamily: FONT, fontWeight: 600, marginBottom: '4px', textTransform: 'uppercase' }}>
-                      Price per Person
-                    </p>
-                    <p style={{ fontSize: '1.3rem', fontWeight: 900, color: '#0369a1', fontFamily: FONT }}>
-                      ${tour.price || 0}
-                    </p>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '10px', borderTop: '1px solid #f1f5f9' }}>
+                    <div>
+                      <p style={{ fontSize: '0.7rem', color: '#94a3b8', fontFamily: FONT, fontWeight: 600, textTransform: 'uppercase', marginBottom: '1px' }}>From</p>
+                      <p style={{ fontSize: '1.15rem', fontWeight: 900, color: '#0369a1', fontFamily: FONT }}>${tour.price || 0}</p>
+                    </div>
+                    <button
+                      onClick={e => { e.stopPropagation(); setSelectedTourForDetails(tour) }}
+                      style={{ padding: '8px 16px', background: 'linear-gradient(135deg, #0ea5e9, #0369a1)', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 700, fontSize: '0.82rem', fontFamily: FONT, cursor: 'pointer', boxShadow: '0 3px 10px rgba(14,165,233,0.25)' }}
+                    >
+                      View Details
+                    </button>
                   </div>
-
-                  {/* Book Button */}
-                  <button
-                    onClick={() => handleBookNow(tour)}
-                    className="w-full rounded-xl text-white font-bold py-3 transition-all hover:shadow-lg"
-                    style={{
-                      background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
-                      boxShadow: '0 4px 15px rgba(14, 165, 233, 0.2)',
-                      fontFamily: FONT,
-                    }}
-                  >
-                    Book Now
-                  </button>
                 </div>
               </div>
             ))}
           </div>
 
           {(!tours || tours.length === 0) && (
-            <div
-              className="rounded-2xl p-12 text-center"
-              style={{
-                background: 'white',
-                border: '2px dashed rgba(14, 165, 233, 0.2)',
-              }}
-            >
+            <div className="rounded-2xl p-12 text-center" style={{ background: 'white', border: '2px dashed rgba(14,165,233,0.2)' }}>
               <Package className="w-12 h-12 text-sky-300 mx-auto mb-4" />
-              <p style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0c1f32', fontFamily: FONT }}>
-                No tours available at this time
-              </p>
+              <p style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0c1f32', fontFamily: FONT }}>No tours available at this time</p>
             </div>
           )}
+
+          {/* TOUR DETAIL MODAL */}
+          <TourDetailModal
+            tour={selectedTourForDetails}
+            onClose={() => setSelectedTourForDetails(null)}
+            onBookNow={() => {
+              const t = selectedTourForDetails
+              setSelectedTourForDetails(null)
+              handleBookNow(t)
+            }}
+            FONT={FONT}
+          />
         </div>
       )}
 

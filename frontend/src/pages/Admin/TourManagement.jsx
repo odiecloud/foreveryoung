@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react'
 import { useTours, useCreateTour, useCountries, useRegions, useUpdateTour, useUsers, useDeleteTour } from '../../hooks/useConvex'
 import { useAuth } from '../../hooks/useAuth'
+import LoadingSpinner from '../../components/LoadingSpinner'
 import { toast } from 'react-toastify'
 import { Plus, Edit2, Trash2, Upload, X } from 'lucide-react'
 
@@ -19,7 +20,9 @@ const EMPTY_FORM = {
   name: '', slug: '', description: '', destination: '',
   regionId: '', countryId: '', category: 'adventure_tours',
   price: '', durationDays: '', maxParticipants: '', minParticipants: '',
-  tourType: 'group', imageUrl: '', startDate: '', status: 'active'
+  tourType: 'group', imageUrl: '', startDate: '', status: 'active',
+  inclusions: '', exclusions: '', itinerary: '', availableDates: '',
+  difficultyLevel: 'moderate'
 }
 
 const CATEGORIES = [
@@ -168,7 +171,12 @@ const TourManagement = () => {
       tourType: tour.tourType || 'group',
       imageUrl: tour.imageUrl || '',
       startDate: tour.startDate || '',
-      status: tour.status || 'active'
+      status: tour.status || 'active',
+      inclusions: tour.inclusions || '',
+      exclusions: tour.exclusions || '',
+      itinerary: tour.itinerary || '',
+      availableDates: tour.availableDates || '',
+      difficultyLevel: tour.difficultyLevel || 'moderate'
     })
     setImagePreview(tour.imageUrl && !tour.imageUrl.startsWith('data:') ? tour.imageUrl : null)
     setShowForm(true)
@@ -216,8 +224,13 @@ const TourManagement = () => {
           startDate: formData.startDate || undefined,
           status: formData.status,
           featured: false,
+          inclusions: formData.inclusions || undefined,
+          exclusions: formData.exclusions || undefined,
+          itinerary: formData.itinerary || undefined,
+          availableDates: formData.availableDates || undefined,
+          difficultyLevel: formData.difficultyLevel || 'moderate'
         })
-        toast.success('Tour updated successfully! ✨', { position: 'top-right' })
+        toast.success('Tour updated successfully', { position: 'top-right' })
       } else {
         await createTour({
           name: formData.name,
@@ -239,8 +252,13 @@ const TourManagement = () => {
           startDate: formData.startDate || undefined,
           createdBy: createdByUserId,
           status: formData.status,
+          inclusions: formData.inclusions || undefined,
+          exclusions: formData.exclusions || undefined,
+          itinerary: formData.itinerary || undefined,
+          availableDates: formData.availableDates || undefined,
+          difficultyLevel: formData.difficultyLevel || 'moderate'
         })
-        toast.success('Tour created successfully! 🎉', { position: 'top-right' })
+        toast.success('Tour created successfully', { position: 'top-right' })
       }
       resetForm()
     } catch (err) {
@@ -350,6 +368,17 @@ const TourManagement = () => {
               <input type="number" value={formData.minParticipants} onChange={e => set('minParticipants', e.target.value)} placeholder="1" min="1" style={inputStyle} />
             </div>
 
+            {/* DIFFICULTY LEVEL */}
+            <div>
+              <label style={labelStyle}>Difficulty Level</label>
+              <select value={formData.difficultyLevel} onChange={e => set('difficultyLevel', e.target.value)} style={inputStyle}>
+                <option value="easy">Easy</option>
+                <option value="moderate">Moderate</option>
+                <option value="challenging">Challenging</option>
+                <option value="extreme">Extreme</option>
+              </select>
+            </div>
+
             {/* TOUR TYPE */}
             <div>
               <label style={labelStyle}>Tour Type</label>
@@ -374,6 +403,31 @@ const TourManagement = () => {
             <div style={{ gridColumn: '1 / -1' }}>
               <label style={labelStyle}>Description</label>
               <textarea value={formData.description} onChange={e => set('description', e.target.value)} placeholder="Describe the tour experience..." rows={4} style={{ ...inputStyle, resize: 'vertical' }} />
+            </div>
+
+            {/* INCLUSIONS — full width */}
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>Inclusions (What's included)</label>
+              <textarea value={formData.inclusions} onChange={e => set('inclusions', e.target.value)} placeholder="e.g., Accommodation, meals, guided tours, transportation..." rows={3} style={{ ...inputStyle, resize: 'vertical' }} />
+            </div>
+
+            {/* EXCLUSIONS — full width */}
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>Exclusions (What's not included)</label>
+              <textarea value={formData.exclusions} onChange={e => set('exclusions', e.target.value)} placeholder="e.g., Travel insurance, personal items, tips..." rows={3} style={{ ...inputStyle, resize: 'vertical' }} />
+            </div>
+
+            {/* ITINERARY — full width */}
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>Day-by-Day Itinerary</label>
+              <textarea value={formData.itinerary} onChange={e => set('itinerary', e.target.value)} placeholder={`Day 1: Arrival and city tour\nDay 2: Visit national park\nDay 3: Cultural experience\n...`} rows={5} style={{ ...inputStyle, resize: 'vertical' }} />
+              <p style={{ color: '#587089', fontSize: '0.8rem', fontFamily: FONT, marginTop: '4px' }}>Format as Day 1, Day 2, etc. for clarity</p>
+            </div>
+
+            {/* AVAILABLE DATES — full width */}
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>Available Dates or Booking Info</label>
+              <textarea value={formData.availableDates} onChange={e => set('availableDates', e.target.value)} placeholder="e.g., Available year-round, departs every Saturday, or specific dates like 2026-05-01 to 2026-05-07..." rows={3} style={{ ...inputStyle, resize: 'vertical' }} />
             </div>
 
             {/* IMAGE UPLOAD — full width */}
@@ -427,7 +481,13 @@ const TourManagement = () => {
         <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0c1f32', marginBottom: '16px', fontFamily: FONT }}>
           All Tours ({tours.length})
         </h2>
-        {tours.length > 0 ? (
+        {!tours || tours.length === 0 ? (
+          allCountries.length === 0 ? (
+            <LoadingSpinner size="md" text="Loading tours..." />
+          ) : (
+            <p style={{ color: '#587089', textAlign: 'center', padding: '32px', fontFamily: FONT }}>No tours yet. Click "Create Tour" to add one.</p>
+          )
+        ) : (
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: FONT }}>
               <thead>
@@ -472,8 +532,6 @@ const TourManagement = () => {
               </tbody>
             </table>
           </div>
-        ) : (
-          <p style={{ color: '#587089', textAlign: 'center', padding: '32px', fontFamily: FONT }}>No tours yet. Click "Create Tour" to add one.</p>
         )}
       </div>
     </div>

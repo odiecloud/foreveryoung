@@ -3,13 +3,17 @@ import { Star, MapPin, Clock, TrendingUp } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useRequireSubscription } from '../hooks/useRequireSubscription'
 
-const TourCard = ({ tour }) => {
+const TourCard = ({ tour, onViewDetails }) => {
   const navigate = useNavigate()
   const { requireSubscription } = useRequireSubscription()
 
   const handleViewDetails = () => {
     if (requireSubscription()) {
-      navigate(`/tour/${tour._id}`)
+      if (onViewDetails) {
+        onViewDetails(tour)
+      } else {
+        navigate(`/tour/${tour._id}`)
+      }
     }
   }
 

@@ -3,7 +3,8 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { useTours } from '../hooks/useConvex'
 import { useRequireSubscription } from '../hooks/useRequireSubscription'
 import { AuthContext } from '../context/AuthContext'
-import { MapPin, Clock, Users, Star, Calendar, DollarSign, Zap, AlertCircle, CheckCircle } from 'lucide-react'
+import LoadingSpinner from '../components/LoadingSpinner'
+import { MapPin, Clock, Users, Star, Calendar, DollarSign, Zap, AlertCircle, CheckCircle, Flame, Check, X } from 'lucide-react'
 
 const TourDetail = () => {
   const { tourId } = useParams()
@@ -12,8 +13,10 @@ const TourDetail = () => {
   const tours = useTours() ?? []
   const { subscription } = useRequireSubscription()
   const [tour, setTour] = useState(null)
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    setLoading(true)
     if (!subscription) {
       navigate('/tours')
       return
@@ -21,10 +24,15 @@ const TourDetail = () => {
     
     const foundTour = tours.find(t => t._id === tourId)
     setTour(foundTour)
+    setLoading(false)
   }, [tourId, tours, subscription, navigate])
 
   if (!subscription) {
     return null
+  }
+
+  if (loading) {
+    return <LoadingSpinner size="lg" text="Loading tour details" />
   }
 
   if (!tour) {
@@ -44,11 +52,14 @@ const TourDetail = () => {
   }
 
   const handleBookNow = () => {
-    if (user) {
-      navigate('/login')
-    } else {
-      navigate('/register')
-    }
+    navigate(`/booking/${tour._id}`)
+  }
+
+  const difficultyColors = {
+    easy: '#22c55e',
+    moderate: '#f59e0b',
+    challenging: '#ef4444',
+    extreme: '#7c3aed'
   }
 
   return (
@@ -146,6 +157,14 @@ const TourDetail = () => {
                   {tour.status}
                 </span>
               </div>
+              {tour.difficultyLevel && (
+                <div className="flex justify-between items-center pb-4 border-b border-gray-200">
+                  <span className="text-gray-600 font-semibold">Difficulty</span>
+                  <span className="font-black px-3 py-1 rounded-full text-sm text-white" style={{ background: difficultyColors[tour.difficultyLevel] || '#6b7280' }}>
+                    {tour.difficultyLevel.charAt(0).toUpperCase() + tour.difficultyLevel.slice(1)}
+                  </span>
+                </div>
+              )}
             </div>
           </div>
 
@@ -199,29 +218,67 @@ const TourDetail = () => {
           </div>
         </div>
 
-        {/* ITINERARY */}
-        <div className="mb-12">
-          <h3 className="text-2xl font-black text-gray-900 mb-8">Tour Itinerary</h3>
-          <div className="space-y-6">
-            {[...Array(tour.durationDays || 5)].map((_, i) => (
-              <div key={i} className="flex gap-4">
-                <div className="flex-shrink-0">
-                  <div className="flex items-center justify-center h-12 w-12 rounded-full bg-blue-600 text-white font-black">
-                    Day {i + 1}
-                  </div>
-                </div>
-                <div className="flex-1">
-                  <h4 className="text-lg font-black text-gray-900 mb-2">
-                    Exploring {tour.destination} - Part {i + 1}
-                  </h4>
-                  <p className="text-gray-600 font-medium">
-                    Experience the beauty and wonder of this destination. Detailed itinerary coming soon.
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+        {/* INCLUSIONS & EXCLUSIONS */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+          {tour.inclusions && (
+            <div>
+              <h3 className="text-xl font-black text-gray-900 mb-6 flex items-center gap-2">
+                <Check className="w-6 h-6 text-green-600" />
+                What's Included
+              </h3>
+              <ul className="space-y-3">
+                {tour.inclusions.split('\n').filter(item => item.trim()).map((item, i) => (
+                  <li key={i} className="flex gap-3 items-start">
+                    <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700 font-medium">{item.trim()}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {tour.exclusions && (
+            <div>
+              <h3 className="text-xl font-black text-gray-900 mb-6 flex items-center gap-2">
+                <X className="w-6 h-6 text-red-600" />
+                What's Not Included
+              </h3>
+              <ul className="space-y-3">
+                {tour.exclusions.split('\n').filter(item => item.trim()).map((item, i) => (
+                  <li key={i} className="flex gap-3 items-start">
+                    <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700 font-medium">{item.trim()}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
+
+        {/* DETAILED ITINERARY - FROM DATABASE */}
+        {tour.itinerary && (
+          <div className="mb-12">
+            <h3 className="text-2xl font-black text-gray-900 mb-8">Detailed Itinerary</h3>
+            <div className="bg-white rounded-xl border-2 border-blue-100 p-8">
+              <div className="prose prose-sm max-w-none" style={{ fontFamily: 'Inter, sans-serif' }}>
+                {tour.itinerary.split('\n').map((line, i) => {
+                  if (!line.trim()) return null
+                  if (line.toLowerCase().startsWith('day')) {
+                    return (
+                      <h4 key={i} className="text-lg font-black text-blue-600 mt-6 mb-2 first:mt-0">
+                        {line.trim()}
+                      </h4>
+                    )
+                  }
+                  return (
+                    <p key={i} className="text-gray-700 font-medium leading-relaxed mb-2">
+                      {line.trim()}
+                    </p>
+                  )
+                })}
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* TESTIMONIALS */}
         <div className="mb-12 bg-gray-50 rounded-2xl p-12">

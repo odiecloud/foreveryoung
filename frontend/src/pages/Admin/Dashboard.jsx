@@ -1,42 +1,42 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 import { useBookings } from '../../hooks/useConvex'
 import AdminLayout from '../../layouts/AdminLayout'
 import TourManagement from './TourManagement'
 import BookingManagement from './BookingManagement'
+import BlogManagement from './BlogManagement'
 import SystemStats from './SystemStats'
 import AdminSettings from './AdminSettings'
-import { BarChart3, Calendar, Package, Settings, LogOut, Menu, X } from 'lucide-react'
+import { BarChart3, Calendar, Package, BookOpen, Settings, LogOut, Menu, X } from 'lucide-react'
 
 const FONT = "'Inter', system-ui, sans-serif"
 
 const Dashboard = () => {
   const { user, logout } = useAuth()
+  const navigate = useNavigate()
   const [activeTab, setActiveTab] = useState('dashboard')
   const [sidebarOpen, setSidebarOpen] = useState(false)
   // Get ALL bookings regardless of status for dashboard stats
   const bookings = useBookings(undefined) ?? []
 
+  // Redirect immediately if user is not authorized, don't render access denied screen
+  useEffect(() => {
+    if (!user || (user.role !== 'super_admin' && user.role !== 'admin')) {
+      navigate('/', { replace: true })
+    }
+  }, [user, navigate])
+
+  // Don't render anything while redirecting
   if (!user || (user.role !== 'super_admin' && user.role !== 'admin')) {
-    return (
-      <div style={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
-        <div style={{ textAlign: 'center', maxWidth: '400px' }}>
-          <h1 style={{ fontSize: 'clamp(1.5rem, 4vw, 2rem)', fontWeight: 900, color: '#0c1f32', marginBottom: '16px', fontFamily: FONT }}>
-            Access Denied
-          </h1>
-          <p style={{ color: '#587089', marginBottom: '24px', fontFamily: FONT }}>You don't have permission to access this dashboard.</p>
-          <a href="/" style={{ display: 'inline-block', padding: '12px 24px', background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', color: 'white', borderRadius: '8px', textDecoration: 'none', fontWeight: 'bold', fontFamily: FONT }}>
-            Go Home
-          </a>
-        </div>
-      </div>
-    )
+    return null
   }
 
   const tabs = [
     { id: 'dashboard', label: 'Dashboard', icon: BarChart3 },
     { id: 'tours', label: 'Tour Management', icon: Package },
     { id: 'bookings', label: 'Bookings', icon: Calendar },
+    { id: 'blogs', label: 'Blog Management', icon: BookOpen },
     { id: 'settings', label: 'Settings', icon: Settings },
   ]
 
@@ -212,6 +212,7 @@ const Dashboard = () => {
             {activeTab === 'dashboard' && <SystemStats bookings={bookings} />}
             {activeTab === 'tours' && <TourManagement />}
             {activeTab === 'bookings' && <BookingManagement />}
+            {activeTab === 'blogs' && <BlogManagement />}
             {activeTab === 'settings' && <AdminSettings />}
           </div>
         </div>

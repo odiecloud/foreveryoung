@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { useBookings, useUpdateBooking } from '../../hooks/useConvex'
+import LoadingSpinner from '../../components/LoadingSpinner'
 import { toast } from 'react-toastify'
 import { CheckCircle, Clock, XCircle, Eye } from 'lucide-react'
 
@@ -30,7 +31,7 @@ const BookingManagement = () => {
         completed: 'Completed',
         cancelled: 'Cancelled'
       }
-      toast.success(`Booking status updated to ${statusLabels[newStatus]}! ✅`, { position: 'top-right' })
+      toast.success(`Booking status updated to ${statusLabels[newStatus]}`, { position: 'top-right' })
     } catch (error) {
       console.error('Error updating booking:', error)
       toast.error('Error updating booking status: ' + error.message, { position: 'top-right' })
@@ -101,7 +102,9 @@ const BookingManagement = () => {
         border: '2px solid rgba(14, 165, 233, 0.15)',
         boxShadow: '0 4px 15px rgba(14, 165, 233, 0.08)'
       }}>
-        {filteredBookings.length > 0 ? (
+        {!bookings || bookings.length === 0 ? (
+          <LoadingSpinner size="md" text="Loading bookings..." />
+        ) : filteredBookings.length > 0 ? (
           <div style={{ overflowX: 'auto' }}>
             <table style={{
               width: '100%',
@@ -183,15 +186,20 @@ const BookingManagement = () => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          zIndex: 1000
+          zIndex: 1000,
+          padding: '20px',
+          overflowY: 'auto'
         }}>
           <div style={{
             background: 'white',
             borderRadius: '12px',
             padding: '32px',
             maxWidth: '500px',
-            width: '90%',
-            boxShadow: '0 20px 60px rgba(0,0,0,0.3)'
+            width: '100%',
+            boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
+            maxHeight: '90vh',
+            overflowY: 'auto',
+            margin: 'auto'
           }}>
             <h2 style={{
               fontSize: '1.5rem',
@@ -205,17 +213,36 @@ const BookingManagement = () => {
 
             <div style={{ marginBottom: '16px' }}>
               <p style={{ fontSize: '0.875rem', color: '#587089', marginBottom: '4px' }}>Booking ID</p>
-              <p style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0c1f32' }}>{selectedBooking._id}</p>
+              <p style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0c1f32' }}>{selectedBooking.bookingReference}</p>
             </div>
 
             <div style={{ marginBottom: '16px' }}>
               <p style={{ fontSize: '0.875rem', color: '#587089', marginBottom: '4px' }}>Guest Name</p>
-              <p style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0c1f32' }}>{selectedBooking.guestName}</p>
+              <p style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0c1f32' }}>{selectedBooking.customerName}</p>
             </div>
 
             <div style={{ marginBottom: '16px' }}>
-              <p style={{ fontSize: '0.875rem', color: '#587089', marginBottom: '4px' }}>Tour</p>
-              <p style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0c1f32' }}>{selectedBooking.tourName}</p>
+              <p style={{ fontSize: '0.875rem', color: '#587089', marginBottom: '4px' }}>Email</p>
+              <p style={{ fontSize: '0.95rem', color: '#0c1f32' }}>{selectedBooking.customerEmail}</p>
+            </div>
+
+            <div style={{ marginBottom: '16px' }}>
+              <p style={{ fontSize: '0.875rem', color: '#587089', marginBottom: '4px' }}>Phone</p>
+              <p style={{ fontSize: '0.95rem', color: '#0c1f32' }}>{selectedBooking.customerPhone || 'Not provided'}</p>
+            </div>
+
+            <div style={{ marginBottom: '16px', paddingBottom: '16px', borderBottom: '1px solid #e0f2fe' }}>
+              <p style={{ fontSize: '0.875rem', color: '#587089', marginBottom: '4px' }}>Booking Date</p>
+              <p style={{ fontSize: '0.95rem', color: '#0c1f32' }}>
+                {selectedBooking.bookingDate ? new Date(selectedBooking.bookingDate).toLocaleDateString() : 'N/A'}
+              </p>
+            </div>
+
+            <div style={{ marginBottom: '16px' }}>
+              <p style={{ fontSize: '0.875rem', color: '#587089', marginBottom: '4px' }}>Travel Date</p>
+              <p style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0c1f32' }}>
+                {selectedBooking.travelDate ? new Date(selectedBooking.travelDate).toLocaleDateString() : 'N/A'}
+              </p>
             </div>
 
             <div style={{ marginBottom: '16px' }}>
@@ -224,12 +251,38 @@ const BookingManagement = () => {
             </div>
 
             <div style={{ marginBottom: '16px' }}>
-              <p style={{ fontSize: '0.875rem', color: '#587089', marginBottom: '4px' }}>Total Price</p>
-              <p style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0c1f32' }}>${selectedBooking.totalPrice}</p>
+              <p style={{ fontSize: '0.875rem', color: '#587089', marginBottom: '4px' }}>Total Amount</p>
+              <p style={{ fontSize: '1.2rem', fontWeight: 900, color: '#0369a1' }}>${selectedBooking.totalAmount}</p>
+            </div>
+
+            {selectedBooking.specialRequests && (
+              <div style={{ marginBottom: '16px', padding: '12px', background: '#f0f9ff', borderRadius: '6px', borderLeft: '4px solid #0ea5e9' }}>
+                <p style={{ fontSize: '0.875rem', color: '#587089', marginBottom: '4px', fontWeight: 600 }}>Special Requests</p>
+                <p style={{ fontSize: '0.9rem', color: '#0c1f32', fontStyle: 'italic' }}>{selectedBooking.specialRequests}</p>
+              </div>
+            )}
+
+            <div style={{ marginBottom: '24px', paddingTop: '16px', borderTop: '1px solid #e0f2fe' }}>
+              <p style={{ fontSize: '0.875rem', color: '#587089', marginBottom: '8px', fontWeight: 600 }}>Booking Status</p>
+              <div style={{
+                display: 'inline-block',
+                padding: '8px 16px',
+                borderRadius: '6px',
+                fontSize: '0.9rem',
+                fontWeight: 600,
+                background: statuses.find(s => s.value === selectedBooking.status)?.color,
+                color: statuses.find(s => s.value === selectedBooking.status)?.textColor,
+                marginBottom: '16px'
+              }}>
+                {selectedBooking.status.toUpperCase()}
+              </div>
+              <p style={{ fontSize: '0.8rem', color: '#587089' }}>
+                Update booking status below to notify customer of changes
+              </p>
             </div>
 
             <div style={{ marginBottom: '24px' }}>
-              <p style={{ fontSize: '0.875rem', color: '#587089', marginBottom: '8px' }}>Change Status</p>
+              <p style={{ fontSize: '0.875rem', color: '#587089', marginBottom: '8px', fontWeight: 600 }}>Change Status</p>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                 {statuses.map(status => (
                   <button
@@ -239,7 +292,7 @@ const BookingManagement = () => {
                       padding: '8px 12px',
                       background: selectedBooking.status === status.value ? 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)' : '#f0f9ff',
                       color: selectedBooking.status === status.value ? 'white' : '#0369a1',
-                      border: 'none',
+                      border: selectedBooking.status === status.value ? 'none' : '1px solid #bae6fd',
                       borderRadius: '6px',
                       cursor: 'pointer',
                       fontWeight: 600,

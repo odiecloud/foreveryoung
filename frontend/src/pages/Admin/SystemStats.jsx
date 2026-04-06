@@ -1,17 +1,19 @@
 import React from 'react'
-import { useTours, useUsers, useCountries, useRegions } from '../../hooks/useConvex'
-import { TrendingUp, Users, Package, Calendar } from 'lucide-react'
+import { useTours, useUsers, useCountries, useRegions, useRecentBlogPosts } from '../../hooks/useConvex'
+import { TrendingUp, Users, Package, Calendar, BookOpen } from 'lucide-react'
 
 const SystemStats = ({ bookings }) => {
   const tours = useTours('active') ?? []
   const users = useUsers() ?? []
   const countries = useCountries('active') ?? []
   const regions = useRegions('active') ?? []
+  const blogs = useRecentBlogPosts(100) ?? []
 
   const stats = [
     { icon: Package, label: 'Total Tours', value: tours.length, color: '#0ea5e9' },
     { icon: Users, label: 'Total Users', value: users.length, color: '#10b981' },
     { icon: Calendar, label: 'Total Bookings', value: bookings.length, color: '#f59e0b' },
+    { icon: BookOpen, label: 'Blog Posts', value: blogs.length, color: '#ec4899' },
     { icon: TrendingUp, label: 'Destinations', value: countries.length, color: '#8b5cf6' },
   ]
 

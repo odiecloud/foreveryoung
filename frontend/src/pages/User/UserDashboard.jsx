@@ -22,6 +22,7 @@ const UserDashboard = () => {
   const tours = useTours() ?? []
   const [bookingFilter, setBookingFilter] = useState('all')
   const [selectedTourForBooking, setSelectedTourForBooking] = useState(null)
+  const [selectedTourForDetails, setSelectedTourForDetails] = useState(null)
   const [bookingFormData, setBookingFormData] = useState({
     participants: 1,
     travelDate: '',
@@ -48,7 +49,12 @@ const UserDashboard = () => {
   const createBooking = useCreateBooking()
   const updateBooking = useUpdateBooking()
 
+  const handleViewTourDetails = (tour) => {
+    setSelectedTourForDetails(tour)
+  }
+
   const handleBookNow = (tour) => {
+    setSelectedTourForDetails(null)
     setSelectedTourForBooking(tour)
     setActiveTab('booking')
   }
@@ -126,7 +132,7 @@ const UserDashboard = () => {
           {/*Top Section*/}
           <div className="flex justify-between items-start mb-12">
             <div>
-              <h1 style={{ fontSize: '2.5rem', fontWeight: 900, color: '#0c1f32', fontFamily: FONT, marginBottom: '4px' }}>
+              <h1 style={{ fontSize: '1.7rem', fontWeight: 900, color: '#0c1f32', fontFamily: FONT, marginBottom: '4px' }}>
                 My Bookings
               </h1>
               <p style={{ fontSize: '1rem', color: '#587089', fontFamily: FONT }}>
@@ -560,7 +566,7 @@ const UserDashboard = () => {
       {activeTab === 'browse' && (
         <div>
           <div className="mb-12">
-            <h1 style={{ fontSize: '2.5rem', fontWeight: 900, color: '#0c1f32', fontFamily: FONT, marginBottom: '4px' }}>
+            <h1 style={{ fontSize: '1.7rem', fontWeight: 900, color: '#0c1f32', fontFamily: FONT, marginBottom: '4px' }}>
               Browse Tours
             </h1>
             <p style={{ fontSize: '1rem', color: '#587089', fontFamily: FONT }}>
@@ -615,16 +621,6 @@ const UserDashboard = () => {
                     </div>
                   </div>
 
-                  {/* Rating */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '12px' }}>
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={14} className="fill-yellow-500 text-yellow-500" />
-                    ))}
-                    <span style={{ fontSize: '0.85rem', color: '#587089', fontFamily: FONT }}>
-                      4.8 (148)
-                    </span>
-                  </div>
-
                   {/* Price */}
                   <div style={{ marginBottom: '16px', borderTop: '1px solid #e0f2fe', paddingTop: '12px' }}>
                     <p style={{ fontSize: '0.75rem', color: '#999', fontFamily: FONT, fontWeight: 600, marginBottom: '4px', textTransform: 'uppercase' }}>
@@ -635,9 +631,9 @@ const UserDashboard = () => {
                     </p>
                   </div>
 
-                  {/* Book Button */}
+                  {/* View Details Button */}
                   <button
-                    onClick={() => handleBookNow(tour)}
+                    onClick={() => handleViewTourDetails(tour)}
                     className="w-full rounded-xl text-white font-bold py-3 transition-all hover:shadow-lg"
                     style={{
                       background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
@@ -645,7 +641,7 @@ const UserDashboard = () => {
                       fontFamily: FONT,
                     }}
                   >
-                    Book Now
+                    View Details
                   </button>
                 </div>
               </div>
@@ -664,6 +660,320 @@ const UserDashboard = () => {
               <p style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0c1f32', fontFamily: FONT }}>
                 No tours available at this time
               </p>
+            </div>
+          )}
+
+          {/* Tour Details Modal */}
+          {selectedTourForDetails && (
+            <div
+              style={{
+                position: 'fixed',
+                top: 0,
+                left: 0,
+                right: 0,
+                bottom: 0,
+                background: 'rgba(0, 0, 0, 0.5)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                zIndex: 1000,
+                padding: '16px',
+              }}
+              onClick={() => setSelectedTourForDetails(null)}
+            >
+              <div
+                style={{
+                  background: 'white',
+                  borderRadius: '24px',
+                  maxWidth: '600px',
+                  width: '100%',
+                  maxHeight: '85vh',
+                  overflow: 'auto',
+                  boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
+                }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                {/* Close Button */}
+                <div style={{ position: 'sticky', top: 0, background: 'white', padding: '16px 24px', borderBottom: '1px solid #e0f2fe', display: 'flex', justifyContent: 'space-between', alignItems: 'center', zIndex: 1001 }}>
+                  <h2 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#0c1f32', fontFamily: FONT }}>
+                    Tour Details
+                  </h2>
+                  <button
+                    onClick={() => setSelectedTourForDetails(null)}
+                    style={{
+                      background: '#e0f2fe',
+                      border: 'none',
+                      width: '36px',
+                      height: '36px',
+                      borderRadius: '8px',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: '24px',
+                      color: '#0369a1',
+                    }}
+                  >
+                    ×
+                  </button>
+                </div>
+
+                {/* Modal Content */}
+                <div style={{ padding: '24px' }}>
+                  {/* Tour Image */}
+                  {selectedTourForDetails.imageUrl && (
+                    <div style={{ width: '100%', height: '250px', overflow: 'hidden', borderRadius: '16px', marginBottom: '20px', background: '#e0f2fe' }}>
+                      <img
+                        src={selectedTourForDetails.imageUrl}
+                        alt={selectedTourForDetails.name}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      />
+                    </div>
+                  )}
+
+                  {/* Tour Title */}
+                  <h3 style={{ fontSize: '1.8rem', fontWeight: 900, color: '#0c1f32', fontFamily: FONT, marginBottom: '8px' }}>
+                    {selectedTourForDetails.name}
+                  </h3>
+
+                  {/* Destination */}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '20px' }}>
+                    <MapPin size={20} style={{ color: '#0ea5e9' }} />
+                    <p style={{ fontSize: '1rem', color: '#587089', fontFamily: FONT, fontWeight: 600 }}>
+                      {selectedTourForDetails.destination}
+                    </p>
+                  </div>
+
+                  {/* Tour Quick Info */}
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '24px', padding: '16px', background: '#f0f9ff', borderRadius: '12px' }}>
+                    <div>
+                      <p style={{ fontSize: '0.8rem', color: '#587089', fontFamily: FONT, fontWeight: 600, marginBottom: '4px', textTransform: 'uppercase' }}>
+                        Duration
+                      </p>
+                      <p style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0c1f32', fontFamily: FONT }}>
+                        {selectedTourForDetails.durationDays || 5} Days
+                      </p>
+                    </div>
+                    <div>
+                      <p style={{ fontSize: '0.8rem', color: '#587089', fontFamily: FONT, fontWeight: 600, marginBottom: '4px', textTransform: 'uppercase' }}>
+                        Group Size
+                      </p>
+                      <p style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0c1f32', fontFamily: FONT }}>
+                        {selectedTourForDetails.minParticipants || 2}-{selectedTourForDetails.maxParticipants || 12} people
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Description */}
+                  {(selectedTourForDetails.description || selectedTourForDetails.longDescription || selectedTourForDetails.detailedDescription) && (
+                    <div style={{ marginBottom: '24px' }}>
+                      <p style={{ fontSize: '0.8rem', color: '#587089', fontFamily: FONT, fontWeight: 600, marginBottom: '8px', textTransform: 'uppercase' }}>
+                        About This Tour
+                      </p>
+                      <p style={{ fontSize: '0.95rem', color: '#0c1f32', fontFamily: FONT, lineHeight: '1.6' }}>
+                        {selectedTourForDetails.longDescription || selectedTourForDetails.detailedDescription || selectedTourForDetails.description}
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Highlights */}
+                  {selectedTourForDetails.highlights && (
+                    <div style={{ marginBottom: '24px' }}>
+                      <p style={{ fontSize: '0.8rem', color: '#587089', fontFamily: FONT, fontWeight: 600, marginBottom: '8px', textTransform: 'uppercase' }}>
+                        Highlights
+                      </p>
+                      <ul style={{ listStyle: 'none', padding: 0 }}>
+                        {(typeof selectedTourForDetails.highlights === 'string' 
+                          ? selectedTourForDetails.highlights.split('\n').filter(h => h.trim())
+                          : selectedTourForDetails.highlights
+                        ).map((highlight, idx) => (
+                          <li key={idx} style={{ fontSize: '0.9rem', color: '#0c1f32', fontFamily: FONT, marginBottom: '6px', display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
+                            <span style={{ color: '#0ea5e9', fontWeight: 700, marginTop: '2px' }}>✓</span>
+                            {highlight}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Category and Duration Info */}
+                  {(selectedTourForDetails.category || selectedTourForDetails.duration) && (
+                    <div style={{ marginBottom: '24px', padding: '16px', background: '#f0f9ff', borderRadius: '12px' }}>
+                      {selectedTourForDetails.category && (
+                        <div style={{ marginBottom: '12px' }}>
+                          <p style={{ fontSize: '0.8rem', color: '#587089', fontFamily: FONT, fontWeight: 600, textTransform: 'uppercase' }}>
+                            Tour Type
+                          </p>
+                          <p style={{ fontSize: '0.95rem', color: '#0c1f32', fontFamily: FONT, textTransform: 'capitalize' }}>
+                            {selectedTourForDetails.category.replace(/_/g, ' ')}
+                          </p>
+                        </div>
+                      )}
+                      {selectedTourForDetails.duration && (
+                        <div>
+                          <p style={{ fontSize: '0.8rem', color: '#587089', fontFamily: FONT, fontWeight: 600, textTransform: 'uppercase' }}>
+                            Duration Details
+                          </p>
+                          <p style={{ fontSize: '0.95rem', color: '#0c1f32', fontFamily: FONT }}>
+                            {selectedTourForDetails.duration}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Inclusions */}
+                  {selectedTourForDetails.inclusions && (
+                    <div style={{ marginBottom: '24px' }}>
+                      <p style={{ fontSize: '0.8rem', color: '#587089', fontFamily: FONT, fontWeight: 600, marginBottom: '8px', textTransform: 'uppercase' }}>
+                        What's Included
+                      </p>
+                      <ul style={{ listStyle: 'none', padding: 0 }}>
+                        {(typeof selectedTourForDetails.inclusions === 'string'
+                          ? selectedTourForDetails.inclusions.split('\n').filter(i => i.trim())
+                          : selectedTourForDetails.inclusions
+                        ).map((inclusion, idx) => (
+                          <li key={idx} style={{ fontSize: '0.9rem', color: '#0c1f32', fontFamily: FONT, marginBottom: '4px', display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
+                            <span style={{ color: '#16a34a', fontWeight: 700, marginTop: '2px' }}>+</span>
+                            {inclusion}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Exclusions */}
+                  {selectedTourForDetails.exclusions && (
+                    <div style={{ marginBottom: '24px' }}>
+                      <p style={{ fontSize: '0.8rem', color: '#587089', fontFamily: FONT, fontWeight: 600, marginBottom: '8px', textTransform: 'uppercase' }}>
+                        What's Not Included
+                      </p>
+                      <ul style={{ listStyle: 'none', padding: 0 }}>
+                        {(typeof selectedTourForDetails.exclusions === 'string'
+                          ? selectedTourForDetails.exclusions.split('\n').filter(e => e.trim())
+                          : selectedTourForDetails.exclusions
+                        ).map((exclusion, idx) => (
+                          <li key={idx} style={{ fontSize: '0.9rem', color: '#0c1f32', fontFamily: FONT, marginBottom: '4px', display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
+                            <span style={{ color: '#dc2626', fontWeight: 700, marginTop: '2px' }}>–</span>
+                            {exclusion}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Additional Info */}
+                  <div style={{ marginBottom: '24px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                    {selectedTourForDetails.difficultyLevel && (
+                      <div style={{ padding: '12px', background: '#f0f9ff', borderRadius: '12px' }}>
+                        <p style={{ fontSize: '0.8rem', color: '#587089', fontFamily: FONT, fontWeight: 600, marginBottom: '4px', textTransform: 'uppercase' }}>
+                          Difficulty Level
+                        </p>
+                        <p style={{ fontSize: '0.95rem', color: '#0c1f32', fontFamily: FONT, textTransform: 'capitalize' }}>
+                          {selectedTourForDetails.difficultyLevel}
+                        </p>
+                      </div>
+                    )}
+                    {selectedTourForDetails.minAge && (
+                      <div style={{ padding: '12px', background: '#f0f9ff', borderRadius: '12px' }}>
+                        <p style={{ fontSize: '0.8rem', color: '#587089', fontFamily: FONT, fontWeight: 600, marginBottom: '4px', textTransform: 'uppercase' }}>
+                          Minimum Age
+                        </p>
+                        <p style={{ fontSize: '0.95rem', color: '#0c1f32', fontFamily: FONT }}>
+                          {selectedTourForDetails.minAge} years
+                        </p>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Meeting Point & Times */}
+                  {(selectedTourForDetails.meetingPoint || selectedTourForDetails.departureTime || selectedTourForDetails.returnTime) && (
+                    <div style={{ marginBottom: '24px', padding: '16px', background: '#f0f9ff', borderRadius: '12px' }}>
+                      {selectedTourForDetails.meetingPoint && (
+                        <div style={{ marginBottom: '12px' }}>
+                          <p style={{ fontSize: '0.8rem', color: '#587089', fontFamily: FONT, fontWeight: 600, textTransform: 'uppercase' }}>
+                            Meeting Point
+                          </p>
+                          <p style={{ fontSize: '0.95rem', color: '#0c1f32', fontFamily: FONT }}>
+                            {selectedTourForDetails.meetingPoint}
+                          </p>
+                        </div>
+                      )}
+                      {selectedTourForDetails.departureTime && (
+                        <div style={{ marginBottom: '12px' }}>
+                          <p style={{ fontSize: '0.8rem', color: '#587089', fontFamily: FONT, fontWeight: 600, textTransform: 'uppercase' }}>
+                            Departure Time
+                          </p>
+                          <p style={{ fontSize: '0.95rem', color: '#0c1f32', fontFamily: FONT }}>
+                            {selectedTourForDetails.departureTime}
+                          </p>
+                        </div>
+                      )}
+                      {selectedTourForDetails.returnTime && (
+                        <div>
+                          <p style={{ fontSize: '0.8rem', color: '#587089', fontFamily: FONT, fontWeight: 600, textTransform: 'uppercase' }}>
+                            Return Time
+                          </p>
+                          <p style={{ fontSize: '0.95rem', color: '#0c1f32', fontFamily: FONT }}>
+                            {selectedTourForDetails.returnTime}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Requirements */}
+                  {selectedTourForDetails.requirements && (
+                    <div style={{ marginBottom: '24px' }}>
+                      <p style={{ fontSize: '0.8rem', color: '#587089', fontFamily: FONT, fontWeight: 600, marginBottom: '8px', textTransform: 'uppercase' }}>
+                        Requirements
+                      </p>
+                      <p style={{ fontSize: '0.95rem', color: '#0c1f32', fontFamily: FONT, lineHeight: '1.6' }}>
+                        {selectedTourForDetails.requirements}
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Price Section */}
+                  <div style={{ padding: '20px', background: '#f0f9ff', borderRadius: '16px', marginBottom: '24px', borderLeft: '4px solid #0ea5e9' }}>
+                    <p style={{ fontSize: '0.85rem', color: '#587089', fontFamily: FONT, fontWeight: 600, marginBottom: '8px', textTransform: 'uppercase' }}>
+                      Price Per Person
+                    </p>
+                    <p style={{ fontSize: '2rem', fontWeight: 900, color: '#0369a1', fontFamily: FONT }}>
+                      ${selectedTourForDetails.price || 0}
+                    </p>
+                  </div>
+
+                  {/* Book This Tour Button */}
+                  <button
+                    onClick={() => handleBookNow(selectedTourForDetails)}
+                    style={{
+                      width: '100%',
+                      padding: '16px 24px',
+                      background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
+                      color: 'white',
+                      border: 'none',
+                      borderRadius: '12px',
+                      fontSize: '1.1rem',
+                      fontWeight: 900,
+                      fontFamily: FONT,
+                      cursor: 'pointer',
+                      boxShadow: '0 4px 15px rgba(14, 165, 233, 0.3)',
+                      transition: 'all 0.3s ease',
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.transform = 'translateY(-2px)'
+                      e.currentTarget.style.boxShadow = '0 6px 20px rgba(14, 165, 233, 0.4)'
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.transform = 'translateY(0)'
+                      e.currentTarget.style.boxShadow = '0 4px 15px rgba(14, 165, 233, 0.3)'
+                    }}
+                  >
+                    Book This Tour
+                  </button>
+                </div>
+              </div>
             </div>
           )}
         </div>

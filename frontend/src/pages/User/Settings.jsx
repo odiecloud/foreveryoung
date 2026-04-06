@@ -53,7 +53,7 @@ const UserSettings = () => {
 
   return (
     <div>
-      <h2 style={{ fontSize: '1.5rem', fontWeight: 900, color: '#0c1f32', marginBottom: '24px', fontFamily: FONT }}>
+      <h2 style={{ fontSize: '1.7rem', fontWeight: 900, color: '#0c1f32', marginBottom: '24px', fontFamily: FONT }}>
         My Profile
       </h2>
 

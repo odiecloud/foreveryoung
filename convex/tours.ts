@@ -104,6 +104,16 @@ export const create = mutation({
     tourType: v.optional(v.string()),
     createdBy: v.id("users"),
     status: v.union(v.literal("active"), v.literal("inactive"), v.literal("draft")),
+    inclusions: v.optional(v.string()),
+    exclusions: v.optional(v.string()),
+    itinerary: v.optional(v.string()),
+    availableDates: v.optional(v.string()),
+    difficultyLevel: v.optional(v.union(
+      v.literal("easy"),
+      v.literal("moderate"),
+      v.literal("challenging"),
+      v.literal("extreme")
+    )),
   },
   handler: async (ctx, args) => {
     const insertData: Record<string, any> = {
@@ -120,7 +130,7 @@ export const create = mutation({
       advisorCommissionRate: 10,
       mcaCommissionRate: 5,
       featured: false,
-      difficultyLevel: "moderate",
+      difficultyLevel: args.difficultyLevel ?? "moderate",
       bookingDeadline: 7,
       minAge: 0,
       createdAt: Date.now(),
@@ -156,13 +166,32 @@ export const update = mutation({
     tourType: v.optional(v.string()),
     status: v.optional(v.union(v.literal("active"), v.literal("inactive"), v.literal("draft"))),
     featured: v.optional(v.boolean()),
+    inclusions: v.optional(v.string()),
+    exclusions: v.optional(v.string()),
+    itinerary: v.optional(v.string()),
+    availableDates: v.optional(v.string()),
+    difficultyLevel: v.optional(v.union(
+      v.literal("easy"),
+      v.literal("moderate"),
+      v.literal("challenging"),
+      v.literal("extreme")
+    )),
   },
   handler: async (ctx, args) => {
     const { id, ...rest } = args;
     // Strip any undefined values so Convex doesn't complain
     const updates: Record<string, any> = { updatedAt: Date.now() };
+    const ALLOWED_FIELDS = [
+      'name', 'slug', 'description', 'destination', 'destinationCountry',
+      'countryId', 'regionId', 'category', 'price', 'basePrice', 'duration',
+      'durationDays', 'maxParticipants', 'minParticipants', 'imageUrl',
+      'startDate', 'tourType', 'status', 'featured', 'inclusions',
+      'exclusions', 'itinerary', 'availableDates', 'difficultyLevel'
+    ];
     for (const [k, v] of Object.entries(rest)) {
-      if (v !== undefined) updates[k] = v;
+      if (v !== undefined && ALLOWED_FIELDS.includes(k)) {
+        updates[k] = v;
+      }
     }
     await ctx.db.patch(id, updates);
     return await ctx.db.get(id);

@@ -101,7 +101,70 @@ const BookingForm = () => {
         </button>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Form */}
+          {/* Left Column - Form & Tour Details */}
+          <div className="lg:col-span-2">
+            {/* Tour Details Section */}
+            {tour && (
+              <div
+                className="rounded-3xl p-8 mb-8"
+                style={{
+                  background: 'white',
+                  border: '1px solid rgba(14, 165, 233, 0.1)',
+                  boxShadow: '0 10px 40px rgba(14, 165, 233, 0.08)',
+                }}
+              >
+                <h3 style={{ fontSize: '1.5rem', fontWeight: 900, color: '#0c1f32', fontFamily: 'Inter, sans-serif', marginBottom: '20px' }}>
+                  Tour Details
+                </h3>
+                
+                <div className="grid grid-cols-2 gap-6 mb-6">
+                  <div>
+                    <p style={{ fontSize: '0.85rem', color: '#587089', fontFamily: 'Inter, sans-serif', marginBottom: '4px' }}>Duration</p>
+                    <p style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0c1f32', fontFamily: 'Inter, sans-serif' }}>
+                      {tour.durationDays} days
+                    </p>
+                  </div>
+                  <div>
+                    <p style={{ fontSize: '0.85rem', color: '#587089', fontFamily: 'Inter, sans-serif', marginBottom: '4px' }}>Difficulty</p>
+                    <p style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0c1f32', fontFamily: 'Inter, sans-serif', textTransform: 'capitalize' }}>
+                      {tour.difficultyLevel || 'Not specified'}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Inclusions */}
+                {tour.inclusions && (
+                  <div className="mb-6 pb-6 border-b" style={{ borderColor: 'rgba(14, 165, 233, 0.1)' }}>
+                    <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#0c1f32', fontFamily: 'Inter, sans-serif', marginBottom: '8px' }}>✓ Inclusions</h4>
+                    <p style={{ fontSize: '0.9rem', color: '#587089', fontFamily: 'Inter, sans-serif', lineHeight: '1.6' }}>
+                      {tour.inclusions}
+                    </p>
+                  </div>
+                )}
+
+                {/* Exclusions */}
+                {tour.exclusions && (
+                  <div className="mb-6 pb-6 border-b" style={{ borderColor: 'rgba(14, 165, 233, 0.1)' }}>
+                    <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#0c1f32', fontFamily: 'Inter, sans-serif', marginBottom: '8px' }}>✗ Exclusions</h4>
+                    <p style={{ fontSize: '0.9rem', color: '#587089', fontFamily: 'Inter, sans-serif', lineHeight: '1.6' }}>
+                      {tour.exclusions}
+                    </p>
+                  </div>
+                )}
+
+                {/* Itinerary */}
+                {tour.itinerary && (
+                  <div>
+                    <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#0c1f32', fontFamily: 'Inter, sans-serif', marginBottom: '8px' }}>📅 Itinerary</h4>
+                    <div style={{ fontSize: '0.9rem', color: '#587089', fontFamily: 'Inter, sans-serif', lineHeight: '1.8', whiteSpace: 'pre-wrap' }}>
+                      {tour.itinerary}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Booking Form */}
           <div className="lg:col-span-2">
             <div
               className="rounded-3xl p-8"
@@ -130,6 +193,39 @@ const BookingForm = () => {
               )}
 
               <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Name (Auto-filled) */}
+                <div>
+                  <label style={{ display: 'block', marginBottom: '6px', fontSize: '0.85rem', fontWeight: 700, color: '#0c1f32', fontFamily: 'Inter, sans-serif' }}>
+                    Name
+                  </label>
+                  <div className="relative">
+                    <Users className="absolute left-3 top-3 w-5 h-5 text-sky-400" />
+                    <input
+                      type="text"
+                      value={`${user.firstName || ''} ${user.lastName || ''}`.trim()}
+                      readOnly
+                      className="w-full pl-10 pr-4 py-3 rounded-xl border focus:outline-none"
+                      style={{ borderColor: '#e0f2fe', fontFamily: 'Inter, sans-serif', backgroundColor: '#f8fafc', color: '#0c1f32' }}
+                    />
+                  </div>
+                </div>
+
+                {/* Email (Auto-filled) */}
+                <div>
+                  <label style={{ display: 'block', marginBottom: '6px', fontSize: '0.85rem', fontWeight: 700, color: '#0c1f32', fontFamily: 'Inter, sans-serif' }}>
+                    Email
+                  </label>
+                  <div className="relative">
+                    <input
+                      type="email"
+                      value={user.email || ''}
+                      readOnly
+                      className="w-full pl-4 pr-4 py-3 rounded-xl border focus:outline-none"
+                      style={{ borderColor: '#e0f2fe', fontFamily: 'Inter, sans-serif', backgroundColor: '#f8fafc', color: '#0c1f32' }}
+                    />
+                  </div>
+                </div>
+
                 {/* Participants */}
                 <div>
                   <label style={{ display: 'block', marginBottom: '6px', fontSize: '0.85rem', fontWeight: 700, color: '#0c1f32', fontFamily: 'Inter, sans-serif' }}>
@@ -142,12 +238,17 @@ const BookingForm = () => {
                       name="participants"
                       value={formData.participants}
                       onChange={handleChange}
-                      min="1"
-                      max="20"
+                      min={tour.minParticipants || 1}
+                      max={tour.maxParticipants || 20}
                       className="w-full pl-10 pr-4 py-3 rounded-xl border focus:outline-none focus:ring-2"
                       style={{ borderColor: '#e0f2fe', fontFamily: 'Inter, sans-serif' }}
                     />
                   </div>
+                  {tour.minParticipants && tour.maxParticipants && (
+                    <p style={{ fontSize: '0.75rem', color: '#587089', fontFamily: 'Inter, sans-serif', marginTop: '4px' }}>
+                      Min: {tour.minParticipants} | Max: {tour.maxParticipants}
+                    </p>
+                  )}
                 </div>
 
                 {/* Travel Date */}

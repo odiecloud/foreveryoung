@@ -137,6 +137,9 @@ export const update = mutation({
     customerReview: v.optional(v.string()),
     customerRating: v.optional(v.number()),
     notes: v.optional(v.string()),
+    participants: v.optional(v.number()),
+    travelDate: v.optional(v.number()),
+    specialRequests: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
     const { id, ...updates } = args;
