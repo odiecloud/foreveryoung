@@ -79,13 +79,13 @@ const Footer = () => {
         <div className="border-t border-white/10 pt-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
-              <p className="text-blue-100/78 m-0 mb-3" style={{ fontSize: 'clamp(0.95rem, 1vw, 1.05rem)', fontWeight: 600, fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", whiteSpace: 'normal' }}>
+              <p className="text-blue-100/78 m-0 mb-2" style={{ fontSize: 'clamp(0.75rem, 0.8vw, 0.85rem)', fontWeight: 600, fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", whiteSpace: 'normal', lineHeight: '1.4' }}>
                 All Oderson Holdings subsidiaries are Members of the ODIECLOUD²π Ecosystem.
               </p>
-              <p className="text-blue-100/78 m-0 mb-4" style={{ fontSize: 'clamp(0.95rem, 1vw, 1.05rem)', fontWeight: 400, fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", whiteSpace: 'normal', lineHeight: '1.5' }}>
+              <p className="text-blue-100/78 m-0 mb-3" style={{ fontSize: 'clamp(0.75rem, 0.8vw, 0.85rem)', fontWeight: 400, fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", whiteSpace: 'normal', lineHeight: '1.4' }}>
                 ODIECLOUD²π, ODIEBOARD, Oπ, ODIEXA, and AUREX are Registered Trademark and Service Marks of Oderson Holdings Ltd.
               </p>
-              <p className="text-blue-100/78 m-0" style={{ fontSize: 'clamp(0.95rem, 1vw, 1.05rem)', fontWeight: 400, fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
+              <p className="text-blue-100/78 m-0" style={{ fontSize: 'clamp(0.75rem, 0.8vw, 0.85rem)', fontWeight: 400, fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", lineHeight: '1.4' }}>
                 © Copyright Forever Young Tours. All Rights Reserved.
               </p>
             </div>

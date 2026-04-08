@@ -1,16 +1,53 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useTours } from '../hooks/useConvex'
 import TourCard from '../components/TourCard'
 import { Search, Mountain, Users, Ship, Building2 } from 'lucide-react'
 
 const Tours = () => {
   const tours = useTours(undefined) ?? []
+  const [searchParams, setSearchParams] = useSearchParams()
   const [searchTerm, setSearchTerm] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category') || '')
 
-  const filteredTours = tours.filter(tour =>
-    (tour.name || tour.title || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
-    (tour.description || '').toLowerCase().includes(searchTerm.toLowerCase())
-  )
+  const tourCategories = [
+    'Adventure Tours',
+    'Agro Tours',
+    'City Breaks',
+    'Cultural Exchanges',
+    'Sports Tourism',
+    'Conferences & Expos',
+    'Cruises',
+    'Motorcoach Tours',
+    'Rail Tours'
+  ]
+
+  useEffect(() => {
+    const categoryParam = searchParams.get('category')
+    if (categoryParam) {
+      setSelectedCategory(categoryParam)
+    }
+  }, [searchParams])
+
+  const filteredTours = tours.filter(tour => {
+    const matchesSearch = (tour.name || tour.title || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (tour.description || '').toLowerCase().includes(searchTerm.toLowerCase())
+    
+    const matchesCategory = !selectedCategory || 
+      (tour.category || '').toLowerCase() === selectedCategory.toLowerCase()
+    
+    return matchesSearch && matchesCategory
+  })
+
+  const handleCategoryFilter = (category) => {
+    if (selectedCategory === category) {
+      setSelectedCategory('')
+      setSearchParams({})
+    } else {
+      setSelectedCategory(category)
+      setSearchParams({ category })
+    }
+  }
 
   return (
     <div>
@@ -53,6 +90,56 @@ const Tours = () => {
               />
               <Search className="absolute right-6 top-4 text-gray-400 w-6 h-6" />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CATEGORY FILTERS */}
+      <section className="py-12 px-6 bg-gradient-to-b from-white to-gray-50">
+        <div className="max-w-6xl mx-auto">
+          <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0c1f32', marginBottom: '16px', fontFamily: 'Inter, sans-serif' }}>
+            Filter by Category
+          </h3>
+          <div className="flex flex-wrap gap-3">
+            <button
+              onClick={() => handleCategoryFilter('')}
+              style={{
+                padding: '8px 18px',
+                borderRadius: '9999px',
+                fontFamily: 'Inter, sans-serif',
+                fontSize: '14px',
+                fontWeight: 600,
+                cursor: 'pointer',
+                transition: 'all 0.2s ease',
+                border: !selectedCategory ? 'none' : '2px solid #d1d5db',
+                background: !selectedCategory ? 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)' : '#f9fafb',
+                color: !selectedCategory ? '#ffffff' : '#374151',
+                boxShadow: !selectedCategory ? '0 4px 14px rgba(14,165,233,0.35)' : 'none'
+              }}
+            >
+              All Tours
+            </button>
+            {tourCategories.map(category => (
+              <button
+                key={category}
+                onClick={() => handleCategoryFilter(category)}
+                style={{
+                  padding: '8px 18px',
+                  borderRadius: '9999px',
+                  fontFamily: 'Inter, sans-serif',
+                  fontSize: '14px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                  border: selectedCategory === category ? 'none' : '2px solid #d1d5db',
+                  background: selectedCategory === category ? 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)' : '#f9fafb',
+                  color: selectedCategory === category ? '#ffffff' : '#374151',
+                  boxShadow: selectedCategory === category ? '0 4px 14px rgba(14,165,233,0.35)' : 'none'
+                }}
+              >
+                {category}
+              </button>
+            ))}
           </div>
         </div>
       </section>

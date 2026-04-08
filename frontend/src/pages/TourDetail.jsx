@@ -52,7 +52,7 @@ const TourDetail = () => {
   }
 
   const handleBookNow = () => {
-    navigate(`/booking/${tour._id}`)
+    navigate('/login')
   }
 
   const difficultyColors = {

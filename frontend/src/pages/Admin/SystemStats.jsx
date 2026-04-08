@@ -1,13 +1,20 @@
-import React from 'react'
+import React, { useMemo, memo } from 'react'
 import { useTours, useUsers, useCountries, useRegions, useRecentBlogPosts } from '../../hooks/useConvex'
 import { TrendingUp, Users, Package, Calendar, BookOpen } from 'lucide-react'
 
-const SystemStats = ({ bookings }) => {
-  const tours = useTours('active') ?? []
-  const users = useUsers() ?? []
-  const countries = useCountries('active') ?? []
-  const regions = useRegions('active') ?? []
-  const blogs = useRecentBlogPosts(100) ?? []
+const SystemStats = memo(({ bookings }) => {
+  const toursRaw = useTours('active') ?? []
+  const usersRaw = useUsers() ?? []
+  const countriesRaw = useCountries('active') ?? []
+  const regionsRaw = useRegions('active') ?? []
+  const blogsRaw = useRecentBlogPosts(100) ?? []
+
+  // Memoize the data to prevent unnecessary recalculations
+  const tours = useMemo(() => toursRaw, [toursRaw])
+  const users = useMemo(() => usersRaw, [usersRaw])
+  const countries = useMemo(() => countriesRaw, [countriesRaw])
+  const regions = useMemo(() => regionsRaw, [regionsRaw])
+  const blogs = useMemo(() => blogsRaw, [blogsRaw])
 
   const stats = [
     { icon: Package, label: 'Total Tours', value: tours.length, color: '#0ea5e9' },
@@ -143,6 +150,8 @@ const SystemStats = ({ bookings }) => {
       </div>
     </div>
   )
-}
+})
+
+SystemStats.displayName = 'SystemStats'
 
 export default SystemStats

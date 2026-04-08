@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useMemo, memo } from 'react'
 import { useUsers, useDeleteUser } from '../../hooks/useConvex'
 import { useAuth } from '../../hooks/useAuth'
 import { toast } from 'react-toastify'
@@ -6,16 +6,17 @@ import { Mail, Shield, Trash2, Edit2, X, Check, User, Users, Info } from 'lucide
 
 const FONT = "'Inter', system-ui, sans-serif"
 
-const AdminSettings = () => {
+const AdminSettings = memo(() => {
   const { user: currentUser, logout } = useAuth()
-  const allUsers = useUsers() ?? []
+  const allUsersRaw = useUsers() ?? []
+  const allUsers = useMemo(() => allUsersRaw, [allUsersRaw])
   const deleteUser = useDeleteUser()
   const [editingUser, setEditingUser] = useState(null)
   const [editForm, setEditForm] = useState({})
   const [activeTab, setActiveTab] = useState('profile')
   const [filterRole, setFilterRole] = useState('all')
 
-  const users = filterRole === 'all' ? allUsers : allUsers.filter(u => u.role === filterRole)
+  const users = useMemo(() => filterRole === 'all' ? allUsers : allUsers.filter(u => u.role === filterRole), [filterRole, allUsers])
 
   const handleEditStart = (user) => {
     setEditingUser(user._id)
@@ -313,6 +314,8 @@ const AdminSettings = () => {
       )}
     </div>
   )
-}
+})
+
+AdminSettings.displayName = 'AdminSettings'
 
 export default AdminSettings

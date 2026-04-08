@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react'
+import React, { useState, useRef, useMemo, useCallback, memo } from 'react'
 import { useTours, useCreateTour, useCountries, useRegions, useUpdateTour, useUsers, useDeleteTour } from '../../hooks/useConvex'
 import { useAuth } from '../../hooks/useAuth'
 import LoadingSpinner from '../../components/LoadingSpinner'
@@ -30,12 +30,19 @@ const CATEGORIES = [
   'cruises_tours', 'sports_tours', 'conference_tours', 'motorcoach_tours', 'rail_tours'
 ]
 
-const TourManagement = () => {
+const TourManagement = memo(() => {
   const { user: authUser } = useAuth()
-  const tours = useTours(undefined) ?? []
-  const allCountries = useCountries('active') ?? []
-  const allRegions = useRegions('active') ?? []
-  const users = useUsers('super_admin') ?? []
+  const toursRaw = useTours(undefined) ?? []
+  const tours = useMemo(() => toursRaw, [toursRaw])
+  
+  const allCountriesRaw = useCountries('active') ?? []
+  const allCountries = useMemo(() => allCountriesRaw, [allCountriesRaw])
+  
+  const allRegionsRaw = useRegions('active') ?? []
+  const allRegions = useMemo(() => allRegionsRaw, [allRegionsRaw])
+  
+  const usersRaw = useUsers('super_admin') ?? []
+  const users = useMemo(() => usersRaw, [usersRaw])
   const createTour = useCreateTour()
   const updateTour = useUpdateTour()
   const deleteTour = useDeleteTour()
@@ -536,6 +543,8 @@ const TourManagement = () => {
       </div>
     </div>
   )
-}
+})
+
+TourManagement.displayName = 'TourManagement'
 
 export default TourManagement

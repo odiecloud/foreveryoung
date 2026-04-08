@@ -13,9 +13,9 @@ const Home = () => {
   const [heroImageIndex, setHeroImageIndex] = useState(0)
 
   const heroImages = [
-    'tholaal-mohamed-0VGDSqt_-Ew-unsplash.jpg',
-    'shai-pal-2z41T7DXDkU-unsplash.jpg',
     'eden-biggin-Kj0FA4htHNs-unsplash.jpg',
+    'scott-carroll-favQn8WgRyk-unsplash.jpg',
+    'al-abelarde-JTL1sXlJz2U-unsplash.jpg',
   ]
 
   const carouselImages = [
@@ -42,10 +42,10 @@ const Home = () => {
 
   const tourCategories = [
     { title: 'Adventure Tours', desc: 'Explore the world\'s most breathtaking landscapes through curated adventure experiences.', img: 'Adventure Tours.jpg' },
-    { title: 'Agro Tours', desc: 'Discover agricultural innovation, agribusiness opportunities, and sustainable practices.', img: 'rowan-simpson-Bo7aDZlq270-unsplash.jpg' },
+    { title: 'Agro Tours', desc: 'Discover agricultural innovation, agribusiness opportunities, and sustainable practices.', img: 'yann-jacobsen-LeUZdLMpGLA-unsplash.jpg' },
     { title: 'City Breaks', desc: 'Experience the energy of global cities through curated short-stay experiences.', img: 'city breaks.jpg' },
     { title: 'Cultural Exchanges', desc: 'Engage deeply with local communities, traditions, and heritage.', img: 'cultural exchange.jpg' },
-    { title: 'Sports Tourism', desc: 'Travel around global sporting events, training camps, and competitions.', img: 'Sports Tourism.jpg' },
+    { title: 'Sports Tourism', desc: 'Travel around global sporting events, training camps, and competitions.', img: 'sagar-kulkarni-2Pi3Tj8o7II-unsplash.jpg' },
     { title: 'Conferences & Expos', desc: 'Participate in international trade shows, exhibitions, and business summits.', img: 'Conferences & Expos.jpg' },
     { title: 'Cruises', desc: 'Luxury and experiential journeys across oceans, rivers, and coastal regions.', img: 'Cruises.jpg' },
     { title: 'Motorcoach Tours', desc: 'Structured group travel across multiple destinations.', img: 'motorcoach tours (2).jpg' },
@@ -54,11 +54,11 @@ const Home = () => {
 
   const whyChooseUs = [
     { title: 'Global Curated Experiences', desc: 'Handpicked destinations and journeys designed for maximum impact', img: 'Global Curated Experiences.jpg', icon: Globe },
-    { title: 'Group Travel Specialization', desc: 'Expert coordination for corporate, educational, and social groups', img: 'Group Travel Specialization.jpg', icon: Users },
-    { title: 'Integrated Travel + Business', desc: 'Tourism combined with real trade and investment opportunities', img: 'Integrated Travel + Business.jpg', icon: Briefcase },
-    { title: 'Access to Trade Networks', desc: 'Connect with suppliers, distributors, and market leaders worldwide', img: 'aidan-tottori-J-38P6-oIeQ-unsplash.jpg', icon: TrendingUp },
-    { title: 'Premium Travel Planning', desc: 'Luxury accommodations, seamless logistics, VIP experiences', img: 'Premium Travel Planning.jpg', icon: Star },
-    { title: 'Reliable Operations', desc: 'Decades of excellence in travel coordination and execution', img: 'Reliable Operations.jpg', icon: CheckCircle }
+    { title: 'Trade', desc: 'Access international markets, connect with global suppliers, and expand your business network across continents', img: 'Group Travel Specialization.jpg', icon: Briefcase },
+    { title: 'Business Opportunities', desc: 'Discover vetted partnerships, enterprise collaborations, and growth strategies through immersive business travel', img: 'Integrated Travel + Business.jpg', icon: Users },
+    { title: 'Investment', desc: 'Evaluate real estate, project funding, and portfolio opportunities while experiencing destinations firsthand', img: 'aidan-tottori-J-38P6-oIeQ-unsplash.jpg', icon: TrendingUp },
+    { title: 'Manufacturing', desc: 'Explore production facilities, meet suppliers, and develop manufacturing partnerships with premium quality assurance', img: 'Premium Travel Planning.jpg', icon: Lightbulb },
+    { title: 'Career', desc: 'Network with global professionals, attend conferences, and unlock international career advancement opportunities', img: 'Reliable Operations.jpg', icon: CheckCircle }
   ]
 
   const testimonials = [
@@ -390,7 +390,7 @@ const Home = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal-section">
             {tourCategories.map((category, i) => (
-              <div key={i} className="reveal-item group">
+              <div key={i} className="reveal-item group cursor-pointer" onClick={() => window.location.href = `/tours?category=${encodeURIComponent(category.title)}`}>
                 {/* IMAGE CARD */}
                 <div
                   className="rounded-2xl overflow-hidden mb-6 transition-all duration-500 cursor-pointer"
@@ -428,6 +428,53 @@ const Home = () => {
                   }}>
                     {category.desc}
                   </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* WHY FOREVER YOUNG TOURS SECTION - UNIQUE SPLIT DESIGN */}
+      <section className="py-24 px-6 reveal-section" style={{ background: 'linear-gradient(160deg, #f0fdf4 0%, #dcfce7 100%)' }}>
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-20 reveal-item">
+            <h2 style={{ fontSize: 'clamp(2rem, 3vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.1, letterSpacing: '-0.02em', fontFamily: 'Inter, sans-serif', marginBottom: '12px' }}>
+              Why Choose Forever Young Tours?
+            </h2>
+            <p style={{ fontSize: '1.05rem', color: '#587089', fontFamily: 'Inter, sans-serif', fontWeight: 500, lineHeight: 1.6, maxWidth: '600px', margin: '0 auto' }}>
+              Discover the unique advantages that set us apart in global travel experiences
+            </p>
+          </div>
+
+          {/* 2x3 Grid Layout - Mixed Card Sizes */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 reveal-section">
+            {/* Large card - spans 2 rows on desktop */}
+            <div key={0} className="md:row-span-2 reveal-item group rounded-3xl overflow-hidden transition-all hover:shadow-2xl hover:-translate-y-2" style={{ background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', boxShadow: '0 10px 40px rgba(14, 165, 233, 0.15)' }}>
+              <div className="h-full p-8 flex flex-col justify-center text-white min-h-96">
+                <div className="mb-4">
+                  <div className="p-3 rounded-2xl bg-white bg-opacity-20 w-fit mb-6">
+                    <Globe className="w-8 h-8 text-white" />
+                  </div>
+                </div>
+                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.02em', fontFamily: 'Inter, sans-serif', marginBottom: '12px' }}>Global Curated Experiences</h3>
+                <p style={{ fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)', fontFamily: 'Inter, sans-serif', lineHeight: 1.6 }}>
+                  Handpicked destinations across Africa, the Caribbean, Europe, Asia, and beyond—designed for maximum impact.
+                </p>
+              </div>
+            </div>
+
+            {/* Regular cards */}
+            {whyChooseUs.slice(1, 5).map((reason, idx) => (
+              <div key={idx+1} className="reveal-item group rounded-3xl overflow-hidden transition-all hover:shadow-2xl hover:-translate-y-2" style={{ background: '#ffffff', boxShadow: '0 8px 24px rgba(14, 165, 233, 0.08)' }}>
+                <div className="p-6">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="p-3 rounded-xl bg-gradient-to-br from-sky-100 to-blue-100">
+                      <reason.icon className="w-6 h-6 text-sky-600" />
+                    </div>
+                  </div>
+                  <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0c1f32', letterSpacing: '-0.01em', fontFamily: 'Inter, sans-serif', marginBottom: '8px' }}>{reason.title}</h3>
+                  <p style={{ fontSize: '0.9rem', color: '#587089', fontFamily: 'Inter, sans-serif', lineHeight: 1.6 }}>{reason.desc}</p>
                 </div>
               </div>
             ))}
@@ -574,53 +621,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* WHY FOREVER YOUNG TOURS SECTION - UNIQUE SPLIT DESIGN */}
-      <section className="py-24 px-6 reveal-section" style={{ background: 'linear-gradient(160deg, #f0fdf4 0%, #dcfce7 100%)' }}>
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-20 reveal-item">
-            <h2 style={{ fontSize: 'clamp(2rem, 3vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.1, letterSpacing: '-0.02em', fontFamily: 'Inter, sans-serif', marginBottom: '12px' }}>
-              Why Choose Forever Young Tours?
-            </h2>
-            <p style={{ fontSize: '1.05rem', color: '#587089', fontFamily: 'Inter, sans-serif', fontWeight: 500, lineHeight: 1.6, maxWidth: '600px', margin: '0 auto' }}>
-              Discover the unique advantages that set us apart in global travel experiences
-            </p>
-          </div>
-
-          {/* 2x3 Grid Layout - Mixed Card Sizes */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 reveal-section">
-            {/* Large card - spans 2 rows on desktop */}
-            <div key={0} className="md:row-span-2 reveal-item group rounded-3xl overflow-hidden transition-all hover:shadow-2xl hover:-translate-y-2" style={{ background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', boxShadow: '0 10px 40px rgba(14, 165, 233, 0.15)' }}>
-              <div className="h-full p-8 flex flex-col justify-center text-white min-h-96">
-                <div className="mb-4">
-                  <div className="p-3 rounded-2xl bg-white bg-opacity-20 w-fit mb-6">
-                    <Globe className="w-8 h-8 text-white" />
-                  </div>
-                </div>
-                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.02em', fontFamily: 'Inter, sans-serif', marginBottom: '12px' }}>Global Curated Experiences</h3>
-                <p style={{ fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)', fontFamily: 'Inter, sans-serif', lineHeight: 1.6 }}>
-                  Handpicked destinations across Africa, the Caribbean, Europe, Asia, and beyond—designed for maximum impact.
-                </p>
-              </div>
-            </div>
-
-            {/* Regular cards */}
-            {whyChooseUs.slice(1, 5).map((reason, idx) => (
-              <div key={idx+1} className="reveal-item group rounded-3xl overflow-hidden transition-all hover:shadow-2xl hover:-translate-y-2" style={{ background: '#ffffff', boxShadow: '0 8px 24px rgba(14, 165, 233, 0.08)' }}>
-                <div className="p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="p-3 rounded-xl bg-gradient-to-br from-sky-100 to-blue-100">
-                      <reason.icon className="w-6 h-6 text-sky-600" />
-                    </div>
-                  </div>
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0c1f32', letterSpacing: '-0.01em', fontFamily: 'Inter, sans-serif', marginBottom: '8px' }}>{reason.title}</h3>
-                  <p style={{ fontSize: '0.9rem', color: '#587089', fontFamily: 'Inter, sans-serif', lineHeight: 1.6 }}>{reason.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* FEATURED TOURS SECTION */}
       <section className="py-24 px-6 reveal-section" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
         <div className="max-w-6xl mx-auto">
@@ -727,7 +727,7 @@ const Home = () => {
           >
             {/* Background Image */}
             <img
-              src="/images/nathalie-lays-746phvt-D9w-unsplash.jpg"
+              src="/images/chris-8iCdRKKoG7g-unsplash.jpg"
               alt="Ready to Explore"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />

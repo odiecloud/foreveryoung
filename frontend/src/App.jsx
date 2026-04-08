@@ -4,6 +4,7 @@ import { ConvexProvider, ConvexReactClient } from 'convex/react'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import { AuthProvider } from './context/AuthContext'
+import { DataCacheProvider } from './context/DataCacheContext'
 import { SubscribeProvider } from './context/SubscribeContext'
 import MainLayout from './layouts/MainLayout'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -51,8 +52,9 @@ function App() {
   return (
     <ConvexProvider client={convex}>
       <AuthProvider>
-        <SubscribeProvider>
-          <BrowserRouter>
+        <DataCacheProvider>
+          <SubscribeProvider>
+            <BrowserRouter>
             <ScrollToTop />
             <ToastContainer
               position="top-right"
@@ -101,6 +103,7 @@ function App() {
             </Routes>
           </BrowserRouter>
         </SubscribeProvider>
+        </DataCacheProvider>
       </AuthProvider>
     </ConvexProvider>
   )

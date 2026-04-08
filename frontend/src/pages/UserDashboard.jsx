@@ -1,4 +1,4 @@
-import React, { useState, useContext, useEffect } from 'react'
+import React, { useState, useContext, useEffect, useMemo, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { AuthContext } from '../context/AuthContext'
@@ -18,9 +18,10 @@ const UserDashboard = () => {
     const stored = localStorage.getItem('fyt_userId')
     return stored && stored !== 'undefined' && stored !== 'null' ? stored : null
   })()
-  const bookingsData = useUserBookings(userId)
-  const bookings = Array.isArray(bookingsData) ? bookingsData : []
-  const tours = useTours() ?? []
+  const bookingsDataRaw = useUserBookings(userId)
+  const bookings = useMemo(() => Array.isArray(bookingsDataRaw) ? bookingsDataRaw : [], [bookingsDataRaw])
+  const toursRaw = useTours() ?? []
+  const tours = useMemo(() => toursRaw, [toursRaw])
   const [bookingFilter, setBookingFilter] = useState('all')
   const [selectedTourForBooking, setSelectedTourForBooking] = useState(null)
   const [bookingFormData, setBookingFormData] = useState({
@@ -42,35 +43,35 @@ const UserDashboard = () => {
     }
   }, [user, userId, navigate])
 
-  // Filter bookings by status
-  const filterBookings = () => {
+  // Filter bookings by status - memoize to prevent recalculation
+  const filterBookings = useCallback(() => {
     if (bookingFilter === 'all') return bookings
     return bookings.filter((b) => b.status === bookingFilter)
-  }
+  }, [bookingFilter, bookings])
 
   const createBooking = useCreateBooking()
   const updateBooking = useUpdateBooking()
 
-  const handleBookNow = (tour) => {
+  const handleBookNow = useCallback((tour) => {
     setSelectedTourForBooking(tour)
     setActiveTab('booking')
-  }
+  }, [])
 
-  const handleBookingFormChange = (e) => {
+  const handleBookingFormChange = useCallback((e) => {
     const { name, value } = e.target
     if (name === 'participants') {
       setBookingFormData((prev) => ({ ...prev, [name]: parseInt(value) || 1 }))
     } else {
       setBookingFormData((prev) => ({ ...prev, [name]: value }))
     }
-  }
+  }, [])
 
-  const calculateTotal = () => {
+  const calculateTotal = useCallback(() => {
     if (!selectedTourForBooking) return 0
     return (selectedTourForBooking.price || 0) * bookingFormData.participants
-  }
+  }, [selectedTourForBooking, bookingFormData.participants])
 
-  const handleBookingSubmit = async (e) => {
+  const handleBookingSubmit = useCallback(async (e) => {
     e.preventDefault()
     setBookingError(null)
 
@@ -107,9 +108,9 @@ const UserDashboard = () => {
     } finally {
       setBookingLoading(false)
     }
-  }
+  }, [selectedTourForBooking, bookingFormData, createBooking, user, userId, calculateTotal])
 
-  const getStatusColor = (status) => {
+  const getStatusColor = useCallback((status) => {
     const colors = {
       pending: { bg: '#fef3c7', text: '#b45309', icon: Clock },
       confirmed: { bg: '#dcfce7', text: '#16a34a', icon: CheckCircle },
@@ -117,9 +118,9 @@ const UserDashboard = () => {
       cancelled: { bg: '#fee2e2', text: '#dc2626', icon: AlertCircle },
     }
     return colors[status] || colors.pending
-  }
+  }, [])
 
-  const filteredBookings = filterBookings()
+  const filteredBookings = useMemo(() => filterBookings(), [filterBookings])
 
   return (
     <UserDashboardLayout activeTab={activeTab} setActiveTab={setActiveTab}>

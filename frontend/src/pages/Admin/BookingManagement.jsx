@@ -1,18 +1,19 @@
-import React, { useState } from 'react'
+import React, { useState, useMemo, memo } from 'react'
 import { useBookings, useUpdateBooking } from '../../hooks/useConvex'
 import LoadingSpinner from '../../components/LoadingSpinner'
 import { toast } from 'react-toastify'
 import { CheckCircle, Clock, XCircle, Eye } from 'lucide-react'
 
-const BookingManagement = () => {
-  const bookings = useBookings() ?? []
+const BookingManagement = memo(() => {
+  const bookingsRaw = useBookings() ?? []
+  const bookings = useMemo(() => bookingsRaw, [bookingsRaw])
   const updateBooking = useUpdateBooking()
   const [selectedBooking, setSelectedBooking] = useState(null)
   const [filter, setFilter] = useState('all')
 
-  const filteredBookings = filter === 'all' 
+  const filteredBookings = useMemo(() => filter === 'all' 
     ? bookings 
-    : bookings.filter(b => b.status === filter)
+    : bookings.filter(b => b.status === filter), [filter, bookings])
 
   const statuses = [
     { value: 'pending', label: 'Pending', color: '#fef3c7', textColor: '#92400e' },
@@ -329,6 +330,8 @@ const BookingManagement = () => {
       )}
     </div>
   )
-}
+})
+
+BookingManagement.displayName = 'BookingManagement'
 
 export default BookingManagement

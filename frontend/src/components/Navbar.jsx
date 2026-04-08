@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { HiMenu, HiX, HiGlobeAlt, HiMail } from 'react-icons/hi'
+import { HiMenu, HiX, HiGlobeAlt, HiMail, HiChevronDown } from 'react-icons/hi'
 import { Link } from 'react-router-dom'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
@@ -7,6 +7,8 @@ const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
 const Navbar = ({ topbarVisible }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const [openDropdown, setOpenDropdown] = useState(null)
+  const [mobileOpenDropdown, setMobileOpenDropdown] = useState(null)
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50)
@@ -19,13 +21,30 @@ const Navbar = ({ topbarVisible }) => {
     return () => { document.body.style.overflow = '' }
   }, [mobileMenuOpen])
 
-  const navLinks = [
-    { to: '/solutions', label: 'Solutions', isRouter: true },
-    { to: '/tours', label: 'Tours', isRouter: true },
-    { to: '/travel', label: 'Travel', isRouter: true },
-    { to: '/calendar', label: 'Calendar', isRouter: true },
-    { to: 'https://shop.iforeveryoungtours.com/', label: 'Shop', isRouter: false, external: true },
-    { to: '/blog', label: 'Blog', isRouter: true },
+  // Countries for Tours dropdown
+  const countries = [
+    { name: 'Rwanda', available: true },
+    { name: 'Kenya', available: true },
+    { name: 'Ghana', available: true },
+    { name: 'Morocco', available: true },
+    { name: 'Tanzania', available: true },
+    { name: 'Caribbean', available: true },
+    { name: 'Europe', available: true },
+    { name: 'Asia', available: true },
+    { name: 'Middle East', available: true },
+    { name: 'Americas', available: false },
+  ]
+
+  const navItems = [
+    { label: 'Solutions', to: '/solutions', hasDropdown: true },
+    { label: 'Tours', to: '/tours', hasDropdown: true },
+    { label: 'Travel', to: '/travel', hasDropdown: false },
+    { label: 'Shop', to: 'https://shop.iforeveryoungtours.com/', external: true, hasDropdown: false },
+    { label: 'Resources', to: '/resources', hasDropdown: true },
+    { label: 'Blog', to: '/blog', hasDropdown: false },
+    { label: 'Calendar', to: '/calendar', hasDropdown: false },
+    { label: 'About', to: '/about', hasDropdown: true },
+    { label: 'Press', to: '/press', hasDropdown: false },
   ]
 
   const textColor = isScrolled ? '#111827' : '#ffffff'
@@ -57,7 +76,6 @@ const Navbar = ({ topbarVisible }) => {
           border-bottom: none !important;
         }
 
-        /* ── DESKTOP layout (>1024px) ── */
         .fyt-desktop-row {
           display: flex;
           align-items: center;
@@ -66,7 +84,6 @@ const Navbar = ({ topbarVisible }) => {
         }
         .fyt-mobile-row { display: none; }
 
-        /* ── MOBILE/TABLET layout (≤1024px) ── */
         @media (max-width: 1024px) {
           .fyt-desktop-row { display: none !important; }
           .fyt-mobile-row {
@@ -77,7 +94,6 @@ const Navbar = ({ topbarVisible }) => {
           }
         }
 
-        /* Drawer — slides from LEFT */
         .fyt-drawer {
           position: fixed;
           top: 0; left: 0; bottom: 0;
@@ -107,15 +123,46 @@ const Navbar = ({ topbarVisible }) => {
           transition: opacity 0.3s ease;
         }
         .fyt-overlay.open { opacity: 1; pointer-events: all; }
+
+        .fyt-dropdown {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          background: rgba(255,255,255,0.95);
+          backdrop-filter: blur(10px);
+          border-radius: 8px;
+          box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+          min-width: 200px;
+          z-index: 1100;
+          margin-top: 8px;
+        }
+
+        .fyt-dropdown-item {
+          padding: 12px 16px;
+          font-family: ${FONT};
+          font-weight: 500;
+          font-size: 14px;
+          color: #0c1f32;
+          cursor: pointer;
+          transition: background 0.15s;
+        }
+
+        .fyt-dropdown-item:hover {
+          background: rgba(14, 165, 233, 0.1);
+        }
+
+        .fyt-dropdown-item.disabled {
+          color: #ccc;
+          cursor: not-allowed;
+        }
+
+        .fyt-dropdown-item.disabled:hover {
+          background: transparent;
+        }
       `}</style>
 
-      {/* OVERLAY */}
-      <div
-        className={`fyt-overlay ${mobileMenuOpen ? 'open' : ''}`}
-        onClick={() => setMobileMenuOpen(false)}
-      />
+      <div className={`fyt-overlay ${mobileMenuOpen ? 'open' : ''}`} onClick={() => setMobileMenuOpen(false)} />
 
-      {/* DRAWER */}
       <div className={`fyt-drawer ${mobileMenuOpen ? 'open' : ''}`}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px 20px 16px', borderBottom: '1px solid rgba(14,165,233,0.15)' }}>
           <Link to="/" onClick={() => setMobileMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
@@ -131,20 +178,64 @@ const Navbar = ({ topbarVisible }) => {
         </div>
 
         <nav style={{ padding: '16px 12px', flex: 1 }}>
-          {navLinks.map(link => (
-            link.isRouter ? (
-              <Link key={link.to} to={link.to} onClick={() => setMobileMenuOpen(false)}
-                style={{ display: 'block', padding: '12px 14px', borderRadius: '10px', fontFamily: FONT, fontSize: '1rem', fontWeight: 600, color: '#0c1f32', textDecoration: 'none', marginBottom: '4px', transition: 'background 0.15s' }}
-                onMouseEnter={e => e.currentTarget.style.background = 'rgba(14,165,233,0.12)'}
-                onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
-              >{link.label}</Link>
-            ) : (
-              <a key={link.to} href={link.to} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener noreferrer' : undefined} onClick={() => setMobileMenuOpen(false)}
-                style={{ display: 'block', padding: '12px 14px', borderRadius: '10px', fontFamily: FONT, fontSize: '1rem', fontWeight: 600, color: '#0c1f32', textDecoration: 'none', marginBottom: '4px', transition: 'background 0.15s' }}
-                onMouseEnter={e => e.currentTarget.style.background = 'rgba(14,165,233,0.12)'}
-                onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
-              >{link.label}</a>
-            )
+          {navItems.map(item => (
+            <div key={item.label}>
+              {item.external ? (
+                <a href={item.to} target="_blank" rel="noopener noreferrer" onClick={() => setMobileMenuOpen(false)}
+                  style={{ display: 'block', padding: '12px 14px', borderRadius: '10px', fontFamily: FONT, fontSize: '1rem', fontWeight: 600, color: '#0c1f32', textDecoration: 'none', marginBottom: '4px', transition: 'background 0.15s' }}
+                  onMouseEnter={e => e.currentTarget.style.background = 'rgba(14,165,233,0.12)'}
+                  onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                >{item.label}</a>
+              ) : (
+                <>
+                  <button onClick={() => setMobileOpenDropdown(mobileOpenDropdown === item.label ? null : item.label)}
+                    style={{ display: 'block', width: '100%', padding: '12px 14px', borderRadius: '10px', fontFamily: FONT, fontSize: '1rem', fontWeight: 600, color: '#0c1f32', textDecoration: 'none', marginBottom: '4px', transition: 'background 0.15s', background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+                    onMouseEnter={e => e.currentTarget.style.background = 'rgba(14,165,233,0.12)'}
+                    onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                  >
+                    {item.label}
+                    {item.hasDropdown && <HiChevronDown size={16} style={{ transform: mobileOpenDropdown === item.label ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s' }} />}
+                  </button>
+                  {item.hasDropdown && mobileOpenDropdown === item.label && (
+                    <div style={{ marginLeft: '14px', marginBottom: '4px' }}>
+                      {item.label === 'Tours' ? (
+                        countries.map(country => (
+                          <Link key={country.name} to={`/tours?country=${encodeURIComponent(country.name)}`} onClick={() => { setMobileMenuOpen(false); setMobileOpenDropdown(null); }}
+                            style={{ display: 'block', padding: '10px 12px', borderRadius: '8px', fontFamily: FONT, fontSize: '0.95rem', fontWeight: 500, color: country.available ? '#0c1f32' : '#ccc', textDecoration: 'none', marginBottom: '2px', opacity: country.available ? 1 : 0.6, cursor: country.available ? 'pointer' : 'default', pointerEvents: country.available ? 'auto' : 'none' }}
+                            onMouseEnter={e => country.available && (e.currentTarget.style.background = 'rgba(14,165,233,0.12)')}
+                            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                          >{country.name}</Link>
+                        ))
+                      ) : item.label === 'About' ? (
+                        <>
+                          <Link to="/contact" onClick={() => { setMobileMenuOpen(false); setMobileOpenDropdown(null); }}
+                            style={{ display: 'block', padding: '10px 12px', borderRadius: '8px', fontFamily: FONT, fontSize: '0.95rem', fontWeight: 500, color: '#0c1f32', textDecoration: 'none', marginBottom: '2px' }}
+                            onMouseEnter={e => e.currentTarget.style.background = 'rgba(14,165,233,0.12)'}
+                            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                          >Contact Us</Link>
+                          <Link to="/about#team" onClick={() => { setMobileMenuOpen(false); setMobileOpenDropdown(null); }}
+                            style={{ display: 'block', padding: '10px 12px', borderRadius: '8px', fontFamily: FONT, fontSize: '0.95rem', fontWeight: 500, color: '#0c1f32', textDecoration: 'none', marginBottom: '2px' }}
+                            onMouseEnter={e => e.currentTarget.style.background = 'rgba(14,165,233,0.12)'}
+                            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                          >Team</Link>
+                          <Link to="/about#story" onClick={() => { setMobileMenuOpen(false); setMobileOpenDropdown(null); }}
+                            style={{ display: 'block', padding: '10px 12px', borderRadius: '8px', fontFamily: FONT, fontSize: '0.95rem', fontWeight: 500, color: '#0c1f32', textDecoration: 'none', marginBottom: '2px' }}
+                            onMouseEnter={e => e.currentTarget.style.background = 'rgba(14,165,233,0.12)'}
+                            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                          >Story</Link>
+                        </>
+                      ) : (
+                        <Link to={item.to} onClick={() => { setMobileMenuOpen(false); setMobileOpenDropdown(null); }}
+                          style={{ display: 'block', padding: '10px 12px', borderRadius: '8px', fontFamily: FONT, fontSize: '0.95rem', fontWeight: 500, color: '#0c1f32', textDecoration: 'none', marginBottom: '2px' }}
+                          onMouseEnter={e => e.currentTarget.style.background = 'rgba(14,165,233,0.12)'}
+                          onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                        >View All</Link>
+                      )}
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
           ))}
         </nav>
 
@@ -163,13 +254,9 @@ const Navbar = ({ topbarVisible }) => {
         </div>
       </div>
 
-      {/* HEADER */}
       <header className={`fyt-header ${isScrolled ? 'scrolled' : 'top'}`} style={{ paddingTop: topbarVisible ? '32px' : '0px' }}>
         <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 20px' }}>
-
-          {/* ── DESKTOP ROW (>1024px): Logo | Nav | Actions ── */}
           <div className="fyt-desktop-row">
-            {/* Logo — left */}
             <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none', flexShrink: 0 }}>
               <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width: '48px', height: '48px' }} />
               <div>
@@ -178,26 +265,65 @@ const Navbar = ({ topbarVisible }) => {
               </div>
             </Link>
 
-            {/* Nav — center */}
-            <nav style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '2px' }}>
-              {navLinks.map(link => (
-                link.isRouter ? (
-                  <Link key={link.to} to={link.to}
-                    style={{ fontFamily: FONT, fontSize: '14px', fontWeight: 600, color: textColor, padding: '6px 10px', borderRadius: '8px', textDecoration: 'none', transition: 'color 0.2s, background 0.2s', whiteSpace: 'nowrap' }}
-                    onMouseEnter={e => { e.currentTarget.style.color = hoverColor; e.currentTarget.style.background = hoverBg }}
-                    onMouseLeave={e => { e.currentTarget.style.color = textColor; e.currentTarget.style.background = 'transparent' }}
-                  >{link.label}</Link>
-                ) : (
-                  <a key={link.to} href={link.to} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener noreferrer' : undefined}
-                    style={{ fontFamily: FONT, fontSize: '14px', fontWeight: 600, color: textColor, padding: '6px 10px', borderRadius: '8px', textDecoration: 'none', transition: 'color 0.2s, background 0.2s', whiteSpace: 'nowrap' }}
-                    onMouseEnter={e => { e.currentTarget.style.color = hoverColor; e.currentTarget.style.background = hoverBg }}
-                    onMouseLeave={e => { e.currentTarget.style.color = textColor; e.currentTarget.style.background = 'transparent' }}
-                  >{link.label}</a>
-                )
+            <nav style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '2px', position: 'relative' }}>
+              {navItems.map(item => (
+                <div key={item.label} style={{ position: 'relative' }}>
+                  {item.external ? (
+                    <a href={item.to} target="_blank" rel="noopener noreferrer"
+                      style={{ fontFamily: FONT, fontSize: '14px', fontWeight: 600, color: textColor, padding: '6px 10px', borderRadius: '8px', textDecoration: 'none', transition: 'color 0.2s, background 0.2s', whiteSpace: 'nowrap' }}
+                      onMouseEnter={e => { e.currentTarget.style.color = hoverColor; e.currentTarget.style.background = hoverBg }}
+                      onMouseLeave={e => { e.currentTarget.style.color = textColor; e.currentTarget.style.background = 'transparent' }}
+                    >{item.label}</a>
+                  ) : (
+                    <>
+                      <Link to={item.to}
+                        onMouseEnter={() => item.hasDropdown && setOpenDropdown(item.label)}
+                        style={{ fontFamily: FONT, fontSize: '14px', fontWeight: 600, color: textColor, padding: '6px 10px', borderRadius: '8px', textDecoration: 'none', transition: 'color 0.2s, background 0.2s', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: '4px' }}
+                        onMouseEnter={e => { e.currentTarget.style.color = hoverColor; e.currentTarget.style.background = hoverBg }}
+                        onMouseLeave={e => { e.currentTarget.style.color = textColor; e.currentTarget.style.background = 'transparent' }}
+                      >
+                        {item.label}
+                        {item.hasDropdown && <HiChevronDown size={16} />}
+                      </Link>
+                      {item.hasDropdown && openDropdown === item.label && (
+                        <div className="fyt-dropdown" onMouseLeave={() => setOpenDropdown(null)}>
+                          {item.label === 'Tours' ? (
+                            countries.map(country => (
+                              <Link key={country.name} to={`/tours?country=${encodeURIComponent(country.name)}`}
+                                style={{ display: 'block', padding: '12px 16px', fontFamily: FONT, fontWeight: 500, fontSize: '14px', color: country.available ? '#0c1f32' : '#ccc', textDecoration: 'none', opacity: country.available ? 1 : 0.6, cursor: country.available ? 'pointer' : 'default', borderRadius: '0', pointerEvents: country.available ? 'auto' : 'none', transition: 'background 0.15s' }}
+                                onMouseEnter={e => country.available && (e.currentTarget.style.background = 'rgba(14, 165, 233, 0.1)')}
+                                onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                              >{country.name}</Link>
+                            ))
+                          ) : item.label === 'About' ? (
+                            <>
+                              <Link to="/contact" style={{ display: 'block', padding: '12px 16px', fontFamily: FONT, fontWeight: 500, fontSize: '14px', color: '#0c1f32', textDecoration: 'none', transition: 'background 0.15s' }}
+                                onMouseEnter={e => e.currentTarget.style.background = 'rgba(14, 165, 233, 0.1)'}
+                                onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                              >Contact Us</Link>
+                              <Link to="/about#team" style={{ display: 'block', padding: '12px 16px', fontFamily: FONT, fontWeight: 500, fontSize: '14px', color: '#0c1f32', textDecoration: 'none', transition: 'background 0.15s' }}
+                                onMouseEnter={e => e.currentTarget.style.background = 'rgba(14, 165, 233, 0.1)'}
+                                onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                              >Team</Link>
+                              <Link to="/about#story" style={{ display: 'block', padding: '12px 16px', fontFamily: FONT, fontWeight: 500, fontSize: '14px', color: '#0c1f32', textDecoration: 'none', transition: 'background 0.15s' }}
+                                onMouseEnter={e => e.currentTarget.style.background = 'rgba(14, 165, 233, 0.1)'}
+                                onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                              >Story</Link>
+                            </>
+                          ) : (
+                            <Link to={item.to} style={{ display: 'block', padding: '12px 16px', fontFamily: FONT, fontWeight: 500, fontSize: '14px', color: '#0c1f32', textDecoration: 'none', transition: 'background 0.15s' }}
+                              onMouseEnter={e => e.currentTarget.style.background = 'rgba(14, 165, 233, 0.1)'}
+                              onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                            >View All</Link>
+                          )}
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
               ))}
             </nav>
 
-            {/* Actions — right */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
               <Link to="/membership"
                 style={{ fontFamily: FONT, fontSize: '13px', fontWeight: 700, padding: '9px 20px', borderRadius: '9999px', background: 'linear-gradient(135deg, #0ea5e9, #0369a1)', color: 'white', textDecoration: 'none', whiteSpace: 'nowrap', boxShadow: '0 4px 16px rgba(14,165,233,0.25)', transition: 'transform 0.2s, box-shadow 0.2s' }}
@@ -217,9 +343,7 @@ const Navbar = ({ topbarVisible }) => {
             </div>
           </div>
 
-          {/* ── MOBILE ROW (≤1024px): Hamburger | Logo (centered) | Spacer ── */}
           <div className="fyt-mobile-row">
-            {/* Left: hamburger */}
             <button onClick={() => setMobileMenuOpen(true)}
               style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '8px', flexShrink: 0 }}
               aria-label="Open menu"
@@ -227,7 +351,6 @@ const Navbar = ({ topbarVisible }) => {
               <HiMenu style={{ width: '26px', height: '26px', color: '#111827' }} />
             </button>
 
-            {/* Center: logo absolutely centered */}
             <Link to="/"
               style={{ position: 'absolute', left: '50%', transform: 'translateX(-50%)', display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}
             >
@@ -238,7 +361,6 @@ const Navbar = ({ topbarVisible }) => {
               </div>
             </Link>
 
-            {/* Right: spacer to balance hamburger */}
             <div style={{ width: '38px', flexShrink: 0, marginLeft: 'auto' }} />
           </div>
 

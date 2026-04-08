@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useMemo, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 import { useBookings } from '../../hooks/useConvex'
@@ -17,8 +17,9 @@ const Dashboard = () => {
   const navigate = useNavigate()
   const [activeTab, setActiveTab] = useState('dashboard')
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  // Get ALL bookings regardless of status for dashboard stats
-  const bookings = useBookings(undefined) ?? []
+  // Get ALL bookings regardless of status for dashboard stats - memoize to prevent re-fetching
+  const bookingsRaw = useBookings(undefined) ?? []
+  const bookings = useMemo(() => bookingsRaw, [bookingsRaw])
 
   // Redirect immediately if user is not authorized, don't render access denied screen
   useEffect(() => {
@@ -40,10 +41,23 @@ const Dashboard = () => {
     { id: 'settings', label: 'Settings', icon: Settings },
   ]
 
-  const handleTabClick = (id) => {
+  const handleTabClick = useCallback((id) => {
     setActiveTab(id)
     setSidebarOpen(false) // close sidebar on mobile after selection
-  }
+  }, [])
+
+  const handleLogout = useCallback(() => {
+    window.location.href = '/'
+    logout()
+  }, [logout])
+
+  const toggleSidebar = useCallback(() => {
+    setSidebarOpen(prev => !prev)
+  }, [])
+
+  const closeSidebar = useCallback(() => {
+    setSidebarOpen(false)
+  }, [])
 
   const SidebarContent = () => (
     <>
@@ -57,7 +71,7 @@ const Dashboard = () => {
         </div>
         {/* Close button on mobile */}
         <button
-          onClick={() => setSidebarOpen(false)}
+          onClick={closeSidebar}
           className="lg:hidden"
           style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.7)', padding: '4px' }}
         >
@@ -108,7 +122,7 @@ const Dashboard = () => {
       {/* LOGOUT */}
       <div style={{ paddingTop: '20px', borderTop: '1px solid rgba(255,255,255,0.15)', marginTop: '20px' }}>
         <button
-          onClick={() => { window.location.href = '/'; logout() }}
+          onClick={handleLogout}
           style={{
             width: '100%', padding: '11px 14px',
             background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)',
@@ -183,7 +197,7 @@ const Dashboard = () => {
         {/* MOBILE OVERLAY */}
         <div
           className="admin-overlay"
-          onClick={() => setSidebarOpen(false)}
+          onClick={closeSidebar}
           style={{ opacity: sidebarOpen ? 1 : 0, pointerEvents: sidebarOpen ? 'all' : 'none' }}
         />
 
@@ -197,7 +211,7 @@ const Dashboard = () => {
           {/* MOBILE TOPBAR */}
           <div className="admin-topbar">
             <button
-              onClick={() => setSidebarOpen(true)}
+              onClick={toggleSidebar}
               style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'white', padding: '4px', display: 'flex' }}
             >
               <Menu style={{ width: '22px', height: '22px' }} />

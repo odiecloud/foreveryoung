@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react'
+import React, { useState, useRef, useMemo, memo } from 'react'
 import { useQuery } from 'convex/react'
 import { api } from '../../../../convex/_generated/api'
 import { useCreateBlogPost, useUpdateBlogPost } from '../../hooks/useConvex'
@@ -22,7 +22,7 @@ const EMPTY_FORM = {
   featuredImage: '', status: 'draft', featured: false
 }
 
-const BlogManagement = () => {
+const BlogManagement = memo(() => {
   const [showForm, setShowForm] = useState(false)
   const [editingId, setEditingId] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -33,10 +33,11 @@ const BlogManagement = () => {
   const fileInputRef = useRef(null)
 
   // Query all blog posts
-  const allBlogs = useQuery(api.blogPosts.getAll) ?? []
+  const allBlogsRaw = useQuery(api.blogPosts.getAll) ?? []
+  const allBlogs = useMemo(() => allBlogsRaw, [allBlogsRaw])
   
   // Filter by status
-  const blogs = filter === 'all' ? allBlogs : allBlogs.filter(b => b.status === filter)
+  const blogs = useMemo(() => filter === 'all' ? allBlogs : allBlogs.filter(b => b.status === filter), [filter, allBlogs])
 
   const createBlog = useCreateBlogPost()
   const updateBlog = useUpdateBlogPost()
@@ -484,6 +485,8 @@ const BlogManagement = () => {
       )}
     </div>
   )
-}
+})
+
+BlogManagement.displayName = 'BlogManagement'
 
 export default BlogManagement
