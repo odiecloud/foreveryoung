@@ -8,13 +8,16 @@
  * @module
  */
 
+import type * as blogManagement from "../blogManagement.js";
 import type * as blogPosts from "../blogPosts.js";
+import type * as bookingManagement from "../bookingManagement.js";
 import type * as bookings from "../bookings.js";
 import type * as countries from "../countries.js";
 import type * as notifications from "../notifications.js";
 import type * as regions from "../regions.js";
 import type * as seedData from "../seedData.js";
 import type * as storeProducts from "../storeProducts.js";
+import type * as tourManagement from "../tourManagement.js";
 import type * as tours from "../tours.js";
 import type * as users from "../users.js";
 
@@ -25,13 +28,16 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  blogManagement: typeof blogManagement;
   blogPosts: typeof blogPosts;
+  bookingManagement: typeof bookingManagement;
   bookings: typeof bookings;
   countries: typeof countries;
   notifications: typeof notifications;
   regions: typeof regions;
   seedData: typeof seedData;
   storeProducts: typeof storeProducts;
+  tourManagement: typeof tourManagement;
   tours: typeof tours;
   users: typeof users;
 }>;

@@ -17,12 +17,28 @@ const labelStyle = {
 }
 
 const EMPTY_FORM = {
-  name: '', slug: '', description: '', destination: '',
+  // Basic Info
+  name: '', slug: '', tourCode: '', description: '', destination: '',
   regionId: '', countryId: '', category: 'adventure_tours',
-  price: '', durationDays: '', maxParticipants: '', minParticipants: '',
-  tourType: 'group', imageUrl: '', startDate: '', status: 'active',
-  inclusions: '', exclusions: '', itinerary: '', availableDates: '',
-  difficultyLevel: 'moderate'
+  durationDays: '', groupSizeMin: '', groupSizeMax: '',
+  // Pricing
+  price: '', currency: 'USD', depositPercent: '25', 
+  paymentPlan: 'full_upfront', commissionStructure: 'advisor', discounts: '',
+  // Inclusions & Exclusions
+  inclusions: '', transport: '', meals: '', permits: '', experiences: '',
+  exclusions: '', flights: '', insurance: '', personalExpenses: '',
+  // Itinerary & Daily Details
+  itinerary: '', accommodationPerDay: '', activitiesPerDay: '',
+  // Media
+  imageUrl: '', gallery: '', videos: '',
+  // Availability
+  startDate: '', endDate: '', seatsRemaining: '',
+  // Operational
+  tourType: 'group', tourManager: '', emergencyContact: '', riskLevel: 'low',
+  // Status & Difficulty
+  status: 'active', difficultyLevel: 'moderate', availableDates: '',
+  // SEO
+  metaTitle: '', metaDescription: '', keywords: ''
 }
 
 const CATEGORIES = [
@@ -166,24 +182,49 @@ const TourManagement = memo(() => {
     setFormData({
       name: tour.name || '',
       slug: tour.slug || '',
+      tourCode: tour.tourCode || '',
       description: tour.description || '',
       destination: tour.destination || '',
       regionId: tour.regionId || '',
       countryId: tour.countryId || '',
       category: tour.category || 'adventure_tours',
-      price: tour.price?.toString() || '',
       durationDays: tour.durationDays?.toString() || '',
-      maxParticipants: tour.maxParticipants?.toString() || '',
-      minParticipants: tour.minParticipants?.toString() || '',
-      tourType: tour.tourType || 'group',
-      imageUrl: tour.imageUrl || '',
-      startDate: tour.startDate || '',
-      status: tour.status || 'active',
+      groupSizeMin: tour.groupSizeMin?.toString() || '',
+      groupSizeMax: tour.groupSizeMax?.toString() || '',
+      price: tour.price?.toString() || '',
+      currency: tour.currency || 'USD',
+      depositPercent: tour.depositPercent?.toString() || '25',
+      paymentPlan: tour.paymentPlan || 'full_upfront',
+      commissionStructure: tour.commissionStructure || 'advisor',
+      discounts: tour.discounts || '',
       inclusions: tour.inclusions || '',
+      transport: tour.transport || '',
+      meals: tour.meals || '',
+      permits: tour.permits || '',
+      experiences: tour.experiences || '',
       exclusions: tour.exclusions || '',
+      flights: tour.flights || '',
+      insurance: tour.insurance || '',
+      personalExpenses: tour.personalExpenses || '',
+      imageUrl: tour.imageUrl || '',
+      gallery: tour.gallery || '',
+      videos: tour.videos || '',
+      startDate: tour.startDate || '',
+      endDate: tour.endDate || '',
+      seatsRemaining: tour.seatsRemaining?.toString() || '',
+      tourType: tour.tourType || 'group',
+      tourManager: tour.tourManager || '',
+      emergencyContact: tour.emergencyContact || '',
+      riskLevel: tour.riskLevel || 'low',
+      status: tour.status || 'active',
       itinerary: tour.itinerary || '',
+      accommodationPerDay: tour.accommodationPerDay || '',
+      activitiesPerDay: tour.activitiesPerDay || '',
       availableDates: tour.availableDates || '',
-      difficultyLevel: tour.difficultyLevel || 'moderate'
+      difficultyLevel: tour.difficultyLevel || 'moderate',
+      metaTitle: tour.metaTitle || '',
+      metaDescription: tour.metaDescription || '',
+      keywords: tour.keywords || ''
     })
     setImagePreview(tour.imageUrl && !tour.imageUrl.startsWith('data:') ? tour.imageUrl : null)
     setShowForm(true)
@@ -197,74 +238,74 @@ const TourManagement = memo(() => {
       return 
     }
     if (!formData.name || !formData.slug || !formData.destination || !formData.durationDays || !formData.price) {
-      toast.warning('Please fill in all required fields.', { position: 'top-right' })
+      toast.warning('Please fill in all required fields (name, slug, destination, duration, price).', { position: 'top-right' })
       return
     }
     setLoading(true)
     try {
-      // imageUrl: include both base64 and real URLs
       const imageUrl = formData.imageUrl || undefined
-
-      // Get selected country name for destination/destinationCountry
       const selectedCountry = allCountriesDeduped.find(c => c._id === formData.countryId)
       const destinationCountry = selectedCountry?.name || formData.destination
 
+      const tourData = {
+        name: formData.name,
+        slug: formData.slug,
+        tourCode: formData.tourCode || undefined,
+        description: formData.description || undefined,
+        destination: formData.destination,
+        destinationCountry,
+        countryId: formData.countryId || undefined,
+        regionId: formData.regionId || undefined,
+        category: formData.category,
+        price: parseFloat(formData.price),
+        basePrice: parseFloat(formData.price),
+        currency: formData.currency || 'USD',
+        depositPercent: parseFloat(formData.depositPercent) || 25,
+        paymentPlan: formData.paymentPlan || 'full_upfront',
+        commissionStructure: formData.commissionStructure || 'advisor',
+        discounts: formData.discounts || undefined,
+        duration: `${formData.durationDays} days`,
+        durationDays: parseInt(formData.durationDays),
+        groupSizeMin: parseInt(formData.groupSizeMin) || 1,
+        groupSizeMax: parseInt(formData.groupSizeMax) || 20,
+        maxParticipants: parseInt(formData.groupSizeMax) || 20,
+        minParticipants: parseInt(formData.groupSizeMin) || 1,
+        tourType: formData.tourType,
+        imageUrl,
+        gallery: formData.gallery || undefined,
+        videos: formData.videos || undefined,
+        startDate: formData.startDate || undefined,
+        endDate: formData.endDate || undefined,
+        seatsRemaining: parseInt(formData.seatsRemaining) || undefined,
+        status: formData.status,
+        featured: false,
+        tourManager: formData.tourManager || undefined,
+        emergencyContact: formData.emergencyContact || undefined,
+        riskLevel: formData.riskLevel || 'low',
+        inclusions: formData.inclusions || undefined,
+        transport: formData.transport || undefined,
+        meals: formData.meals || undefined,
+        permits: formData.permits || undefined,
+        experiences: formData.experiences || undefined,
+        exclusions: formData.exclusions || undefined,
+        flights: formData.flights || undefined,
+        insurance: formData.insurance || undefined,
+        personalExpenses: formData.personalExpenses || undefined,
+        itinerary: formData.itinerary || undefined,
+        accommodationPerDay: formData.accommodationPerDay || undefined,
+        activitiesPerDay: formData.activitiesPerDay || undefined,
+        availableDates: formData.availableDates || undefined,
+        difficultyLevel: formData.difficultyLevel || 'moderate',
+        metaTitle: formData.metaTitle || undefined,
+        metaDescription: formData.metaDescription || undefined,
+        keywords: formData.keywords || undefined
+      }
+
       if (editingId) {
-        await updateTour({
-          id: editingId,
-          name: formData.name,
-          slug: formData.slug,
-          description: formData.description || undefined,
-          destination: formData.destination,
-          destinationCountry,
-          countryId: formData.countryId || undefined,
-          regionId: formData.regionId || undefined,
-          category: formData.category,
-          price: parseFloat(formData.price),
-          basePrice: parseFloat(formData.price),
-          duration: `${formData.durationDays} days`,
-          durationDays: parseInt(formData.durationDays),
-          maxParticipants: parseInt(formData.maxParticipants) || undefined,
-          minParticipants: parseInt(formData.minParticipants) || undefined,
-          tourType: formData.tourType,
-          imageUrl,
-          startDate: formData.startDate || undefined,
-          status: formData.status,
-          featured: false,
-          inclusions: formData.inclusions || undefined,
-          exclusions: formData.exclusions || undefined,
-          itinerary: formData.itinerary || undefined,
-          availableDates: formData.availableDates || undefined,
-          difficultyLevel: formData.difficultyLevel || 'moderate'
-        })
+        await updateTour({ id: editingId, ...tourData })
         toast.success('Tour updated successfully', { position: 'top-right' })
       } else {
-        await createTour({
-          name: formData.name,
-          slug: formData.slug,
-          description: formData.description || undefined,
-          destination: formData.destination,
-          destinationCountry,
-          countryId: formData.countryId || undefined,
-          regionId: formData.regionId || undefined,
-          category: formData.category,
-          price: parseFloat(formData.price),
-          basePrice: parseFloat(formData.price),
-          duration: `${formData.durationDays} days`,
-          durationDays: parseInt(formData.durationDays),
-          maxParticipants: parseInt(formData.maxParticipants) || 20,
-          minParticipants: parseInt(formData.minParticipants) || 1,
-          tourType: formData.tourType,
-          imageUrl,
-          startDate: formData.startDate || undefined,
-          createdBy: createdByUserId,
-          status: formData.status,
-          inclusions: formData.inclusions || undefined,
-          exclusions: formData.exclusions || undefined,
-          itinerary: formData.itinerary || undefined,
-          availableDates: formData.availableDates || undefined,
-          difficultyLevel: formData.difficultyLevel || 'moderate'
-        })
+        await createTour({ ...tourData, createdBy: createdByUserId })
         toast.success('Tour created successfully', { position: 'top-right' })
       }
       resetForm()
@@ -313,6 +354,12 @@ const TourManagement = memo(() => {
                 placeholder="rwanda-signature-circuit" style={inputStyle} />
             </div>
 
+            {/* TOUR CODE */}
+            <div>
+              <label style={labelStyle}>Tour Code</label>
+              <input type="text" value={formData.tourCode} onChange={e => set('tourCode', e.target.value)} placeholder="e.g. RWA-SIG-001" style={inputStyle} />
+            </div>
+
             {/* REGION */}
             <div>
               <label style={labelStyle}>Region *</label>
@@ -349,6 +396,51 @@ const TourManagement = memo(() => {
             <div>
               <label style={labelStyle}>Price (USD) *</label>
               <input type="number" required value={formData.price} onChange={e => set('price', e.target.value)} placeholder="0.00" step="0.01" min="0" style={inputStyle} />
+            </div>
+
+            {/* CURRENCY */}
+            <div>
+              <label style={labelStyle}>Currency</label>
+              <select value={formData.currency} onChange={e => set('currency', e.target.value)} style={inputStyle}>
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+                <option value="RWF">RWF</option>
+                <option value="KES">KES</option>
+              </select>
+            </div>
+
+            {/* DEPOSIT PERCENT */}
+            <div>
+              <label style={labelStyle}>Deposit % Required</label>
+              <input type="number" value={formData.depositPercent} onChange={e => set('depositPercent', e.target.value)} placeholder="25" min="0" max="100" step="1" style={inputStyle} />
+            </div>
+
+            {/* PAYMENT PLAN */}
+            <div>
+              <label style={labelStyle}>Payment Plan</label>
+              <select value={formData.paymentPlan} onChange={e => set('paymentPlan', e.target.value)} style={inputStyle}>
+                <option value="full_upfront">Full Upfront</option>
+                <option value="deposit_60_30">Deposit + 60% + 30%</option>
+                <option value="deposit_50_50">Deposit + 50/50</option>
+                <option value="installments">Flexible Installments</option>
+              </select>
+            </div>
+
+            {/* COMMISSION STRUCTURE */}
+            <div>
+              <label style={labelStyle}>Commission Structure</label>
+              <select value={formData.commissionStructure} onChange={e => set('commissionStructure', e.target.value)} style={inputStyle}>
+                <option value="advisor">Advisor (Base)</option>
+                <option value="senior">Senior (Higher)</option>
+                <option value="executive">Executive (Premium)</option>
+              </select>
+            </div>
+
+            {/* DISCOUNTS */}
+            <div>
+              <label style={labelStyle}>Discounts & Special Offers</label>
+              <textarea value={formData.discounts} onChange={e => set('discounts', e.target.value)} placeholder="e.g., Early booking 10%, Group discount 15%, Repeat customer 5%..." rows={2} style={{ ...inputStyle, resize: 'vertical' }} />
             </div>
 
             {/* DURATION DAYS */}
@@ -412,23 +504,65 @@ const TourManagement = memo(() => {
               <textarea value={formData.description} onChange={e => set('description', e.target.value)} placeholder="Describe the tour experience..." rows={4} style={{ ...inputStyle, resize: 'vertical' }} />
             </div>
 
-            {/* INCLUSIONS — full width */}
-            <div style={{ gridColumn: '1 / -1' }}>
-              <label style={labelStyle}>Inclusions (What's included)</label>
-              <textarea value={formData.inclusions} onChange={e => set('inclusions', e.target.value)} placeholder="e.g., Accommodation, meals, guided tours, transportation..." rows={3} style={{ ...inputStyle, resize: 'vertical' }} />
-            </div>
-
-            {/* EXCLUSIONS — full width */}
-            <div style={{ gridColumn: '1 / -1' }}>
-              <label style={labelStyle}>Exclusions (What's not included)</label>
-              <textarea value={formData.exclusions} onChange={e => set('exclusions', e.target.value)} placeholder="e.g., Travel insurance, personal items, tips..." rows={3} style={{ ...inputStyle, resize: 'vertical' }} />
-            </div>
-
             {/* ITINERARY — full width */}
             <div style={{ gridColumn: '1 / -1' }}>
               <label style={labelStyle}>Day-by-Day Itinerary</label>
               <textarea value={formData.itinerary} onChange={e => set('itinerary', e.target.value)} placeholder={`Day 1: Arrival and city tour\nDay 2: Visit national park\nDay 3: Cultural experience\n...`} rows={5} style={{ ...inputStyle, resize: 'vertical' }} />
               <p style={{ color: '#587089', fontSize: '0.8rem', fontFamily: FONT, marginTop: '4px' }}>Format as Day 1, Day 2, etc. for clarity</p>
+            </div>
+
+            {/* ACTIVITIES & ACCOMMODATIONS SUBSECTION */}
+            <div style={{ gridColumn: '1 / -1', background: '#f0f9ff', padding: '16px', borderRadius: '8px', border: '1px solid #bae6fd' }}>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#0c1f32', marginBottom: '12px' }}>Daily Activities & Accommodation</h3>
+            </div>
+
+            {/* ACTIVITIES PER DAY */}
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>Activities (Per Day Breakdown)</label>
+              <textarea value={formData.activitiesPerDay} onChange={e => set('activitiesPerDay', e.target.value)} placeholder={`Day 1: Guided city tour, Restaurant dinner\nDay 2: Hiking, Wildlife photography\nDay 3: Cultural workshop, Local market visit\n...`} rows={4} style={{ ...inputStyle, resize: 'vertical' }} />
+              <p style={{ color: '#587089', fontSize: '0.8rem', fontFamily: FONT, marginTop: '4px' }}>List activities for each day</p>
+            </div>
+
+            {/* ACCOMMODATION INFO */}
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>Accommodation Details (Per Day)</label>
+              <textarea value={formData.accommodationPerDay} onChange={e => set('accommodationPerDay', e.target.value)} placeholder={`Day 1-2: Kigali Serena Hotel (5-star)\nDay 3-4: Volcanoes National Park Lodge\nDay 5: Return to Kigali\n...`} rows={3} style={{ ...inputStyle, resize: 'vertical' }} />
+              <p style={{ color: '#587089', fontSize: '0.8rem', fontFamily: FONT, marginTop: '4px' }}>Specify hotel/lodge and star rating for each day</p>
+            </div>
+
+            {/* INCLUSIONS — full width */}
+            <div style={{ gridColumn: '1 / -1', background: '#f0f9ff', padding: '16px', borderRadius: '8px', border: '1px solid #bae6fd' }}>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#0c1f32', marginBottom: '12px' }}>Inclusions & Exclusions</h3>
+            </div>
+
+            {/* TRANSPORT (INCLUSION) */}
+            <div>
+              <label style={labelStyle}>Transport Included</label>
+              <textarea value={formData.transport} onChange={e => set('transport', e.target.value)} placeholder="e.g., Airport transfers, Inter-city flights, Safari vehicle..." rows={2} style={{ ...inputStyle, resize: 'vertical' }} />
+            </div>
+
+            {/* MEALS (INCLUSION) */}
+            <div>
+              <label style={labelStyle}>Meals Included</label>
+              <textarea value={formData.meals} onChange={e => set('meals', e.target.value)} placeholder="e.g., Daily breakfast, 4 dinners, Packed lunches..." rows={2} style={{ ...inputStyle, resize: 'vertical' }} />
+            </div>
+
+            {/* PERMITS (INCLUSION) */}
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>Permits & Experiences (Included)</label>
+              <textarea value={formData.permits} onChange={e => set('permits', e.target.value)} placeholder="e.g., Gorilla trekking permit, Volcanoes entry fees, Guided cultural tours..." rows={2} style={{ ...inputStyle, resize: 'vertical' }} />
+            </div>
+
+            {/* EXPERIENCES (ADDITIONAL) */}
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>Special Experiences & Activities</label>
+              <textarea value={formData.experiences} onChange={e => set('experiences', e.target.value)} placeholder="e.g., Market visit, cooking class, traditional dance, sunrise hike..." rows={2} style={{ ...inputStyle, resize: 'vertical' }} />
+            </div>
+
+            {/* EXCLUSIONS — full width */}
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>Exclusions (What's NOT included)</label>
+              <textarea value={formData.exclusions} onChange={e => set('exclusions', e.target.value)} placeholder="e.g., International flights, Travel insurance, Visa costs, Personal items, Tips & gratuities..." rows={3} style={{ ...inputStyle, resize: 'vertical' }} />
             </div>
 
             {/* AVAILABLE DATES — full width */}
@@ -438,6 +572,32 @@ const TourManagement = memo(() => {
             </div>
 
             {/* IMAGE UPLOAD — full width */}
+            <div style={{ gridColumn: '1 / -1', background: '#f0f9ff', padding: '16px', borderRadius: '8px', border: '1px solid #bae6fd' }}>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#0c1f32', marginBottom: '12px' }}>SEO & Media</h3>
+            </div>
+
+            {/* META TITLE */}
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>SEO Meta Title</label>
+              <input type="text" value={formData.metaTitle} onChange={e => set('metaTitle', e.target.value)} placeholder="e.g., Rwanda Gorilla Trekking Tour | Forever Young Tours" style={inputStyle} />
+              <p style={{ color: '#587089', fontSize: '0.8rem', fontFamily: FONT, marginTop: '4px' }}>Keep under 60 characters for best results</p>
+            </div>
+
+            {/* META DESCRIPTION */}
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>SEO Meta Description</label>
+              <textarea value={formData.metaDescription} onChange={e => set('metaDescription', e.target.value)} placeholder="Brief description for search engines..." rows={2} style={{ ...inputStyle, resize: 'vertical' }} />
+              <p style={{ color: '#587089', fontSize: '0.8rem', fontFamily: FONT, marginTop: '4px' }}>Keep under 160 characters</p>
+            </div>
+
+            {/* KEYWORDS */}
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>SEO Keywords</label>
+              <input type="text" value={formData.keywords} onChange={e => set('keywords', e.target.value)} placeholder="e.g., Rwanda tour, gorilla trekking, African safari, eco-tourism" style={inputStyle} />
+              <p style={{ color: '#587089', fontSize: '0.8rem', fontFamily: FONT, marginTop: '4px' }}>Comma-separated keywords for SEO</p>
+            </div>
+
+            {/* TOUR IMAGE — full width */}
             <div style={{ gridColumn: '1 / -1' }}>
               <label style={labelStyle}>Tour Image</label>
               <div
@@ -460,7 +620,6 @@ const TourManagement = memo(() => {
                 )}
                 <input ref={fileInputRef} type="file" accept="image/*" onChange={handleImageFile} style={{ display: 'none' }} />
               </div>
-              {/* Also allow URL input */}
               <input
                 type="url"
                 value={formData.imageUrl && !formData.imageUrl.startsWith('data:') ? formData.imageUrl : ''}

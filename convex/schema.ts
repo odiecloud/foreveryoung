@@ -693,4 +693,90 @@ export default defineSchema({
     createdAt: v.number(),
   })
     .index("by_slug", ["slug"]),
+
+  // Tour Itineraries
+  tourItineraries: defineTable({
+    tourId: v.id("tours"),
+    dayNumber: v.number(),
+    title: v.string(),
+    description: v.string(),
+    activities: v.optional(v.string()), // JSON array
+    locations: v.optional(v.string()), // JSON array
+    mealPlan: v.optional(v.string()), // breakfast/lunch/dinner included
+    accommodation: v.optional(v.string()),
+    notes: v.optional(v.string()),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_tour", ["tourId"]),
+
+  // Tour Accommodations
+  tourAccommodations: defineTable({
+    tourId: v.id("tours"),
+    dayNumber: v.number(),
+    hotelName: v.string(),
+    city: v.string(),
+    roomType: v.optional(v.string()), // single/double/family
+    mealPlan: v.optional(v.string()), // B, B&B, HB, FB, AI
+    checkInDate: v.number(),
+    checkOutDate: v.number(),
+    notes: v.optional(v.string()),
+    createdAt: v.number(),
+  })
+    .index("by_tour", ["tourId"]),
+
+  // Booking Meta/Details
+  bookingDetails: defineTable({
+    bookingId: v.id("bookings"),
+    passportNumber: v.optional(v.string()),
+    passportExpiry: v.optional(v.number()),
+    dietaryRequirements: v.optional(v.string()),
+    mobilityAssistance: v.optional(v.boolean()),
+    emergencyContactName: v.optional(v.string()),
+    emergencyContactPhone: v.optional(v.string()),
+    emergencyContactRelation: v.optional(v.string()),
+    medicalConditions: v.optional(v.string()),
+    preferredRoom: v.optional(v.string()),
+    travelInsurance: v.optional(v.boolean()),
+    insuranceProvider: v.optional(v.string()),
+    specialRequests: v.optional(v.string()),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_booking", ["bookingId"]),
+
+  // Booking Participants
+  bookingParticipants: defineTable({
+    bookingId: v.id("bookings"),
+    fullName: v.string(),
+    email: v.optional(v.string()),
+    phone: v.optional(v.string()),
+    dateOfBirth: v.optional(v.number()),
+    nationality: v.optional(v.string()),
+    passportNumber: v.optional(v.string()),
+    roomPreference: v.optional(v.string()),
+    dietaryRequirements: v.optional(v.string()),
+    createdAt: v.number(),
+  })
+    .index("by_booking", ["bookingId"]),
+
+  // Tour Pricing Details
+  tourPricingDetails: defineTable({
+    tourId: v.id("tours"),
+    currency: v.string(),
+    basePrice: v.number(),
+    childPrice: v.optional(v.number()),
+    singleSupplement: v.optional(v.number()),
+    depositPercentage: v.number(),
+    depositAmount: v.number(),
+    installmentPlan: v.optional(v.string()), // JSON
+    discountStructure: v.optional(v.string()), // JSON for group discounts
+    commissionAdvisor: v.number(),
+    commissionSenior: v.number(),
+    commissionExecutive: v.number(),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_tour", ["tourId"]),
 });
+

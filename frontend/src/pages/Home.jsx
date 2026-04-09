@@ -493,7 +493,7 @@ const Home = () => {
           </div>
 
           {/* Region Tabs — all same style, active = blue bg + white text */}
-          <div className="flex flex-wrap justify-center gap-3 mb-14 reveal-item">
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px', marginBottom: '48px' }} className="reveal-item">
             {['Africa', 'Caribbean', 'Europe', 'Asia', 'Middle East', 'Americas'].map(region => {
               const isActive = selectedRegion === region
               return (
@@ -501,10 +501,10 @@ const Home = () => {
                   key={region}
                   onClick={() => setSelectedRegion(region)}
                   style={{
-                    padding: '9px 24px',
+                    padding: 'clamp(7px, 1.5vw, 9px) clamp(14px, 3vw, 24px)',
                     borderRadius: '9999px',
                     fontFamily: 'Inter, sans-serif',
-                    fontSize: '0.9rem',
+                    fontSize: 'clamp(0.78rem, 2vw, 0.9rem)',
                     fontWeight: 600,
                     cursor: 'pointer',
                     transition: 'all 0.2s ease',
@@ -512,7 +512,8 @@ const Home = () => {
                     background: isActive ? 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)' : '#f9fafb',
                     color: isActive ? '#ffffff' : '#374151',
                     boxShadow: isActive ? '0 4px 14px rgba(14,165,233,0.35)' : 'none',
-                    transform: isActive ? 'translateY(-1px)' : 'translateY(0)'
+                    transform: isActive ? 'translateY(-1px)' : 'translateY(0)',
+                    whiteSpace: 'nowrap'
                   }}
                 >
                   {region}
@@ -578,28 +579,41 @@ const Home = () => {
             if (selectedRegion === 'Africa' && countries.length === 5) {
               const [featured, ...rest] = countries
               return (
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-                  {/* Rwanda — left column, full height */}
-                  <div
-                    className="reveal-item group"
-                    style={{ position: 'relative', borderRadius: '20px', overflow: 'hidden', boxShadow: '0 10px 32px rgba(0,0,0,0.14)', gridRow: 'span 2', minHeight: '540px' }}
-                  >
-                    <CardContent country={featured} titleSize="2rem" showFullDesc />
-                  </div>
+                <>
+                  {/* Mobile: single column stack */}
+                  <style>{`
+                    .africa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+                    .africa-right { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+                    .africa-featured { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 32px rgba(0,0,0,0.14); grid-row: span 2; min-height: 540px; }
+                    .africa-small { position: relative; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.12); height: 260px; }
+                    @media (max-width: 640px) {
+                      .africa-grid { grid-template-columns: 1fr !important; }
+                      .africa-right { grid-template-columns: 1fr !important; }
+                      .africa-featured { min-height: 300px !important; grid-row: span 1 !important; }
+                      .africa-small { height: 220px !important; }
+                    }
+                    @media (max-width: 768px) and (min-width: 641px) {
+                      .africa-right { grid-template-columns: 1fr 1fr !important; }
+                      .africa-featured { min-height: 400px !important; }
+                      .africa-small { height: 200px !important; }
+                    }
+                  `}</style>
+                  <div className="africa-grid">
+                    {/* Rwanda — left column, full height */}
+                    <div className="africa-featured reveal-item group">
+                      <CardContent country={featured} titleSize="2rem" showFullDesc />
+                    </div>
 
-                  {/* Right column: 2x2 grid of 4 countries */}
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-                    {rest.map((country, i) => (
-                      <div
-                        key={country.name}
-                        className="reveal-item group"
-                        style={{ position: 'relative', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 6px 20px rgba(0,0,0,0.12)', height: '260px' }}
-                      >
-                        <CardContent country={country} titleSize="1.1rem" />
-                      </div>
-                    ))}
+                    {/* Right column: 2x2 grid of 4 countries */}
+                    <div className="africa-right">
+                      {rest.map((country) => (
+                        <div key={country.name} className="africa-small reveal-item group">
+                          <CardContent country={country} titleSize="1.1rem" />
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                </>
               )
             }
 

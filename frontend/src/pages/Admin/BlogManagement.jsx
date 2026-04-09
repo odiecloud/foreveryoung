@@ -18,8 +18,12 @@ const labelStyle = {
 }
 
 const EMPTY_FORM = {
-  title: '', slug: '', excerpt: '', content: '', authorName: '', authorEmail: '',
-  featuredImage: '', status: 'draft', featured: false
+  title: '', slug: '', author: '', publishDate: '',
+  category: 'destination_guides', tags: '', excerpt: '', content: '',
+  authorName: '', authorEmail: '', featuredImage: '',
+  status: 'draft', featured: false,
+  metaTitle: '', metaDescription: '', keywords: '',
+  ctaType: 'tour', ctaValue: '', ctaText: 'Explore Related Tour'
 }
 
 const BlogManagement = memo(() => {
@@ -139,7 +143,16 @@ const BlogManagement = memo(() => {
       authorEmail: blog.authorEmail || '',
       featuredImage: blog.featuredImage || '',
       status: blog.status || 'draft',
-      featured: blog.featured || false
+      featured: blog.featured || false,
+      category: blog.category || 'destination_guides',
+      tags: blog.tags || '',
+      publishDate: blog.publishDate || '',
+      metaTitle: blog.metaTitle || '',
+      metaDescription: blog.metaDescription || '',
+      keywords: blog.keywords || '',
+      ctaType: blog.ctaType || 'tour',
+      ctaValue: blog.ctaValue || '',
+      ctaText: blog.ctaText || 'Explore Related Tour'
     })
     setImagePreview(blog.featuredImage && !blog.featuredImage.startsWith('data:') ? blog.featuredImage : null)
     setShowForm(true)
@@ -155,36 +168,34 @@ const BlogManagement = memo(() => {
     setLoading(true)
     try {
       const imageUrl = formData.featuredImage || undefined
-      const publishedAt = formData.status === 'published' ? Date.now() : undefined
+      const publishedAt = formData.publishDate ? new Date(formData.publishDate).getTime() : (formData.status === 'published' ? Date.now() : undefined)
+
+      const blogData = {
+        title: formData.title,
+        slug: formData.slug,
+        excerpt: formData.excerpt || undefined,
+        content: formData.content,
+        authorName: formData.authorName,
+        authorEmail: formData.authorEmail || undefined,
+        featuredImage: imageUrl,
+        status: formData.status,
+        featured: formData.featured,
+        category: formData.category || 'destination_guides',
+        tags: formData.tags || undefined,
+        publishedAt: publishedAt,
+        metaTitle: formData.metaTitle || undefined,
+        metaDescription: formData.metaDescription || undefined,
+        keywords: formData.keywords || undefined,
+        ctaType: formData.ctaType || undefined,
+        ctaValue: formData.ctaValue || undefined,
+        ctaText: formData.ctaText || undefined
+      }
 
       if (editingId) {
-        await updateBlog({
-          id: editingId,
-          title: formData.title,
-          slug: formData.slug,
-          excerpt: formData.excerpt || undefined,
-          content: formData.content,
-          authorName: formData.authorName,
-          authorEmail: formData.authorEmail || undefined,
-          featuredImage: imageUrl,
-          status: formData.status,
-          featured: formData.featured,
-          publishedAt: publishedAt
-        })
+        await updateBlog({ id: editingId, ...blogData })
         toast.success('Blog updated successfully', { position: 'top-right' })
       } else {
-        await createBlog({
-          title: formData.title,
-          slug: formData.slug,
-          excerpt: formData.excerpt || undefined,
-          content: formData.content,
-          authorName: formData.authorName,
-          authorEmail: formData.authorEmail || undefined,
-          featuredImage: imageUrl,
-          status: formData.status,
-          featured: formData.featured,
-          publishedAt: publishedAt
-        })
+        await createBlog(blogData)
         toast.success('Blog created successfully', { position: 'top-right' })
       }
       resetForm()
@@ -245,6 +256,30 @@ const BlogManagement = memo(() => {
               <input type="email" value={formData.authorEmail} onChange={e => set('authorEmail', e.target.value)} placeholder="author@example.com" style={inputStyle} />
             </div>
 
+            {/* CATEGORY */}
+            <div>
+              <label style={labelStyle}>Category</label>
+              <select value={formData.category} onChange={e => set('category', e.target.value)} style={inputStyle}>
+                <option value="destination_guides">Destination Guides</option>
+                <option value="travel_tips">Travel Tips</option>
+                <option value="cultural_insights">Cultural Insights</option>
+                <option value="promotions">Promotions</option>
+                <option value="investor_news">Investor/News Updates</option>
+              </select>
+            </div>
+
+            {/* TAGS */}
+            <div>
+              <label style={labelStyle}>Tags</label>
+              <input type="text" value={formData.tags} onChange={e => set('tags', e.target.value)} placeholder="e.g., Rwanda, Adventure, Gorillas (comma-separated)" style={inputStyle} />
+            </div>
+
+            {/* PUBLISH DATE */}
+            <div>
+              <label style={labelStyle}>Publish Date</label>
+              <input type="date" value={formData.publishDate} onChange={e => set('publishDate', e.target.value)} style={inputStyle} />
+            </div>
+
             {/* STATUS */}
             <div>
               <label style={labelStyle}>Status</label>
@@ -278,7 +313,56 @@ const BlogManagement = memo(() => {
               <textarea required value={formData.content} onChange={e => set('content', e.target.value)} placeholder="Write your blog content here..." rows={8} style={{ ...inputStyle, resize: 'vertical' }} />
             </div>
 
-            {/* FEATURED IMAGE — full width */}
+            {/* SEO & CTA SECTION */}
+            <div style={{ gridColumn: '1 / -1', background: '#f0f9ff', padding: '16px', borderRadius: '8px', border: '1px solid #bae6fd' }}>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#0c1f32', marginBottom: '12px' }}>SEO & Call-to-Action</h3>
+            </div>
+
+            {/* META TITLE */}
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>SEO Meta Title</label>
+              <input type="text" value={formData.metaTitle} onChange={e => set('metaTitle', e.target.value)} placeholder="e.g., Top 10 African Destinations | Forever Young Tours" style={inputStyle} />
+              <p style={{ color: '#587089', fontSize: '0.8rem', fontFamily: FONT, marginTop: '4px' }}>Keep under 60 characters</p>
+            </div>
+
+            {/* META DESCRIPTION */}
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>SEO Meta Description</label>
+              <textarea value={formData.metaDescription} onChange={e => set('metaDescription', e.target.value)} placeholder="Brief description for search engines..." rows={2} style={{ ...inputStyle, resize: 'vertical' }} />
+              <p style={{ color: '#587089', fontSize: '0.8rem', fontFamily: FONT, marginTop: '4px' }}>Keep under 160 characters</p>
+            </div>
+
+            {/* KEYWORDS */}
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>SEO Keywords</label>
+              <input type="text" value={formData.keywords} onChange={e => set('keywords', e.target.value)} placeholder="e.g., Africa travel, safari, destinations, tour guide" style={inputStyle} />
+              <p style={{ color: '#587089', fontSize: '0.8rem', fontFamily: FONT, marginTop: '4px' }}>Comma-separated keywords</p>
+            </div>
+
+            {/* CTA TYPE */}
+            <div>
+              <label style={labelStyle}>CTA Type</label>
+              <select value={formData.ctaType} onChange={e => set('ctaType', e.target.value)} style={inputStyle}>
+                <option value="tour">Tour Link</option>
+                <option value="offer">Special Offer</option>
+                <option value="registration">Registration</option>
+                <option value="newsletter">Newsletter Signup</option>
+              </select>
+            </div>
+
+            {/* CTA VALUE */}
+            <div>
+              <label style={labelStyle}>CTA Value (Tour ID or URL)</label>
+              <input type="text" value={formData.ctaValue} onChange={e => set('ctaValue', e.target.value)} placeholder="e.g., tour-123 or /offers/early-bird" style={inputStyle} />
+            </div>
+
+            {/* CTA TEXT */}
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>CTA Button Text</label>
+              <input type="text" value={formData.ctaText} onChange={e => set('ctaText', e.target.value)} placeholder="e.g., Explore Related Tour" style={inputStyle} />
+            </div>
+
+            {/* FEATURED IMAGE */}
             <div style={{ gridColumn: '1 / -1' }}>
               <label style={labelStyle}>Featured Image</label>
               <div
