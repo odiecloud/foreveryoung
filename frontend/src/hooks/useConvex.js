@@ -2,16 +2,22 @@ import { useQuery, useMutation } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 
 // ===== TOURS HOOKS =====
+// Return undefined during loading (Convex query in progress)
+// Return empty array [] when loaded but no results
+// This lets components properly detect loading vs loaded-but-empty states
 export const useFeaturedTours = () => {
-  return useQuery(api.tours.getFeatured) ?? [];
+  return useQuery(api.tours.getFeatured);
 };
 
 export const useTours = (status) => {
-  return useQuery(api.tours.getAll, status ? { status } : {}) ?? [];
+  return useQuery(api.tours.getAll, status ? { status } : {});
 };
 
 export const useTourById = (tourId) => {
-  return useQuery(api.tours.getById, { id: tourId });
+  return useQuery(
+    api.tours.getById,
+    tourId && tourId !== 'undefined' ? { id: tourId } : 'skip'
+  );
 };
 
 export const useTourBySlug = (slug) => {
@@ -22,14 +28,14 @@ export const useToursByCountry = (countryId) => {
   return useQuery(
     api.tours.getByCountry,
     countryId && countryId !== 'undefined' ? { countryId } : 'skip'
-  ) ?? []
+  );
 };
 
 export const useToursByRegion = (regionId) => {
   return useQuery(
     api.tours.getByRegion,
     regionId && regionId !== 'undefined' ? { regionId } : 'skip'
-  ) ?? []
+  );
 };
 
 export const useCreateTour = () => {
@@ -46,11 +52,11 @@ export const useDeleteTour = () => {
 
 // ===== COUNTRIES HOOKS =====
 export const useFeaturedCountries = () => {
-  return useQuery(api.countries.getFeatured) ?? [];
+  return useQuery(api.countries.getFeatured);
 };
 
 export const useCountries = (status = "active") => {
-  return useQuery(api.countries.getAll, { status }) ?? [];
+  return useQuery(api.countries.getAll, { status });
 };
 
 export const useCountryById = (countryId) => {
@@ -61,16 +67,16 @@ export const useCountriesByRegion = (regionId) => {
   return useQuery(
     api.countries.getByRegion,
     regionId && regionId !== 'undefined' ? { regionId } : 'skip'
-  ) ?? []
+  );
 };
 
 // ===== REGIONS HOOKS =====
 export const useFeaturedRegions = () => {
-  return useQuery(api.regions.getFeatured) ?? [];
+  return useQuery(api.regions.getFeatured);
 };
 
 export const useRegions = (status = "active") => {
-  return useQuery(api.regions.getAll, { status }) ?? [];
+  return useQuery(api.regions.getAll, { status });
 };
 
 export const useRegionById = (regionId) => {
@@ -78,13 +84,13 @@ export const useRegionById = (regionId) => {
 };
 
 export const useRegionsWithCountries = (status = "active") => {
-  return useQuery(api.regions.getAllWithCountries, { status }) ?? [];
+  return useQuery(api.regions.getAllWithCountries, { status });
 };
 
 // ===== BOOKINGS HOOKS =====
 export const useBookings = (status) => {
   // If no status provided, get all bookings
-  return useQuery(api.bookings.getAll, status ? { status } : {}) ?? [];
+  return useQuery(api.bookings.getAll, status ? { status } : {});
 };
 
 export const useBookingById = (bookingId) => {

@@ -38,7 +38,9 @@ const EMPTY_FORM = {
   // Status & Difficulty
   status: 'active', difficultyLevel: 'moderate', availableDates: '',
   // SEO
-  metaTitle: '', metaDescription: '', keywords: ''
+  metaTitle: '', metaDescription: '', keywords: '',
+  // Participant limits
+  maxParticipants: '', minParticipants: ''
 }
 
 const CATEGORIES = [
@@ -63,11 +65,20 @@ const TourManagement = memo(() => {
   const updateTour = useUpdateTour()
   const deleteTour = useDeleteTour()
 
-  // Deduplicate
-  const regions = Object.values(allRegions.reduce((acc, r) => { if (!acc[r.name]) acc[r.name] = r; return acc }, {}))
-  const allCountriesDeduped = Object.values(allCountries.reduce((acc, c) => { if (!acc[c.name]) acc[c.name] = c; return acc }, {}))
+  // Deduplicate with memoization to prevent infinite loops
+  const regions = useMemo(() => 
+    Object.values(allRegions.reduce((acc, r) => { if (!acc[r.name]) acc[r.name] = r; return acc }, {})),
+    [allRegions]
+  )
+  const allCountriesDeduped = useMemo(() => 
+    Object.values(allCountries.reduce((acc, c) => { if (!acc[c.name]) acc[c.name] = c; return acc }, {})),
+    [allCountries]
+  )
 
-  const adminUser = users.find(u => u.email === 'admin@foreveryoung.com') || users[0]
+  const adminUser = useMemo(() => 
+    users.find(u => u.email === 'admin@foreveryoung.com') || users[0],
+    [users]
+  )
   const createdByUserId = adminUser?._id
 
   const [showForm, setShowForm] = useState(false)
@@ -75,12 +86,28 @@ const TourManagement = memo(() => {
   const [loading, setLoading] = useState(false)
   const [imagePreview, setImagePreview] = useState(null)
   const [formData, setFormData] = useState(EMPTY_FORM)
+  const [cachedTours, setCachedTours] = useState([])
   const fileInputRef = useRef(null)
 
-  // Countries filtered by selected region
-  const filteredCountries = formData.regionId
-    ? allCountriesDeduped.filter(c => c.regionId === formData.regionId)
-    : allCountriesDeduped
+  // Filter countries by selected region (calculate after formData is declared)
+  const selectedRegion = useMemo(() => 
+    regions.find(r => r._id === formData.regionId),
+    [regions, formData.regionId]
+  )
+  const filteredCountries = useMemo(() => {
+    return selectedRegion 
+      ? allCountriesDeduped.filter(c => c.regionId === selectedRegion._id)
+      : allCountriesDeduped
+  }, [selectedRegion, allCountriesDeduped])
+
+  // Update cached tours when tours data changes
+  React.useEffect(() => {
+    setCachedTours(tours)
+  }, [tours])
+
+  // Use cached tours if available, otherwise show loading state
+  const displayTours = cachedTours.length > 0 ? cachedTours : tours
+  const isLoadingTours = toursRaw === undefined || (toursRaw.length === 0 && cachedTours.length === 0 && allCountries.length > 0)
 
   const set = (field, value) => setFormData(prev => ({ ...prev, [field]: value }))
 
@@ -88,76 +115,74 @@ const TourManagement = memo(() => {
     setFormData(prev => ({ ...prev, regionId: e.target.value, countryId: '' }))
   }
 
-  const handleImageFile = (e) => {
-    const file = e.target.files[0]
-    if (!file) return
-
-    const MAX_FILE_SIZE = 5 * 1024 * 1024 // 5MB hard limit
-    const CONVEX_LIMIT = 950 * 1024       // target: stay under 950KB in Convex
-
-    if (file.size > MAX_FILE_SIZE) {
-      toast.error('Image must be under 5MB.', { position: 'top-right' })
-      return
-    }
-
+  // Compress image and store only the raw base64 (no data URI prefix)
+  // Maintain quality between 600-900KB while staying safe under Convex 1MiB doc limit
+  const compressImage = (file) => new Promise((resolve) => {
+    const TARGET_CHARS = 800 * 1024 // 800K chars ≈ 600KB raw bytes — good quality range
+    const MIN_CHARS = 600 * 1024 // 600K chars minimum
     const reader = new FileReader()
     reader.onloadend = () => {
       const img = new Image()
       img.onload = () => {
-        // If already small enough, use as-is
-        const rawBase64 = reader.result
-        const rawSize = (rawBase64.length * 3) / 4
-        if (rawSize <= CONVEX_LIMIT) {
-          setImagePreview(rawBase64)
-          set('imageUrl', rawBase64)
-          toast.success(`Image ready (${Math.round(rawSize / 1024)}KB) ✓`, { position: 'top-right' })
-          return
+        const compress = (w, h, q) => {
+          const canvas = document.createElement('canvas')
+          canvas.width = w
+          canvas.height = h
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h)
+          return canvas.toDataURL('image/jpeg', q)
         }
 
-        // Need to compress — use canvas, start at high quality and step down
-        const canvas = document.createElement('canvas')
-        // Scale down dimensions proportionally if very large
-        let w = img.width
-        let h = img.height
-        const MAX_DIM = 1920
+        // Start at 1200px max dimension for better quality
+        const MAX_DIM = 1200
+        let w = img.width, h = img.height
         if (w > MAX_DIM || h > MAX_DIM) {
-          const ratio = Math.min(MAX_DIM / w, MAX_DIM / h)
-          w = Math.round(w * ratio)
-          h = Math.round(h * ratio)
-        }
-        canvas.width = w
-        canvas.height = h
-        const ctx = canvas.getContext('2d')
-        ctx.drawImage(img, 0, 0, w, h)
-
-        // Try quality levels from 0.92 down until under CONVEX_LIMIT
-        let quality = 0.92
-        let result = canvas.toDataURL('image/jpeg', quality)
-        let resultSize = (result.length * 3) / 4
-
-        while (resultSize > CONVEX_LIMIT && quality > 0.5) {
-          quality = Math.round((quality - 0.05) * 100) / 100
-          result = canvas.toDataURL('image/jpeg', quality)
-          resultSize = (result.length * 3) / 4
+          const r = Math.min(MAX_DIM / w, MAX_DIM / h)
+          w = Math.round(w * r); h = Math.round(h * r)
         }
 
-        if (resultSize > CONVEX_LIMIT) {
-          // Last resort: scale dimensions down further
-          canvas.width = Math.round(w * 0.7)
-          canvas.height = Math.round(h * 0.7)
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
-          result = canvas.toDataURL('image/jpeg', 0.85)
-          resultSize = (result.length * 3) / 4
+        // Start at higher quality
+        let quality = 0.88
+        let dataUrl = compress(w, h, quality)
+        let b64 = dataUrl.split(',')[1]
+
+        // Reduce quality gradually (less aggressive: 0.03 steps instead of 0.05)
+        while (b64.length > TARGET_CHARS && quality > 0.25) {
+          quality = Math.round((quality - 0.03) * 100) / 100
+          dataUrl = compress(w, h, quality)
+          b64 = dataUrl.split(',')[1]
         }
 
-        setImagePreview(result)
-        set('imageUrl', result)
-        const finalKB = Math.round(resultSize / 1024)
-        toast.success(`Image optimised to ${finalKB}KB ✓`, { position: 'top-right' })
+        // If still too large, shrink dimensions to 75% instead of 60%
+        if (b64.length > TARGET_CHARS && quality <= 0.25) {
+          w = Math.round(w * 0.75); h = Math.round(h * 0.75)
+          dataUrl = compress(w, h, 0.75)
+          b64 = dataUrl.split(',')[1]
+        }
+
+        resolve({ dataUrl, b64, kb: Math.round(b64.length * 0.75 / 1024) })
       }
       img.src = reader.result
     }
     reader.readAsDataURL(file)
+  })
+
+  const handleImageFile = async (e) => {
+    const file = e.target.files[0]
+    if (!file) return
+    try {
+      const { dataUrl, b64, kb } = await compressImage(file)
+      setImagePreview(dataUrl)          // full data URI for <img> preview
+      set('imageUrl', b64)              // raw base64 only — no prefix — stored in Convex
+      // Clear file input to allow re-selecting the same file if needed
+      if (fileInputRef.current) {
+        fileInputRef.current.value = ''
+      }
+      console.log(`Image processed: ${kb}KB`)
+      toast.success(`Image compressed to ~${kb}KB ✓`, { position: 'top-right' })
+    } catch (err) {
+      console.error('Image processing error:', err)
+      toast.error('Failed to process image', { position: 'top-right' })
+    }
   }
 
   const resetForm = () => {
@@ -224,9 +249,12 @@ const TourManagement = memo(() => {
       difficultyLevel: tour.difficultyLevel || 'moderate',
       metaTitle: tour.metaTitle || '',
       metaDescription: tour.metaDescription || '',
-      keywords: tour.keywords || ''
+      keywords: tour.keywords || '',
+      maxParticipants: (tour.maxParticipants || tour.groupSizeMax)?.toString() || '',
+      minParticipants: (tour.minParticipants || tour.groupSizeMin)?.toString() || ''
     })
-    setImagePreview(tour.imageUrl && !tour.imageUrl.startsWith('data:') ? tour.imageUrl : null)
+    // Store old image to detect if it changed
+    setImagePreview(tour.imageUrl ? (tour.imageUrl.startsWith('data:') ? tour.imageUrl : `data:image/jpeg;base64,${tour.imageUrl}`) : null)
     setShowForm(true)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -244,6 +272,8 @@ const TourManagement = memo(() => {
     setLoading(true)
     try {
       const imageUrl = formData.imageUrl || undefined
+      // imageUrl is raw base64 (no prefix) if uploaded, or a URL if pasted
+      const imageForStorage = imageUrl
       const selectedCountry = allCountriesDeduped.find(c => c._id === formData.countryId)
       const destinationCountry = selectedCountry?.name || formData.destination
 
@@ -302,8 +332,11 @@ const TourManagement = memo(() => {
       }
 
       if (editingId) {
+        console.log('Updating tour with image:', { imageUrl: imageUrl ? `${imageUrl.substring(0, 50)}...` : 'no image' })
         await updateTour({ id: editingId, ...tourData })
         toast.success('Tour updated successfully', { position: 'top-right' })
+        // Cache will update automatically when Convex data changes
+        setImagePreview(null) // Clear image preview to avoid confusion
       } else {
         await createTour({ ...tourData, createdBy: createdByUserId })
         toast.success('Tour created successfully', { position: 'top-right' })
@@ -511,25 +544,6 @@ const TourManagement = memo(() => {
               <p style={{ color: '#587089', fontSize: '0.8rem', fontFamily: FONT, marginTop: '4px' }}>Format as Day 1, Day 2, etc. for clarity</p>
             </div>
 
-            {/* ACTIVITIES & ACCOMMODATIONS SUBSECTION */}
-            <div style={{ gridColumn: '1 / -1', background: '#f0f9ff', padding: '16px', borderRadius: '8px', border: '1px solid #bae6fd' }}>
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#0c1f32', marginBottom: '12px' }}>Daily Activities & Accommodation</h3>
-            </div>
-
-            {/* ACTIVITIES PER DAY */}
-            <div style={{ gridColumn: '1 / -1' }}>
-              <label style={labelStyle}>Activities (Per Day Breakdown)</label>
-              <textarea value={formData.activitiesPerDay} onChange={e => set('activitiesPerDay', e.target.value)} placeholder={`Day 1: Guided city tour, Restaurant dinner\nDay 2: Hiking, Wildlife photography\nDay 3: Cultural workshop, Local market visit\n...`} rows={4} style={{ ...inputStyle, resize: 'vertical' }} />
-              <p style={{ color: '#587089', fontSize: '0.8rem', fontFamily: FONT, marginTop: '4px' }}>List activities for each day</p>
-            </div>
-
-            {/* ACCOMMODATION INFO */}
-            <div style={{ gridColumn: '1 / -1' }}>
-              <label style={labelStyle}>Accommodation Details (Per Day)</label>
-              <textarea value={formData.accommodationPerDay} onChange={e => set('accommodationPerDay', e.target.value)} placeholder={`Day 1-2: Kigali Serena Hotel (5-star)\nDay 3-4: Volcanoes National Park Lodge\nDay 5: Return to Kigali\n...`} rows={3} style={{ ...inputStyle, resize: 'vertical' }} />
-              <p style={{ color: '#587089', fontSize: '0.8rem', fontFamily: FONT, marginTop: '4px' }}>Specify hotel/lodge and star rating for each day</p>
-            </div>
-
             {/* INCLUSIONS — full width */}
             <div style={{ gridColumn: '1 / -1', background: '#f0f9ff', padding: '16px', borderRadius: '8px', border: '1px solid #bae6fd' }}>
               <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#0c1f32', marginBottom: '12px' }}>Inclusions & Exclusions</h3>
@@ -573,28 +587,25 @@ const TourManagement = memo(() => {
 
             {/* IMAGE UPLOAD — full width */}
             <div style={{ gridColumn: '1 / -1', background: '#f0f9ff', padding: '16px', borderRadius: '8px', border: '1px solid #bae6fd' }}>
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#0c1f32', marginBottom: '12px' }}>SEO & Media</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#0c1f32', marginBottom: '4px' }}>SEO & Media <span style={{ fontSize: '0.8rem', fontWeight: 400, color: '#587089' }}>(optional)</span></h3>
             </div>
 
             {/* META TITLE */}
-            <div style={{ gridColumn: '1 / -1' }}>
-              <label style={labelStyle}>SEO Meta Title</label>
+            <div>
+              <label style={labelStyle}>SEO Meta Title <span style={{ fontWeight: 400, color: '#94a3b8' }}>(optional)</span></label>
               <input type="text" value={formData.metaTitle} onChange={e => set('metaTitle', e.target.value)} placeholder="e.g., Rwanda Gorilla Trekking Tour | Forever Young Tours" style={inputStyle} />
-              <p style={{ color: '#587089', fontSize: '0.8rem', fontFamily: FONT, marginTop: '4px' }}>Keep under 60 characters for best results</p>
             </div>
 
             {/* META DESCRIPTION */}
-            <div style={{ gridColumn: '1 / -1' }}>
-              <label style={labelStyle}>SEO Meta Description</label>
-              <textarea value={formData.metaDescription} onChange={e => set('metaDescription', e.target.value)} placeholder="Brief description for search engines..." rows={2} style={{ ...inputStyle, resize: 'vertical' }} />
-              <p style={{ color: '#587089', fontSize: '0.8rem', fontFamily: FONT, marginTop: '4px' }}>Keep under 160 characters</p>
+            <div>
+              <label style={labelStyle}>SEO Meta Description <span style={{ fontWeight: 400, color: '#94a3b8' }}>(optional)</span></label>
+              <textarea value={formData.metaDescription} onChange={e => set('metaDescription', e.target.value)} placeholder="Brief description for search engines (under 160 chars)..." rows={2} style={{ ...inputStyle, resize: 'vertical' }} />
             </div>
 
             {/* KEYWORDS */}
             <div style={{ gridColumn: '1 / -1' }}>
-              <label style={labelStyle}>SEO Keywords</label>
-              <input type="text" value={formData.keywords} onChange={e => set('keywords', e.target.value)} placeholder="e.g., Rwanda tour, gorilla trekking, African safari, eco-tourism" style={inputStyle} />
-              <p style={{ color: '#587089', fontSize: '0.8rem', fontFamily: FONT, marginTop: '4px' }}>Comma-separated keywords for SEO</p>
+              <label style={labelStyle}>SEO Keywords <span style={{ fontWeight: 400, color: '#94a3b8' }}>(optional)</span></label>
+              <input type="text" value={formData.keywords} onChange={e => set('keywords', e.target.value)} placeholder="e.g., Rwanda tour, gorilla trekking, African safari" style={inputStyle} />
             </div>
 
             {/* TOUR IMAGE — full width */}
@@ -622,8 +633,12 @@ const TourManagement = memo(() => {
               </div>
               <input
                 type="url"
-                value={formData.imageUrl && !formData.imageUrl.startsWith('data:') ? formData.imageUrl : ''}
-                onChange={e => { set('imageUrl', e.target.value); setImagePreview(e.target.value || null) }}
+                value={formData.imageUrl && !formData.imageUrl.startsWith('/9j') && !formData.imageUrl.startsWith('iVBOR') ? formData.imageUrl : ''}
+                onChange={e => {
+                  const url = e.target.value
+                  set('imageUrl', url)
+                  setImagePreview(url || null)
+                }}
                 placeholder="Or paste an image URL directly"
                 style={{ ...inputStyle, marginTop: '10px' }}
               />
@@ -645,14 +660,12 @@ const TourManagement = memo(() => {
       {/* TOURS TABLE */}
       <div style={{ background: 'white', padding: '24px', borderRadius: '12px', border: '2px solid rgba(14,165,233,0.15)', boxShadow: '0 4px 15px rgba(14,165,233,0.08)' }}>
         <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0c1f32', marginBottom: '16px', fontFamily: FONT }}>
-          All Tours ({tours.length})
+          All Tours ({displayTours.length})
         </h2>
-        {!tours || tours.length === 0 ? (
-          allCountries.length === 0 ? (
-            <LoadingSpinner size="md" text="Loading tours..." />
-          ) : (
-            <p style={{ color: '#587089', textAlign: 'center', padding: '32px', fontFamily: FONT }}>No tours yet. Click "Create Tour" to add one.</p>
-          )
+        {isLoadingTours ? (
+          <LoadingSpinner size="md" text="Loading tours..." />
+        ) : displayTours.length === 0 ? (
+          <p style={{ color: '#587089', textAlign: 'center', padding: '32px', fontFamily: FONT }}>No tours yet. Click "Create Tour" to add one.</p>
         ) : (
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: FONT }}>
@@ -664,11 +677,22 @@ const TourManagement = memo(() => {
                 </tr>
               </thead>
               <tbody>
-                {tours.map(tour => (
+                {displayTours.map(tour => (
                   <tr key={tour._id} style={{ borderBottom: '1px solid rgba(14,165,233,0.08)' }}>
                     <td style={{ padding: '10px 12px' }}>
                       {tour.imageUrl ? (
-                        <img src={tour.imageUrl} alt={tour.name} style={{ width: '56px', height: '40px', objectFit: 'cover', borderRadius: '6px' }} onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.parentElement.innerHTML = '<div style="width: 56px; height: 40px; background: #e0f2fe; border-radius: 6px; display: flex; align-items: center; justify-content: center;"><span style="font-size: 0.65rem; color: #94a3b8;">No img</span></div>' }} />
+                        <img
+                          src={
+                            tour.imageUrl.startsWith('data:') || tour.imageUrl.startsWith('http') 
+                              ? tour.imageUrl 
+                              : tour.imageUrl.startsWith('/') && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(tour.imageUrl)
+                              ? tour.imageUrl
+                              : `data:image/jpeg;base64,${tour.imageUrl}`
+                          }
+                          alt={tour.name}
+                          style={{ width: '56px', height: '40px', objectFit: 'cover', borderRadius: '6px' }}
+                          onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.parentElement.innerHTML = '<div style="width: 56px; height: 40px; background: #e0f2fe; border-radius: 6px; display: flex; align-items: center; justify-content: center;"><span style="font-size: 0.65rem; color: #94a3b8;">No img</span></div>' }}
+                        />
                       ) : (
                         <div style={{ width: '56px', height: '40px', background: '#e0f2fe', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           <span style={{ fontSize: '0.65rem', color: '#94a3b8' }}>No img</span>

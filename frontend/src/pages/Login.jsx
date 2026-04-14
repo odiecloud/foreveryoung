@@ -44,6 +44,13 @@ const Login = () => {
 
       // Member login - use Convex database
       if (loginMode === 'member') {
+        // Block admin credentials from Member tab
+        if (email === 'admin@foreveryoung.com' || password === 'AdminPass123!') {
+          toast.error('Admin credentials detected. Please use the Admin tab above to log in as administrator.', { position: 'top-right' })
+          setLoading(false)
+          return
+        }
+
         if (!email.trim()) {
           toast.warning('Please enter your email', { position: 'top-right' })
           setLoading(false)

@@ -36,8 +36,8 @@ const BlogManagement = memo(() => {
   const [filter, setFilter] = useState('all')
   const fileInputRef = useRef(null)
 
-  // Query all blog posts
-  const allBlogsRaw = useQuery(api.blogPosts.getAll) ?? []
+  // Query ALL blog posts regardless of status for admin view
+  const allBlogsRaw = useQuery(api.blogPosts.getAll, { status: 'all' }) ?? []
   const allBlogs = useMemo(() => allBlogsRaw, [allBlogsRaw])
   
   // Filter by status
@@ -48,71 +48,67 @@ const BlogManagement = memo(() => {
 
   const set = (field, value) => setFormData(prev => ({ ...prev, [field]: value }))
 
-  const handleImageFile = (e) => {
-    const file = e.target.files[0]
-    if (!file) return
-
-    const MAX_FILE_SIZE = 5 * 1024 * 1024
-    const CONVEX_LIMIT = 950 * 1024
-
-    if (file.size > MAX_FILE_SIZE) {
-      toast.error('Image must be under 5MB.', { position: 'top-right' })
-      return
-    }
-
+  // Compress and strip data URI prefix — store only raw base64 to stay under Convex 1MiB doc limit
+  // Maintain quality between 600-900KB for best image quality
+  const compressImage = (file) => new Promise((resolve) => {
+    const TARGET_CHARS = 800 * 1024 // 800K chars ≈ 600KB raw bytes — good quality range
     const reader = new FileReader()
     reader.onloadend = () => {
       const img = new Image()
       img.onload = () => {
-        const rawBase64 = reader.result
-        const rawSize = (rawBase64.length * 3) / 4
-        if (rawSize <= CONVEX_LIMIT) {
-          setImagePreview(rawBase64)
-          set('featuredImage', rawBase64)
-          toast.success(`Image ready (${Math.round(rawSize / 1024)}KB) ✓`, { position: 'top-right' })
-          return
+        const compress = (w, h, q) => {
+          const canvas = document.createElement('canvas')
+          canvas.width = w; canvas.height = h
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h)
+          return canvas.toDataURL('image/jpeg', q)
         }
-
-        const canvas = document.createElement('canvas')
-        let w = img.width
-        let h = img.height
-        const MAX_DIM = 1920
+        // Larger max dimension for better quality
+        const MAX_DIM = 1200
+        let w = img.width, h = img.height
         if (w > MAX_DIM || h > MAX_DIM) {
-          const ratio = Math.min(MAX_DIM / w, MAX_DIM / h)
-          w = Math.round(w * ratio)
-          h = Math.round(h * ratio)
+          const r = Math.min(MAX_DIM / w, MAX_DIM / h)
+          w = Math.round(w * r); h = Math.round(h * r)
         }
-        canvas.width = w
-        canvas.height = h
-        const ctx = canvas.getContext('2d')
-        ctx.drawImage(img, 0, 0, w, h)
-
-        let quality = 0.92
-        let result = canvas.toDataURL('image/jpeg', quality)
-        let resultSize = (result.length * 3) / 4
-
-        while (resultSize > CONVEX_LIMIT && quality > 0.5) {
-          quality = Math.round((quality - 0.05) * 100) / 100
-          result = canvas.toDataURL('image/jpeg', quality)
-          resultSize = (result.length * 3) / 4
+        // Start at higher quality
+        let quality = 0.88
+        let dataUrl = compress(w, h, quality)
+        let b64 = dataUrl.split(',')[1]
+        // Reduce quality gradually (less aggressive: 0.03 steps)
+        while (b64.length > TARGET_CHARS && quality > 0.25) {
+          quality = Math.round((quality - 0.03) * 100) / 100
+          dataUrl = compress(w, h, quality)
+          b64 = dataUrl.split(',')[1]
         }
-
-        if (resultSize > CONVEX_LIMIT) {
-          canvas.width = Math.round(w * 0.7)
-          canvas.height = Math.round(h * 0.7)
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
-          result = canvas.toDataURL('image/jpeg', 0.85)
-          resultSize = (result.length * 3) / 4
+        // Fallback: shrink dimensions to 75%
+        if (b64.length > TARGET_CHARS && quality <= 0.25) {
+          w = Math.round(w * 0.75); h = Math.round(h * 0.75)
+          dataUrl = compress(w, h, 0.75)
+          b64 = dataUrl.split(',')[1]
         }
-
-        setImagePreview(result)
-        set('featuredImage', result)
-        const finalKB = Math.round(resultSize / 1024)
-        toast.success(`Image optimised to ${finalKB}KB ✓`, { position: 'top-right' })
+        resolve({ dataUrl, b64, kb: Math.round(b64.length * 0.75 / 1024) })
       }
       img.src = reader.result
     }
     reader.readAsDataURL(file)
+  })
+
+  const handleImageFile = async (e) => {
+    const file = e.target.files[0]
+    if (!file) return
+    try {
+      const { dataUrl, b64, kb } = await compressImage(file)
+      setImagePreview(dataUrl)        // full data URI for <img> preview
+      set('featuredImage', b64)       // raw base64 only stored in Convex
+      // Clear file input to allow re-selecting the same file if needed
+      if (fileInputRef.current) {
+        fileInputRef.current.value = ''
+      }
+      console.log(`Image processed: ${kb}KB`)
+      toast.success(`Image compressed to ~${kb}KB ✓`, { position: 'top-right' })
+    } catch (err) {
+      console.error('Image processing error:', err)
+      toast.error('Failed to process image', { position: 'top-right' })
+    }
   }
 
   const resetForm = () => {
@@ -154,7 +150,7 @@ const BlogManagement = memo(() => {
       ctaValue: blog.ctaValue || '',
       ctaText: blog.ctaText || 'Explore Related Tour'
     })
-    setImagePreview(blog.featuredImage && !blog.featuredImage.startsWith('data:') ? blog.featuredImage : null)
+    setImagePreview(blog.featuredImage ? (blog.featuredImage.startsWith('data:') || blog.featuredImage.startsWith('http') ? blog.featuredImage : `data:image/jpeg;base64,${blog.featuredImage}`) : null)
     setShowForm(true)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -192,6 +188,7 @@ const BlogManagement = memo(() => {
       }
 
       if (editingId) {
+        console.log('Updating blog with image:', { imageUrl: imageUrl ? `${imageUrl.substring(0, 50)}...` : 'no image' })
         await updateBlog({ id: editingId, ...blogData })
         toast.success('Blog updated successfully', { position: 'top-right' })
       } else {
@@ -446,7 +443,12 @@ const BlogManagement = memo(() => {
                   <tr key={blog._id} style={{ borderBottom: '1px solid rgba(14,165,233,0.08)' }}>
                     <td style={{ padding: '10px 12px' }}>
                       {blog.featuredImage ? (
-                        <img src={blog.featuredImage} alt={blog.title} style={{ width: '56px', height: '40px', objectFit: 'cover', borderRadius: '6px' }} onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.parentElement.innerHTML = '<div style="width: 56px; height: 40px; background: #e0f2fe; border-radius: 6px; display: flex; align-items: center; justify-content: center;"><span style="font-size: 0.65rem; color: #94a3b8;">No img</span></div>' }} />
+                        <img
+                          src={blog.featuredImage.startsWith('data:') || blog.featuredImage.startsWith('http') ? blog.featuredImage : `data:image/jpeg;base64,${blog.featuredImage}`}
+                          alt={blog.title}
+                          style={{ width: '56px', height: '40px', objectFit: 'cover', borderRadius: '6px' }}
+                          onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.parentElement.innerHTML = '<div style="width: 56px; height: 40px; background: #e0f2fe; border-radius: 6px; display: flex; align-items: center; justify-content: center;"><span style="font-size: 0.65rem; color: #94a3b8;">No img</span></div>' }}
+                        />
                       ) : (
                         <div style={{ width: '56px', height: '40px', background: '#e0f2fe', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           <span style={{ fontSize: '0.65rem', color: '#94a3b8' }}>No img</span>
@@ -524,7 +526,11 @@ const BlogManagement = memo(() => {
               {selectedBlogForDetails.title}
             </h2>
             {selectedBlogForDetails.featuredImage && (
-              <img src={selectedBlogForDetails.featuredImage} alt={selectedBlogForDetails.title} style={{ width: '100%', maxHeight: '300px', objectFit: 'cover', borderRadius: '8px', marginBottom: '20px' }} />
+              <img
+                src={selectedBlogForDetails.featuredImage.startsWith('data:') || selectedBlogForDetails.featuredImage.startsWith('http') ? selectedBlogForDetails.featuredImage : `data:image/jpeg;base64,${selectedBlogForDetails.featuredImage}`}
+                alt={selectedBlogForDetails.title}
+                style={{ width: '100%', maxHeight: '300px', objectFit: 'cover', borderRadius: '8px', marginBottom: '20px' }}
+              />
             )}
             <div style={{ marginBottom: '16px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
               <div>

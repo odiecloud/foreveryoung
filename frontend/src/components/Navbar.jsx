@@ -86,11 +86,11 @@ const Navbar = ({ topbarVisible }) => {
       to: '/tours',
       hasDropdown: true,
       dropdownItems: [
-        { label: 'All Tours', to: '/tours/all', icon: <Globe size={16} /> },
+        { label: 'All Tours', to: '/tours', icon: <Globe size={16} /> },
         { label: 'Signature Circuits', to: '/tours/signature-circuits', icon: <Map size={16} /> },
         { label: 'By Country', to: '/tours/by-country', icon: <Tag size={16} /> },
         { label: 'By Category', to: '/tours/by-category', icon: <Layers size={16} /> },
-        { label: 'Group Travel', to: '/tours/group-travel', icon: <Users2 size={16} /> },
+        { label: 'Group Travel', to: '/travel', icon: <Users2 size={16} /> },
         { label: 'Custom Tours', to: '/tours/custom-tours', icon: <Sparkles size={16} /> },
         { label: 'Corporate & MICE', to: '/tours/corporate-mice', icon: <Package size={16} /> },
         { label: 'Travel Services', to: '/tours/travel-services', icon: <Plane size={16} /> },
@@ -218,19 +218,25 @@ const Navbar = ({ topbarVisible }) => {
         .fyt-dropdown {
           position: absolute;
           top: 100%;
-          left: 0;
+          left: 50%;
+          transform: translateX(-50%);
           background: rgba(255,255,255,0.98);
           backdrop-filter: blur(12px);
           -webkit-backdrop-filter: blur(12px);
           border-radius: 12px;
           border: 1px solid rgba(14,165,233,0.15);
           box-shadow: 0 10px 32px rgba(14,165,233,0.15), 0 4px 12px rgba(0,0,0,0.08);
-          min-width: 240px;
+          min-width: 420px;
           z-index: 10000;
           margin-top: 4px;
-          visibility: visible;
-          opacity: 1;
+          padding: 8px;
           animation: slideDown 0.2s ease-out;
+        }
+
+        .fyt-dropdown-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 2px;
         }
 
         @keyframes slideDown {
@@ -438,16 +444,18 @@ const Navbar = ({ topbarVisible }) => {
                       </Link>
                       {item.hasDropdown && openDropdown === item.label && (
                         <div className="fyt-dropdown">
-                          {item.dropdownItems?.map(subitem => (
-                            <Link key={subitem.to} to={subitem.to}
-                              style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '12px 16px', fontFamily: FONT, fontWeight: 500, fontSize: '14px', color: '#0c1f32', textDecoration: 'none', transition: 'background 0.15s' }}
-                              onMouseEnter={e => e.currentTarget.style.background = 'rgba(14, 165, 233, 0.1)'}
-                              onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
-                            >
-                              {subitem.icon && <span style={{ display: 'flex', alignItems: 'center' }}>{subitem.icon}</span>}
-                              {subitem.label}
-                            </Link>
-                          ))}
+                          <div className="fyt-dropdown-grid">
+                            {item.dropdownItems?.map(subitem => (
+                              <Link key={subitem.to} to={subitem.to}
+                                style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px', borderRadius: '8px', fontFamily: FONT, fontWeight: 500, fontSize: '13px', color: '#0c1f32', textDecoration: 'none', transition: 'background 0.15s' }}
+                                onMouseEnter={e => { e.currentTarget.style.background = 'rgba(14,165,233,0.1)'; e.currentTarget.style.color = '#0369a1' }}
+                                onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#0c1f32' }}
+                              >
+                                {subitem.icon && <span style={{ display: 'flex', alignItems: 'center', color: '#0ea5e9', flexShrink: 0 }}>{subitem.icon}</span>}
+                                <span style={{ whiteSpace: 'nowrap' }}>{subitem.label}</span>
+                              </Link>
+                            ))}
+                          </div>
                         </div>
                       )}
                     </>

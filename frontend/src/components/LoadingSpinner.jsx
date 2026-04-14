@@ -20,12 +20,16 @@ const LoadingSpinner = ({ size = 'md', text = 'Loading...', fullHeight = false }
     alignItems: 'center',
     height: '100vh',
     background: 'linear-gradient(135deg, #f0f9ff 0%, #f8fafc 100%)',
+    zIndex: 500,
+    marginTop: '0'
   } : {
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',
     padding: '48px 20px',
+    zIndex: 500,
+    marginTop: '0'
   }
 
   const spinnerStyle = {

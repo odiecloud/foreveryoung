@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react'
+import LoadingSpinner from '../components/LoadingSpinner'
 import { useFeaturedTours, useFeaturedCountries, useRegionsWithCountries } from '../hooks/useConvex'
 import FeaturedDestination from '../components/FeaturedDestination'
 import { CheckCircle, Zap, Globe, Star, ArrowRight, Briefcase, Lightbulb, Users, TrendingUp, MapPin, Clock } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 
 const Home = () => {
-  const featuredTours = useFeaturedTours() ?? []
+  const featuredToursRaw = useFeaturedTours()
+  const featuredTours = featuredToursRaw ?? []
   const featuredCountries = useFeaturedCountries() ?? []
   const regionsWithCountries = useRegionsWithCountries('active') ?? []
   const [selectedRegion, setSelectedRegion] = useState('Africa')
@@ -41,15 +43,15 @@ const Home = () => {
   const regions = ['Africa', 'Caribbean', 'Europe', 'Asia', 'Middle East', 'Americas']
 
   const tourCategories = [
-    { title: 'Adventure Tours', desc: 'Explore the world\'s most breathtaking landscapes through curated adventure experiences.', img: 'Adventure Tours.jpg' },
-    { title: 'Agro Tours', desc: 'Discover agricultural innovation, agribusiness opportunities, and sustainable practices.', img: 'yann-jacobsen-LeUZdLMpGLA-unsplash.jpg' },
-    { title: 'City Breaks', desc: 'Experience the energy of global cities through curated short-stay experiences.', img: 'city breaks.jpg' },
-    { title: 'Cultural Exchanges', desc: 'Engage deeply with local communities, traditions, and heritage.', img: 'cultural exchange.jpg' },
-    { title: 'Sports Tourism', desc: 'Travel around global sporting events, training camps, and competitions.', img: 'sagar-kulkarni-2Pi3Tj8o7II-unsplash.jpg' },
-    { title: 'Conferences & Expos', desc: 'Participate in international trade shows, exhibitions, and business summits.', img: 'Conferences & Expos.jpg' },
-    { title: 'Cruises', desc: 'Luxury and experiential journeys across oceans, rivers, and coastal regions.', img: 'Cruises.jpg' },
-    { title: 'Motorcoach Tours', desc: 'Structured group travel across multiple destinations.', img: 'motorcoach tours (2).jpg' },
-    { title: 'Rail Tours', desc: 'Scenic and immersive journeys by rail.', img: 'Rail Tours.jpg' }
+    { title: 'Adventure Tours', value: 'adventure_tours', desc: 'Explore the world\'s most breathtaking landscapes through curated adventure experiences.', img: 'Adventure Tours.jpg' },
+    { title: 'Agro Tours', value: 'agro_tours', desc: 'Discover agricultural innovation, agribusiness opportunities, and sustainable practices.', img: 'yann-jacobsen-LeUZdLMpGLA-unsplash.jpg' },
+    { title: 'City Breaks', value: 'city_break_tours', desc: 'Experience the energy of global cities through curated short-stay experiences.', img: 'city breaks.jpg' },
+    { title: 'Cultural Exchanges', value: 'cultural_tours', desc: 'Engage deeply with local communities, traditions, and heritage.', img: 'cultural exchange.jpg' },
+    { title: 'Sports Tourism', value: 'sports_tours', desc: 'Travel around global sporting events, training camps, and competitions.', img: 'sagar-kulkarni-2Pi3Tj8o7II-unsplash.jpg' },
+    { title: 'Conferences & Expos', value: 'conference_tours', desc: 'Participate in international trade shows, exhibitions, and business summits.', img: 'Conferences & Expos.jpg' },
+    { title: 'Cruises', value: 'cruises_tours', desc: 'Luxury and experiential journeys across oceans, rivers, and coastal regions.', img: 'Cruises.jpg' },
+    { title: 'Motorcoach Tours', value: 'motorcoach_tours', desc: 'Structured group travel across multiple destinations.', img: 'motorcoach tours (2).jpg' },
+    { title: 'Rail Tours', value: 'rail_tours', desc: 'Scenic and immersive journeys by rail.', img: 'Rail Tours.jpg' }
   ]
 
   const whyChooseUs = [
@@ -390,7 +392,7 @@ const Home = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal-section">
             {tourCategories.map((category, i) => (
-              <div key={i} className="reveal-item group cursor-pointer" onClick={() => window.location.href = `/tours?category=${encodeURIComponent(category.title)}`}>
+              <div key={i} className="reveal-item group cursor-pointer" onClick={() => window.location.href = `/tours?category=${category.value}`}>
                 {/* IMAGE CARD */}
                 <div
                   className="rounded-2xl overflow-hidden mb-6 transition-all duration-500 cursor-pointer"
@@ -449,35 +451,50 @@ const Home = () => {
 
           {/* 2x3 Grid Layout - Mixed Card Sizes */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 reveal-section">
-            {/* Large card - spans 2 rows on desktop */}
-            <div key={0} className="md:row-span-2 reveal-item group rounded-3xl overflow-hidden transition-all hover:shadow-2xl hover:-translate-y-2" style={{ background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', boxShadow: '0 10px 40px rgba(14, 165, 233, 0.15)' }}>
-              <div className="h-full p-8 flex flex-col justify-center text-white min-h-96">
-                <div className="mb-4">
-                  <div className="p-3 rounded-2xl bg-white bg-opacity-20 w-fit mb-6">
-                    <Globe className="w-8 h-8 text-white" />
-                  </div>
+            {/* Large card - spans 2 rows on desktop with full image, no blue gradient */}
+            <Link key={0} to="/tours" className="md:row-span-2 reveal-item group rounded-3xl overflow-hidden transition-all hover:shadow-2xl hover:-translate-y-2 cursor-pointer block" style={{ position: 'relative', boxShadow: '0 10px 40px rgba(14, 165, 233, 0.15)', textDecoration: 'none', minHeight: '384px' }}>
+              {/* Full image — no blue gradient overlay */}
+              <img
+                src="/images/annie-m-13BJIXmjOO8-unsplash.jpg"
+                alt="Global Curated Experiences"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+              {/* Only a bottom gradient for text readability */}
+              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.05) 50%, transparent 100%)' }} />
+              <div className="h-full p-8 flex flex-col justify-end text-white relative z-10" style={{ minHeight: '384px' }}>
+                <div className="p-3 rounded-2xl bg-white bg-opacity-20 w-fit mb-4">
+                  <Globe className="w-8 h-8 text-white" />
                 </div>
-                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.02em', fontFamily: 'Inter, sans-serif', marginBottom: '12px' }}>Global Curated Experiences</h3>
-                <p style={{ fontSize: '0.95rem', color: 'rgba(255,255,255,0.9)', fontFamily: 'Inter, sans-serif', lineHeight: 1.6 }}>
+                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.02em', fontFamily: 'Inter, sans-serif', marginBottom: '10px', textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>Global Curated Experiences</h3>
+                <p style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.92)', fontFamily: 'Inter, sans-serif', lineHeight: 1.6, textShadow: '0 1px 4px rgba(0,0,0,0.4)' }}>
                   Handpicked destinations across Africa, the Caribbean, Europe, Asia, and beyond—designed for maximum impact.
                 </p>
               </div>
-            </div>
+            </Link>
 
-            {/* Regular cards */}
-            {whyChooseUs.slice(1, 5).map((reason, idx) => (
-              <div key={idx+1} className="reveal-item group rounded-3xl overflow-hidden transition-all hover:shadow-2xl hover:-translate-y-2" style={{ background: '#ffffff', boxShadow: '0 8px 24px rgba(14, 165, 233, 0.08)' }}>
-                <div className="p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="p-3 rounded-xl bg-gradient-to-br from-sky-100 to-blue-100">
-                      <reason.icon className="w-6 h-6 text-sky-600" />
+            {/* Regular cards with navigation */}
+            {whyChooseUs.slice(1, 5).map((reason, idx) => {
+              const routeMap = {
+                1: '/solutions/trade',
+                2: '/solutions/business-opportunities',
+                3: '/solutions/investment',
+                4: '/solutions/manufacturing'
+              }
+              return (
+                <Link key={idx+1} to={routeMap[idx+1] || '#'} className="reveal-item group rounded-3xl overflow-hidden transition-all hover:shadow-2xl hover:-translate-y-2 cursor-pointer block" style={{ textDecoration: 'none', background: '#ffffff', boxShadow: '0 8px 24px rgba(14, 165, 233, 0.08)' }}>
+                  <div className="p-6">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="p-3 rounded-xl bg-gradient-to-br from-sky-100 to-blue-100">
+                        <reason.icon className="w-6 h-6 text-sky-600" />
+                      </div>
                     </div>
+                    <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0c1f32', letterSpacing: '-0.01em', fontFamily: 'Inter, sans-serif', marginBottom: '8px' }}>{reason.title}</h3>
+                    <p style={{ fontSize: '0.9rem', color: '#587089', fontFamily: 'Inter, sans-serif', lineHeight: 1.6 }}>{reason.desc}</p>
                   </div>
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0c1f32', letterSpacing: '-0.01em', fontFamily: 'Inter, sans-serif', marginBottom: '8px' }}>{reason.title}</h3>
-                  <p style={{ fontSize: '0.9rem', color: '#587089', fontFamily: 'Inter, sans-serif', lineHeight: 1.6 }}>{reason.desc}</p>
-                </div>
-              </div>
-            ))}
+                </Link>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -647,7 +664,11 @@ const Home = () => {
             </p>
           </div>
           
-          {featuredTours && Array.isArray(featuredTours) && featuredTours.length > 0 ? (
+          {featuredTours === undefined ? (
+            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '60px 20px' }}>
+              <LoadingSpinner size="sm" text="Loading featured tours..." />
+            </div>
+          ) : featuredTours && Array.isArray(featuredTours) && featuredTours.length > 0 ? (
             <>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px', marginBottom: '32px' }}>
                 {featuredTours.slice(0, 3).map((tour) => (
@@ -672,7 +693,7 @@ const Home = () => {
           ) : (
             <div className="text-center py-12">
               <p style={{ fontSize: '1rem', color: '#587089', fontFamily: 'Inter, sans-serif', marginBottom: '16px' }}>
-                {featuredTours === undefined ? 'Loading tours...' : 'No featured tours available at this time'}
+                No featured tours available at this time
               </p>
               <a
                 href="/tours"
@@ -792,6 +813,15 @@ const Home = () => {
 }
 
 // Tour Card Component for Home Page (matches User Dashboard Browse Tours structure)
+const getImageSrcHome = (imageUrl) => {
+  if (!imageUrl) return null
+  if (imageUrl.startsWith('data:') || imageUrl.startsWith('http')) return imageUrl
+  // Only treat as file path if it looks like one (contains file extension)
+  if (imageUrl.startsWith('/') && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(imageUrl)) return imageUrl
+  // Otherwise assume raw base64
+  return `data:image/jpeg;base64,${imageUrl}`
+}
+
 const TourCardHome = ({ tour }) => {
   const navigate = useNavigate()
 
@@ -800,6 +830,8 @@ const TourCardHome = ({ tour }) => {
   const handleViewTour = () => {
     navigate(`/tour/${tour._id}`)
   }
+
+  const imageSrc = getImageSrcHome(tour.imageUrl)
 
   return (
     <div
@@ -811,13 +843,18 @@ const TourCardHome = ({ tour }) => {
       }}
     >
       {/* Tour Image */}
-      {tour.imageUrl && (
-        <div style={{ width: '100%', height: '200px', overflow: 'hidden', background: '#e0f2fe' }}>
+      {imageSrc ? (
+        <div style={{ width: '100%', height: '200px', overflow: 'hidden', background: 'linear-gradient(135deg, #0c4a6e, #0ea5e9)' }}>
           <img
-            src={tour.imageUrl}
+            src={imageSrc}
             alt={tour.name}
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            onError={e => { e.currentTarget.style.display = 'none' }}
           />
+        </div>
+      ) : (
+        <div style={{ width: '100%', height: '200px', background: 'linear-gradient(135deg, #0c4a6e, #0ea5e9)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <span style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.85rem', fontFamily: FONT }}>No image</span>
         </div>
       )}
 

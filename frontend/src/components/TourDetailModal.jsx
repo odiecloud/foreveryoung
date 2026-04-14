@@ -4,6 +4,15 @@ import {
   Star, Calendar, Tag, Globe, DollarSign, Info, Shield
 } from 'lucide-react'
 
+const getImageSrc = (imageUrl) => {
+  if (!imageUrl) return null
+  if (imageUrl.startsWith('data:') || imageUrl.startsWith('http')) return imageUrl
+  // Only treat as file path if it looks like one (contains file extension)
+  if (imageUrl.startsWith('/') && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(imageUrl)) return imageUrl
+  // Otherwise assume raw base64
+  return `data:image/jpeg;base64,${imageUrl}`
+}
+
 const FONT_DEFAULT = "'Inter', system-ui, sans-serif"
 
 const InfoRow = ({ icon: Icon, label, value, color = '#0ea5e9', FONT }) => {
@@ -54,16 +63,16 @@ const TourDetailModal = ({ tour, onClose, onBookNow, FONT = FONT_DEFAULT }) => {
 
   return (
     <div
-      style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2000, padding: '16px', overflowY: 'auto' }}
+      style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2000, padding: '16px', paddingTop: '80px', overflowY: 'auto' }}
       onClick={e => { if (e.target === e.currentTarget) onClose() }}
     >
       <div style={{ background: 'white', borderRadius: '20px', maxWidth: '760px', width: '100%', maxHeight: '92vh', overflowY: 'auto', boxShadow: '0 32px 80px rgba(0,0,0,0.35)', position: 'relative' }}>
 
         {/* HERO IMAGE */}
         <div style={{ position: 'relative', height: '260px', background: 'linear-gradient(135deg, #0c4a6e, #0ea5e9)', borderRadius: '20px 20px 0 0', overflow: 'hidden', flexShrink: 0 }}>
-          {tour.imageUrl && (
+          {getImageSrc(tour.imageUrl) && (
             <img
-              src={tour.imageUrl}
+              src={getImageSrc(tour.imageUrl)}
               alt={tour.name}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               onError={e => { e.currentTarget.style.display = 'none' }}

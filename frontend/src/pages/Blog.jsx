@@ -150,7 +150,13 @@ const Blog = () => {
                     <div className="relative h-48 overflow-hidden bg-gray-200">
                       {post.featuredImage ? (
                         <img
-                          src={post.featuredImage}
+                          src={
+                            post.featuredImage.startsWith('data:') || post.featuredImage.startsWith('http') 
+                              ? post.featuredImage 
+                              : post.featuredImage.startsWith('/') && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(post.featuredImage)
+                              ? post.featuredImage
+                              : `data:image/jpeg;base64,${post.featuredImage}`
+                          }
                           alt={post.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           onError={(e) => {
@@ -295,7 +301,13 @@ const Blog = () => {
             {/* Featured Image */}
             {selectedPost.featuredImage && (
               <img 
-                src={selectedPost.featuredImage} 
+                src={
+                  selectedPost.featuredImage.startsWith('data:') || selectedPost.featuredImage.startsWith('http')
+                    ? selectedPost.featuredImage
+                    : selectedPost.featuredImage.startsWith('/') && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(selectedPost.featuredImage)
+                    ? selectedPost.featuredImage
+                    : `data:image/jpeg;base64,${selectedPost.featuredImage}`
+                }
                 alt={selectedPost.title} 
                 style={{ width: '100%', maxHeight: '400px', objectFit: 'cover' }} 
                 onError={(e) => {

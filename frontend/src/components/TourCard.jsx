@@ -3,6 +3,15 @@ import { Star, MapPin, Clock, TrendingUp } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useRequireSubscription } from '../hooks/useRequireSubscription'
 
+const getImageSrc = (imageUrl) => {
+  if (!imageUrl) return null
+  if (imageUrl.startsWith('data:') || imageUrl.startsWith('http')) return imageUrl
+  // Only treat as file path if it looks like one (contains file extension)
+  if (imageUrl.startsWith('/') && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(imageUrl)) return imageUrl
+  // Otherwise assume raw base64
+  return `data:image/jpeg;base64,${imageUrl}`
+}
+
 const TourCard = ({ tour, onViewDetails }) => {
   const navigate = useNavigate()
   const { requireSubscription } = useRequireSubscription()
@@ -21,9 +30,9 @@ const TourCard = ({ tour, onViewDetails }) => {
     <div className="card overflow-hidden hover:shadow-2xl transition-all duration-300 group">
       {/* IMAGE — show for both URL and base64 */}
       <div className="w-full h-56 rounded-2xl overflow-hidden mb-6 relative" style={{ background: 'linear-gradient(135deg, #0c4a6e, #0ea5e9)' }}>
-        {tour.imageUrl ? (
+        {getImageSrc(tour.imageUrl) ? (
           <img
-            src={tour.imageUrl}
+            src={getImageSrc(tour.imageUrl)}
             alt={tour.name || tour.title}
             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
             onError={e => { e.currentTarget.style.display = 'none' }}

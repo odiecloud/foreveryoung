@@ -8,18 +8,18 @@ export const getAll = query({
         v.literal("draft"),
         v.literal("pending"),
         v.literal("published"),
-        v.literal("rejected")
+        v.literal("rejected"),
+        v.literal("all")
       )
     ), 
     limit: v.optional(v.number()) 
   },
   handler: async (ctx, args) => {
     const allPosts = await ctx.db.query("blogPosts").take(args.limit ?? 50);
-    if (args.status) {
-      return allPosts.filter((p) => p.status === args.status);
-    } else {
-      return allPosts.filter((p) => p.status === "published");
+    if (!args.status || args.status === "all") {
+      return allPosts;
     }
+    return allPosts.filter((p) => p.status === args.status);
   },
 });
 
@@ -62,6 +62,9 @@ export const getRecent = query({
   },
 });
 
+// Fields the form sends that are NOT in the schema — stripped before DB write
+const STRIP = ["category","tags","ctaType","ctaValue","ctaText","keywords","metaTitle","metaDescription"];
+
 export const create = mutation({
   args: {
     title: v.string(),
@@ -82,11 +85,30 @@ export const create = mutation({
     featuredImage: v.optional(v.string()),
     featured: v.optional(v.boolean()),
     publishedAt: v.optional(v.number()),
+    category: v.optional(v.string()),
+    tags: v.optional(v.string()),
+    ctaType: v.optional(v.string()),
+    ctaValue: v.optional(v.string()),
+    ctaText: v.optional(v.string()),
+    keywords: v.optional(v.string()),
+    metaTitle: v.optional(v.string()),
+    metaDescription: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
     return await ctx.db.insert("blogPosts", {
-      ...args,
+      title: args.title,
+      slug: args.slug,
+      content: args.content,
+      excerpt: args.excerpt,
+      categoryId: args.categoryId,
+      userId: args.userId,
+      status: args.status,
+      authorName: args.authorName,
+      authorEmail: args.authorEmail,
+      authorAvatar: args.authorAvatar,
+      featuredImage: args.featuredImage,
       featured: args.featured ?? false,
+      publishedAt: args.publishedAt,
       views: 0,
       likes: 0,
       rating: 0,
@@ -117,13 +139,22 @@ export const update = mutation({
     authorAvatar: v.optional(v.string()),
     featuredImage: v.optional(v.string()),
     publishedAt: v.optional(v.number()),
+    category: v.optional(v.string()),
+    tags: v.optional(v.string()),
+    ctaType: v.optional(v.string()),
+    ctaValue: v.optional(v.string()),
+    ctaText: v.optional(v.string()),
+    keywords: v.optional(v.string()),
+    metaTitle: v.optional(v.string()),
+    metaDescription: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
-    const { id, ...updates } = args;
-    await ctx.db.patch(id, {
-      ...updates,
-      updatedAt: Date.now(),
-    });
+    const { id, category, tags, ctaType, ctaValue, ctaText, keywords, metaTitle, metaDescription, ...rest } = args;
+    const updates: Record<string, any> = { updatedAt: Date.now() };
+    for (const [k, val] of Object.entries(rest)) {
+      if (val !== undefined) updates[k] = val;
+    }
+    await ctx.db.patch(id, updates);
     return await ctx.db.get(id);
   },
 });

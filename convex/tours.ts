@@ -4,10 +4,20 @@ import { v } from "convex/values";
 export const getAll = query({
   args: { status: v.optional(v.string()), limit: v.optional(v.number()) },
   handler: async (ctx, args) => {
-    const tours = await ctx.db.query("tours").take(args.limit ?? 50);
+    // Use index for better performance when filtering by status
     if (args.status) {
-      return tours.filter((t) => t.status === args.status);
+      const tours = await ctx.db
+        .query("tours")
+        .filter((q) => q.eq(q.field("status"), args.status))
+        .take(args.limit ?? 100);
+      return tours;
     }
+    
+    // For all tours without status filter, still limit but get more results
+    const tours = await ctx.db
+      .query("tours")
+      .order("desc")
+      .take(args.limit ?? 100);
     return tours;
   },
 });
@@ -114,28 +124,104 @@ export const create = mutation({
       v.literal("challenging"),
       v.literal("extreme")
     )),
+    // Additional fields from tour form
+    tourCode: v.optional(v.string()),
+    currency: v.optional(v.string()),
+    depositPercent: v.optional(v.number()),
+    paymentPlan: v.optional(v.string()),
+    commissionStructure: v.optional(v.string()),
+    discounts: v.optional(v.string()),
+    transport: v.optional(v.string()),
+    meals: v.optional(v.string()),
+    permits: v.optional(v.string()),
+    experiences: v.optional(v.string()),
+    flights: v.optional(v.string()),
+    insurance: v.optional(v.string()),
+    personalExpenses: v.optional(v.string()),
+    gallery: v.optional(v.string()),
+    videos: v.optional(v.string()),
+    endDate: v.optional(v.string()),
+    seatsRemaining: v.optional(v.number()),
+    tourManager: v.optional(v.string()),
+    emergencyContact: v.optional(v.string()),
+    riskLevel: v.optional(v.string()),
+    accommodationPerDay: v.optional(v.string()),
+    activitiesPerDay: v.optional(v.string()),
+    metaTitle: v.optional(v.string()),
+    metaDescription: v.optional(v.string()),
+    keywords: v.optional(v.string()),
+    // groupSizeMin/Max are accepted but mapped to minParticipants/maxParticipants
+    groupSizeMin: v.optional(v.number()),
+    groupSizeMax: v.optional(v.number()),
+    featured: v.optional(v.boolean()),
   },
   handler: async (ctx, args) => {
+    // Only pick fields that exist in the schema — extra fields cause validation errors
     const insertData: Record<string, any> = {
-      ...args,
+      name: args.name,
+      slug: args.slug,
+      description: args.description,
+      destination: args.destination,
+      destinationCountry: args.destinationCountry,
+      countryId: args.countryId,
+      regionId: args.regionId,
+      category: args.category,
       price: args.price,
       basePrice: args.basePrice ?? args.price,
-      maxParticipants: args.maxParticipants ?? 0,
-      minParticipants: args.minParticipants ?? 1,
+      currency: args.currency,
+      depositPercent: args.depositPercent,
+      duration: args.duration,
+      durationDays: args.durationDays,
+      maxParticipants: args.maxParticipants ?? args.groupSizeMax ?? 0,
+      minParticipants: args.minParticipants ?? args.groupSizeMin ?? 1,
+      imageUrl: args.imageUrl,
+      startDate: args.startDate,
+      endDate: args.endDate,
+      seatsRemaining: args.seatsRemaining,
       tourType: args.tourType ?? "group",
+      status: args.status,
+      featured: args.featured ?? false,
+      createdBy: args.createdBy,
+      inclusions: args.inclusions,
+      exclusions: args.exclusions,
+      transport: args.transport,
+      meals: args.meals,
+      permits: args.permits,
+      experiences: args.experiences,
+      flights: args.flights,
+      insurance: args.insurance,
+      personalExpenses: args.personalExpenses,
+      itinerary: args.itinerary,
+      availableDates: args.availableDates,
+      difficultyLevel: args.difficultyLevel ?? "moderate",
+      accommodationPerDay: args.accommodationPerDay,
+      activitiesPerDay: args.activitiesPerDay,
+      tourCode: args.tourCode,
+      paymentPlan: args.paymentPlan,
+      commissionStructure: args.commissionStructure,
+      discounts: args.discounts,
+      gallery: args.gallery,
+      videos: args.videos,
+      tourManager: args.tourManager,
+      emergencyContact: args.emergencyContact,
+      riskLevel: args.riskLevel,
+      metaTitle: args.metaTitle,
+      metaDescription: args.metaDescription,
+      keywords: args.keywords,
+      // Required schema fields with defaults
       bookingCount: 0,
       averageRating: 0,
       reviewCount: 0,
       popularityScore: 0,
       advisorCommissionRate: 10,
       mcaCommissionRate: 5,
-      featured: false,
-      difficultyLevel: args.difficultyLevel ?? "moderate",
       bookingDeadline: 7,
       minAge: 0,
       createdAt: Date.now(),
       updatedAt: Date.now(),
     };
+    // Strip undefined values so Convex doesn't reject optional fields
+    Object.keys(insertData).forEach(k => insertData[k] === undefined && delete insertData[k]);
     return await ctx.db.insert("tours", insertData as any);
   },
 });
@@ -163,7 +249,7 @@ export const update = mutation({
     minParticipants: v.optional(v.number()),
     imageUrl: v.optional(v.string()),
     startDate: v.optional(v.string()),
-    tourType: v.optional(v.string()),
+    tourType: v.optional(v.union(v.literal("group"), v.literal("private"), v.literal("custom"))),
     status: v.optional(v.union(v.literal("active"), v.literal("inactive"), v.literal("draft"))),
     featured: v.optional(v.boolean()),
     inclusions: v.optional(v.string()),
@@ -176,23 +262,58 @@ export const update = mutation({
       v.literal("challenging"),
       v.literal("extreme")
     )),
+    // Additional fields from tour form
+    tourCode: v.optional(v.string()),
+    currency: v.optional(v.string()),
+    depositPercent: v.optional(v.number()),
+    paymentPlan: v.optional(v.string()),
+    commissionStructure: v.optional(v.string()),
+    discounts: v.optional(v.string()),
+    transport: v.optional(v.string()),
+    meals: v.optional(v.string()),
+    permits: v.optional(v.string()),
+    experiences: v.optional(v.string()),
+    flights: v.optional(v.string()),
+    insurance: v.optional(v.string()),
+    personalExpenses: v.optional(v.string()),
+    gallery: v.optional(v.string()),
+    videos: v.optional(v.string()),
+    endDate: v.optional(v.string()),
+    seatsRemaining: v.optional(v.number()),
+    tourManager: v.optional(v.string()),
+    emergencyContact: v.optional(v.string()),
+    riskLevel: v.optional(v.string()),
+    accommodationPerDay: v.optional(v.string()),
+    activitiesPerDay: v.optional(v.string()),
+    metaTitle: v.optional(v.string()),
+    metaDescription: v.optional(v.string()),
+    keywords: v.optional(v.string()),
+    // Accepted from form but mapped to minParticipants/maxParticipants
+    groupSizeMin: v.optional(v.number()),
+    groupSizeMax: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
-    const { id, ...rest } = args;
-    // Strip any undefined values so Convex doesn't complain
-    const updates: Record<string, any> = { updatedAt: Date.now() };
-    const ALLOWED_FIELDS = [
+    const { id, groupSizeMin, groupSizeMax, ...rest } = args;
+    const ALLOWED_FIELDS = new Set([
       'name', 'slug', 'description', 'destination', 'destinationCountry',
       'countryId', 'regionId', 'category', 'price', 'basePrice', 'duration',
       'durationDays', 'maxParticipants', 'minParticipants', 'imageUrl',
       'startDate', 'tourType', 'status', 'featured', 'inclusions',
-      'exclusions', 'itinerary', 'availableDates', 'difficultyLevel'
-    ];
+      'exclusions', 'itinerary', 'availableDates', 'difficultyLevel',
+      'tourCode', 'currency', 'depositPercent', 'paymentPlan',
+      'commissionStructure', 'discounts', 'transport', 'meals', 'permits',
+      'experiences', 'flights', 'insurance', 'personalExpenses', 'gallery',
+      'videos', 'endDate', 'seatsRemaining', 'tourManager', 'emergencyContact',
+      'riskLevel', 'accommodationPerDay', 'activitiesPerDay', 'metaTitle',
+      'metaDescription', 'keywords'
+    ]);
+    const updates: Record<string, any> = { updatedAt: Date.now() };
     for (const [k, v] of Object.entries(rest)) {
-      if (v !== undefined && ALLOWED_FIELDS.includes(k)) {
-        updates[k] = v;
-      }
+      if (v !== undefined && ALLOWED_FIELDS.has(k)) updates[k] = v;
     }
+    // Map groupSize fields to schema fields
+    if (groupSizeMax !== undefined) updates.maxParticipants = groupSizeMax;
+    if (groupSizeMin !== undefined) updates.minParticipants = groupSizeMin;
     await ctx.db.patch(id, updates);
     return await ctx.db.get(id);
   },
