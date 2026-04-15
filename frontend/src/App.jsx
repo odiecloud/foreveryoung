@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { ConvexProvider, ConvexReactClient } from 'convex/react'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
@@ -96,7 +96,7 @@ function App() {
       <AuthProvider>
         <DataCacheProvider>
           <SubscribeProvider>
-            <BrowserRouter>
+            <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
             <ScrollToTop />
             <ToastContainer
               position="top-right"
@@ -179,6 +179,7 @@ function App() {
               <Route path="/dashboard" element={<ProtectedRoute><UserDashboard /></ProtectedRoute>} />
 
               {/* Admin Dashboard & Sub-pages */}
+              <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
               <Route path="/admin/dashboard" element={<AdminDashboard />} />
               <Route path="/admin/tours" element={<TourManagement />} />
               <Route path="/admin/blogs" element={<BlogManagement />} />
