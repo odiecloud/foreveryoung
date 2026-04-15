@@ -35,6 +35,15 @@ yarn-error.log*
 *.sln
 *.sw?
 
+# AI tool directories
+.agents/
+.claude/
+.kiro/
+.qwen/
+.windsurf/
+CLAUDE.md
+skills-lock.json
+
 # OS generated files
 .DS_Store
 Thumbs.db
