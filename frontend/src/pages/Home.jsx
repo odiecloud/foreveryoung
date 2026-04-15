@@ -15,15 +15,15 @@ const Home = () => {
   const [heroImageIndex, setHeroImageIndex] = useState(0)
 
   const heroImages = [
-    'new/nathalie-lays-746phvt-D9w-unsplash.jpg',
-    'new/aj-robsin-BuQ1RZckYW4-unsplash.jpg',
-    'new/tholaal-mohamed-0VGDSqt_-Ew-unsplash.jpg',
+    'nathalie-lays-746phvt-D9w-unsplash.jpg',
+    'aj-robsin-BuQ1RZckYW4-unsplash.jpg',
+    'tholaal-mohamed-0VGDSqt_-Ew-unsplash.jpg',
   ]
 
   const carouselImages = [
-    'new/eva-darron-oCdVtGFeDC0-unsplash.jpg',
-    'new/karl-paul-baldacchino-88GJt1cCKKs-unsplash.jpg',
-    'new/justin-lane-fzsJesR92jE-unsplash.jpg'
+    'eva-darron-oCdVtGFeDC0-unsplash.jpg',
+    'karl-paul-baldacchino-88GJt1cCKKs-unsplash.jpg',
+    'justin-lane-fzsJesR92jE-unsplash.jpg'
   ]
 
   useEffect(() => {
@@ -44,13 +44,13 @@ const Home = () => {
 
   const tourCategories = [
     { title: 'Adventure Tours', value: 'adventure_tours', desc: 'Explore the world\'s most breathtaking landscapes through curated adventure experiences.', img: 'Adventure Tours.jpg' },
-    { title: 'Agro Tours', value: 'agro_tours', desc: 'Discover agricultural innovation, agribusiness opportunities, and sustainable practices.', img: 'new/yann-jacobsen-LeUZdLMpGLA-unsplash.jpg' },
-    { title: 'City Breaks', value: 'city_break_tours', desc: 'Experience the energy of global cities through curated short-stay experiences.', img: 'new/city breaks.jpg' },
-    { title: 'Cultural Exchanges', value: 'cultural_tours', desc: 'Engage deeply with local communities, traditions, and heritage.', img: 'new/cultural exchange.jpg' },
-    { title: 'Sports Tourism', value: 'sports_tours', desc: 'Travel around global sporting events, training camps, and competitions.', img: 'new/sagar-kulkarni-2Pi3Tj8o7II-unsplash.jpg' },
+    { title: 'Agro Tours', value: 'agro_tours', desc: 'Discover agricultural innovation, agribusiness opportunities, and sustainable practices.', img: 'yann-jacobsen-LeUZdLMpGLA-unsplash.jpg' },
+    { title: 'City Breaks', value: 'city_break_tours', desc: 'Experience the energy of global cities through curated short-stay experiences.', img: 'city breaks.jpg' },
+    { title: 'Cultural Exchanges', value: 'cultural_tours', desc: 'Engage deeply with local communities, traditions, and heritage.', img: 'cultural exchange.jpg' },
+    { title: 'Sports Tourism', value: 'sports_tours', desc: 'Travel around global sporting events, training camps, and competitions.', img: 'sagar-kulkarni-2Pi3Tj8o7II-unsplash.jpg' },
     { title: 'Conferences & Expos', value: 'conference_tours', desc: 'Participate in international trade shows, exhibitions, and business summits.', img: 'Conferences & Expos.jpg' },
-    { title: 'Cruises', value: 'cruises_tours', desc: 'Luxury and experiential journeys across oceans, rivers, and coastal regions.', img: 'new/Cruises.jpg' },
-    { title: 'Motorcoach Tours', value: 'motorcoach_tours', desc: 'Structured group travel across multiple destinations.', img: 'new/motorcoach tours (2).jpg' },
+    { title: 'Cruises', value: 'cruises_tours', desc: 'Luxury and experiential journeys across oceans, rivers, and coastal regions.', img: 'Cruises.jpg' },
+    { title: 'Motorcoach Tours', value: 'motorcoach_tours', desc: 'Structured group travel across multiple destinations.', img: 'motorcoach tours (2).jpg' },
     { title: 'Rail Tours', value: 'rail_tours', desc: 'Scenic and immersive journeys by rail.', img: 'Rail Tours.jpg' }
   ]
 
@@ -455,7 +455,7 @@ const Home = () => {
             <Link key={0} to="/tours" className="md:row-span-2 reveal-item group rounded-3xl overflow-hidden transition-all hover:shadow-2xl hover:-translate-y-2 cursor-pointer block" style={{ position: 'relative', boxShadow: '0 10px 40px rgba(14, 165, 233, 0.15)', textDecoration: 'none', minHeight: '384px' }}>
               {/* Full image — no blue gradient overlay */}
               <img
-                src="/images/new/annie-m-13BJIXmjOO8-unsplash.jpg"
+                src="/images/annie-m-13BJIXmjOO8-unsplash.jpg"
                 alt="Global Curated Experiences"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
@@ -545,11 +545,11 @@ const Home = () => {
 
             const staticCountries = {
               Africa: [
-                { name: 'Rwanda',       img: 'new/Rwanda.jpg',      desc: 'Land of a thousand hills — gorillas, culture, and breathtaking landscapes.' },
-                { name: 'Kenya',        img: 'new/Kenya.jpg',       desc: 'Safari capital of the world — the Maasai Mara and coastal paradise.' },
-                { name: 'Ghana',        img: 'new/Ghana.jpg',       desc: 'Gateway to West Africa — rich history, vibrant culture, warm hospitality.' },
-                { name: 'Morocco',      img: 'new/Morroco.jpg',     desc: 'Where the Sahara meets the Atlantic — ancient medinas and golden dunes.' },
-                { name: 'Tanzania',     img: 'new/Tanzania.jpg',    desc: 'Serengeti, Kilimanjaro, and Zanzibar — Africa\'s crown jewel.' },
+                { name: 'Rwanda',       img: 'Rwanda.jpg',      desc: 'Land of a thousand hills — gorillas, culture, and breathtaking landscapes.' },
+                { name: 'Kenya',        img: 'Kenya.jpg',       desc: 'Safari capital of the world — the Maasai Mara and coastal paradise.' },
+                { name: 'Ghana',        img: 'Ghana.jpg',       desc: 'Gateway to West Africa — rich history, vibrant culture, warm hospitality.' },
+                { name: 'Morocco',      img: 'Morroco.jpg',     desc: 'Where the Sahara meets the Atlantic — ancient medinas and golden dunes.' },
+                { name: 'Tanzania',     img: 'Tanzania.jpg',    desc: 'Serengeti, Kilimanjaro, and Zanzibar — Africa\'s crown jewel.' },
               ],
               Caribbean:   [{ name: 'Caribbean',  img: 'caribbean.jpg',  desc: 'Island paradise — turquoise waters, vibrant culture, and luxury escapes.' }],
               Europe:      [{ name: 'Europe',      img: 'europe.jpg',     desc: 'Historic cities, timeless beauty, and world-class cuisine.' }],
