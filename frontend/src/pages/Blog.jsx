@@ -59,12 +59,14 @@ const Blog = () => {
       {/* Hero Section - Full Page with Image */}
       <section style={{
         height: '100vh',
-        minHeight: '600px',
+        minHeight: '700px',
         background: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 60%, #0ea5e9 100%)',
         position: 'relative',
         overflow: 'hidden',
         display: 'flex',
-        alignItems: 'center'
+        alignItems: 'center',
+        marginTop: '-64px',
+        paddingTop: '64px'
       }}>
         <div className="absolute inset-0">
           <img src="/images/lauren-mancke-aOC7TSLb1o8-unsplash.jpg" alt="" className="w-full h-full object-cover" style={{ opacity: 0.85 }} />

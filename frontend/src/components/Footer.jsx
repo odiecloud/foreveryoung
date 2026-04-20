@@ -119,7 +119,7 @@ const Footer = () => {
 
         {/* BOTTOM ROW — Copyright left, Legal links right */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', padding: '20px 0' }}>
-          <div>
+          <div style={{ flex: 1, minWidth: '280px' }}>
             <p style={{ color: TEXT_MUTED, fontSize: '0.85rem', margin: '3px 0 0', lineHeight: 1.5 }}>
               All Oderson Holdings subsidiaries are Members of the ODIECLOUD²π Ecosystem.
             </p>
@@ -130,12 +130,27 @@ const Footer = () => {
               © Copyright Forever Young Tours. All Rights Reserved.
             </p>
           </div>
-          <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
+          <div className="footer-logo-container" style={{ display: 'flex', gap: '20px', alignItems: 'center', justifyContent: 'center' }}>
             <div style={{ marginTop: '20px' }}>
               <img src="/images/Powered_By_ODIEBOARD.png" alt="Powered by ODIEBOARD" style={{ height: '92px', width: 'auto', opacity: 0.85 }} />
             </div>
           </div>
         </div>
+
+        {/* Mobile: Center logo */}
+        <style>{`
+          @media (max-width: 640px) {
+            footer > div > div:last-child {
+              flex-direction: column !important;
+              align-items: center !important;
+              text-align: center !important;
+            }
+            footer .footer-logo-container {
+              width: 100% !important;
+              justify-content: center !important;
+            }
+          }
+        `}</style>
 
       </div>
     </footer>

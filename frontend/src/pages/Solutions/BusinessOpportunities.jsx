@@ -1,5 +1,5 @@
 import React from 'react'
-import { Users, BarChart2, Crown, Info, DollarSign, Rocket, Building2 } from 'lucide-react'
+import { HiUsers, HiChartBar, HiCrown, HiInformationCircle, HiCurrencyDollar, HiRocketLaunch, HiOfficeBuilding } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -34,17 +34,17 @@ const BusinessOpportunities = () => {
       <section className="py-16 px-4 animate-fade-in-up" style={{ background: '#f8fafc' }}>
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
-            <Info size={36} className="text-sky-600 mb-4" />
+            <HiInformationCircle size={36} style={{ color: '#000000', marginBottom: '16px' }} />
             <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>About AAL (An Affiliate Life)</h2>
             <p className="text-gray-600">An Affiliate Life is our comprehensive partner program designed to empower entrepreneurs and travel enthusiasts to build sustainable income.</p>
           </div>
           <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
-            <DollarSign size={36} className="text-sky-600 mb-4" />
+            <HiCurrencyDollar size={36} style={{ color: '#000000', marginBottom: '16px' }} />
             <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Commission Model</h2>
             <p className="text-gray-600">Earn competitive commissions on bookings, referrals, and membership sales. Scale your income as your network grows.</p>
           </div>
           <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
-            <Rocket size={36} className="text-sky-600 mb-4" />
+            <HiRocketLaunch size={36} style={{ color: '#000000', marginBottom: '16px' }} />
             <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Growth Pathways</h2>
             <p className="text-gray-600">Multiple ways to grow your income and impact as you progress through the program.</p>
           </div>
@@ -57,17 +57,17 @@ const BusinessOpportunities = () => {
           <h2 className="text-3xl font-black text-center mb-10" style={{ fontFamily: FONT }}>Income Pathways</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="card p-6 bg-sky-50 rounded-2xl shadow hover:shadow-lg transition-all flex flex-col items-center text-center">
-              <BarChart2 size={32} className="text-sky-700 mb-2" />
+              <HiChartBar size={32} style={{ color: '#000000', marginBottom: '8px' }} />
               <div className="font-bold text-lg mb-1">Advisor</div>
               <div className="text-gray-700 text-sm">Entry-level partner earning base commissions</div>
             </div>
             <div className="card p-6 bg-sky-50 rounded-2xl shadow hover:shadow-lg transition-all flex flex-col items-center text-center">
-              <Users size={32} className="text-sky-700 mb-2" />
+              <HiUsers size={32} style={{ color: '#000000', marginBottom: '8px' }} />
               <div className="font-bold text-lg mb-1">Senior</div>
               <div className="text-gray-700 text-sm">Mid-tier with higher commissions and team bonuses</div>
             </div>
             <div className="card p-6 bg-sky-50 rounded-2xl shadow hover:shadow-lg transition-all flex flex-col items-center text-center">
-              <Crown size={32} className="text-sky-700 mb-2" />
+              <HiCrown size={32} style={{ color: '#000000', marginBottom: '8px' }} />
               <div className="font-bold text-lg mb-1">Executive</div>
               <div className="text-gray-700 text-sm">Top-tier with premium benefits and strategic partnerships</div>
             </div>

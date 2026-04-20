@@ -1,5 +1,5 @@
 import React from 'react'
-import { Mic, Target, Shirt, Globe, ArrowRight, CheckCircle } from 'lucide-react'
+import { HiMicrophone, HiTarget, HiSparkles, HiGlobe, HiArrowRight, HiCheckCircle } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -44,7 +44,7 @@ const CorporateMICE = () => {
             const EventIcon = event.icon
             return (
               <div key={event.title} style={{ padding: '20px', background: '#f0f9ff', borderRadius: '8px', border: '1px solid #b3e5fc' }}>
-                <EventIcon size={32} style={{ color: '#0ea5e9', marginBottom: '10px' }} />
+                <EventIcon size={32} style={{ color: '#000000', marginBottom: '10px' }} />
                 <h3 style={{ fontWeight: 'bold', marginBottom: '8px' }}>{event.title}</h3>
                 <p style={{ color: '#666', fontSize: '0.9rem' }}>{event.desc}</p>
               </div>

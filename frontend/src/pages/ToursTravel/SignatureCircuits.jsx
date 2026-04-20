@@ -1,5 +1,5 @@
 import React from 'react'
-import { Star, MapPin, Calendar, ArrowRight, CheckCircle } from 'lucide-react'
+import { HiStar, HiMapPin, HiCalendar, HiArrowRight, HiCheckCircle } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -40,31 +40,31 @@ const SignatureCircuits = () => {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '40px' }}>
           {circuits.map((circuit, idx) => (
             <div key={idx} className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300">
-              <Star size={36} style={{ color: '#0ea5e9', marginBottom: '16px' }} />
+              <HiStar size={36} style={{ color: '#000000', marginBottom: '16px' }} />
               <h3 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '10px', color: '#0c1f32' }}>{circuit.title}</h3>
               <p style={{ color: '#666', marginBottom: '20px' }}>{circuit.desc}</p>
               <div style={{ marginBottom: '20px' }}>
                 {circuit.highlights.map((highlight, i) => (
                   <div key={i} style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '10px', color: '#555' }}>
-                    <CheckCircle size={18} style={{ color: '#22c55e', flexShrink: 0 }} />
+                    <HiCheckCircle size={18} style={{ color: '#22c55e', flexShrink: 0 }} />
                     <span>{highlight}</span>
                   </div>
                 ))}
               </div>
-              <button style={{ 
-                padding: '12px 25px', 
-                background: 'linear-gradient(135deg, #0ea5e9, #0369a1)', 
-                color: 'white', 
-                border: 'none', 
-                borderRadius: '6px', 
-                cursor: 'pointer', 
+              <button style={{
+                padding: '12px 25px',
+                background: 'linear-gradient(135deg, #0ea5e9, #0369a1)',
+                color: 'white',
+                border: 'none',
+                borderRadius: '6px',
+                cursor: 'pointer',
                 fontWeight: '600',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
                 justifyContent: 'center'
               }}>
-                Book Now <ArrowRight size={18} />
+                Book Now <HiArrowRight size={18} style={{ color: '#ffffff' }} />
               </button>
             </div>
           ))}
@@ -82,7 +82,7 @@ const SignatureCircuits = () => {
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
             boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
           }}>
-            Get Expert Advice <ArrowRight size={22} />
+            Get Expert Advice <HiArrowRight size={22} style={{ color: '#ffffff' }} />
           </a>
         </div>
       </section>

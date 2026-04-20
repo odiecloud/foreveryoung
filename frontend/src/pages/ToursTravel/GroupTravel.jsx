@@ -1,5 +1,5 @@
 import React from 'react'
-import { Users, CheckCircle, ArrowRight, Calendar } from 'lucide-react'
+import { HiUsers, HiCheckCircle, HiArrowRight, HiCalendar } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 

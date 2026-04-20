@@ -1,5 +1,5 @@
 import React from 'react'
-import { Users, Award, Shield, Lightbulb } from 'lucide-react'
+import { HiUsers, HiAcademicCap, HiShieldCheck, HiLightBulb } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 

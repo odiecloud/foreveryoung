@@ -1,5 +1,5 @@
 import React from 'react'
-import { Wand2, MapPin, DollarSign, ArrowRight } from 'lucide-react'
+import { HiSparkles, HiMapPin, HiCurrencyDollar, HiArrowRight } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 

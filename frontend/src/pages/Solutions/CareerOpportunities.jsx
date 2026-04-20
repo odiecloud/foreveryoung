@@ -1,5 +1,5 @@
 import React from 'react'
-import { Briefcase, Users, BookOpen, FileText, Award } from 'lucide-react'
+import { HiBriefcase, HiUsers, HiBookOpen, HiDocument, HiAcademicCap } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -34,17 +34,17 @@ const CareerOpportunities = () => {
       <section className="py-16 px-4 animate-fade-in-up" style={{ background: '#f8fafc' }}>
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
-            <Briefcase size={36} className="text-sky-600 mb-4" />
+            <HiBriefcase size={36} style={{ color: '#000000', marginBottom: '16px' }} />
             <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Open Positions</h2>
             <p className="text-gray-600">Explore current opportunities and apply directly through our careers portal.</p>
           </div>
           <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
-            <BookOpen size={36} className="text-sky-600 mb-4" />
+            <HiBookOpen size={36} style={{ color: '#000000', marginBottom: '16px' }} />
             <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Internship Program</h2>
             <p className="text-gray-600">Join our growing internship program as part of our 10,000 interns vision.</p>
           </div>
           <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
-            <Award size={36} className="text-sky-600 mb-4" />
+            <HiAcademicCap size={36} style={{ color: '#000000', marginBottom: '16px' }} />
             <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Channel Partner</h2>
             <p className="text-gray-600">Ready to become a partner? Learn about our onboarding process and requirements.</p>
           </div>
@@ -56,7 +56,7 @@ const CareerOpportunities = () => {
         <div className="max-w-4xl mx-auto">
           <div style={{ padding: '40px', background: 'linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(3, 105, 161, 0.08) 100%)', borderRadius: '16px', border: '2px solid rgba(14, 165, 233, 0.2)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '20px' }}>
-              <FileText size={32} className="text-sky-600" />
+              <HiDocument size={32} style={{ color: '#000000' }} />
               <h3 style={{ fontSize: '1.6rem', fontWeight: 'bold', color: '#0c1f32', margin: 0 }}>Submit Your Application</h3>
             </div>
             <p style={{ color: '#555', marginBottom: '24px', lineHeight: '1.6' }}>Upload your CV and certifications to apply for positions or the internship program.</p>

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Briefcase, Users, Globe, BarChart2, FileText } from 'lucide-react'
+import { HiBriefcase, HiUsers, HiGlobe, HiChartBar, HiDocument } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -34,22 +34,22 @@ const Investment = () => {
       <section className="py-16 px-4 animate-fade-in-up" style={{ background: '#f8fafc' }}>
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
-            <BarChart2 size={36} className="text-sky-600 mb-4" />
+            <HiChartBar size={36} style={{ color: '#000000', marginBottom: '16px' }} />
             <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Investment Thesis</h2>
             <p className="text-gray-600">Tourism + Infrastructure + Digital Innovation = Exponential Growth</p>
           </div>
           <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
-            <Globe size={36} className="text-sky-600 mb-4" />
+            <HiGlobe size={36} style={{ color: '#000000', marginBottom: '16px' }} />
             <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Market Opportunity</h2>
             <p className="text-gray-600">Africa's tourism market is growing at 5.5% annually. The digital transformation of travel creates unprecedented opportunities for early investors.</p>
           </div>
           <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
-            <Users size={36} className="text-sky-600 mb-4" />
+            <HiUsers size={36} style={{ color: '#000000', marginBottom: '16px' }} />
             <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Investment Vehicles</h2>
             <ul className="text-gray-600 text-left" style={{ listStyle: 'none', padding: 0 }}>
-              <li style={{ marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}><Briefcase size={18} /> <strong>Equity Investment</strong> - Direct stake in Forever Young Tours</li>
-              <li style={{ marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}><Users size={18} /> <strong>Joint Ventures</strong> - Co-develop regional expansion</li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Globe size={18} /> <strong>Strategic Partnerships</strong> - ODIECLOUD ecosystem integration</li>
+              <li style={{ marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}><HiBriefcase size={18} style={{ color: '#000000' }} /> <strong>Equity Investment</strong> - Direct stake in Forever Young Tours</li>
+              <li style={{ marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}><HiUsers size={18} style={{ color: '#000000' }} /> <strong>Joint Ventures</strong> - Co-develop regional expansion</li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><HiGlobe size={18} style={{ color: '#000000' }} /> <strong>Strategic Partnerships</strong> - ODIECLOUD ecosystem integration</li>
             </ul>
           </div>
         </div>
@@ -68,7 +68,7 @@ const Investment = () => {
               boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
             }}
           >
-            <FileText size={22} /> Investor Contact Form
+            <HiDocument size={22} style={{ color: '#ffffff' }} /> Investor Contact Form
           </a>
           <a
             href="#download-brief"

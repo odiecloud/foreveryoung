@@ -1,16 +1,16 @@
 import React from 'react'
-import { Globe, Zap, Users, Building2, TrendingUp, Lock, ArrowRight } from 'lucide-react'
+import { HiGlobe, HiLightningBolt, HiUsers, HiOfficeBuilding, HiArrowTrendingUp, HiLockClosed, HiArrowRight } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 const Trade = () => {
   const features = [
-    { icon: Globe, title: 'Global Trade Network', desc: 'Connect with businesses across continents for seamless trade relationships and commerce opportunities.' },
-    { icon: Zap, title: 'Fast Transactions', desc: 'Streamlined processes enabling quick negotiation and execution of trade agreements.' },
-    { icon: Users, title: 'Partnership Focused', desc: 'Build long-term relationships with verified vendors, buyers, and distributors worldwide.' },
-    { icon: Building2, title: 'Enterprise Solutions', desc: 'Scalable solutions tailored for businesses of all sizes, from startups to large corporations.' },
-    { icon: TrendingUp, title: 'Market Insights', desc: 'Access real-time market data and trends to make informed business decisions.' },
-    { icon: Lock, title: 'Secure & Verified', desc: 'All partners verified for credibility, ensuring safe and reliable trade transactions.' }
+    { icon: HiGlobe, title: 'Global Trade Network', desc: 'Connect with businesses across continents for seamless trade relationships and commerce opportunities.' },
+    { icon: HiLightningBolt, title: 'Fast Transactions', desc: 'Streamlined processes enabling quick negotiation and execution of trade agreements.' },
+    { icon: HiUsers, title: 'Partnership Focused', desc: 'Build long-term relationships with verified vendors, buyers, and distributors worldwide.' },
+    { icon: HiOfficeBuilding, title: 'Enterprise Solutions', desc: 'Scalable solutions tailored for businesses of all sizes, from startups to large corporations.' },
+    { icon: HiArrowTrendingUp, title: 'Market Insights', desc: 'Access real-time market data and trends to make informed business decisions.' },
+    { icon: HiLockClosed, title: 'Secure & Verified', desc: 'All partners verified for credibility, ensuring safe and reliable trade transactions.' }
   ]
 
   return (
@@ -57,7 +57,7 @@ const Trade = () => {
             onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)' }}
           >
             <span>Become a Trade Partner</span>
-            <ArrowRight size={20} />
+            <HiArrowRight style={{ width: '20px', height: '20px', color: '#000000' }} />
           </button>
         </div>
       </section>
@@ -94,7 +94,7 @@ const Trade = () => {
               onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = '0 12px 24px rgba(14,165,233,0.15)' }}
               onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 12px rgba(14,165,233,0.08)' }}
               >
-                <Icon style={{ width: '40px', height: '40px', color: '#0369a1', marginBottom: '16px' }} />
+                <Icon style={{ width: '40px', height: '40px', color: '#000000', marginBottom: '16px' }} />
                 <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0c1f32', marginBottom: '10px' }}>
                   {feature.title}
                 </h3>

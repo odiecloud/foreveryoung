@@ -1,16 +1,16 @@
 import React from 'react'
-import { Mountain, Music, Leaf, Anchor, Train, Crown, ArrowRight } from 'lucide-react'
+import { HiSparkles, HiMusic, HiLeaf, HiSparkles, HiSparkles, HiCrown, HiArrowRight } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 const ByCategory = () => {
   const categories = [
-    { icon: Mountain, title: 'Adventure', desc: 'Mountain climbing, hiking, wildlife safari', count: '24 tours' },
-    { icon: Music, title: 'Cultural', desc: 'Heritage sites, local communities, traditions', count: '18 tours' },
-    { icon: Leaf, title: 'Agro-tourism', desc: 'Farms, gardens, agricultural experiences', count: '12 tours' },
-    { icon: Anchor, title: 'Cruises', desc: 'Lake and ocean cruise experiences', count: '8 tours' },
-    { icon: Train, title: 'Rail', desc: 'Scenic train journeys across regions', count: '6 tours' },
-    { icon: Crown, title: 'Luxury', desc: 'High-end, exclusive experiences', count: '14 tours' },
+    { icon: HiSparkles, title: 'Adventure', desc: 'Mountain climbing, hiking, wildlife safari', count: '24 tours' },
+    { icon: HiMusic, title: 'Cultural', desc: 'Heritage sites, local communities, traditions', count: '18 tours' },
+    { icon: HiLeaf, title: 'Agro-tourism', desc: 'Farms, gardens, agricultural experiences', count: '12 tours' },
+    { icon: HiSparkles, title: 'Cruises', desc: 'Lake and ocean cruise experiences', count: '8 tours' },
+    { icon: HiSparkles, title: 'Rail', desc: 'Scenic train journeys across regions', count: '6 tours' },
+    { icon: HiCrown, title: 'Luxury', desc: 'High-end, exclusive experiences', count: '14 tours' },
   ]
 
   return (
@@ -47,7 +47,7 @@ const ByCategory = () => {
               const IconComponent = cat.icon
               return (
                 <div key={idx} className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col">
-                  <IconComponent size={40} style={{ color: '#0ea5e9', marginBottom: '16px' }} />
+                  <IconComponent size={40} style={{ color: '#000000', marginBottom: '16px' }} />
                   <h3 style={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#0c1f32', marginBottom: '8px' }}>{cat.title}</h3>
                   <p style={{ color: '#666', marginBottom: '12px', fontSize: '0.95rem', flex: 1 }}>{cat.desc}</p>
                   <p style={{ color: '#0369a1', fontWeight: '600', marginBottom: '16px' }}>{cat.count}</p>
@@ -69,7 +69,7 @@ const ByCategory = () => {
                     onMouseEnter={e => e.currentTarget.style.background = '#0369a1'}
                     onMouseLeave={e => e.currentTarget.style.background = '#0ea5e9'}
                   >
-                    Explore <ArrowRight size={16} />
+                    Explore <HiArrowRight size={16} style={{ color: '#ffffff' }} />
                   </button>
                 </div>
               )
@@ -89,7 +89,7 @@ const ByCategory = () => {
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
             boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
           }}>
-            Browse Tours <ArrowRight size={22} />
+            Browse Tours <HiArrowRight size={22} style={{ color: '#ffffff' }} />
           </a>
         </div>
       </section>

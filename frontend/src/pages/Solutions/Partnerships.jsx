@@ -1,5 +1,5 @@
 import React from 'react'
-import { Hotel, Code, Users, Network, Shirt } from 'lucide-react'
+import { HiBuildingLibrary, HiCode, HiUsers, HiGlobalAlt, HiSparkles } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -34,17 +34,17 @@ const Partnerships = () => {
       <section className="py-16 px-4 animate-fade-in-up" style={{ background: '#f8fafc' }}>
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
-            <Hotel size={36} className="text-sky-600 mb-4" />
+            <HiBuildingLibrary size={36} style={{ color: '#000000', marginBottom: '16px' }} />
             <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Tourism Partnerships</h2>
             <p className="text-gray-600">Hotels, airlines, tour operators and travel service providers</p>
           </div>
           <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
-            <Code size={36} className="text-sky-600 mb-4" />
+            <HiCode size={36} style={{ color: '#000000', marginBottom: '16px' }} />
             <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Tech Partnerships</h2>
             <p className="text-gray-600">ODIETECH integration and digital innovation development</p>
           </div>
           <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
-            <Users size={36} className="text-sky-600 mb-4" />
+            <HiUsers size={36} style={{ color: '#000000', marginBottom: '16px' }} />
             <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>NGO & Government</h2>
             <p className="text-gray-600">Community and sustainable development initiatives</p>
           </div>
@@ -56,7 +56,7 @@ const Partnerships = () => {
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-black text-center mb-10" style={{ fontFamily: FONT }}>Why Partner With Us</h2>
           <div className="card p-8 bg-sky-50 rounded-2xl shadow hover:shadow-lg transition-all flex flex-col items-center text-center">
-            <Network size={32} className="text-sky-700 mb-4" />
+            <HiGlobalAlt size={32} style={{ color: '#000000', marginBottom: '16px' }} />
             <p className="text-gray-700 text-lg">Access to a growing network of travelers, entrepreneurs, and businesses. Mutual growth through shared values and vision.</p>
           </div>
         </div>

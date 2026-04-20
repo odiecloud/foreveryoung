@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Backpack, Check, Zap, Crown, ArrowRight } from 'lucide-react'
+import { HiSparkles, HiCheck, HiLightningBolt, HiCrown, HiArrowRight } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -13,9 +13,9 @@ const PackingLists = () => {
   }
 
   const categories = [
-    { id: 'general', label: 'General Trip', icon: Backpack },
-    { id: 'adventure', label: 'Adventure Trip', icon: Zap },
-    { id: 'luxury', label: 'Luxury Trip', icon: Crown },
+    { id: 'general', label: 'General Trip', icon: HiSparkles },
+    { id: 'adventure', label: 'Adventure Trip', icon: HiLightningBolt },
+    { id: 'luxury', label: 'Luxury Trip', icon: HiCrown },
   ]
 
   return (
@@ -73,7 +73,7 @@ const PackingLists = () => {
                   onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-2px)'}
                   onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}
                 >
-                  <IconComponent size={18} />
+                  <IconComponent size={18} style={{ color: '#000000' }} />
                   {cat.label}
                 </button>
               )

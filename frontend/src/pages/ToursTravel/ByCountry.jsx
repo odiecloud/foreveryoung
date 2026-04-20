@@ -1,5 +1,5 @@
 import React from 'react'
-import { Globe, Flag, MapPin, Users, ArrowRight, Calendar } from 'lucide-react'
+import { HiGlobe, HiFlag, HiMapPin, HiUsers, HiArrowRight, HiCalendar } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -47,7 +47,7 @@ const ByCountry = () => {
               const IconComponent = country.icon
               return (
                 <div key={idx} className="card p-6 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300">
-                  <IconComponent size={36} style={{ color: '#0ea5e9', marginBottom: '16px' }} />
+                  <IconComponent size={36} style={{ color: '#000000', marginBottom: '16px' }} />
                   <h3 style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#0c1f32', marginBottom: '8px' }}>{country.name}</h3>
                   <p style={{ color: '#666', marginBottom: '12px', fontSize: '0.95rem' }}>{country.highlights}</p>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '16px' }}>
@@ -72,7 +72,7 @@ const ByCountry = () => {
                     onMouseEnter={e => e.currentTarget.style.background = '#0369a1'}
                     onMouseLeave={e => e.currentTarget.style.background = '#0ea5e9'}
                   >
-                    Explore <ArrowRight size={16} />
+                    Explore <HiArrowRight size={16} style={{ color: '#ffffff' }} />
                   </button>
                 </div>
               )
