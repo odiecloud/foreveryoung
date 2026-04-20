@@ -1,9 +1,36 @@
 import React, { useState, useContext } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useRegister } from '../hooks/useConvex'
-import { Eye, EyeOff, UserPlus } from 'lucide-react'
+import { Eye, EyeOff, Mail, Lock, User, Globe, ArrowRight, CheckCircle, Shield, Gift, Headphones } from 'lucide-react'
 import { toast } from 'react-toastify'
 import { AuthContext } from '../context/AuthContext'
+
+const FONT = "'Inter', system-ui, sans-serif"
+
+const inp = {
+  width: '100%', padding: '11px 14px 11px 40px',
+  border: '1.5px solid #e2e8f0', borderRadius: '12px',
+  fontSize: '0.9rem', fontFamily: FONT,
+  boxSizing: 'border-box', background: 'white',
+  color: '#0f172a', outline: 'none', transition: 'border-color 0.15s'
+}
+
+const pwStrength = (pw) => {
+  if (!pw) return { score: 0, label: '', color: '#e2e8f0' }
+  let s = 0
+  if (pw.length >= 8) s++
+  if (/[A-Z]/.test(pw)) s++
+  if (/[0-9]/.test(pw)) s++
+  if (/[^A-Za-z0-9]/.test(pw)) s++
+  const map = [
+    { label: 'Weak',      color: '#ef4444' },
+    { label: 'Fair',      color: '#f59e0b' },
+    { label: 'Good',      color: '#22c55e' },
+    { label: 'Strong',    color: '#0ea5e9' },
+    { label: 'Very Strong', color: '#6366f1' },
+  ]
+  return { score: s, ...map[s] }
+}
 
 const Register = () => {
   const navigate = useNavigate()
@@ -11,46 +38,22 @@ const Register = () => {
   const register = useRegister()
 
   const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-    confirmPassword: '',
-    firstName: '',
-    lastName: '',
+    email: '', password: '', confirmPassword: '', firstName: '', lastName: ''
   })
-  const [showPassword, setShowPassword] = useState(false)
+  const [showPassword, setShowPassword]             = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading]                       = useState(false)
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    })
-  }
+  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value })
+
+  const strength = pwStrength(formData.password)
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-
-    // Validation
-    if (!formData.firstName || !formData.lastName) {
-      toast.warning('First name and last name are required', { position: 'top-right' })
-      return
-    }
-
-    if (!formData.email) {
-      toast.warning('Email is required', { position: 'top-right' })
-      return
-    }
-
-    if (formData.password.length < 8) {
-      toast.warning('Password must be at least 8 characters', { position: 'top-right' })
-      return
-    }
-
-    if (formData.password !== formData.confirmPassword) {
-      toast.error('Passwords do not match', { position: 'top-right' })
-      return
-    }
+    if (!formData.firstName || !formData.lastName) { toast.warning('First name and last name are required'); return }
+    if (!formData.email) { toast.warning('Email is required'); return }
+    if (formData.password.length < 8) { toast.warning('Password must be at least 8 characters'); return }
+    if (formData.password !== formData.confirmPassword) { toast.error('Passwords do not match'); return }
 
     setLoading(true)
     try {
@@ -63,345 +66,228 @@ const Register = () => {
         status: 'active'
       })
 
-      // Store user in AuthContext and localStorage
       if (newUser) {
-        const userData = {
+        loginUser({
           _id: newUser._id || newUser.id,
           email: newUser.email,
           firstName: newUser.firstName,
           lastName: newUser.lastName,
           role: newUser.role || 'client'
-        }
-        loginUser(userData)
+        })
       }
 
-      toast.success(`Welcome ${formData.firstName}!`, { position: 'top-right' })
-      setTimeout(() => {
-        navigate('/dashboard')
-      }, 1500)
+      toast.success(`Welcome, ${formData.firstName}!`)
+      setTimeout(() => navigate('/dashboard'), 1000)
     } catch (err) {
-      const errorMsg = err.message || 'Registration failed. Please try again.'
-      toast.error(errorMsg, { position: 'top-right' })
+      console.error('[Register] Error:', err)
+      toast.error(err.message || 'Registration failed. Please try again.')
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', fontFamily: FONT }}>
+
+      {/* ── LEFT BRAND PANEL ── */}
       <div style={{
-        paddingTop: 'calc(7rem + 48px)',
-        paddingBottom: '40px',
-        paddingLeft: '24px',
-        paddingRight: '24px',
-        background: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 60%, #0ea5e9 100%)',
-        position: 'relative',
-        overflow: 'hidden'
+        flex: '0 0 42%', minHeight: '100vh',
+        background: 'linear-gradient(160deg, #0f172a 0%, #1e3a5f 50%, #0ea5e9 100%)',
+        display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
+        padding: '48px 52px', position: 'relative', overflow: 'hidden'
       }}>
-        <div className="absolute inset-0 opacity-20">
-          <img src="/images/World Landmarks & Travel Inspiration.jpg" alt="" className="w-full h-full object-cover" />
+        {/* decorative circles */}
+        <div style={{ position:'absolute', top:'-60px', right:'-60px', width:'280px', height:'280px', borderRadius:'50%', background:'rgba(255,255,255,0.04)' }} />
+        <div style={{ position:'absolute', bottom:'-80px', left:'-40px', width:'320px', height:'320px', borderRadius:'50%', background:'rgba(14,165,233,0.08)' }} />
+
+        {/* Logo */}
+        <div style={{ position:'relative', zIndex:1 }}>
+          <div style={{ display:'flex', alignItems:'center', gap:'12px' }}>
+            <div style={{ width:'40px', height:'40px', borderRadius:'10px', background:'linear-gradient(135deg,#0ea5e9,#0369a1)', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 8px 20px rgba(14,165,233,0.4)' }}>
+              <Globe size={20} style={{ color:'white' }} />
+            </div>
+            <span style={{ fontSize:'1.15rem', fontWeight:900, color:'white', letterSpacing:'-0.01em' }}>Forever Young Travels</span>
+          </div>
         </div>
-        <div style={{ maxWidth: '500px', margin: '0 auto', position: 'relative', zIndex: 10, textAlign: 'center' }}>
-          <UserPlus className="w-12 h-12 text-white mx-auto mb-4" />
-          <h1 style={{
-            fontSize: 'clamp(2.5rem, 5vw, 3.5rem)',
-            fontWeight: 900,
-            color: 'white',
-            fontFamily: 'Inter, sans-serif',
-            lineHeight: 1.1,
-            marginBottom: '12px'
-          }}>
-            Join Forever Young
+
+        {/* Hero copy */}
+        <div style={{ position:'relative', zIndex:1 }}>
+          <h1 style={{ fontSize:'clamp(1.8rem,3.5vw,2.6rem)', fontWeight:900, color:'white', lineHeight:1.15, letterSpacing:'-0.03em', marginBottom:'16px' }}>
+            Start Your Journey<br />
+            <span style={{ color:'#7dd3fc' }}>Today for Free</span>
           </h1>
-          <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.9)', fontFamily: 'Inter, sans-serif', fontWeight: 500 }}>
-            Create your account and start booking tours today
+          <p style={{ color:'rgba(255,255,255,0.6)', fontSize:'0.95rem', lineHeight:1.7, marginBottom:'36px', maxWidth:'320px' }}>
+            Join thousands of travellers who have discovered the world through our curated experiences.
+          </p>
+
+          {/* Benefit list */}
+          <div style={{ display:'flex', flexDirection:'column', gap:'16px' }}>
+            {[
+              { icon: CheckCircle, label: 'Instant access to 200+ tours',            color: '#7dd3fc' },
+              { icon: Shield,      label: 'Secure booking & money-back guarantee',    color: '#7dd3fc' },
+              { icon: Gift,        label: 'Earn rewards on every booking',            color: '#7dd3fc' },
+              { icon: Headphones,  label: '24/7 travel support from our team',        color: '#7dd3fc' },
+            ].map(({ icon: Icon, label, color }) => (
+              <div key={label} style={{ display:'flex', alignItems:'center', gap:'12px' }}>
+                <div style={{ width:'30px', height:'30px', borderRadius:'8px', background:'rgba(255,255,255,0.08)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
+                  <Icon size={14} style={{ color }} />
+                </div>
+                <span style={{ color:'rgba(255,255,255,0.72)', fontSize:'0.875rem', fontWeight:500 }}>{label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div style={{ position:'relative', zIndex:1, borderTop:'1px solid rgba(255,255,255,0.1)', paddingTop:'24px' }}>
+          <p style={{ color:'rgba(255,255,255,0.35)', fontSize:'0.78rem' }}>
+            2025 Forever Young Travels · All rights reserved
           </p>
         </div>
       </div>
 
-      <div style={{ padding: '40px 24px', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 'calc(100vh - 300px)' }}>
-        <div style={{
-          background: 'white',
-          borderRadius: '16px',
-          padding: '40px',
-          border: '2px solid rgba(14, 165, 233, 0.15)',
-          boxShadow: '0 10px 40px rgba(14, 165, 233, 0.08)',
-          maxWidth: '500px',
-          width: '100%'
-        }}>
-          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      {/* ── RIGHT FORM PANEL ── */}
+      <div style={{
+        flex:1, display:'flex', alignItems:'center', justifyContent:'center',
+        background:'#f8fafc', padding:'40px 24px', overflowY:'auto'
+      }}>
+        <div style={{ width:'100%', maxWidth:'440px' }}>
 
-            {/* FIRST NAME */}
-            <div>
-              <label style={{
-                display: 'block',
-                fontSize: '0.9rem',
-                fontWeight: 600,
-                color: '#0c1f32',
-                marginBottom: '8px',
-                fontFamily: 'Inter, sans-serif'
-              }}>
-                First Name *
-              </label>
-              <input
-                type="text"
-                name="firstName"
-                value={formData.firstName}
-                onChange={handleChange}
-                placeholder="John"
-                required
-                style={{
-                  width: '100%',
-                  padding: '12px 16px',
-                  border: '2px solid #e0f2fe',
-                  borderRadius: '10px',
-                  fontSize: '0.95rem',
-                  fontFamily: 'Inter, sans-serif',
-                  boxSizing: 'border-box',
-                  transition: 'all 0.3s ease'
-                }}
-                onFocus={(e) => e.target.style.borderColor = '#0ea5e9'}
-                onBlur={(e) => e.target.style.borderColor = '#e0f2fe'}
-              />
+          {/* Header */}
+          <div style={{ marginBottom:'28px' }}>
+            <h2 style={{ fontSize:'1.65rem', fontWeight:900, color:'#0f172a', letterSpacing:'-0.02em', marginBottom:'6px' }}>
+              Create your account
+            </h2>
+            <p style={{ color:'#64748b', fontSize:'0.875rem' }}>
+              Fill in your details and start exploring the world.
+            </p>
+          </div>
+
+          <form onSubmit={handleSubmit} style={{ display:'flex', flexDirection:'column', gap:'15px' }}>
+
+            {/* Name row */}
+            <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'12px' }}>
+              {[
+                { name:'firstName', placeholder:'John',  label:'First Name' },
+                { name:'lastName',  placeholder:'Doe',   label:'Last Name' },
+              ].map(f => (
+                <div key={f.name}>
+                  <label style={{ display:'block', fontSize:'0.72rem', fontWeight:700, color:'#374151', marginBottom:'5px', textTransform:'uppercase', letterSpacing:'0.04em' }}>{f.label}</label>
+                  <div style={{ position:'relative' }}>
+                    <User size={14} style={{ position:'absolute', left:'12px', top:'50%', transform:'translateY(-50%)', color:'#94a3b8', pointerEvents:'none' }} />
+                    <input
+                      type="text" name={f.name} value={formData[f.name]}
+                      onChange={handleChange} placeholder={f.placeholder} required disabled={loading}
+                      style={{ ...inp, opacity: loading?0.6:1 }}
+                      onFocus={e=>e.target.style.borderColor='#0ea5e9'}
+                      onBlur={e=>e.target.style.borderColor='#e2e8f0'}
+                    />
+                  </div>
+                </div>
+              ))}
             </div>
 
-            {/* LAST NAME */}
+            {/* Email */}
             <div>
-              <label style={{
-                display: 'block',
-                fontSize: '0.9rem',
-                fontWeight: 600,
-                color: '#0c1f32',
-                marginBottom: '8px',
-                fontFamily: 'Inter, sans-serif'
-              }}>
-                Last Name *
-              </label>
-              <input
-                type="text"
-                name="lastName"
-                value={formData.lastName}
-                onChange={handleChange}
-                placeholder="Doe"
-                required
-                style={{
-                  width: '100%',
-                  padding: '12px 16px',
-                  border: '2px solid #e0f2fe',
-                  borderRadius: '10px',
-                  fontSize: '0.95rem',
-                  fontFamily: 'Inter, sans-serif',
-                  boxSizing: 'border-box',
-                  transition: 'all 0.3s ease'
-                }}
-                onFocus={(e) => e.target.style.borderColor = '#0ea5e9'}
-                onBlur={(e) => e.target.style.borderColor = '#e0f2fe'}
-              />
-            </div>
-
-            {/* EMAIL */}
-            <div>
-              <label style={{
-                display: 'block',
-                fontSize: '0.9rem',
-                fontWeight: 600,
-                color: '#0c1f32',
-                marginBottom: '8px',
-                fontFamily: 'Inter, sans-serif'
-              }}>
-                Email Address *
-              </label>
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="you@example.com"
-                required
-                style={{
-                  width: '100%',
-                  padding: '12px 16px',
-                  border: '2px solid #e0f2fe',
-                  borderRadius: '10px',
-                  fontSize: '0.95rem',
-                  fontFamily: 'Inter, sans-serif',
-                  boxSizing: 'border-box',
-                  transition: 'all 0.3s ease'
-                }}
-                onFocus={(e) => e.target.style.borderColor = '#0ea5e9'}
-                onBlur={(e) => e.target.style.borderColor = '#e0f2fe'}
-              />
-            </div>
-
-            {/* PASSWORD */}
-            <div>
-              <label style={{
-                display: 'block',
-                fontSize: '0.9rem',
-                fontWeight: 600,
-                color: '#0c1f32',
-                marginBottom: '8px',
-                fontFamily: 'Inter, sans-serif'
-              }}>
-                Password *
-              </label>
-              <div style={{ position: 'relative' }}>
+              <label style={{ display:'block', fontSize:'0.72rem', fontWeight:700, color:'#374151', marginBottom:'5px', textTransform:'uppercase', letterSpacing:'0.04em' }}>Email Address</label>
+              <div style={{ position:'relative' }}>
+                <Mail size={14} style={{ position:'absolute', left:'12px', top:'50%', transform:'translateY(-50%)', color:'#94a3b8', pointerEvents:'none' }} />
                 <input
-                  type={showPassword ? 'text' : 'password'}
-                  name="password"
-                  value={formData.password}
-                  onChange={handleChange}
-                  placeholder="••••••••"
-                  required
-                  style={{
-                    width: '100%',
-                    padding: '12px 16px',
-                    paddingRight: '44px',
-                    border: '2px solid #e0f2fe',
-                    borderRadius: '10px',
-                    fontSize: '0.95rem',
-                    fontFamily: 'Inter, sans-serif',
-                    boxSizing: 'border-box',
-                    transition: 'all 0.3s ease'
-                  }}
-                  onFocus={(e) => e.target.style.borderColor = '#0ea5e9'}
-                  onBlur={(e) => e.target.style.borderColor = '#e0f2fe'}
+                  type="email" name="email" value={formData.email}
+                  onChange={handleChange} placeholder="you@example.com" required disabled={loading}
+                  style={{ ...inp, opacity: loading?0.6:1 }}
+                  onFocus={e=>e.target.style.borderColor='#0ea5e9'}
+                  onBlur={e=>e.target.style.borderColor='#e2e8f0'}
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  style={{
-                    position: 'absolute',
-                    right: '12px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    background: 'none',
-                    border: 'none',
-                    cursor: 'pointer',
-                    color: '#0369a1',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center'
-                  }}
-                >
-                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                </button>
-              </div>
-              <p style={{ fontSize: '0.8rem', color: '#587089', marginTop: '4px', fontFamily: 'Inter, sans-serif' }}>
-                At least 8 characters
-              </p>
-            </div>
-
-            {/* CONFIRM PASSWORD */}
-            <div>
-              <label style={{
-                display: 'block',
-                fontSize: '0.9rem',
-                fontWeight: 600,
-                color: '#0c1f32',
-                marginBottom: '8px',
-                fontFamily: 'Inter, sans-serif'
-              }}>
-                Confirm Password *
-              </label>
-              <div style={{ position: 'relative' }}>
-                <input
-                  type={showConfirmPassword ? 'text' : 'password'}
-                  name="confirmPassword"
-                  value={formData.confirmPassword}
-                  onChange={handleChange}
-                  placeholder="••••••••"
-                  required
-                  style={{
-                    width: '100%',
-                    padding: '12px 16px',
-                    paddingRight: '44px',
-                    border: '2px solid #e0f2fe',
-                    borderRadius: '10px',
-                    fontSize: '0.95rem',
-                    fontFamily: 'Inter, sans-serif',
-                    boxSizing: 'border-box',
-                    transition: 'all 0.3s ease'
-                  }}
-                  onFocus={(e) => e.target.style.borderColor = '#0ea5e9'}
-                  onBlur={(e) => e.target.style.borderColor = '#e0f2fe'}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  style={{
-                    position: 'absolute',
-                    right: '12px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    background: 'none',
-                    border: 'none',
-                    cursor: 'pointer',
-                    color: '#0369a1',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center'
-                  }}
-                >
-                  {showConfirmPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                </button>
               </div>
             </div>
 
-            {/* SUBMIT BUTTON */}
-            <button
-              type="submit"
-              disabled={loading}
-              style={{
-                width: '100%',
-                padding: '12px 16px',
-                background: loading ? '#bfdbfe' : 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
-                color: 'white',
-                border: 'none',
-                borderRadius: '10px',
-                fontSize: '1rem',
-                fontWeight: 700,
-                cursor: loading ? 'not-allowed' : 'pointer',
-                transition: 'all 0.3s ease',
-                fontFamily: 'Inter, sans-serif',
-                marginTop: '8px'
-              }}
-              onMouseEnter={(e) => !loading && (e.target.style.transform = 'translateY(-2px)')}
-              onMouseLeave={(e) => !loading && (e.target.style.transform = 'translateY(0)')}
-            >
-              {loading ? 'Creating Account...' : 'Create Account'}
+            {/* Password */}
+            <div>
+              <label style={{ display:'block', fontSize:'0.72rem', fontWeight:700, color:'#374151', marginBottom:'5px', textTransform:'uppercase', letterSpacing:'0.04em' }}>Password</label>
+              <div style={{ position:'relative' }}>
+                <Lock size={14} style={{ position:'absolute', left:'12px', top:'50%', transform:'translateY(-50%)', color:'#94a3b8', pointerEvents:'none' }} />
+                <input
+                  type={showPassword?'text':'password'} name="password" value={formData.password}
+                  onChange={handleChange} placeholder="Min. 8 characters" required disabled={loading}
+                  style={{ ...inp, paddingRight:'44px', opacity: loading?0.6:1 }}
+                  onFocus={e=>e.target.style.borderColor='#0ea5e9'}
+                  onBlur={e=>e.target.style.borderColor='#e2e8f0'}
+                />
+                <button type="button" onClick={()=>setShowPassword(!showPassword)} disabled={loading}
+                  style={{ position:'absolute', right:'12px', top:'50%', transform:'translateY(-50%)', background:'none', border:'none', cursor:'pointer', color:'#94a3b8', display:'flex', padding:'4px' }}>
+                  {showPassword ? <EyeOff size={15}/> : <Eye size={15}/>}
+                </button>
+              </div>
+              {/* Strength bar */}
+              {formData.password && (
+                <div style={{ marginTop:'8px' }}>
+                  <div style={{ display:'flex', gap:'4px', marginBottom:'4px' }}>
+                    {[1,2,3,4].map(i => (
+                      <div key={i} style={{ flex:1, height:'3px', borderRadius:'2px', background: i<=strength.score ? strength.color : '#e2e8f0', transition:'background 0.2s' }} />
+                    ))}
+                  </div>
+                  <span style={{ fontSize:'0.7rem', color: strength.color, fontWeight:700 }}>{strength.label}</span>
+                </div>
+              )}
+            </div>
+
+            {/* Confirm password */}
+            <div>
+              <label style={{ display:'block', fontSize:'0.72rem', fontWeight:700, color:'#374151', marginBottom:'5px', textTransform:'uppercase', letterSpacing:'0.04em' }}>Confirm Password</label>
+              <div style={{ position:'relative' }}>
+                <Lock size={14} style={{ position:'absolute', left:'12px', top:'50%', transform:'translateY(-50%)', color:'#94a3b8', pointerEvents:'none' }} />
+                <input
+                  type={showConfirmPassword?'text':'password'} name="confirmPassword" value={formData.confirmPassword}
+                  onChange={handleChange} placeholder="Repeat your password" required disabled={loading}
+                  style={{
+                    ...inp, paddingRight:'44px', opacity: loading?0.6:1,
+                    borderColor: formData.confirmPassword
+                      ? formData.confirmPassword === formData.password ? '#0ea5e9' : '#ef4444'
+                      : '#e2e8f0'
+                  }}
+                  onFocus={e=>e.target.style.borderColor = formData.confirmPassword === formData.password && formData.confirmPassword ? '#0ea5e9' : '#0ea5e9'}
+                  onBlur={e=>e.target.style.borderColor = formData.confirmPassword
+                    ? formData.confirmPassword === formData.password ? '#0ea5e9' : '#ef4444'
+                    : '#e2e8f0'}
+                />
+                <button type="button" onClick={()=>setShowConfirmPassword(!showConfirmPassword)} disabled={loading}
+                  style={{ position:'absolute', right:'12px', top:'50%', transform:'translateY(-50%)', background:'none', border:'none', cursor:'pointer', color:'#94a3b8', display:'flex', padding:'4px' }}>
+                  {showConfirmPassword ? <EyeOff size={15}/> : <Eye size={15}/>}
+                </button>
+              </div>
+              {formData.confirmPassword && formData.confirmPassword !== formData.password && (
+                <p style={{ fontSize:'0.72rem', color:'#ef4444', marginTop:'4px', fontWeight:600 }}>Passwords do not match</p>
+              )}
+            </div>
+
+            {/* Submit */}
+            <button type="submit" disabled={loading}
+              style={{ width:'100%', padding:'13px', background: loading?'#94a3b8':'linear-gradient(135deg,#0ea5e9,#0369a1)', color:'white', border:'none', borderRadius:'12px', fontSize:'0.95rem', fontWeight:800, cursor: loading?'not-allowed':'pointer', fontFamily:FONT, display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', marginTop:'4px', boxShadow: loading?'none':'0 8px 24px rgba(14,165,233,0.35)', transition:'all 0.18s' }}
+              onMouseEnter={e=>{ if(!loading){ e.currentTarget.style.transform='translateY(-2px)'; e.currentTarget.style.boxShadow='0 12px 32px rgba(14,165,233,0.45)' }}}
+              onMouseLeave={e=>{ e.currentTarget.style.transform='translateY(0)'; e.currentTarget.style.boxShadow= loading?'none':'0 8px 24px rgba(14,165,233,0.35)' }}>
+              {loading ? 'Creating Account…' : <><span>Create Account</span><ArrowRight size={16}/></>}
             </button>
           </form>
 
-          <p style={{
-            fontSize: '0.9rem',
-            color: '#587089',
-            marginTop: '20px',
-            textAlign: 'center',
-            fontFamily: 'Inter, sans-serif'
-          }}>
-            Already have an account? <Link to="/login" style={{ color: '#0369a1', fontWeight: 700, textDecoration: 'none' }}>Login here</Link>
+          {/* Sign in link */}
+          <p style={{ textAlign:'center', marginTop:'24px', fontSize:'0.875rem', color:'#64748b' }}>
+            Already have an account?{' '}
+            <Link to="/login" style={{ color:'#0ea5e9', fontWeight:700, textDecoration:'none' }}>Sign in</Link>
           </p>
 
-          <div style={{
-            marginTop: '24px',
-            paddingTop: '24px',
-            borderTop: '1px solid #e0f2fe',
-            fontSize: '0.85rem',
-            color: '#587089',
-            fontFamily: 'Inter, sans-serif',
-            lineHeight: 1.6
-          }}>
-            <p style={{ margin: '0 0 8px 0', fontWeight: 600 }}>Benefits of joining:</p>
-            <ul style={{ margin: '0', paddingLeft: '20px' }}>
-              <li>Book tours and manage reservations</li>
-              <li>Access exclusive member deals</li>
-              <li>Earn referral rewards</li>
-              <li>Get travel planning assistance</li>
-            </ul>
+          {/* Footer note */}
+          <div style={{ marginTop:'28px', paddingTop:'20px', borderTop:'1px solid #e2e8f0', textAlign:'center' }}>
+            <p style={{ fontSize:'0.72rem', color:'#94a3b8', lineHeight:1.6 }}>
+              By creating an account you agree to our{' '}
+              <Link to="/terms" style={{ color:'#64748b', textDecoration:'underline' }}>Terms of Service</Link>
+              {' '}and{' '}
+              <Link to="/privacy" style={{ color:'#64748b', textDecoration:'underline' }}>Privacy Policy</Link>.
+            </p>
           </div>
         </div>
       </div>
+
     </div>
   )
 }

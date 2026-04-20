@@ -5,7 +5,7 @@ export const useRequireSubscription = () => {
 
   const requireSubscription = (callback) => {
     if (!subscription) {
-      openPopup()
+      openPopup(callback)
       return false
     }
     if (callback) {

@@ -69,13 +69,17 @@ export const getAllWithCountries = query({
 export const create = mutation({
   args: {
     name: v.string(),
-    slug: v.string(),
+    slug: v.optional(v.string()),
+    code: v.optional(v.string()),
     description: v.optional(v.string()),
+    imageUrl: v.optional(v.string()),
     status: v.union(v.literal("active"), v.literal("inactive")),
   },
   handler: async (ctx, args) => {
+    const slug = args.slug || args.name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
     return await ctx.db.insert("regions", {
       ...args,
+      slug,
       featured: false,
       createdAt: Date.now(),
       updatedAt: Date.now(),

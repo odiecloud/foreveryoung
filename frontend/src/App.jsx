@@ -167,13 +167,15 @@ function App() {
                 <Route path="/become-a-partner" element={<BecomeAnAdvisor />} />
                 <Route path="/opportunities" element={<Opportunities />} />
 
-                {/* Auth Pages */}
-                <Route path="/login" element={<Login />} />
-                <Route path="/register" element={<Register />} />
+                {/* Legal Pages */}
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/terms" element={<Terms />} />
                 <Route path="/disclaimers" element={<Disclaimers />} />
               </Route>
+
+              {/* Auth Pages — full-screen, no navbar/footer */}
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
 
               {/* Dashboard — no navbar/footer */}
               <Route path="/dashboard" element={<ProtectedRoute><UserDashboard /></ProtectedRoute>} />
@@ -183,9 +185,17 @@ function App() {
               <Route path="/admin/dashboard" element={<AdminDashboard />} />
               <Route path="/admin/tours" element={<TourManagement />} />
               <Route path="/admin/blogs" element={<BlogManagement />} />
+              <Route path="/admin/analytics" element={<Navigate to="/admin/dashboard?tab=analytics" replace />} />
+              <Route path="/admin/users" element={<Navigate to="/admin/dashboard?tab=users" replace />} />
+              <Route path="/admin/bookings" element={<Navigate to="/admin/dashboard?tab=bookings" replace />} />
+              <Route path="/admin/settings" element={<Navigate to="/admin/dashboard?tab=settings" replace />} />
+              <Route path="/admin/countries" element={<Navigate to="/admin/dashboard?tab=countries" replace />} />
+              <Route path="/admin/regions" element={<Navigate to="/admin/dashboard?tab=regions" replace />} />
+              <Route path="/admin/store" element={<Navigate to="/admin/dashboard?tab=store" replace />} />
+              <Route path="/admin/system-stats" element={<Navigate to="/admin/dashboard" replace />} />
 
               {/* Booking Form */}
-              <Route path="/booking/:tourId" element={<BookingForm />} />
+              <Route path="/booking/:tourId" element={<ProtectedRoute><BookingForm /></ProtectedRoute>} />
 
               {/* Subdomain Pages — no navbar, own layout */}
               <Route path="/subdomains/africa" element={<Africa />} />

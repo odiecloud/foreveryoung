@@ -90,7 +90,7 @@ const Navbar = ({ topbarVisible }) => {
         { label: 'Signature Circuits', to: '/tours/signature-circuits', icon: <Map size={16} /> },
         { label: 'By Country', to: '/tours/by-country', icon: <Tag size={16} /> },
         { label: 'By Category', to: '/tours/by-category', icon: <Layers size={16} /> },
-        { label: 'Group Travel', to: '/travel', icon: <Users2 size={16} /> },
+        { label: 'Group Travel', to: '/tours/group-travel', icon: <Users2 size={16} /> },
         { label: 'Custom Tours', to: '/tours/custom-tours', icon: <Sparkles size={16} /> },
         { label: 'Corporate & MICE', to: '/tours/corporate-mice', icon: <Package size={16} /> },
         { label: 'Travel Services', to: '/tours/travel-services', icon: <Plane size={16} /> },

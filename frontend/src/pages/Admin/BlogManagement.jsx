@@ -2,19 +2,27 @@ import React, { useState, useRef, useMemo, memo } from 'react'
 import { useQuery } from 'convex/react'
 import { api } from '../../../../convex/_generated/api'
 import { useCreateBlogPost, useUpdateBlogPost } from '../../hooks/useConvex'
-import LoadingSpinner from '../../components/LoadingSpinner'
 import { toast } from 'react-toastify'
-import { Plus, Edit2, Trash2, Upload, X } from 'lucide-react'
+import { Plus, Edit2, Trash2, Upload, X, BookOpen, Eye, Star, FileText, Search, LayoutGrid } from 'lucide-react'
 
 const FONT = "'Inter', system-ui, sans-serif"
 
 const inputStyle = {
-  width: '100%', padding: '10px 12px', border: '1px solid #e0f2fe',
-  borderRadius: '8px', fontSize: '0.9rem', fontFamily: FONT, boxSizing: 'border-box'
+  width: '100%', padding: '10px 14px', border: '1px solid #e2e8f0',
+  borderRadius: '10px', fontSize: '0.875rem', fontFamily: FONT,
+  boxSizing: 'border-box', outline: 'none', background: 'white', color: '#0f172a'
 }
 const labelStyle = {
-  display: 'block', marginBottom: '8px', color: '#0c1f32',
-  fontWeight: 600, fontSize: '0.9rem', fontFamily: FONT
+  display: 'block', marginBottom: '6px', color: '#374151',
+  fontWeight: 700, fontSize: '0.78rem', fontFamily: FONT,
+  textTransform: 'uppercase', letterSpacing: '0.04em'
+}
+
+const BLOG_STATUS = {
+  published: { bg:'#dcfce7', color:'#16a34a', dot:'#22c55e' },
+  draft:     { bg:'#fef3c7', color:'#d97706', dot:'#f59e0b' },
+  pending:   { bg:'#dbeafe', color:'#1d4ed8', dot:'#3b82f6' },
+  rejected:  { bg:'#fee2e2', color:'#dc2626', dot:'#ef4444' },
 }
 
 const EMPTY_FORM = {
@@ -204,27 +212,61 @@ const BlogManagement = memo(() => {
     }
   }
 
+  const bCounts = useMemo(() => ({
+    all:       allBlogs.length,
+    published: allBlogs.filter(b=>b.status==='published').length,
+    draft:     allBlogs.filter(b=>b.status==='draft').length,
+    pending:   allBlogs.filter(b=>b.status==='pending').length,
+  }), [allBlogs])
+
   return (
-    <div>
-      {/* HEADER */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '32px' }}>
-        <h1 style={{ fontSize: '2rem', fontWeight: 900, color: '#0c1f32', fontFamily: FONT }}>Blog Management</h1>
-        <button
-          onClick={() => { if (showForm) resetForm(); else setShowForm(true) }}
-          style={{ padding: '12px 24px', background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.95rem', fontFamily: FONT }}
-        >
-          {showForm ? <X className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
-          {showForm ? 'Cancel' : 'Create Blog Post'}
-        </button>
+    <div style={{ fontFamily: FONT }}>
+
+      {/* HERO */}
+      <div style={{ background:'linear-gradient(135deg,#0f172a 0%,#1e3a5f 60%,#8b5cf6 100%)', borderRadius:'20px', padding:'28px 32px', marginBottom:'24px', position:'relative', overflow:'hidden' }}>
+        <div style={{ position:'absolute', top:'-20px', right:'-20px', width:'160px', height:'160px', borderRadius:'50%', background:'rgba(255,255,255,0.04)' }} />
+        <div style={{ position:'relative', zIndex:1, display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'16px' }}>
+          <div>
+            <div style={{ fontSize:'0.7rem', fontWeight:700, color:'rgba(255,255,255,0.45)', letterSpacing:'0.12em', marginBottom:'6px' }}>CONTENT</div>
+            <h1 style={{ fontSize:'1.75rem', fontWeight:900, color:'white', letterSpacing:'-0.02em', marginBottom:'4px' }}>Blog Management</h1>
+            <p style={{ color:'rgba(255,255,255,0.5)', fontSize:'0.875rem' }}>{allBlogs.length} post{allBlogs.length!==1?'s':''} · {bCounts.published} published</p>
+          </div>
+          <button onClick={()=>{ if (showForm) resetForm(); else setShowForm(true) }}
+            style={{ padding:'11px 22px', background: showForm?'rgba(255,255,255,0.15)':'white', color: showForm?'white':'#0f172a', border:'none', borderRadius:'12px', cursor:'pointer', fontWeight:700, display:'flex', alignItems:'center', gap:'8px', fontSize:'0.875rem', fontFamily:FONT, flexShrink:0 }}>
+            {showForm ? <><X size={15}/> Cancel</> : <><Plus size={15}/> New Post</>}
+          </button>
+        </div>
+      </div>
+
+      {/* STAT MINI CARDS */}
+      <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(140px,1fr))', gap:'12px', marginBottom:'20px' }}>
+        {[
+          { label:'Total Posts',  value: bCounts.all,       icon: BookOpen,  grad:'linear-gradient(135deg,#8b5cf6,#7c3aed)' },
+          { label:'Published',    value: bCounts.published, icon: Eye,       grad:'linear-gradient(135deg,#22c55e,#16a34a)' },
+          { label:'Drafts',       value: bCounts.draft,     icon: FileText,  grad:'linear-gradient(135deg,#f59e0b,#d97706)' },
+          { label:'Pending',      value: bCounts.pending,   icon: Star,      grad:'linear-gradient(135deg,#0ea5e9,#0369a1)' },
+        ].map(c=>{ const Icon=c.icon; return (
+          <div key={c.label} style={{ background:'white', borderRadius:'14px', padding:'18px', border:'1px solid #e2e8f0', transition:'all 0.2s' }}
+            onMouseEnter={e=>{e.currentTarget.style.transform='translateY(-2px)';e.currentTarget.style.boxShadow='0 8px 20px rgba(0,0,0,0.08)'}}
+            onMouseLeave={e=>{e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.boxShadow='none'}}>
+            <div style={{ width:'36px',height:'36px',borderRadius:'10px',background:c.grad,display:'flex',alignItems:'center',justifyContent:'center',marginBottom:'10px',boxShadow:'0 4px 8px rgba(0,0,0,0.15)'}}><Icon size={16} style={{color:'white'}}/></div>
+            <div style={{ fontSize:'1.6rem', fontWeight:900, color:'#0f172a', lineHeight:1, marginBottom:'3px' }}>{c.value}</div>
+            <div style={{ fontSize:'0.73rem', color:'#64748b', fontWeight:600 }}>{c.label}</div>
+          </div>
+        )})}
       </div>
 
       {/* FORM */}
       {showForm && (
-        <div style={{ background: 'white', padding: '28px', borderRadius: '12px', border: '2px solid rgba(14,165,233,0.15)', marginBottom: '28px', boxShadow: '0 4px 15px rgba(14,165,233,0.08)' }}>
-          <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0c1f32', marginBottom: '24px', fontFamily: FONT }}>
-            {editingId ? 'Edit Blog Post' : 'Create New Blog Post'}
-          </h2>
-          <form onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '18px' }}>
+        <div style={{ background:'white', borderRadius:'16px', border:'1px solid #e2e8f0', marginBottom:'24px', overflow:'hidden', boxShadow:'0 4px 20px rgba(0,0,0,0.07)' }}>
+          <div style={{ background:'linear-gradient(135deg,#f8fafc,#f1f5f9)', padding:'20px 28px', borderBottom:'1px solid #e2e8f0', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+            <h2 style={{ fontSize:'1.1rem', fontWeight:800, color:'#0f172a' }}>
+              {editingId ? '✏️ Edit Blog Post' : '✨ Create New Post'}
+            </h2>
+            <button onClick={resetForm} style={{ width:'32px',height:'32px',borderRadius:'8px',background:'#fee2e2',color:'#dc2626',border:'none',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center' }}><X size={14}/></button>
+          </div>
+          <div style={{ padding:'28px' }}>
+          <form onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
 
             {/* TITLE */}
             <div style={{ gridColumn: '1 / -1' }}>
@@ -385,191 +427,139 @@ const BlogManagement = memo(() => {
             </div>
 
             {/* BUTTONS */}
-            <div style={{ gridColumn: '1 / -1', display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
-              <button type="button" onClick={resetForm} style={{ padding: '10px 20px', background: '#e0f2fe', color: '#0369a1', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 600, fontSize: '0.9rem', fontFamily: FONT }}>
-                Cancel
-              </button>
-              <button type="submit" disabled={loading} style={{ padding: '10px 24px', background: loading ? '#bfdbfe' : 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', color: 'white', border: 'none', borderRadius: '6px', cursor: loading ? 'not-allowed' : 'pointer', fontWeight: 700, fontSize: '0.9rem', fontFamily: FONT }}>
-                {loading ? 'Saving...' : editingId ? 'Update Post' : 'Create Post'}
+            <div style={{ gridColumn:'1/-1', display:'flex', gap:'10px', justifyContent:'flex-end', paddingTop:'8px' }}>
+              <button type="button" onClick={resetForm} style={{ padding:'10px 20px', background:'#f1f5f9', color:'#64748b', border:'none', borderRadius:'10px', cursor:'pointer', fontWeight:700, fontSize:'0.875rem', fontFamily:FONT }}>Cancel</button>
+              <button type="submit" disabled={loading} style={{ padding:'10px 24px', background: loading?'#94a3b8':'linear-gradient(135deg,#8b5cf6,#6d28d9)', color:'white', border:'none', borderRadius:'10px', cursor: loading?'not-allowed':'pointer', fontWeight:700, fontSize:'0.875rem', fontFamily:FONT, boxShadow:'0 4px 12px rgba(109,40,217,0.3)' }}>
+                {loading ? 'Saving…' : editingId ? 'Update Post' : 'Publish Post'}
               </button>
             </div>
           </form>
+          </div>
         </div>
       )}
 
-      {/* FILTER BUTTONS */}
-      <div style={{ display: 'flex', gap: '8px', marginBottom: '24px', flexWrap: 'wrap' }}>
-        {['all', 'draft', 'pending', 'published'].map(status => (
-          <button
-            key={status}
-            onClick={() => setFilter(status)}
-            style={{
-              padding: '10px 16px',
-              background: filter === status ? 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)' : '#e0f2fe',
-              color: filter === status ? 'white' : '#0369a1',
-              border: 'none',
-              borderRadius: '6px',
-              cursor: 'pointer',
-              fontWeight: 600,
-              fontSize: '0.9rem',
-              fontFamily: FONT,
-              transition: 'all 0.3s ease'
-            }}
-          >
-            {status.charAt(0).toUpperCase() + status.slice(1)} ({blogs.filter(b => status === 'all' || b.status === status).length})
-          </button>
-        ))}
+      {/* FILTER + SEARCH */}
+      <div style={{ display:'flex', gap:'10px', marginBottom:'16px', flexWrap:'wrap', alignItems:'center' }}>
+        <div style={{ display:'flex', gap:'4px', background:'white', padding:'4px', borderRadius:'12px', border:'1px solid #e2e8f0' }}>
+          {['all','published','draft','pending'].map(s => {
+            const sm = BLOG_STATUS[s]
+            const isActive = filter === s
+            const cnt = bCounts[s] ?? allBlogs.filter(b=>b.status===s).length
+            return (
+              <button key={s} onClick={()=>setFilter(s)}
+                style={{ padding:'6px 14px', borderRadius:'8px', border:'none', cursor:'pointer', fontFamily:FONT, fontSize:'0.8rem', fontWeight:700, transition:'all 0.18s',
+                  background: isActive ? (sm ? `linear-gradient(135deg,${sm.dot},${sm.color})` : 'linear-gradient(135deg,#0f172a,#1e3a5f)') : 'transparent',
+                  color: isActive ? 'white' : '#64748b' }}>
+                {s.charAt(0).toUpperCase()+s.slice(1)} ({cnt})
+              </button>
+            )
+          })}
+        </div>
+        <div style={{ flex:1 }} />
+        <span style={{ fontSize:'0.78rem', color:'#94a3b8' }}>{blogs.length} post{blogs.length!==1?'s':''}</span>
       </div>
 
-      {/* BLOGS TABLE */}
-      <div style={{ background: 'white', padding: '24px', borderRadius: '12px', border: '2px solid rgba(14,165,233,0.15)', boxShadow: '0 4px 15px rgba(14,165,233,0.08)' }}>
-        <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0c1f32', marginBottom: '16px', fontFamily: FONT }}>
-          All Blog Posts ({blogs.length})
-        </h2>
-        {!allBlogs || allBlogs.length === 0 ? (
-          <LoadingSpinner size="md" text="Loading blog posts..." />
-        ) : blogs.length > 0 ? (
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: FONT }}>
-              <thead>
-                <tr style={{ borderBottom: '2px solid rgba(14,165,233,0.15)' }}>
-                  {['Image', 'Title', 'Author', 'Status', 'Featured', 'Views', 'Publish Date', 'Actions'].map(h => (
-                    <th key={h} style={{ textAlign: 'left', padding: '12px', color: '#587089', fontWeight: 600, fontSize: '0.875rem' }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {blogs.map(blog => (
-                  <tr key={blog._id} style={{ borderBottom: '1px solid rgba(14,165,233,0.08)' }}>
-                    <td style={{ padding: '10px 12px' }}>
-                      {blog.featuredImage ? (
-                        <img
-                          src={blog.featuredImage.startsWith('data:') || blog.featuredImage.startsWith('http') ? blog.featuredImage : `data:image/jpeg;base64,${blog.featuredImage}`}
-                          alt={blog.title}
-                          style={{ width: '56px', height: '40px', objectFit: 'cover', borderRadius: '6px' }}
-                          onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.parentElement.innerHTML = '<div style="width: 56px; height: 40px; background: #e0f2fe; border-radius: 6px; display: flex; align-items: center; justify-content: center;"><span style="font-size: 0.65rem; color: #94a3b8;">No img</span></div>' }}
-                        />
+      {/* TABLE */}
+      <div style={{ background:'white', borderRadius:'16px', border:'1px solid #e2e8f0', overflow:'hidden', boxShadow:'0 1px 4px rgba(0,0,0,0.04)' }}>
+        <div style={{ overflowX:'auto' }}>
+          <table style={{ width:'100%', borderCollapse:'collapse' }}>
+            <thead>
+              <tr style={{ background:'#f8fafc' }}>
+                {['','Title','Author','Category','Status','Featured','Views','Published','Actions'].map(h=>(
+                  <th key={h} style={{ padding:'12px 14px', textAlign:'left', fontSize:'0.68rem', fontWeight:700, color:'#94a3b8', letterSpacing:'0.06em', textTransform:'uppercase', borderBottom:'1px solid #f1f5f9', whiteSpace:'nowrap' }}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {blogs.length === 0 ? (
+                <tr><td colSpan={9} style={{ padding:'60px', textAlign:'center' }}>
+                  <BookOpen size={40} style={{ color:'#e2e8f0', margin:'0 auto 12px' }} />
+                  <p style={{ color:'#94a3b8', fontSize:'0.875rem' }}>No posts found. Create one above!</p>
+                </td></tr>
+              ) : blogs.map((blog, i) => {
+                const sm = BLOG_STATUS[blog.status] || BLOG_STATUS.draft
+                const imgSrc = blog.featuredImage ? (blog.featuredImage.startsWith('data:')||blog.featuredImage.startsWith('http') ? blog.featuredImage : `data:image/jpeg;base64,${blog.featuredImage}`) : null
+                return (
+                  <tr key={blog._id} style={{ borderBottom:'1px solid #f8fafc', background:i%2===0?'white':'#fafbfc', transition:'background 0.12s' }}
+                    onMouseEnter={e=>e.currentTarget.style.background='#faf5ff'}
+                    onMouseLeave={e=>e.currentTarget.style.background=i%2===0?'white':'#fafbfc'}>
+                    <td style={{ padding:'10px 14px' }}>
+                      {imgSrc ? (
+                        <img src={imgSrc} alt={blog.title} style={{ width:'56px', height:'40px', objectFit:'cover', borderRadius:'8px', border:'1px solid #e2e8f0' }} />
                       ) : (
-                        <div style={{ width: '56px', height: '40px', background: '#e0f2fe', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                          <span style={{ fontSize: '0.65rem', color: '#94a3b8' }}>No img</span>
+                        <div style={{ width:'56px', height:'40px', background:'linear-gradient(135deg,#ede9fe,#ddd6fe)', borderRadius:'8px', display:'flex', alignItems:'center', justifyContent:'center' }}>
+                          <BookOpen size={14} style={{ color:'#7c3aed' }} />
                         </div>
                       )}
                     </td>
-                    <td style={{ padding: '12px', color: '#0c1f32', fontSize: '0.9rem', fontWeight: 600 }}>{blog.title}</td>
-                    <td style={{ padding: '12px', color: '#587089', fontSize: '0.85rem' }}>{blog.authorName}</td>
-                    <td style={{ padding: '12px' }}>
-                      <span style={{ display: 'inline-block', padding: '3px 10px', borderRadius: '6px', fontSize: '0.78rem', fontWeight: 600, background: blog.status === 'published' ? '#d1fae5' : blog.status === 'draft' ? '#fef3c7' : '#e0e7ff', color: blog.status === 'published' ? '#065f46' : blog.status === 'draft' ? '#92400e' : '#3730a3' }}>
-                        {blog.status}
-                      </span>
+                    <td style={{ padding:'12px 14px', maxWidth:'220px' }}>
+                      <div style={{ fontWeight:700, fontSize:'0.875rem', color:'#0f172a', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{blog.title}</div>
+                      {blog.excerpt && <div style={{ fontSize:'0.7rem', color:'#94a3b8', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap', marginTop:'2px' }}>{blog.excerpt}</div>}
                     </td>
-                    <td style={{ padding: '12px' }}>
-                      <input
-                        type="checkbox"
-                        checked={blog.featured || false}
-                        onChange={(e) => {
-                          updateBlog({ id: blog._id, featured: e.target.checked })
-                          toast.success(e.target.checked ? 'Blog marked as featured!' : 'Blog removed from featured', { position: 'top-right' })
-                        }}
-                        style={{ width: '18px', height: '18px', cursor: 'pointer' }}
-                      />
+                    <td style={{ padding:'12px 14px', fontSize:'0.82rem', color:'#475569', whiteSpace:'nowrap' }}>{blog.authorName||'—'}</td>
+                    <td style={{ padding:'12px 14px', fontSize:'0.75rem', color:'#64748b' }}>{(blog.category||'').replace(/_/g,' ')}</td>
+                    <td style={{ padding:'12px 14px' }}>
+                      <div style={{ display:'flex', alignItems:'center', gap:'5px' }}>
+                        <div style={{ width:'7px', height:'7px', borderRadius:'50%', background:sm.dot }} />
+                        <span style={{ padding:'3px 9px', borderRadius:'20px', fontSize:'0.7rem', fontWeight:700, background:sm.bg, color:sm.color }}>{blog.status}</span>
+                      </div>
                     </td>
-                    <td style={{ padding: '12px', color: '#0369a1', fontSize: '0.9rem', fontWeight: 600 }}>{blog.views || 0}</td>
-                    <td style={{ padding: '12px', color: '#587089', fontSize: '0.85rem' }}>
-                      {blog.publishedAt ? new Date(blog.publishedAt).toLocaleDateString() : '—'}
-                    </td>
-                    <td style={{ padding: '12px' }}>
-                      <button onClick={() => handleEdit(blog)} style={{ padding: '6px 10px', background: '#e0f2fe', color: '#0369a1', border: 'none', borderRadius: '4px', cursor: 'pointer', marginRight: '6px' }}>
-                        <Edit2 style={{ width: '14px', height: '14px', display: 'inline-block' }} />
+                    <td style={{ padding:'12px 14px', textAlign:'center' }}>
+                      <button
+                        onClick={()=>{ updateBlog({ id:blog._id, featured:!blog.featured }); toast.success(!blog.featured?'Marked featured':'Removed from featured') }}
+                        style={{ width:'28px',height:'28px',borderRadius:'8px',border:'none',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',background:blog.featured?'#fef3c7':'#f1f5f9' }}>
+                        <Star size={13} style={{ color:blog.featured?'#d97706':'#cbd5e1', fill:blog.featured?'#d97706':'none' }} />
                       </button>
-                      <button onClick={() => handleDelete(blog._id, blog.title)} style={{ padding: '6px 10px', background: '#fee2e2', color: '#991b1b', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
-                        <Trash2 style={{ width: '14px', height: '14px', display: 'inline-block' }} />
-                      </button>
+                    </td>
+                    <td style={{ padding:'12px 14px', fontSize:'0.82rem', fontWeight:700, color:'#8b5cf6', textAlign:'center' }}>{blog.views||0}</td>
+                    <td style={{ padding:'12px 14px', fontSize:'0.75rem', color:'#94a3b8', whiteSpace:'nowrap' }}>
+                      {blog.publishedAt ? new Date(blog.publishedAt).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : '—'}
+                    </td>
+                    <td style={{ padding:'12px 14px' }}>
+                      <div style={{ display:'flex', gap:'5px' }}>
+                        <button onClick={()=>handleEdit(blog)} style={{ padding:'6px 9px', background:'#ede9fe', color:'#7c3aed', border:'none', borderRadius:'7px', cursor:'pointer', display:'flex', alignItems:'center', gap:'3px', fontSize:'0.75rem', fontWeight:600 }}><Edit2 size={12}/> Edit</button>
+                        <button onClick={()=>handleDelete(blog._id, blog.title)} style={{ padding:'6px 8px', background:'#fef2f2', color:'#dc2626', border:'none', borderRadius:'7px', cursor:'pointer' }}><Trash2 size={13}/></button>
+                      </div>
                     </td>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : (
-          <p style={{ color: '#587089', textAlign: 'center', padding: '32px', fontFamily: FONT }}>No blogs found. Click "Create Blog Post" to add one.</p>
-        )}
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+        <div style={{ padding:'12px 16px', borderTop:'1px solid #f1f5f9', fontSize:'0.78rem', color:'#94a3b8' }}>
+          {blogs.length} of {allBlogs.length} posts
+        </div>
       </div>
 
-      {/* BLOG DETAIL MODAL */}
+      {/* DETAIL MODAL */}
       {selectedBlogForDetails && (
-        <div style={{
-          position: 'fixed',
-          inset: 0,
-          background: 'rgba(0,0,0,0.5)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 1000
-        }}>
-          <div style={{
-            background: 'white',
-            borderRadius: '16px',
-            padding: '32px',
-            maxWidth: '700px',
-            width: '90%',
-            maxHeight: '90vh',
-            overflowY: 'auto',
-            boxShadow: '0 20px 60px rgba(0,0,0,0.3)'
-          }}>
-            <h2 style={{
-              fontSize: '1.5rem',
-              fontWeight: 900,
-              color: '#0c1f32',
-              marginBottom: '20px',
-              fontFamily: FONT
-            }}>
-              {selectedBlogForDetails.title}
-            </h2>
+        <div style={{ position:'fixed', inset:0, background:'rgba(15,23,42,0.6)', backdropFilter:'blur(6px)', display:'flex', alignItems:'center', justifyContent:'center', zIndex:1000, padding:'20px' }}
+          onClick={()=>setSelectedBlogForDetails(null)}>
+          <div style={{ background:'white', borderRadius:'20px', width:'100%', maxWidth:'680px', maxHeight:'90vh', overflowY:'auto', boxShadow:'0 32px 80px rgba(0,0,0,0.3)' }}
+            onClick={e=>e.stopPropagation()}>
             {selectedBlogForDetails.featuredImage && (
-              <img
-                src={selectedBlogForDetails.featuredImage.startsWith('data:') || selectedBlogForDetails.featuredImage.startsWith('http') ? selectedBlogForDetails.featuredImage : `data:image/jpeg;base64,${selectedBlogForDetails.featuredImage}`}
+              <img src={selectedBlogForDetails.featuredImage.startsWith('data:')||selectedBlogForDetails.featuredImage.startsWith('http')?selectedBlogForDetails.featuredImage:`data:image/jpeg;base64,${selectedBlogForDetails.featuredImage}`}
                 alt={selectedBlogForDetails.title}
-                style={{ width: '100%', maxHeight: '300px', objectFit: 'cover', borderRadius: '8px', marginBottom: '20px' }}
-              />
+                style={{ width:'100%', height:'220px', objectFit:'cover', borderRadius:'20px 20px 0 0' }} />
             )}
-            <div style={{ marginBottom: '16px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-              <div>
-                <p style={{ fontSize: '0.875rem', color: '#587089', marginBottom: '4px' }}>Author</p>
-                <p style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0c1f32' }}>{selectedBlogForDetails.authorName}</p>
+            <div style={{ padding:'28px' }}>
+              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:'16px' }}>
+                <div style={{ flex:1 }}>
+                  {selectedBlogForDetails.category && <span style={{ fontSize:'0.7rem', fontWeight:700, color:'#7c3aed', textTransform:'uppercase', letterSpacing:'0.08em' }}>{selectedBlogForDetails.category.replace(/_/g,' ')}</span>}
+                  <h2 style={{ fontSize:'1.3rem', fontWeight:900, color:'#0f172a', marginTop:'4px' }}>{selectedBlogForDetails.title}</h2>
+                </div>
+                <button onClick={()=>setSelectedBlogForDetails(null)} style={{ width:'32px',height:'32px',borderRadius:'8px',background:'#f1f5f9',border:'none',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,marginLeft:'12px' }}><X size={14}/></button>
               </div>
-              <div>
-                <p style={{ fontSize: '0.875rem', color: '#587089', marginBottom: '4px' }}>Views</p>
-                <p style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0369a1' }}>{selectedBlogForDetails.views || 0}</p>
+              <div style={{ display:'flex', gap:'16px', marginBottom:'16px' }}>
+                <span style={{ fontSize:'0.82rem', color:'#64748b' }}>By <strong>{selectedBlogForDetails.authorName}</strong></span>
+                <span style={{ fontSize:'0.82rem', color:'#94a3b8' }}>·</span>
+                <span style={{ fontSize:'0.82rem', color:'#8b5cf6', fontWeight:700 }}>{selectedBlogForDetails.views||0} views</span>
               </div>
+              {selectedBlogForDetails.excerpt && <p style={{ fontSize:'0.9rem', color:'#475569', lineHeight:1.7, marginBottom:'16px', padding:'12px 16px', background:'#faf5ff', borderRadius:'10px', borderLeft:'4px solid #8b5cf6' }}>{selectedBlogForDetails.excerpt}</p>}
+              <div style={{ fontSize:'0.875rem', color:'#374151', lineHeight:1.8, whiteSpace:'pre-wrap', maxHeight:'300px', overflowY:'auto', padding:'16px', background:'#f8fafc', borderRadius:'10px', marginBottom:'20px' }}>{selectedBlogForDetails.content}</div>
+              <button onClick={()=>setSelectedBlogForDetails(null)} style={{ width:'100%', padding:'12px', background:'linear-gradient(135deg,#8b5cf6,#7c3aed)', color:'white', border:'none', borderRadius:'10px', cursor:'pointer', fontFamily:FONT, fontSize:'0.9rem', fontWeight:700 }}>Close</button>
             </div>
-            {selectedBlogForDetails.excerpt && (
-              <div style={{ marginBottom: '16px', padding: '12px', background: '#f0f9ff', borderRadius: '6px', borderLeft: '4px solid #0ea5e9' }}>
-                <p style={{ fontSize: '0.875rem', color: '#587089', marginBottom: '4px', fontWeight: 600 }}>Summary</p>
-                <p style={{ fontSize: '0.9rem', color: '#0c1f32' }}>{selectedBlogForDetails.excerpt}</p>
-              </div>
-            )}
-            <div style={{ marginBottom: '16px', padding: '12px', background: '#f0f9ff', borderRadius: '6px' }}>
-              <p style={{ fontSize: '0.9rem', color: '#0c1f32', whiteSpace: 'pre-wrap', lineHeight: '1.6' }}>
-                {selectedBlogForDetails.content}
-              </p>
-            </div>
-            <button
-              onClick={() => setSelectedBlogForDetails(null)}
-              style={{
-                width: '100%',
-                padding: '10px 16px',
-                background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
-                color: 'white',
-                border: 'none',
-                borderRadius: '6px',
-                cursor: 'pointer',
-                fontWeight: 600,
-                fontSize: '0.9rem',
-                fontFamily: FONT
-              }}
-            >
-              Close
-            </button>
           </div>
         </div>
       )}

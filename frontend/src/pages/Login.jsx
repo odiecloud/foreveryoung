@@ -1,401 +1,194 @@
 import React, { useState, useContext } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Eye, EyeOff, LogIn } from 'lucide-react'
+import { Eye, EyeOff, Mail, Lock, MapPin, Globe, Users, Star, ArrowRight } from 'lucide-react'
 import { toast } from 'react-toastify'
 import { AuthContext } from '../context/AuthContext'
 import { useLoginMutation } from '../hooks/useConvex'
+
+const FONT = "'Inter', system-ui, sans-serif"
+
+const ADMIN_ROLES = ['super_admin', 'admin', 'mca', 'advisor']
 
 const Login = () => {
   const navigate = useNavigate()
   const { loginUser } = useContext(AuthContext)
   const loginMutation = useLoginMutation()
-  
-  const [loginMode, setLoginMode] = useState('member') // 'admin' or 'member'
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
+
+  const [email, setEmail]               = useState('')
+  const [password, setPassword]         = useState('')
   const [showPassword, setShowPassword] = useState(false)
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading]           = useState(false)
 
   const handleLogin = async (e) => {
     e.preventDefault()
+    if (!email.trim()) { toast.warning('Please enter your email'); return }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast.error('Invalid email address'); return }
+    if (!password) { toast.warning('Please enter your password'); return }
+
     setLoading(true)
-
     try {
-      // Admin login - hardcoded credentials
-      if (loginMode === 'admin') {
-        if (email === 'admin@foreveryoung.com' && password === 'AdminPass123!') {
-          const adminUser = {
-            _id: 'admin_' + Date.now(),
-            email: 'admin@foreveryoung.com',
-            firstName: 'Admin',
-            lastName: 'User',
-            role: 'super_admin'
-          }
-          loginUser(adminUser)
-          toast.success('Admin login successful! Redirecting to dashboard...', { position: 'top-right' })
-          setTimeout(() => navigate('/admin/dashboard'), 1500)
-          return
-        } else {
-          toast.error('Invalid admin email or password', { position: 'top-right' })
-          setLoading(false)
-          return
-        }
-      }
+      const user = await loginMutation({ email: email.trim(), password })
+      if (!user) { toast.error('Invalid email or password'); return }
 
-      // Member login - use Convex database
-      if (loginMode === 'member') {
-        // Block admin credentials from Member tab
-        if (email === 'admin@foreveryoung.com' || password === 'AdminPass123!') {
-          toast.error('Admin credentials detected. Please use the Admin tab above to log in as administrator.', { position: 'top-right' })
-          setLoading(false)
-          return
-        }
+      loginUser({
+        _id: user._id || user.id,
+        email: user.email,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        role: user.role || 'client'
+      })
 
-        if (!email.trim()) {
-          toast.warning('Please enter your email', { position: 'top-right' })
-          setLoading(false)
-          return
-        }
-
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          toast.error('Please enter a valid email address', { position: 'top-right' })
-          setLoading(false)
-          return
-        }
-
-        if (!password) {
-          toast.warning('Please enter your password', { position: 'top-right' })
-          setLoading(false)
-          return
-        }
-
-        // Call Convex login mutation
-        const user = await loginMutation({
-          email: email.trim(),
-          password: password
-        })
-
-        if (!user) {
-          toast.error('Invalid email or password', { position: 'top-right' })
-          setLoading(false)
-          return
-        }
-
-        // Success - store user in AuthContext and localStorage
-        loginUser({
-          _id: user._id || user.id,
-          email: user.email,
-          firstName: user.firstName,
-          lastName: user.lastName,
-          role: user.role || 'client'
-        })
-
-        toast.success(`Welcome back, ${user.firstName}!`, { position: 'top-right' })
-        setTimeout(() => navigate('/dashboard'), 1500)
-        return
-      }
+      toast.success(`Welcome back, ${user.firstName}!`)
+      const dest = ADMIN_ROLES.includes(user.role) ? '/admin/dashboard' : '/dashboard'
+      setTimeout(() => navigate(dest), 900)
     } catch (err) {
-      toast.error(err.message || 'Login failed. Please try again.', { position: 'top-right' })
-      console.error('Login error:', err)
+      toast.error(err.message || 'Login failed. Please try again.')
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
-      {/* HERO SECTION */}
+    <div style={{ minHeight: '100vh', display: 'flex', fontFamily: FONT }}>
+
+      {/* ── LEFT BRAND PANEL ── */}
       <div style={{
-        paddingTop: 'calc(7rem + 48px)',
-        paddingBottom: '40px',
-        paddingLeft: '24px',
-        paddingRight: '24px',
-        background: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 60%, #0ea5e9 100%)',
-        position: 'relative',
-        overflow: 'hidden'
+        flex: '0 0 45%', minHeight: '100vh',
+        background: 'linear-gradient(160deg, #0f172a 0%, #1e3a5f 50%, #0ea5e9 100%)',
+        display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
+        padding: '48px 52px', position: 'relative', overflow: 'hidden'
       }}>
-        <div className="absolute inset-0 opacity-20">
-          <img src="/images/World Landmarks & Travel Inspiration.jpg" alt="" className="w-full h-full object-cover" />
+        {/* decorative circles */}
+        <div style={{ position:'absolute', top:'-60px', right:'-60px', width:'280px', height:'280px', borderRadius:'50%', background:'rgba(255,255,255,0.04)' }} />
+        <div style={{ position:'absolute', bottom:'-80px', left:'-40px', width:'320px', height:'320px', borderRadius:'50%', background:'rgba(14,165,233,0.08)' }} />
+
+        {/* Logo */}
+        <div style={{ position:'relative', zIndex:1 }}>
+          <div style={{ display:'flex', alignItems:'center', gap:'12px', marginBottom:'4px' }}>
+            <div style={{ width:'40px', height:'40px', borderRadius:'10px', background:'linear-gradient(135deg,#0ea5e9,#0369a1)', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 8px 20px rgba(14,165,233,0.4)' }}>
+              <Globe size={20} style={{ color:'white' }} />
+            </div>
+            <span style={{ fontSize:'1.15rem', fontWeight:900, color:'white', letterSpacing:'-0.01em' }}>Forever Young Travels</span>
+          </div>
         </div>
-        <div style={{ maxWidth: '600px', margin: '0 auto', position: 'relative', zIndex: 10, textAlign: 'center' }}>
-          <LogIn className="w-12 h-12 text-white mx-auto mb-4" />
-          <h1 style={{
-            fontSize: 'clamp(2.5rem, 5vw, 3.5rem)',
-            fontWeight: 900,
-            color: 'white',
-            fontFamily: 'Inter, sans-serif',
-            lineHeight: 1.1,
-            marginBottom: '12px'
-          }}>
-            Welcome to Forever Young
+
+        {/* Hero copy */}
+        <div style={{ position:'relative', zIndex:1 }}>
+          <h1 style={{ fontSize:'clamp(2rem,4vw,2.8rem)', fontWeight:900, color:'white', lineHeight:1.15, letterSpacing:'-0.03em', marginBottom:'20px' }}>
+            Discover the World<br />
+            <span style={{ color:'#7dd3fc' }}>On Your Terms</span>
           </h1>
-          <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.9)', fontFamily: 'Inter, sans-serif', fontWeight: 500 }}>
-            Your gateway to exceptional travel experiences
+          <p style={{ color:'rgba(255,255,255,0.6)', fontSize:'1rem', lineHeight:1.7, marginBottom:'40px', maxWidth:'340px' }}>
+            Award-winning tours across Africa and beyond. Curated experiences, expert guides, and memories that last a lifetime.
+          </p>
+
+          {/* Feature pills */}
+          <div style={{ display:'flex', flexDirection:'column', gap:'14px' }}>
+            {[
+              { icon: MapPin, label: '50+ Destinations across Africa & beyond' },
+              { icon: Users, label: 'Expert local guides on every journey' },
+              { icon: Star,   label: '4.9★ rated by 2,000+ travellers' },
+            ].map(({ icon: Icon, label }) => (
+              <div key={label} style={{ display:'flex', alignItems:'center', gap:'12px' }}>
+                <div style={{ width:'32px', height:'32px', borderRadius:'8px', background:'rgba(255,255,255,0.1)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
+                  <Icon size={15} style={{ color:'#7dd3fc' }} />
+                </div>
+                <span style={{ color:'rgba(255,255,255,0.75)', fontSize:'0.875rem', fontWeight:500 }}>{label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Bottom quote */}
+        <div style={{ position:'relative', zIndex:1, borderTop:'1px solid rgba(255,255,255,0.1)', paddingTop:'24px' }}>
+          <p style={{ color:'rgba(255,255,255,0.4)', fontSize:'0.78rem' }}>
+            © 2025 Forever Young Travels · All rights reserved
           </p>
         </div>
       </div>
 
-      {/* LOGIN FORM SECTION */}
-      <div style={{ padding: '60px 24px', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 'calc(100vh - 300px)' }}>
-        <div style={{
-          background: 'white',
-          borderRadius: '20px',
-          padding: '48px',
-          border: '2px solid rgba(14, 165, 233, 0.15)',
-          boxShadow: '0 10px 40px rgba(14, 165, 233, 0.08)',
-          maxWidth: '500px',
-          width: '100%'
-        }}>
-          {/* MODE SELECTOR TABS */}
-          <div style={{
-            display: 'flex',
-            gap: '16px',
-            marginBottom: '32px',
-            background: '#f0f9ff',
-            borderRadius: '12px',
-            padding: '4px'
-          }}>
-            <button
-              onClick={() => {
-                setLoginMode('member')
-                setEmail('')
-                setPassword('')
-              }}
-              style={{
-                flex: 1,
-                padding: '12px 16px',
-                border: 'none',
-                borderRadius: '8px',
-                fontFamily: 'Inter, sans-serif',
-                fontSize: '0.95rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                background: loginMode === 'member' ? 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)' : 'transparent',
-                color: loginMode === 'member' ? 'white' : '#0369a1',
-                transition: 'all 0.3s ease'
-              }}
-            >
-              Member Login
-            </button>
-            <button
-              onClick={() => {
-                setLoginMode('admin')
-                setEmail('')
-                setPassword('')
-              }}
-              style={{
-                flex: 1,
-                padding: '12px 16px',
-                border: 'none',
-                borderRadius: '8px',
-                fontFamily: 'Inter, sans-serif',
-                fontSize: '0.95rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                background: loginMode === 'admin' ? 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)' : 'transparent',
-                color: loginMode === 'admin' ? 'white' : '#0369a1',
-                transition: 'all 0.3s ease'
-              }}
-            >
-              Admin Login
-            </button>
+      {/* ── RIGHT FORM PANEL ── */}
+      <div style={{
+        flex: 1, display:'flex', alignItems:'center', justifyContent:'center',
+        background:'#f8fafc', padding:'40px 24px', minHeight:'100vh'
+      }}>
+        <div style={{ width:'100%', maxWidth:'420px' }}>
+
+          {/* Form header */}
+          <div style={{ marginBottom:'36px' }}>
+            <h2 style={{ fontSize:'1.75rem', fontWeight:900, color:'#0f172a', letterSpacing:'-0.02em', marginBottom:'8px' }}>
+              Sign in
+            </h2>
+            <p style={{ color:'#64748b', fontSize:'0.9rem' }}>
+              Enter your credentials to access your account.
+            </p>
           </div>
 
-          {/* INFO MESSAGE */}
-          {loginMode === 'member' && (
-            <div style={{
-              background: 'rgba(14, 165, 233, 0.1)',
-              border: '2px solid rgba(14, 165, 233, 0.3)',
-              borderRadius: '12px',
-              padding: '16px',
-              marginBottom: '24px',
-              fontFamily: 'Inter, sans-serif',
-              fontSize: '0.9rem',
-              color: '#0369a1',
-              fontWeight: 500
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span>Members - Sign in to manage bookings and access your dashboard</span>
-              </div>
-            </div>
-          )}
+          {/* Form */}
+          <form onSubmit={handleLogin} style={{ display:'flex', flexDirection:'column', gap:'18px' }}>
 
-          {loginMode === 'admin' && (
-            <div style={{
-              background: 'rgba(14, 165, 233, 0.1)',
-              border: '2px solid rgba(14, 165, 233, 0.3)',
-              borderRadius: '12px',
-              padding: '16px',
-              marginBottom: '24px',
-              fontFamily: 'Inter, sans-serif',
-              fontSize: '0.9rem',
-              color: '#0369a1',
-              fontWeight: 500
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span>Admin Portal - Secured Access for Authorized Administrators</span>
-              </div>
-            </div>
-          )}
-
-          {/* LOGIN FORM */}
-          <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-
-            {/* EMAIL */}
+            {/* Email */}
             <div>
-              <label style={{
-                display: 'block',
-                fontSize: '0.9rem',
-                fontWeight: 600,
-                color: '#0c1f32',
-                marginBottom: '8px',
-                fontFamily: 'Inter, sans-serif'
-              }}>
+              <label style={{ display:'block', fontSize:'0.78rem', fontWeight:700, color:'#374151', marginBottom:'6px', textTransform:'uppercase', letterSpacing:'0.04em' }}>
                 Email Address
               </label>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder={loginMode === 'admin' ? 'admin@foreveryoung.com' : 'your@email.com'}
-                required
-                disabled={loading}
-                style={{
-                  width: '100%',
-                  padding: '12px 16px',
-                  border: '2px solid #e0f2fe',
-                  borderRadius: '10px',
-                  fontSize: '0.95rem',
-                  fontFamily: 'Inter, sans-serif',
-                  boxSizing: 'border-box',
-                  transition: 'all 0.3s ease',
-                  opacity: loading ? 0.6 : 1
-                }}
-                onFocus={(e) => e.target.style.borderColor = '#0ea5e9'}
-                onBlur={(e) => e.target.style.borderColor = '#e0f2fe'}
-              />
+              <div style={{ position:'relative' }}>
+                <Mail size={15} style={{ position:'absolute', left:'14px', top:'50%', transform:'translateY(-50%)', color:'#94a3b8', pointerEvents:'none' }} />
+                <input
+                  type="email" value={email} onChange={e=>setEmail(e.target.value)}
+                  placeholder="your@email.com" required disabled={loading}
+                  style={{ width:'100%', padding:'12px 14px 12px 40px', border:'1.5px solid #e2e8f0', borderRadius:'12px', fontSize:'0.9rem', fontFamily:FONT, boxSizing:'border-box', background:'white', color:'#0f172a', outline:'none', transition:'border-color 0.15s', opacity: loading?0.6:1 }}
+                  onFocus={e=>e.target.style.borderColor='#0ea5e9'}
+                  onBlur={e=>e.target.style.borderColor='#e2e8f0'}
+                />
+              </div>
             </div>
 
-            {/* PASSWORD */}
+            {/* Password */}
             <div>
-              <label style={{
-                display: 'block',
-                fontSize: '0.9rem',
-                fontWeight: 600,
-                color: '#0c1f32',
-                marginBottom: '8px',
-                fontFamily: 'Inter, sans-serif'
-              }}>
-                Password
-              </label>
-              <div style={{ position: 'relative' }}>
+              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'6px' }}>
+                <label style={{ fontSize:'0.78rem', fontWeight:700, color:'#374151', textTransform:'uppercase', letterSpacing:'0.04em' }}>Password</label>
+              </div>
+              <div style={{ position:'relative' }}>
+                <Lock size={15} style={{ position:'absolute', left:'14px', top:'50%', transform:'translateY(-50%)', color:'#94a3b8', pointerEvents:'none' }} />
                 <input
-                  type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder={loginMode === 'admin' ? 'AdminPass123!' : 'Your password'}
-                  required
-                  disabled={loading}
-                  style={{
-                    width: '100%',
-                    padding: '12px 16px',
-                    paddingRight: '44px',
-                    border: '2px solid #e0f2fe',
-                    borderRadius: '10px',
-                    fontSize: '0.95rem',
-                    fontFamily: 'Inter, sans-serif',
-                    boxSizing: 'border-box',
-                    transition: 'all 0.3s ease',
-                    opacity: loading ? 0.6 : 1
-                  }}
-                  onFocus={(e) => e.target.style.borderColor = '#0ea5e9'}
-                  onBlur={(e) => e.target.style.borderColor = '#e0f2fe'}
+                  type={showPassword ? 'text' : 'password'} value={password} onChange={e=>setPassword(e.target.value)}
+                  placeholder="Your password" required disabled={loading}
+                  style={{ width:'100%', padding:'12px 44px 12px 40px', border:'1.5px solid #e2e8f0', borderRadius:'12px', fontSize:'0.9rem', fontFamily:FONT, boxSizing:'border-box', background:'white', color:'#0f172a', outline:'none', transition:'border-color 0.15s', opacity: loading?0.6:1 }}
+                  onFocus={e=>e.target.style.borderColor='#0ea5e9'}
+                  onBlur={e=>e.target.style.borderColor='#e2e8f0'}
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  disabled={loading}
-                  style={{
-                    position: 'absolute',
-                    right: '12px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    background: 'none',
-                    border: 'none',
-                    cursor: loading ? 'not-allowed' : 'pointer',
-                    color: '#0369a1',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    opacity: loading ? 0.5 : 1,
-                    padding: '4px'
-                  }}
-                >
-                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                <button type="button" onClick={()=>setShowPassword(!showPassword)} disabled={loading}
+                  style={{ position:'absolute', right:'12px', top:'50%', transform:'translateY(-50%)', background:'none', border:'none', cursor:'pointer', color:'#94a3b8', display:'flex', alignItems:'center', padding:'4px' }}>
+                  {showPassword ? <EyeOff size={16}/> : <Eye size={16}/>}
                 </button>
               </div>
             </div>
 
-            {/* LOGIN BUTTON */}
-            <button
-              type="submit"
-              disabled={loading}
-              style={{
-                width: '100%',
-                padding: '14px 16px',
-                background: loading ? '#bfdbfe' : 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
-                color: 'white',
-                border: 'none',
-                borderRadius: '10px',
-                fontSize: '1rem',
-                fontWeight: 700,
-                cursor: loading ? 'not-allowed' : 'pointer',
-                transition: 'all 0.3s ease',
-                fontFamily: 'Inter, sans-serif',
-                marginTop: '8px'
-              }}
-              onMouseEnter={(e) => !loading && (e.target.style.transform = 'translateY(-2px)')}
-              onMouseLeave={(e) => !loading && (e.target.style.transform = 'translateY(0)')}
-            >
-              {loading ? 'Logging in...' : 'Login'}
+            {/* Submit */}
+            <button type="submit" disabled={loading}
+              style={{ width:'100%', padding:'14px', background: loading?'#94a3b8':'linear-gradient(135deg,#0ea5e9,#0369a1)', color:'white', border:'none', borderRadius:'12px', fontSize:'0.95rem', fontWeight:800, cursor: loading?'not-allowed':'pointer', fontFamily:FONT, display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', marginTop:'4px', boxShadow: loading?'none':'0 8px 24px rgba(14,165,233,0.35)', transition:'all 0.18s' }}
+              onMouseEnter={e=>{ if(!loading){ e.currentTarget.style.transform='translateY(-2px)'; e.currentTarget.style.boxShadow='0 12px 32px rgba(14,165,233,0.45)' }}}
+              onMouseLeave={e=>{ e.currentTarget.style.transform='translateY(0)'; e.currentTarget.style.boxShadow= loading?'none':'0 8px 24px rgba(14,165,233,0.35)' }}>
+              {loading ? 'Signing in…' : <><span>Sign In</span><ArrowRight size={16}/></>}
             </button>
           </form>
 
-          {/* REGISTER LINK */}
-          {loginMode === 'member' && (
-            <p style={{
-              fontSize: '0.9rem',
-              color: '#587089',
-              marginTop: '24px',
-              textAlign: 'center',
-              fontFamily: 'Inter, sans-serif'
-            }}>
-              Don't have an account? <Link to="/register" style={{ color: '#0369a1', fontWeight: 700, textDecoration: 'none' }}>Register here</Link>
-            </p>
-          )}
+          {/* Register link */}
+          <p style={{ textAlign:'center', marginTop:'28px', fontSize:'0.875rem', color:'#64748b' }}>
+            Don't have an account?{' '}
+            <Link to="/register" style={{ color:'#0ea5e9', fontWeight:700, textDecoration:'none' }}>Create one free</Link>
+          </p>
 
-          {/* FOOTER MESSAGE */}
-          <div style={{
-            marginTop: '32px',
-            paddingTop: '24px',
-            borderTop: '1px solid #e0f2fe',
-            fontSize: '0.85rem',
-            color: '#587089',
-            fontFamily: 'Inter, sans-serif',
-            textAlign: 'center',
-            lineHeight: 1.6
-          }}>
-            {loginMode === 'admin' ? (
-              <p>For authorized administrators only. Contact support for access.</p>
-            ) : (
-              <div>
-                <p style={{ marginBottom: '8px' }}>New to Forever Young?</p>
-                <p>Create your account to book tours, manage reservations, and access member benefits.</p>
-              </div>
-            )}
+          {/* Divider note */}
+          <div style={{ marginTop:'32px', paddingTop:'24px', borderTop:'1px solid #e2e8f0', textAlign:'center' }}>
+            <p style={{ fontSize:'0.75rem', color:'#94a3b8', lineHeight:1.6 }}>
+              Admins and members use the same login.<br />You'll be redirected to the right dashboard automatically.
+            </p>
           </div>
         </div>
       </div>
+
     </div>
   )
 }

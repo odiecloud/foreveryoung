@@ -1,9 +1,41 @@
 import { useState } from "react";
+import { useParams, useNavigate } from 'react-router-dom'
 import { useConvex } from "convex/react";
 import { api } from "../../../convex/_generated/api";
+import { useRequireSubscription } from '../hooks/useRequireSubscription'
+import { useTourById } from '../hooks/useConvex'
 
-const BookingForm = ({ tourId, tourName, tourPrice }) => {
+const BookingForm = ({ tourId: tourIdProp, tourName: tourNameProp, tourPrice: tourPriceProp }) => {
   const convex = useConvex();
+  const navigate = useNavigate()
+  const params = useParams()
+  const { requireSubscription, subscription } = useRequireSubscription()
+
+  const tourId = tourIdProp || params.tourId
+  const tour = useTourById(tourId)
+  const tourName = tourNameProp || tour?.name || ''
+  const tourPrice = typeof tourPriceProp === 'number' ? tourPriceProp : (tour?.price || 0)
+
+  if (!subscription) {
+    return (
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '120px 20px', background: '#f8fafc' }}>
+        <div style={{ maxWidth: '520px', width: '100%', textAlign: 'center', background: 'white', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '26px' }}>
+          <h2 style={{ fontWeight: 900, fontSize: '1.4rem', marginBottom: '10px', color: '#0f172a' }}>Subscription Required</h2>
+          <p style={{ color: '#64748b', marginBottom: '18px', lineHeight: 1.6 }}>
+            Please subscribe to continue with booking.
+          </p>
+          <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button onClick={() => requireSubscription()} style={{ padding: '10px 18px', borderRadius: '9999px', border: 'none', background: 'linear-gradient(135deg,#0ea5e9,#0369a1)', color: 'white', fontWeight: 800, cursor: 'pointer' }}>
+              Subscribe
+            </button>
+            <button onClick={() => navigate(-1)} style={{ padding: '10px 18px', borderRadius: '9999px', border: '1px solid #e2e8f0', background: 'white', color: '#0f172a', fontWeight: 700, cursor: 'pointer' }}>
+              Go Back
+            </button>
+          </div>
+        </div>
+      </div>
+    )
+  }
   const [currentStep, setCurrentStep] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
@@ -182,7 +214,7 @@ const BookingForm = ({ tourId, tourName, tourPrice }) => {
         customerPhone: formData.customerPhone,
         preferredDate: new Date(formData.preferredDate).getTime(),
         numberOfTravelers: formData.numberOfTravelers,
-        totalAmount: tourPrice * formData.numberOfTravelers,
+        totalAmount: (tourPrice || 0) * formData.numberOfTravelers,
         depositPercentage: 25,
         paymentMethod: formData.paymentMethod,
         specialRequests: formData.specialRequests,

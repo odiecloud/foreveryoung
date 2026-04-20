@@ -1,26 +1,46 @@
 import React, { useState, useRef, useMemo, useCallback, memo } from 'react'
 import { useTours, useCreateTour, useCountries, useRegions, useUpdateTour, useUsers, useDeleteTour } from '../../hooks/useConvex'
 import { useAuth } from '../../hooks/useAuth'
-import LoadingSpinner from '../../components/LoadingSpinner'
 import { toast } from 'react-toastify'
-import { Plus, Edit2, Trash2, Upload, X } from 'lucide-react'
+import { Plus, Edit2, Trash2, Upload, X, Map, DollarSign, CheckCircle, Clock, Globe } from 'lucide-react'
 
 const FONT = "'Inter', system-ui, sans-serif"
 
 const inputStyle = {
-  width: '100%', padding: '10px 12px', border: '1px solid #e0f2fe',
-  borderRadius: '8px', fontSize: '0.9rem', fontFamily: FONT, boxSizing: 'border-box'
+  width: '100%', padding: '10px 14px', border: '1px solid #e2e8f0',
+  borderRadius: '10px', fontSize: '0.875rem', fontFamily: FONT,
+  boxSizing: 'border-box', outline: 'none', background: 'white', color: '#0f172a'
 }
 const labelStyle = {
-  display: 'block', marginBottom: '8px', color: '#0c1f32',
-  fontWeight: 600, fontSize: '0.9rem', fontFamily: FONT
+  display: 'block', marginBottom: '6px', color: '#374151',
+  fontWeight: 700, fontSize: '0.78rem', fontFamily: FONT,
+  textTransform: 'uppercase', letterSpacing: '0.04em'
+}
+
+const safeJsonParse = (value, fallback) => {
+  if (!value || typeof value !== 'string') return fallback
+  try {
+    const parsed = JSON.parse(value)
+    return parsed ?? fallback
+  } catch {
+    return fallback
+  }
+}
+
+const TOUR_STATUS = {
+  active:   { bg:'#dcfce7', color:'#16a34a', dot:'#22c55e' },
+  draft:    { bg:'#fef3c7', color:'#d97706', dot:'#f59e0b' },
+  inactive: { bg:'#fee2e2', color:'#dc2626', dot:'#ef4444' },
 }
 
 const EMPTY_FORM = {
   // Basic Info
   name: '', slug: '', tourCode: '', description: '', destination: '',
+  shortDescription: '', longDescription: '',
+  heroEyebrow: '', heroTitle: '', heroDescription: '',
+  travelStyle: '', bestFor: '', inclusionsSummary: '', supportLevel: '', bookingType: '',
   regionId: '', countryId: '', category: 'adventure_tours',
-  durationDays: '', groupSizeMin: '', groupSizeMax: '',
+  durationDays: '', durationNights: '', startDay: '', endDay: '', groupSizeMin: '', groupSizeMax: '',
   // Pricing
   price: '', currency: 'USD', depositPercent: '25', 
   paymentPlan: 'full_upfront', commissionStructure: 'advisor', discounts: '',
@@ -39,6 +59,16 @@ const EMPTY_FORM = {
   status: 'active', difficultyLevel: 'moderate', availableDates: '',
   // SEO
   metaTitle: '', metaDescription: '', keywords: '',
+
+  // Structured JSON payloads
+  tourFeaturesJson: '',
+  tourHighlightsJson: '',
+  itineraryDaysJson: '',
+  pricingTiersJson: '',
+  requirementsJson: '',
+  benefitsJson: '',
+  tourImagesJson: '',
+  reviewsJson: '',
   // Participant limits
   maxParticipants: '', minParticipants: ''
 }
@@ -104,6 +134,16 @@ const TourManagement = memo(() => {
   React.useEffect(() => {
     setCachedTours(tours)
   }, [tours])
+
+  // Close modal on ESC
+  React.useEffect(() => {
+    if (!showForm) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') resetForm()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [showForm])
 
   // Use cached tours if available, otherwise show loading state
   const displayTours = cachedTours.length > 0 ? cachedTours : tours
@@ -209,11 +249,24 @@ const TourManagement = memo(() => {
       slug: tour.slug || '',
       tourCode: tour.tourCode || '',
       description: tour.description || '',
+      shortDescription: tour.shortDescription || '',
+      longDescription: tour.longDescription || '',
+      heroEyebrow: tour.heroEyebrow || '',
+      heroTitle: tour.heroTitle || '',
+      heroDescription: tour.heroDescription || '',
       destination: tour.destination || '',
+      travelStyle: tour.travelStyle || '',
+      bestFor: tour.bestFor || '',
+      inclusionsSummary: tour.inclusionsSummary || '',
+      supportLevel: tour.supportLevel || '',
+      bookingType: tour.bookingType || '',
       regionId: tour.regionId || '',
       countryId: tour.countryId || '',
       category: tour.category || 'adventure_tours',
       durationDays: tour.durationDays?.toString() || '',
+      durationNights: tour.durationNights?.toString() || '',
+      startDay: tour.startDay || '',
+      endDay: tour.endDay || '',
       groupSizeMin: tour.groupSizeMin?.toString() || '',
       groupSizeMax: tour.groupSizeMax?.toString() || '',
       price: tour.price?.toString() || '',
@@ -250,6 +303,14 @@ const TourManagement = memo(() => {
       metaTitle: tour.metaTitle || '',
       metaDescription: tour.metaDescription || '',
       keywords: tour.keywords || '',
+      tourFeaturesJson: tour.tourFeaturesJson || '',
+      tourHighlightsJson: tour.tourHighlightsJson || '',
+      itineraryDaysJson: tour.itineraryDaysJson || '',
+      pricingTiersJson: tour.pricingTiersJson || '',
+      requirementsJson: tour.requirementsJson || '',
+      benefitsJson: tour.benefitsJson || '',
+      tourImagesJson: tour.tourImagesJson || '',
+      reviewsJson: tour.reviewsJson || '',
       maxParticipants: (tour.maxParticipants || tour.groupSizeMax)?.toString() || '',
       minParticipants: (tour.minParticipants || tour.groupSizeMin)?.toString() || ''
     })
@@ -282,8 +343,18 @@ const TourManagement = memo(() => {
         slug: formData.slug,
         tourCode: formData.tourCode || undefined,
         description: formData.description || undefined,
+        shortDescription: formData.shortDescription || undefined,
+        longDescription: formData.longDescription || undefined,
+        heroEyebrow: formData.heroEyebrow || undefined,
+        heroTitle: formData.heroTitle || undefined,
+        heroDescription: formData.heroDescription || undefined,
         destination: formData.destination,
         destinationCountry,
+        travelStyle: formData.travelStyle || undefined,
+        bestFor: formData.bestFor || undefined,
+        inclusionsSummary: formData.inclusionsSummary || undefined,
+        supportLevel: formData.supportLevel || undefined,
+        bookingType: formData.bookingType || undefined,
         countryId: formData.countryId || undefined,
         regionId: formData.regionId || undefined,
         category: formData.category,
@@ -296,6 +367,9 @@ const TourManagement = memo(() => {
         discounts: formData.discounts || undefined,
         duration: `${formData.durationDays} days`,
         durationDays: parseInt(formData.durationDays),
+        durationNights: formData.durationNights ? parseInt(formData.durationNights) : undefined,
+        startDay: formData.startDay || undefined,
+        endDay: formData.endDay || undefined,
         groupSizeMin: parseInt(formData.groupSizeMin) || 1,
         groupSizeMax: parseInt(formData.groupSizeMax) || 20,
         maxParticipants: parseInt(formData.groupSizeMax) || 20,
@@ -328,7 +402,16 @@ const TourManagement = memo(() => {
         difficultyLevel: formData.difficultyLevel || 'moderate',
         metaTitle: formData.metaTitle || undefined,
         metaDescription: formData.metaDescription || undefined,
-        keywords: formData.keywords || undefined
+        keywords: formData.keywords || undefined,
+
+        tourFeaturesJson: formData.tourFeaturesJson || undefined,
+        tourHighlightsJson: formData.tourHighlightsJson || undefined,
+        itineraryDaysJson: formData.itineraryDaysJson || undefined,
+        pricingTiersJson: formData.pricingTiersJson || undefined,
+        requirementsJson: formData.requirementsJson || undefined,
+        benefitsJson: formData.benefitsJson || undefined,
+        tourImagesJson: formData.tourImagesJson || undefined,
+        reviewsJson: formData.reviewsJson || undefined,
       }
 
       if (editingId) {
@@ -350,27 +433,109 @@ const TourManagement = memo(() => {
     }
   }
 
+  const tStats = useMemo(() => ({
+    total:    displayTours.length,
+    active:   displayTours.filter(t=>t.status==='active').length,
+    draft:    displayTours.filter(t=>t.status==='draft').length,
+    revenue:  displayTours.filter(t=>t.status==='active').reduce((s,t)=>s+(t.price||0),0),
+  }), [displayTours])
+
   return (
-    <div>
-      {/* HEADER */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '32px' }}>
-        <h1 style={{ fontSize: '2rem', fontWeight: 900, color: '#0c1f32', fontFamily: FONT }}>Tour Management</h1>
-        <button
-          onClick={() => { if (showForm) resetForm(); else setShowForm(true) }}
-          style={{ padding: '12px 24px', background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.95rem', fontFamily: FONT }}
-        >
-          {showForm ? <X className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
-          {showForm ? 'Cancel' : 'Create Tour'}
-        </button>
+    <div style={{ fontFamily: FONT }}>
+
+      {/* HERO */}
+      <div style={{ background:'linear-gradient(135deg,#0f172a 0%,#1e3a5f 60%,#0ea5e9 100%)', borderRadius:'20px', padding:'28px 32px', marginBottom:'24px', position:'relative', overflow:'hidden' }}>
+        <div style={{ position:'absolute', top:'-20px', right:'-20px', width:'160px', height:'160px', borderRadius:'50%', background:'rgba(255,255,255,0.04)' }} />
+        <div style={{ position:'relative', zIndex:1, display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'16px' }}>
+          <div>
+            <div style={{ fontSize:'0.7rem', fontWeight:700, color:'rgba(255,255,255,0.45)', letterSpacing:'0.12em', marginBottom:'6px' }}>TOURS</div>
+            <h1 style={{ fontSize:'1.75rem', fontWeight:900, color:'white', letterSpacing:'-0.02em', marginBottom:'4px' }}>Tour Management</h1>
+            <p style={{ color:'rgba(255,255,255,0.5)', fontSize:'0.875rem' }}>{tStats.total} tour{tStats.total!==1?'s':''} · {tStats.active} active</p>
+          </div>
+          <button onClick={()=>{ if (showForm) resetForm(); else setShowForm(true) }}
+            style={{ padding:'11px 22px', background: showForm?'rgba(255,255,255,0.15)':'white', color: showForm?'white':'#0f172a', border:'none', borderRadius:'12px', cursor:'pointer', fontWeight:700, display:'flex', alignItems:'center', gap:'8px', fontSize:'0.875rem', fontFamily:FONT, flexShrink:0 }}>
+            {showForm ? <><X size={15}/> Cancel</> : <><Plus size={15}/> New Tour</>}
+          </button>
+        </div>
       </div>
 
-      {/* FORM */}
+      {/* STAT CARDS */}
+      <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))', gap:'12px', marginBottom:'20px' }}>
+        {[
+          { label:'Total Tours',  value: tStats.total,          icon: Map,          grad:'linear-gradient(135deg,#0ea5e9,#0369a1)' },
+          { label:'Active',       value: tStats.active,         icon: CheckCircle,  grad:'linear-gradient(135deg,#22c55e,#16a34a)' },
+          { label:'Drafts',       value: tStats.draft,          icon: Clock,        grad:'linear-gradient(135deg,#f59e0b,#d97706)' },
+          { label:'Destinations', value: [...new Set(displayTours.map(t=>t.destination).filter(Boolean))].length, icon: Globe, grad:'linear-gradient(135deg,#6366f1,#4338ca)' },
+        ].map(c=>{ const Icon=c.icon; return (
+          <div key={c.label} style={{ background:'white', borderRadius:'14px', padding:'18px', border:'1px solid #e2e8f0', transition:'all 0.2s' }}
+            onMouseEnter={e=>{e.currentTarget.style.transform='translateY(-2px)';e.currentTarget.style.boxShadow='0 8px 20px rgba(0,0,0,0.08)'}}
+            onMouseLeave={e=>{e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.boxShadow='none'}}>
+            <div style={{ width:'36px',height:'36px',borderRadius:'10px',background:c.grad,display:'flex',alignItems:'center',justifyContent:'center',marginBottom:'10px',boxShadow:'0 4px 8px rgba(0,0,0,0.15)'}}><Icon size={16} style={{color:'white'}}/></div>
+            <div style={{ fontSize:'1.6rem', fontWeight:900, color:'#0f172a', lineHeight:1, marginBottom:'3px' }}>{c.value}</div>
+            <div style={{ fontSize:'0.73rem', color:'#64748b', fontWeight:600 }}>{c.label}</div>
+          </div>
+        )})}
+      </div>
+
+      {/* MODAL FORM */}
       {showForm && (
-        <div style={{ background: 'white', padding: '28px', borderRadius: '12px', border: '2px solid rgba(14,165,233,0.15)', marginBottom: '28px', boxShadow: '0 4px 15px rgba(14,165,233,0.08)' }}>
-          <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0c1f32', marginBottom: '24px', fontFamily: FONT }}>
-            {editingId ? 'Edit Tour' : 'Create New Tour'}
-          </h2>
-          <form onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '18px' }}>
+        <div
+          role="dialog"
+          aria-modal="true"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 60,
+            background: 'rgba(2, 6, 23, 0.55)',
+            backdropFilter: 'blur(6px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '24px'
+          }}
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) resetForm()
+          }}
+        >
+          <div
+            style={{
+              width: 'min(1100px, 100%)',
+              maxHeight: '92vh',
+              background: 'white',
+              borderRadius: '18px',
+              border: '1px solid rgba(226, 232, 240, 0.9)',
+              boxShadow: '0 30px 80px rgba(0,0,0,0.25)',
+              overflow: 'hidden'
+            }}
+            onMouseDown={(e) => e.stopPropagation()}
+          >
+            <div style={{
+              background: 'linear-gradient(135deg,#f8fafc,#f1f5f9)',
+              padding: '18px 22px',
+              borderBottom: '1px solid #e2e8f0',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '12px'
+            }}>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#64748b', letterSpacing: '0.12em' }}>{editingId ? 'EDIT TOUR' : 'NEW TOUR'}</div>
+                <h2 style={{ fontSize: '1.1rem', fontWeight: 900, color: '#0f172a', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  {editingId ? formData.name || 'Edit Tour' : 'Create New Tour'}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={resetForm}
+                aria-label="Close"
+                style={{ width: '36px', height: '36px', borderRadius: '10px', background: '#fee2e2', color: '#dc2626', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div style={{ padding: '22px', overflowY: 'auto', maxHeight: 'calc(92vh - 72px)' }}>
+              <form onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
 
             {/* NAME */}
             <div>
@@ -391,6 +556,18 @@ const TourManagement = memo(() => {
             <div>
               <label style={labelStyle}>Tour Code</label>
               <input type="text" value={formData.tourCode} onChange={e => set('tourCode', e.target.value)} placeholder="e.g. RWA-SIG-001" style={inputStyle} />
+            </div>
+
+            {/* HERO EYEBROW */}
+            <div>
+              <label style={labelStyle}>Hero Eyebrow</label>
+              <input type="text" value={formData.heroEyebrow} onChange={e => set('heroEyebrow', e.target.value)} placeholder="e.g. Rwanda Premium Signature Circuit" style={inputStyle} />
+            </div>
+
+            {/* HERO TITLE */}
+            <div>
+              <label style={labelStyle}>Hero Title</label>
+              <input type="text" value={formData.heroTitle} onChange={e => set('heroTitle', e.target.value)} placeholder="e.g. Rwanda in 7 Days — Signature Circuit (Premium)" style={inputStyle} />
             </div>
 
             {/* REGION */}
@@ -415,6 +592,36 @@ const TourManagement = memo(() => {
             <div>
               <label style={labelStyle}>Specific Destination</label>
               <input type="text" value={formData.destination} onChange={e => set('destination', e.target.value)} placeholder="e.g. Volcanoes National Park" style={inputStyle} />
+            </div>
+
+            {/* TRAVEL STYLE */}
+            <div>
+              <label style={labelStyle}>Travel Style</label>
+              <input type="text" value={formData.travelStyle} onChange={e => set('travelStyle', e.target.value)} placeholder="e.g. Premium Guided Circuit" style={inputStyle} />
+            </div>
+
+            {/* BEST FOR */}
+            <div>
+              <label style={labelStyle}>Best For</label>
+              <input type="text" value={formData.bestFor} onChange={e => set('bestFor', e.target.value)} placeholder="e.g. Adventure, Wildlife, Culture" style={inputStyle} />
+            </div>
+
+            {/* INCLUSIONS SUMMARY */}
+            <div>
+              <label style={labelStyle}>Inclusions Summary</label>
+              <input type="text" value={formData.inclusionsSummary} onChange={e => set('inclusionsSummary', e.target.value)} placeholder="e.g. Permits, Lodging, Transport" style={inputStyle} />
+            </div>
+
+            {/* SUPPORT LEVEL */}
+            <div>
+              <label style={labelStyle}>Support Level</label>
+              <input type="text" value={formData.supportLevel} onChange={e => set('supportLevel', e.target.value)} placeholder="e.g. 24/7 FYT Operations" style={inputStyle} />
+            </div>
+
+            {/* BOOKING TYPE */}
+            <div>
+              <label style={labelStyle}>Booking Type</label>
+              <input type="text" value={formData.bookingType} onChange={e => set('bookingType', e.target.value)} placeholder="e.g. Scheduled or Private" style={inputStyle} />
             </div>
 
             {/* CATEGORY */}
@@ -482,6 +689,24 @@ const TourManagement = memo(() => {
               <input type="number" required value={formData.durationDays} onChange={e => set('durationDays', e.target.value)} placeholder="7" min="1" style={inputStyle} />
             </div>
 
+            {/* DURATION NIGHTS */}
+            <div>
+              <label style={labelStyle}>Duration (nights)</label>
+              <input type="number" value={formData.durationNights} onChange={e => set('durationNights', e.target.value)} placeholder="8" min="0" style={inputStyle} />
+            </div>
+
+            {/* START DAY */}
+            <div>
+              <label style={labelStyle}>Start Day</label>
+              <input type="text" value={formData.startDay} onChange={e => set('startDay', e.target.value)} placeholder="e.g. Sunday" style={inputStyle} />
+            </div>
+
+            {/* END DAY */}
+            <div>
+              <label style={labelStyle}>End Day</label>
+              <input type="text" value={formData.endDay} onChange={e => set('endDay', e.target.value)} placeholder="e.g. Sunday" style={inputStyle} />
+            </div>
+
             {/* START DATE */}
             <div>
               <label style={labelStyle}>Start Date</label>
@@ -537,11 +762,350 @@ const TourManagement = memo(() => {
               <textarea value={formData.description} onChange={e => set('description', e.target.value)} placeholder="Describe the tour experience..." rows={4} style={{ ...inputStyle, resize: 'vertical' }} />
             </div>
 
+            {/* SHORT DESCRIPTION — full width */}
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>Short Description</label>
+              <textarea value={formData.shortDescription} onChange={e => set('shortDescription', e.target.value)} placeholder="Brief summary (1–3 sentences)" rows={2} style={{ ...inputStyle, resize: 'vertical' }} />
+            </div>
+
+            {/* LONG DESCRIPTION — full width */}
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>Long Description</label>
+              <textarea value={formData.longDescription} onChange={e => set('longDescription', e.target.value)} placeholder="Detailed tour overview" rows={5} style={{ ...inputStyle, resize: 'vertical' }} />
+            </div>
+
+            {/* HERO DESCRIPTION — full width */}
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>Hero Description</label>
+              <textarea value={formData.heroDescription} onChange={e => set('heroDescription', e.target.value)} placeholder="Hero section description" rows={3} style={{ ...inputStyle, resize: 'vertical' }} />
+            </div>
+
             {/* ITINERARY — full width */}
             <div style={{ gridColumn: '1 / -1' }}>
               <label style={labelStyle}>Day-by-Day Itinerary</label>
               <textarea value={formData.itinerary} onChange={e => set('itinerary', e.target.value)} placeholder={`Day 1: Arrival and city tour\nDay 2: Visit national park\nDay 3: Cultural experience\n...`} rows={5} style={{ ...inputStyle, resize: 'vertical' }} />
               <p style={{ color: '#587089', fontSize: '0.8rem', fontFamily: FONT, marginTop: '4px' }}>Format as Day 1, Day 2, etc. for clarity</p>
+            </div>
+
+            {/* STRUCTURED JSON — full width */}
+            <div style={{ gridColumn: '1 / -1', background: '#f8fafc', padding: '16px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+              <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#0f172a', marginBottom: '8px' }}>Structured Tour Data (JSON)</h3>
+              <p style={{ color: '#64748b', fontSize: '0.82rem', margin: 0 }}>Paste JSON arrays/objects for advanced content (features, highlights, itinerary days, pricing tiers, requirements, benefits, images).</p>
+            </div>
+
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>Tour Features</label>
+              {(() => {
+                const features = safeJsonParse(formData.tourFeaturesJson, [])
+                const list = Array.isArray(features) ? features : []
+                return (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    {list.length === 0 && (
+                      <div style={{ padding: '12px', borderRadius: '10px', border: '1px dashed #cbd5e1', color: '#64748b', fontSize: '0.85rem' }}>No features yet. Add your first feature.</div>
+                    )}
+                    {list.map((v, idx) => (
+                      <div key={idx} style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '10px', alignItems: 'center' }}>
+                        <input type="text" value={v ?? ''} onChange={e => {
+                          const next = [...list]
+                          next[idx] = e.target.value
+                          set('tourFeaturesJson', JSON.stringify(next))
+                        }} placeholder="e.g. Gorilla Trekking" style={inputStyle} />
+                        <button type="button" onClick={() => {
+                          const next = list.filter((_, i) => i !== idx)
+                          set('tourFeaturesJson', JSON.stringify(next))
+                        }} style={{ padding: '10px 12px', borderRadius: '10px', border: '1px solid #e2e8f0', background: '#fff', cursor: 'pointer', fontWeight: 700, color: '#dc2626', fontFamily: FONT }}>Remove</button>
+                      </div>
+                    ))}
+                    <button type="button" onClick={() => set('tourFeaturesJson', JSON.stringify([...list, '']))} style={{ padding: '10px 12px', borderRadius: '10px', border: '1px solid #e2e8f0', background: 'linear-gradient(135deg,#f8fafc,#f1f5f9)', cursor: 'pointer', fontWeight: 800, color: '#0f172a', fontFamily: FONT, width: 'fit-content' }}>+ Add feature</button>
+                  </div>
+                )
+              })()}
+            </div>
+
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>Tour Highlights</label>
+              {(() => {
+                const highlights = safeJsonParse(formData.tourHighlightsJson, [])
+                const list = Array.isArray(highlights) ? highlights : []
+                return (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    {list.length === 0 && (
+                      <div style={{ padding: '12px', borderRadius: '10px', border: '1px dashed #cbd5e1', color: '#64748b', fontSize: '0.85rem' }}>No highlights yet. Add a highlight block.</div>
+                    )}
+                    {list.map((h, idx) => (
+                      <div key={idx} style={{ background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', padding: '12px', display: 'grid', gridTemplateColumns: '1fr 1fr 160px', gap: '12px' }}>
+                        <div style={{ gridColumn: '1 / -1' }}>
+                          <input type="text" value={h?.title ?? ''} onChange={e => {
+                            const next = [...list]
+                            next[idx] = { ...(h || {}), title: e.target.value }
+                            set('tourHighlightsJson', JSON.stringify(next))
+                          }} placeholder="Highlight title" style={inputStyle} />
+                        </div>
+                        <div style={{ gridColumn: '1 / -1' }}>
+                          <textarea value={h?.description ?? ''} onChange={e => {
+                            const next = [...list]
+                            next[idx] = { ...(h || {}), description: e.target.value }
+                            set('tourHighlightsJson', JSON.stringify(next))
+                          }} placeholder="Highlight description" rows={3} style={{ ...inputStyle, resize: 'vertical' }} />
+                        </div>
+                        <div style={{ gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: '1fr auto', gap: '10px', alignItems: 'center' }}>
+                          <input type="text" value={h?.icon ?? ''} onChange={e => {
+                            const next = [...list]
+                            next[idx] = { ...(h || {}), icon: e.target.value }
+                            set('tourHighlightsJson', JSON.stringify(next))
+                          }} placeholder="Icon (e.g. Safari)" style={inputStyle} />
+                          <button type="button" onClick={() => {
+                            const next = list.filter((_, i) => i !== idx)
+                            set('tourHighlightsJson', JSON.stringify(next))
+                          }} style={{ padding: '10px 12px', borderRadius: '10px', border: '1px solid #e2e8f0', background: '#fff', cursor: 'pointer', fontWeight: 700, color: '#dc2626', fontFamily: FONT }}>Remove</button>
+                        </div>
+                      </div>
+                    ))}
+                    <button type="button" onClick={() => set('tourHighlightsJson', JSON.stringify([...list, { title: '', description: '', icon: '' }]))} style={{ padding: '10px 12px', borderRadius: '10px', border: '1px solid #e2e8f0', background: 'linear-gradient(135deg,#f8fafc,#f1f5f9)', cursor: 'pointer', fontWeight: 800, color: '#0f172a', fontFamily: FONT, width: 'fit-content' }}>+ Add highlight</button>
+                  </div>
+                )
+              })()}
+            </div>
+
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>Itinerary Days</label>
+              {(() => {
+                const days = safeJsonParse(formData.itineraryDaysJson, [])
+                const list = Array.isArray(days) ? days : []
+                return (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    {list.length === 0 && (
+                      <div style={{ padding: '12px', borderRadius: '10px', border: '1px dashed #cbd5e1', color: '#64748b', fontSize: '0.85rem' }}>No itinerary days yet. Add Day 0 / Day 1 blocks.</div>
+                    )}
+                    {list.map((d, idx) => (
+                      <div key={idx} style={{ background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', padding: '12px', display: 'grid', gridTemplateColumns: '120px 160px 1fr', gap: '10px' }}>
+                        <input type="number" value={d?.day_number ?? ''} onChange={e => {
+                          const next = [...list]
+                          next[idx] = { ...(d || {}), day_number: e.target.value === '' ? '' : Number(e.target.value) }
+                          set('itineraryDaysJson', JSON.stringify(next))
+                        }} placeholder="Day" style={inputStyle} />
+                        <input type="text" value={d?.day_of_week ?? ''} onChange={e => {
+                          const next = [...list]
+                          next[idx] = { ...(d || {}), day_of_week: e.target.value }
+                          set('itineraryDaysJson', JSON.stringify(next))
+                        }} placeholder="Day of week" style={inputStyle} />
+                        <input type="text" value={d?.day_label ?? ''} onChange={e => {
+                          const next = [...list]
+                          next[idx] = { ...(d || {}), day_label: e.target.value }
+                          set('itineraryDaysJson', JSON.stringify(next))
+                        }} placeholder="Label (e.g. Arrival Intake)" style={inputStyle} />
+
+                        <div style={{ gridColumn: '1 / -1' }}>
+                          <input type="text" value={d?.day_title ?? ''} onChange={e => {
+                            const next = [...list]
+                            next[idx] = { ...(d || {}), day_title: e.target.value }
+                            set('itineraryDaysJson', JSON.stringify(next))
+                          }} placeholder="Title" style={inputStyle} />
+                        </div>
+                        <div style={{ gridColumn: '1 / -1' }}>
+                          <input type="text" value={d?.day_subtitle ?? ''} onChange={e => {
+                            const next = [...list]
+                            next[idx] = { ...(d || {}), day_subtitle: e.target.value }
+                            set('itineraryDaysJson', JSON.stringify(next))
+                          }} placeholder="Subtitle" style={inputStyle} />
+                        </div>
+                        <div style={{ gridColumn: '1 / -1' }}>
+                          <textarea value={d?.day_description ?? ''} onChange={e => {
+                            const next = [...list]
+                            next[idx] = { ...(d || {}), day_description: e.target.value }
+                            set('itineraryDaysJson', JSON.stringify(next))
+                          }} placeholder="Description" rows={3} style={{ ...inputStyle, resize: 'vertical' }} />
+                        </div>
+                        <div style={{ gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                          <input type="text" value={d?.day_timing ?? ''} onChange={e => {
+                            const next = [...list]
+                            next[idx] = { ...(d || {}), day_timing: e.target.value }
+                            set('itineraryDaysJson', JSON.stringify(next))
+                          }} placeholder="Timing" style={inputStyle} />
+                          <input type="text" value={d?.day_image ?? ''} onChange={e => {
+                            const next = [...list]
+                            next[idx] = { ...(d || {}), day_image: e.target.value }
+                            set('itineraryDaysJson', JSON.stringify(next))
+                          }} placeholder="Image filename / URL" style={inputStyle} />
+                        </div>
+                        <div style={{ gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: '1fr auto', gap: '10px', alignItems: 'center' }}>
+                          <input type="text" value={d?.day_addon ?? ''} onChange={e => {
+                            const next = [...list]
+                            next[idx] = { ...(d || {}), day_addon: e.target.value }
+                            set('itineraryDaysJson', JSON.stringify(next))
+                          }} placeholder="Optional add-on" style={inputStyle} />
+                          <button type="button" onClick={() => {
+                            const next = list.filter((_, i) => i !== idx)
+                            set('itineraryDaysJson', JSON.stringify(next))
+                          }} style={{ padding: '10px 12px', borderRadius: '10px', border: '1px solid #e2e8f0', background: '#fff', cursor: 'pointer', fontWeight: 700, color: '#dc2626', fontFamily: FONT }}>Remove</button>
+                        </div>
+                      </div>
+                    ))}
+                    <button type="button" onClick={() => {
+                      const nextDayNumber = list.length
+                      set('itineraryDaysJson', JSON.stringify([...list, { day_number: nextDayNumber, day_of_week: '', day_label: '', day_title: '', day_subtitle: '', day_description: '', day_timing: '', day_addon: '', day_image: '' }]))
+                    }} style={{ padding: '10px 12px', borderRadius: '10px', border: '1px solid #e2e8f0', background: 'linear-gradient(135deg,#f8fafc,#f1f5f9)', cursor: 'pointer', fontWeight: 800, color: '#0f172a', fontFamily: FONT, width: 'fit-content' }}>+ Add itinerary day</button>
+                  </div>
+                )
+              })()}
+            </div>
+
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>Pricing Tiers</label>
+              {(() => {
+                const tiers = safeJsonParse(formData.pricingTiersJson, [])
+                const list = Array.isArray(tiers) ? tiers : []
+                return (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    {list.length === 0 && (
+                      <div style={{ padding: '12px', borderRadius: '10px', border: '1px dashed #cbd5e1', color: '#64748b', fontSize: '0.85rem' }}>No pricing tiers yet. Add a tier.</div>
+                    )}
+                    {list.map((t, idx) => {
+                      const tFeatures = Array.isArray(t?.features) ? t.features : []
+                      return (
+                      <div key={idx} style={{ background: 'white', borderRadius: '12px', border: `2px solid ${t?.is_highlighted ? '#0ea5e9' : '#e2e8f0'}`, padding: '14px', display: 'grid', gridTemplateColumns: '1fr 160px 160px', gap: '10px' }}>
+                        <input type="text" value={t?.tier_name ?? ''} onChange={e => { const next = [...list]; next[idx] = { ...(t || {}), tier_name: e.target.value }; set('pricingTiersJson', JSON.stringify(next)) }} placeholder="Tier name" style={inputStyle} />
+                        <input type="number" value={t?.group_size ?? ''} onChange={e => { const next = [...list]; next[idx] = { ...(t || {}), group_size: e.target.value === '' ? '' : Number(e.target.value) }; set('pricingTiersJson', JSON.stringify(next)) }} placeholder="Group size" style={inputStyle} />
+                        <input type="number" value={t?.price_per_person ?? ''} onChange={e => { const next = [...list]; next[idx] = { ...(t || {}), price_per_person: e.target.value === '' ? '' : Number(e.target.value) }; set('pricingTiersJson', JSON.stringify(next)) }} placeholder="Price/person" style={inputStyle} />
+                        <div style={{ gridColumn: '1 / -1' }}>
+                          <textarea value={t?.tier_description ?? ''} onChange={e => { const next = [...list]; next[idx] = { ...(t || {}), tier_description: e.target.value }; set('pricingTiersJson', JSON.stringify(next)) }} placeholder="Tier description" rows={2} style={{ ...inputStyle, resize: 'vertical' }} />
+                        </div>
+                        <div style={{ gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: '1fr 1fr auto', gap: '10px', alignItems: 'center' }}>
+                          <input type="text" value={t?.currency ?? formData.currency ?? 'USD'} onChange={e => { const next = [...list]; next[idx] = { ...(t || {}), currency: e.target.value }; set('pricingTiersJson', JSON.stringify(next)) }} placeholder="Currency" style={inputStyle} />
+                          <input type="number" value={t?.single_supplement ?? ''} onChange={e => { const next = [...list]; next[idx] = { ...(t || {}), single_supplement: e.target.value === '' ? '' : Number(e.target.value) }; set('pricingTiersJson', JSON.stringify(next)) }} placeholder="Single supplement" style={inputStyle} />
+                          <button type="button" onClick={() => { const next = list.filter((_, i) => i !== idx); set('pricingTiersJson', JSON.stringify(next)) }} style={{ padding: '10px 12px', borderRadius: '10px', border: '1px solid #e2e8f0', background: '#fff', cursor: 'pointer', fontWeight: 700, color: '#dc2626', fontFamily: FONT }}>Remove</button>
+                        </div>
+                        <div style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <input type="checkbox" id={`hl_${idx}`} checked={!!t?.is_highlighted} onChange={e => { const next = [...list]; next[idx] = { ...(t || {}), is_highlighted: e.target.checked }; set('pricingTiersJson', JSON.stringify(next)) }} style={{ width: '16px', height: '16px', cursor: 'pointer' }} />
+                          <label htmlFor={`hl_${idx}`} style={{ fontSize: '0.8rem', fontWeight: 600, color: '#374151', cursor: 'pointer', fontFamily: FONT }}>Mark as "Most Popular"</label>
+                        </div>
+                        <div style={{ gridColumn: '1 / -1' }}>
+                          <label style={{ ...labelStyle, marginBottom: '8px' }}>Features / Bullet Points</label>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                            {tFeatures.map((f, fi) => (
+                              <div key={fi} style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '6px' }}>
+                                <input type="text" value={typeof f === 'string' ? f : (f?.text || '')} onChange={e => { const nf = [...tFeatures]; nf[fi] = e.target.value; const next = [...list]; next[idx] = { ...(t || {}), features: nf }; set('pricingTiersJson', JSON.stringify(next)) }} placeholder={`Feature ${fi + 1}`} style={inputStyle} />
+                                <button type="button" onClick={() => { const nf = tFeatures.filter((_, i) => i !== fi); const next = [...list]; next[idx] = { ...(t || {}), features: nf }; set('pricingTiersJson', JSON.stringify(next)) }} style={{ padding: '8px 10px', borderRadius: '8px', border: '1px solid #e2e8f0', background: '#fff', cursor: 'pointer', color: '#dc2626', fontWeight: 700, fontFamily: FONT }}>×</button>
+                              </div>
+                            ))}
+                            <button type="button" onClick={() => { const next = [...list]; next[idx] = { ...(t || {}), features: [...tFeatures, ''] }; set('pricingTiersJson', JSON.stringify(next)) }} style={{ padding: '7px 12px', borderRadius: '8px', border: '1px dashed #cbd5e1', background: '#f8fafc', cursor: 'pointer', fontSize: '0.78rem', color: '#0369a1', fontWeight: 700, fontFamily: FONT, width: 'fit-content' }}>+ Add feature</button>
+                          </div>
+                        </div>
+                      </div>
+                    )})}
+                    <button type="button" onClick={() => set('pricingTiersJson', JSON.stringify([...list, { tier_name: '', tier_description: '', price_per_person: '', currency: formData.currency || 'USD', group_size: '', single_supplement: '', is_highlighted: false, features: [] }]))} style={{ padding: '10px 12px', borderRadius: '10px', border: '1px solid #e2e8f0', background: 'linear-gradient(135deg,#f8fafc,#f1f5f9)', cursor: 'pointer', fontWeight: 800, color: '#0f172a', fontFamily: FONT, width: 'fit-content' }}>+ Add pricing tier</button>
+                  </div>
+                )
+              })()}
+            </div>
+
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>Requirements</label>
+              {(() => {
+                const req = safeJsonParse(formData.requirementsJson, {})
+                const val = (k) => (req && typeof req === 'object') ? (req[k] ?? '') : ''
+                const setReq = (k, v) => {
+                  const next = { ...(req && typeof req === 'object' ? req : {}) }
+                  next[k] = v
+                  set('requirementsJson', JSON.stringify(next))
+                }
+                return (
+                  <div style={{ background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', padding: '12px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}>
+                    <input type="number" value={val('min_age')} onChange={e => setReq('min_age', e.target.value === '' ? '' : Number(e.target.value))} placeholder="Min age" style={inputStyle} />
+                    <input type="number" value={val('min_advance_booking')} onChange={e => setReq('min_advance_booking', e.target.value === '' ? '' : Number(e.target.value))} placeholder="Min advance booking (days)" style={inputStyle} />
+                    <input type="text" value={val('fitness_level')} onChange={e => setReq('fitness_level', e.target.value)} placeholder="Fitness level" style={inputStyle} />
+                    <input type="text" value={val('passport_validity')} onChange={e => setReq('passport_validity', e.target.value)} placeholder="Passport validity" style={inputStyle} />
+                    <input type="text" value={val('visa_required')} onChange={e => setReq('visa_required', e.target.value)} placeholder="Visa required" style={inputStyle} />
+                    <input type="text" value={val('vaccinations')} onChange={e => setReq('vaccinations', e.target.value)} placeholder="Vaccinations" style={inputStyle} />
+                  </div>
+                )
+              })()}
+            </div>
+
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>Benefits</label>
+              {(() => {
+                const benefits = safeJsonParse(formData.benefitsJson, [])
+                const list = Array.isArray(benefits) ? benefits : []
+                return (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    {list.length === 0 && (
+                      <div style={{ padding: '12px', borderRadius: '10px', border: '1px dashed #cbd5e1', color: '#64748b', fontSize: '0.85rem' }}>No benefits yet. Add a benefit.</div>
+                    )}
+                    {list.map((b, idx) => (
+                      <div key={idx} style={{ background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', padding: '12px', display: 'grid', gridTemplateColumns: '1fr auto', gap: '10px' }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                          <input type="text" value={b?.title ?? ''} onChange={e => {
+                            const next = [...list]
+                            next[idx] = { ...(b || {}), title: e.target.value }
+                            set('benefitsJson', JSON.stringify(next))
+                          }} placeholder="Benefit title" style={inputStyle} />
+                          <textarea value={b?.description ?? ''} onChange={e => {
+                            const next = [...list]
+                            next[idx] = { ...(b || {}), description: e.target.value }
+                            set('benefitsJson', JSON.stringify(next))
+                          }} placeholder="Benefit description" rows={3} style={{ ...inputStyle, resize: 'vertical' }} />
+                        </div>
+                        <button type="button" onClick={() => {
+                          const next = list.filter((_, i) => i !== idx)
+                          set('benefitsJson', JSON.stringify(next))
+                        }} style={{ padding: '10px 12px', borderRadius: '10px', border: '1px solid #e2e8f0', background: '#fff', cursor: 'pointer', fontWeight: 700, color: '#dc2626', fontFamily: FONT, height: 'fit-content' }}>Remove</button>
+                      </div>
+                    ))}
+                    <button type="button" onClick={() => set('benefitsJson', JSON.stringify([...list, { title: '', description: '' }]))} style={{ padding: '10px 12px', borderRadius: '10px', border: '1px solid #e2e8f0', background: 'linear-gradient(135deg,#f8fafc,#f1f5f9)', cursor: 'pointer', fontWeight: 800, color: '#0f172a', fontFamily: FONT, width: 'fit-content' }}>+ Add benefit</button>
+                  </div>
+                )
+              })()}
+            </div>
+
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>Reviews / Testimonials</label>
+              {(() => {
+                const reviews = safeJsonParse(formData.reviewsJson, [])
+                const list = Array.isArray(reviews) ? reviews : []
+                return (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    {list.length === 0 && (
+                      <div style={{ padding: '12px', borderRadius: '10px', border: '1px dashed #cbd5e1', color: '#64748b', fontSize: '0.85rem' }}>No reviews yet. Add a testimonial.</div>
+                    )}
+                    {list.map((r, idx) => (
+                      <div key={idx} style={{ background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', padding: '14px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                        <input type="text" value={r?.author ?? ''} onChange={e => { const next = [...list]; next[idx] = { ...(r || {}), author: e.target.value }; set('reviewsJson', JSON.stringify(next)) }} placeholder="Author name" style={inputStyle} />
+                        <input type="text" value={r?.role ?? ''} onChange={e => { const next = [...list]; next[idx] = { ...(r || {}), role: e.target.value }; set('reviewsJson', JSON.stringify(next)) }} placeholder='Role (e.g. "Verified Traveller")' style={inputStyle} />
+                        <div style={{ gridColumn: '1 / -1' }}>
+                          <textarea value={r?.quote ?? ''} onChange={e => { const next = [...list]; next[idx] = { ...(r || {}), quote: e.target.value }; set('reviewsJson', JSON.stringify(next)) }} placeholder="Review quote / testimonial text" rows={2} style={{ ...inputStyle, resize: 'vertical' }} />
+                        </div>
+                        <div style={{ gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: '120px 1fr auto', gap: '10px', alignItems: 'center' }}>
+                          <input type="number" min="1" max="5" value={r?.rating ?? 5} onChange={e => { const next = [...list]; next[idx] = { ...(r || {}), rating: e.target.value === '' ? 5 : Number(e.target.value) }; set('reviewsJson', JSON.stringify(next)) }} placeholder="Rating (1-5)" style={inputStyle} />
+                          <span style={{ fontSize: '0.75rem', color: '#94a3b8', fontFamily: FONT }}>Rating out of 5 stars</span>
+                          <button type="button" onClick={() => { const next = list.filter((_, i) => i !== idx); set('reviewsJson', JSON.stringify(next)) }} style={{ padding: '10px 12px', borderRadius: '10px', border: '1px solid #e2e8f0', background: '#fff', cursor: 'pointer', fontWeight: 700, color: '#dc2626', fontFamily: FONT }}>Remove</button>
+                        </div>
+                      </div>
+                    ))}
+                    <button type="button" onClick={() => set('reviewsJson', JSON.stringify([...list, { author: '', role: '', quote: '', rating: 5 }]))} style={{ padding: '10px 12px', borderRadius: '10px', border: '1px solid #e2e8f0', background: 'linear-gradient(135deg,#f8fafc,#f1f5f9)', cursor: 'pointer', fontWeight: 800, color: '#0f172a', fontFamily: FONT, width: 'fit-content' }}>+ Add review</button>
+                  </div>
+                )
+              })()}
+            </div>
+
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>Tour Images</label>
+              {(() => {
+                const imgs = safeJsonParse(formData.tourImagesJson, {})
+                const val = (k) => (imgs && typeof imgs === 'object') ? (imgs[k] ?? '') : ''
+                const setImg = (k, v) => {
+                  const next = { ...(imgs && typeof imgs === 'object' ? imgs : {}) }
+                  next[k] = v
+                  set('tourImagesJson', JSON.stringify(next))
+                }
+                return (
+                  <div style={{ background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', padding: '12px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}>
+                    <input type="text" value={val('hero_image')} onChange={e => setImg('hero_image', e.target.value)} placeholder="Hero image (filename/URL)" style={inputStyle} />
+                    <input type="text" value={val('logo')} onChange={e => setImg('logo', e.target.value)} placeholder="Logo (filename/URL)" style={inputStyle} />
+                    <input type="text" value={val('gallery_images')} onChange={e => setImg('gallery_images', e.target.value)} placeholder="Gallery images (comma-separated)" style={inputStyle} />
+                  </div>
+                )
+              })()}
             </div>
 
             {/* INCLUSIONS — full width */}
@@ -645,84 +1209,85 @@ const TourManagement = memo(() => {
             </div>
 
             {/* BUTTONS */}
-            <div style={{ gridColumn: '1 / -1', display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
-              <button type="button" onClick={resetForm} style={{ padding: '10px 20px', background: '#e0f2fe', color: '#0369a1', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 600, fontSize: '0.9rem', fontFamily: FONT }}>
-                Cancel
-              </button>
-              <button type="submit" disabled={loading} style={{ padding: '10px 24px', background: loading ? '#bfdbfe' : 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', color: 'white', border: 'none', borderRadius: '6px', cursor: loading ? 'not-allowed' : 'pointer', fontWeight: 700, fontSize: '0.9rem', fontFamily: FONT }}>
-                {loading ? 'Saving...' : editingId ? 'Update Tour' : 'Create Tour'}
+            <div style={{ gridColumn:'1/-1', display:'flex', gap:'10px', justifyContent:'flex-end', paddingTop:'8px' }}>
+              <button type="button" onClick={resetForm} style={{ padding:'10px 20px', background:'#f1f5f9', color:'#64748b', border:'none', borderRadius:'10px', cursor:'pointer', fontWeight:700, fontSize:'0.875rem', fontFamily:FONT }}>Cancel</button>
+              <button type="submit" disabled={loading} style={{ padding:'10px 24px', background: loading?'#94a3b8':'linear-gradient(135deg,#0ea5e9,#0369a1)', color:'white', border:'none', borderRadius:'10px', cursor: loading?'not-allowed':'pointer', fontWeight:700, fontSize:'0.875rem', fontFamily:FONT, boxShadow:'0 4px 12px rgba(14,165,233,0.3)' }}>
+                {loading ? 'Saving…' : editingId ? 'Update Tour' : 'Create Tour'}
               </button>
             </div>
-          </form>
+              </form>
+            </div>
+          </div>
         </div>
       )}
 
       {/* TOURS TABLE */}
-      <div style={{ background: 'white', padding: '24px', borderRadius: '12px', border: '2px solid rgba(14,165,233,0.15)', boxShadow: '0 4px 15px rgba(14,165,233,0.08)' }}>
-        <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0c1f32', marginBottom: '16px', fontFamily: FONT }}>
-          All Tours ({displayTours.length})
-        </h2>
-        {isLoadingTours ? (
-          <LoadingSpinner size="md" text="Loading tours..." />
-        ) : displayTours.length === 0 ? (
-          <p style={{ color: '#587089', textAlign: 'center', padding: '32px', fontFamily: FONT }}>No tours yet. Click "Create Tour" to add one.</p>
-        ) : (
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: FONT }}>
-              <thead>
-                <tr style={{ borderBottom: '2px solid rgba(14,165,233,0.15)' }}>
-                  {['Image', 'Tour Name', 'Destination', 'Category', 'Price', 'Start Date', 'Status', 'Actions'].map(h => (
-                    <th key={h} style={{ textAlign: 'left', padding: '12px', color: '#587089', fontWeight: 600, fontSize: '0.875rem' }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {displayTours.map(tour => (
-                  <tr key={tour._id} style={{ borderBottom: '1px solid rgba(14,165,233,0.08)' }}>
-                    <td style={{ padding: '10px 12px' }}>
-                      {tour.imageUrl ? (
-                        <img
-                          src={
-                            tour.imageUrl.startsWith('data:') || tour.imageUrl.startsWith('http') 
-                              ? tour.imageUrl 
-                              : tour.imageUrl.startsWith('/') && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(tour.imageUrl)
-                              ? tour.imageUrl
-                              : `data:image/jpeg;base64,${tour.imageUrl}`
-                          }
-                          alt={tour.name}
-                          style={{ width: '56px', height: '40px', objectFit: 'cover', borderRadius: '6px' }}
-                          onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.parentElement.innerHTML = '<div style="width: 56px; height: 40px; background: #e0f2fe; border-radius: 6px; display: flex; align-items: center; justify-content: center;"><span style="font-size: 0.65rem; color: #94a3b8;">No img</span></div>' }}
-                        />
+      <div style={{ background:'white', borderRadius:'16px', border:'1px solid #e2e8f0', overflow:'hidden', boxShadow:'0 1px 4px rgba(0,0,0,0.04)' }}>
+        <div style={{ overflowX:'auto' }}>
+          <table style={{ width:'100%', borderCollapse:'collapse' }}>
+            <thead>
+              <tr style={{ background:'#f8fafc' }}>
+                {['','Tour','Destination','Category','Price','Duration','Status','Actions'].map(h=>(
+                  <th key={h} style={{ padding:'12px 14px', textAlign:'left', fontSize:'0.68rem', fontWeight:700, color:'#94a3b8', letterSpacing:'0.06em', textTransform:'uppercase', borderBottom:'1px solid #f1f5f9', whiteSpace:'nowrap' }}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {isLoadingTours ? (
+                <tr><td colSpan={8} style={{ padding:'60px', textAlign:'center', color:'#94a3b8', fontSize:'0.875rem' }}>Loading tours…</td></tr>
+              ) : displayTours.length === 0 ? (
+                <tr><td colSpan={8} style={{ padding:'60px', textAlign:'center' }}>
+                  <Map size={40} style={{ color:'#e2e8f0', margin:'0 auto 12px' }} />
+                  <p style={{ color:'#94a3b8', fontSize:'0.875rem' }}>No tours yet. Click “New Tour” to add one.</p>
+                </td></tr>
+              ) : displayTours.map((tour, i) => {
+                const sm = TOUR_STATUS[tour.status] || TOUR_STATUS.inactive
+                const imgSrc = tour.imageUrl
+                  ? (tour.imageUrl.startsWith('data:')||tour.imageUrl.startsWith('http')||tour.imageUrl.startsWith('/') ? tour.imageUrl : `data:image/jpeg;base64,${tour.imageUrl}`)
+                  : null
+                return (
+                  <tr key={tour._id} style={{ borderBottom:'1px solid #f8fafc', background:i%2===0?'white':'#fafbfc', transition:'background 0.12s' }}
+                    onMouseEnter={e=>e.currentTarget.style.background='#f0f9ff'}
+                    onMouseLeave={e=>e.currentTarget.style.background=i%2===0?'white':'#fafbfc'}>
+                    <td style={{ padding:'10px 14px' }}>
+                      {imgSrc ? (
+                        <img src={imgSrc} alt={tour.name} style={{ width:'56px', height:'40px', objectFit:'cover', borderRadius:'8px', border:'1px solid #e2e8f0' }}
+                          onError={e=>{e.currentTarget.style.display='none';e.currentTarget.parentElement.innerHTML='<div style="width:56px;height:40px;background:linear-gradient(135deg,#e0f2fe,#bae6fd);border-radius:8px;display:flex;align-items:center;justify-content:center"><span style="font-size:0.6rem;color:#0369a1">No img</span></div>'}} />
                       ) : (
-                        <div style={{ width: '56px', height: '40px', background: '#e0f2fe', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                          <span style={{ fontSize: '0.65rem', color: '#94a3b8' }}>No img</span>
+                        <div style={{ width:'56px', height:'40px', background:'linear-gradient(135deg,#e0f2fe,#bae6fd)', borderRadius:'8px', display:'flex', alignItems:'center', justifyContent:'center' }}>
+                          <Map size={14} style={{ color:'#0369a1' }} />
                         </div>
                       )}
                     </td>
-                    <td style={{ padding: '12px', color: '#0c1f32', fontSize: '0.9rem', fontWeight: 600 }}>{tour.name}</td>
-                    <td style={{ padding: '12px', color: '#587089', fontSize: '0.85rem' }}>{tour.destination}</td>
-                    <td style={{ padding: '12px', color: '#587089', fontSize: '0.85rem' }}>{tour.category?.replace(/_/g, ' ')}</td>
-                    <td style={{ padding: '12px', color: '#0c1f32', fontSize: '0.9rem', fontWeight: 600 }}>${tour.price}</td>
-                    <td style={{ padding: '12px', color: '#587089', fontSize: '0.85rem' }}>{tour.startDate || '—'}</td>
-                    <td style={{ padding: '12px' }}>
-                      <span style={{ display: 'inline-block', padding: '3px 10px', borderRadius: '6px', fontSize: '0.78rem', fontWeight: 600, background: tour.status === 'active' ? '#d1fae5' : tour.status === 'draft' ? '#fef3c7' : '#fee2e2', color: tour.status === 'active' ? '#065f46' : tour.status === 'draft' ? '#92400e' : '#991b1b' }}>
-                        {tour.status}
-                      </span>
+                    <td style={{ padding:'12px 14px', maxWidth:'200px' }}>
+                      <div style={{ fontWeight:700, fontSize:'0.875rem', color:'#0f172a', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{tour.name}</div>
+                      {tour.tourCode && <div style={{ fontSize:'0.7rem', color:'#94a3b8', marginTop:'2px' }}>{tour.tourCode}</div>}
                     </td>
-                    <td style={{ padding: '12px' }}>
-                      <button onClick={() => handleEdit(tour)} style={{ padding: '6px 10px', background: '#e0f2fe', color: '#0369a1', border: 'none', borderRadius: '4px', cursor: 'pointer', marginRight: '6px' }}>
-                        <Edit2 style={{ width: '14px', height: '14px', display: 'inline-block' }} />
-                      </button>
-                      <button onClick={() => handleDelete(tour._id, tour.name)} style={{ padding: '6px 10px', background: '#fee2e2', color: '#991b1b', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
-                        <Trash2 style={{ width: '14px', height: '14px', display: 'inline-block' }} />
-                      </button>
+                    <td style={{ padding:'12px 14px', fontSize:'0.82rem', color:'#475569', whiteSpace:'nowrap' }}>{tour.destination||'—'}</td>
+                    <td style={{ padding:'12px 14px', fontSize:'0.75rem', color:'#64748b' }}>{(tour.category||'').replace(/_/g,' ')}</td>
+                    <td style={{ padding:'12px 14px', fontSize:'0.875rem', fontWeight:800, color:'#0ea5e9' }}>${(tour.price||0).toLocaleString()}</td>
+                    <td style={{ padding:'12px 14px', fontSize:'0.78rem', color:'#94a3b8', whiteSpace:'nowrap' }}>{tour.durationDays ? `${tour.durationDays}d` : tour.startDate||'—'}</td>
+                    <td style={{ padding:'12px 14px' }}>
+                      <div style={{ display:'flex', alignItems:'center', gap:'5px' }}>
+                        <div style={{ width:'7px', height:'7px', borderRadius:'50%', background:sm.dot }} />
+                        <span style={{ padding:'3px 9px', borderRadius:'20px', fontSize:'0.7rem', fontWeight:700, background:sm.bg, color:sm.color }}>{tour.status}</span>
+                      </div>
+                    </td>
+                    <td style={{ padding:'12px 14px' }}>
+                      <div style={{ display:'flex', gap:'5px' }}>
+                        <button onClick={()=>handleEdit(tour)} style={{ padding:'6px 9px', background:'#e0f2fe', color:'#0369a1', border:'none', borderRadius:'7px', cursor:'pointer', display:'flex', alignItems:'center', gap:'3px', fontSize:'0.75rem', fontWeight:600 }}><Edit2 size={12}/> Edit</button>
+                        <button onClick={()=>handleDelete(tour._id, tour.name)} style={{ padding:'6px 8px', background:'#fef2f2', color:'#dc2626', border:'none', borderRadius:'7px', cursor:'pointer' }}><Trash2 size={13}/></button>
+                      </div>
                     </td>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+        <div style={{ padding:'12px 16px', borderTop:'1px solid #f1f5f9', fontSize:'0.78rem', color:'#94a3b8' }}>
+          {displayTours.length} tour{displayTours.length!==1?'s':''}
+        </div>
       </div>
     </div>
   )

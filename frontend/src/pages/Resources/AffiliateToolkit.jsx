@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { Download, BarChart3, Gift, Mail, Users, TrendingUp } from 'lucide-react'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
@@ -27,7 +28,7 @@ const AffiliateToolkit = () => {
         }}
       >
         <div className="absolute inset-0 opacity-20">
-          <img src="/images/World Landmarks & Travel Inspiration.jpg" alt="" className="w-full h-full object-cover" />
+          <img src="/images/Global Curated Experiences.jpg" alt="" className="w-full h-full object-cover" />
         </div>
         <div className="max-w-4xl mx-auto px-6 relative z-10">
           <h1 className="text-5xl font-black mb-6" style={{ fontFamily: FONT }}>Affiliate Toolkit</h1>
@@ -49,9 +50,7 @@ const AffiliateToolkit = () => {
                   <IconComponent size={32} style={{ color: '#0ea5e9', marginBottom: '16px' }} />
                   <h3 style={{ fontWeight: 'bold', marginBottom: '8px', color: '#0c1f32' }}>{mat.title}</h3>
                   <p style={{ color: '#666', marginBottom: '16px', fontSize: '0.95rem' }}>{mat.desc}</p>
-                  <button style={{ width: '100%', padding: '10px 16px', background: '#0ea5e9', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 600, transition: 'background 0.2s' }} onMouseEnter={e => e.currentTarget.style.background = '#0369a1'} onMouseLeave={e => e.currentTarget.style.background = '#0ea5e9'}>
-                    Download
-                  </button>
+                  <Link to="/contact" style={{ display: 'block', padding: '10px 16px', background: '#0ea5e9', color: 'white', borderRadius: '8px', fontSize: '0.9rem', fontWeight: 600, textDecoration: 'none', textAlign: 'center' }}>Download</Link>
                 </div>
               )
             })}
@@ -66,9 +65,7 @@ const AffiliateToolkit = () => {
             <BarChart3 size={32} style={{ color: '#0369a1', marginBottom: '16px' }} />
             <h3 style={{ fontSize: '1.4rem', fontWeight: 'bold', marginBottom: '12px', color: '#0c1f32' }}>Commission Tracking</h3>
             <p style={{ color: '#555', marginBottom: '16px', lineHeight: '1.6' }}>Access your personalized affiliate dashboard to track clicks, conversions, and earnings in real-time.</p>
-            <button style={{ padding: '10px 24px', background: 'linear-gradient(135deg, #ff6b6b, #ee5a6f)', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 600, transition: 'transform 0.2s' }} onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-2px)'} onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}>
-              Access Dashboard
-            </button>
+            <Link to="/dashboard" style={{ display: 'inline-block', padding: '10px 24px', background: 'linear-gradient(135deg, #ff6b6b, #ee5a6f)', color: 'white', borderRadius: '8px', fontWeight: 600, textDecoration: 'none' }}>Access Dashboard</Link>
           </div>
           <div className="card p-8 bg-orange-50 rounded-2xl shadow hover:shadow-lg transition-all">
             <Gift size={32} style={{ color: '#f97316', marginBottom: '16px' }} />
@@ -90,12 +87,12 @@ const AffiliateToolkit = () => {
         <div className="max-w-2xl mx-auto text-center">
           <h2 className="text-4xl font-black text-gray-900 mb-4" style={{ fontFamily: FONT }}>Start Earning Today</h2>
           <p className="text-lg text-gray-700 mb-8 font-semibold" style={{ fontFamily: FONT }}>Join our affiliate program and earn generous commissions on every booking.</p>
-          <a href="#join-affiliate" className="inline-flex items-center gap-2 py-4 px-8 rounded-full text-white font-black text-lg transition-all hover:shadow-lg hover:-translate-y-0.5 justify-center" style={{
+          <Link to="/solutions/business-opportunities" className="inline-flex items-center gap-2 py-4 px-8 rounded-full text-white font-black text-lg transition-all hover:shadow-lg hover:-translate-y-0.5 justify-center" style={{
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
             boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
           }}>
             <TrendingUp size={22} /> Join Affiliate Program
-          </a>
+          </Link>
         </div>
       </section>
     </div>

@@ -32,7 +32,7 @@ const BecomeAnAdvisor = () => {
         overflow: 'hidden'
       }}>
         <div className="absolute inset-0 opacity-20">
-          <img src="/images/World Landmarks & Travel Inspiration.jpg" alt="" className="w-full h-full object-cover" />
+          <img src="/images/Global Curated Experiences.jpg" alt="" className="w-full h-full object-cover" />
         </div>
         <div className="max-w-6xl mx-auto text-center relative z-10">
           <h1 className="text-5xl md:text-6xl font-black text-white mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>

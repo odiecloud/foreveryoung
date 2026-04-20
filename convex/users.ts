@@ -101,6 +101,40 @@ export const getTeamUnder = query({
   },
 });
 
+// ===== PASSWORD HASHING (Web Crypto API — works in Convex runtime) =====
+async function hashPassword(password: string): Promise<string> {
+  const encoder = new TextEncoder()
+  const salt = crypto.getRandomValues(new Uint8Array(16))
+  const keyMaterial = await crypto.subtle.importKey(
+    'raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits']
+  )
+  const hashBuffer = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+    keyMaterial, 256
+  )
+  const toBase64 = (buf: Uint8Array) => btoa(String.fromCharCode(...buf))
+  return `pbkdf2:${toBase64(salt)}:${toBase64(new Uint8Array(hashBuffer))}`
+}
+
+async function verifyPassword(password: string, stored: string): Promise<boolean> {
+  if (!stored || !stored.startsWith('pbkdf2:')) {
+    return password === stored
+  }
+  const parts = stored.split(':')
+  if (parts.length !== 3) return password === stored
+  const salt = Uint8Array.from(atob(parts[1]), c => c.charCodeAt(0))
+  const encoder = new TextEncoder()
+  const keyMaterial = await crypto.subtle.importKey(
+    'raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits']
+  )
+  const hashBuffer = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+    keyMaterial, 256
+  )
+  const newHash = btoa(String.fromCharCode(...new Uint8Array(hashBuffer)))
+  return newHash === parts[2]
+}
+
 // ===== AUTHENTICATION FUNCTIONS =====
 export const register = mutation({
   args: {
@@ -122,14 +156,15 @@ export const register = mutation({
     }
 
     // Create new user with role "client"
+    const hashed = await hashPassword(args.password)
     const userId = await ctx.db.insert("users", {
       email: args.email,
-      password: args.password, // In production, this should be hashed
+      password: hashed,
       firstName: args.firstName,
       lastName: args.lastName,
       phone: args.phone,
-      role: "client",
-      status: "active",
+      role: (args.role as "super_admin" | "mca" | "advisor" | "client") ?? "client",
+      status: (args.status as "active" | "inactive") ?? "active",
       createdAt: Date.now(),
       updatedAt: Date.now(),
     });
@@ -160,8 +195,8 @@ export const login = mutation({
       throw new Error("User not found");
     }
 
-    // Simple password comparison (in production, use bcrypt comparison)
-    if (user.password !== args.password) {
+    const passwordMatch = await verifyPassword(args.password, user.password || '')
+    if (!passwordMatch) {
       throw new Error("Invalid password");
     }
 
@@ -178,6 +213,39 @@ export const login = mutation({
     };
   },
 });
+
+export const changePassword = mutation({
+  args: {
+    userId: v.id("users"),
+    currentPassword: v.string(),
+    newPassword: v.string(),
+  },
+  handler: async (ctx, args) => {
+    const user = await ctx.db.get(args.userId)
+    if (!user) throw new Error("User not found")
+    const ok = await verifyPassword(args.currentPassword, user.password || '')
+    if (!ok) throw new Error("Current password is incorrect")
+    const hashed = await hashPassword(args.newPassword)
+    await ctx.db.patch(args.userId, { password: hashed, updatedAt: Date.now() })
+    return { success: true }
+  },
+})
+
+export const rehashPlainPasswords = mutation({
+  args: {},
+  handler: async (ctx) => {
+    const users = await ctx.db.query("users").collect()
+    let count = 0
+    for (const user of users) {
+      if (user.password && !user.password.startsWith('pbkdf2:')) {
+        const hashed = await hashPassword(user.password)
+        await ctx.db.patch(user._id, { password: hashed, updatedAt: Date.now() })
+        count++
+      }
+    }
+    return { rehashed: count }
+  },
+})
 
 export const getCurrentUser = query({
   args: { userId: v.id("users") },

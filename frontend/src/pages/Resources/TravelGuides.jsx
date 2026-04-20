@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { BookOpen, Map, Mountain, Compass, Download, ArrowRight } from 'lucide-react'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
@@ -29,7 +30,7 @@ const TravelGuides = () => {
         }}
       >
         <div className="absolute inset-0 opacity-20">
-          <img src="/images/World Landmarks & Travel Inspiration.jpg" alt="" className="w-full h-full object-cover" />
+          <img src="/images/Global Curated Experiences.jpg" alt="" className="w-full h-full object-cover" />
         </div>
         <div className="max-w-4xl mx-auto px-6 relative z-10">
           <h1 className="text-5xl font-black mb-6" style={{ fontFamily: FONT }}>Travel Guides</h1>
@@ -53,9 +54,7 @@ const TravelGuides = () => {
                     <p style={{ marginBottom: '8px' }}><strong>Highlights:</strong> {guide.highlights}</p>
                     <p><strong>Best Time:</strong> {guide.best}</p>
                   </div>
-                  <button style={{ width: '100%', padding: '10px 16px', background: '#0ea5e9', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 600, transition: 'background 0.2s' }} onMouseEnter={e => e.currentTarget.style.background = '#0369a1'} onMouseLeave={e => e.currentTarget.style.background = '#0ea5e9'}>
-                    Read Guide
-                  </button>
+                  <Link to="/contact" style={{ display: 'block', width: '100%', padding: '10px 16px', background: '#0ea5e9', color: 'white', borderRadius: '8px', fontWeight: 600, textDecoration: 'none', textAlign: 'center', boxSizing: 'border-box' }}>Read Guide</Link>
                 </div>
               )
             })}
@@ -87,12 +86,12 @@ const TravelGuides = () => {
         <div className="max-w-2xl mx-auto text-center">
           <h2 className="text-4xl font-black text-gray-900 mb-4" style={{ fontFamily: FONT }}>Download Your Guide Today</h2>
           <p className="text-lg text-gray-700 mb-8 font-semibold" style={{ fontFamily: FONT }}>Select a destination and start planning your African adventure.</p>
-          <a href="#guides" className="inline-flex items-center gap-2 py-4 px-8 rounded-full text-white font-black text-lg transition-all hover:shadow-lg hover:-translate-y-0.5 justify-center" style={{
+          <Link to="/tours/all" className="inline-flex items-center gap-2 py-4 px-8 rounded-full text-white font-black text-lg transition-all hover:shadow-lg hover:-translate-y-0.5 justify-center" style={{
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
             boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
           }}>
-            <Download size={22} /> Explore Guides
-          </a>
+            <Download size={22} /> Explore Tours
+          </Link>
         </div>
       </section>
     </div>
