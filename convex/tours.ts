@@ -104,6 +104,7 @@ export const create = mutation({
     heroEyebrow: v.optional(v.string()),
     heroTitle: v.optional(v.string()),
     heroDescription: v.optional(v.string()),
+    itinerarySubtitle: v.optional(v.string()),
     destination: v.string(),
     destinationCountry: v.string(),
     travelStyle: v.optional(v.string()),
@@ -200,6 +201,7 @@ export const create = mutation({
       heroEyebrow: args.heroEyebrow,
       heroTitle: args.heroTitle,
       heroDescription: args.heroDescription,
+      itinerarySubtitle: args.itinerarySubtitle,
       destination: args.destination,
       destinationCountry: args.destinationCountry,
       travelStyle: args.travelStyle,
@@ -293,6 +295,7 @@ export const update = mutation({
     heroEyebrow: v.optional(v.string()),
     heroTitle: v.optional(v.string()),
     heroDescription: v.optional(v.string()),
+    itinerarySubtitle: v.optional(v.string()),
     destination: v.optional(v.string()),
     destinationCountry: v.optional(v.string()),
     travelStyle: v.optional(v.string()),
@@ -375,7 +378,7 @@ export const update = mutation({
     const { id, groupSizeMin, groupSizeMax, ...rest } = args;
     const ALLOWED_FIELDS = new Set([
       'name', 'slug', 'description', 'shortDescription', 'longDescription',
-      'heroEyebrow', 'heroTitle', 'heroDescription',
+      'heroEyebrow', 'heroTitle', 'heroDescription', 'itinerarySubtitle',
       'destination', 'destinationCountry', 'travelStyle', 'bestFor',
       'inclusionsSummary', 'supportLevel', 'bookingType',
       'countryId', 'regionId', 'category', 'price', 'basePrice', 'duration',

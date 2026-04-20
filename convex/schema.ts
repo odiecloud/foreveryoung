@@ -116,6 +116,7 @@ export default defineSchema({
     heroEyebrow: v.optional(v.string()),
     heroTitle: v.optional(v.string()),
     heroDescription: v.optional(v.string()),
+    itinerarySubtitle: v.optional(v.string()),
     destination: v.string(),
     destinationCountry: v.string(),
     travelStyle: v.optional(v.string()),

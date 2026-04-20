@@ -37,7 +37,7 @@ const EMPTY_FORM = {
   // Basic Info
   name: '', slug: '', tourCode: '', description: '', destination: '',
   shortDescription: '', longDescription: '',
-  heroEyebrow: '', heroTitle: '', heroDescription: '',
+  heroEyebrow: '', heroTitle: '', heroDescription: '', itinerarySubtitle: '',
   travelStyle: '', bestFor: '', inclusionsSummary: '', supportLevel: '', bookingType: '',
   regionId: '', countryId: '', category: 'adventure_tours',
   durationDays: '', durationNights: '', startDay: '', endDay: '', groupSizeMin: '', groupSizeMax: '',
@@ -254,6 +254,7 @@ const TourManagement = memo(() => {
       heroEyebrow: tour.heroEyebrow || '',
       heroTitle: tour.heroTitle || '',
       heroDescription: tour.heroDescription || '',
+      itinerarySubtitle: tour.itinerarySubtitle || '',
       destination: tour.destination || '',
       travelStyle: tour.travelStyle || '',
       bestFor: tour.bestFor || '',
@@ -348,6 +349,7 @@ const TourManagement = memo(() => {
         heroEyebrow: formData.heroEyebrow || undefined,
         heroTitle: formData.heroTitle || undefined,
         heroDescription: formData.heroDescription || undefined,
+        itinerarySubtitle: formData.itinerarySubtitle || undefined,
         destination: formData.destination,
         destinationCountry,
         travelStyle: formData.travelStyle || undefined,
@@ -780,6 +782,12 @@ const TourManagement = memo(() => {
               <textarea value={formData.heroDescription} onChange={e => set('heroDescription', e.target.value)} placeholder="Hero section description" rows={3} style={{ ...inputStyle, resize: 'vertical' }} />
             </div>
 
+            {/* ITINERARY SUBTITLE */}
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label style={labelStyle}>Itinerary Section Subtitle</label>
+              <input type="text" value={formData.itinerarySubtitle} onChange={e => set('itinerarySubtitle', e.target.value)} placeholder="e.g. Structured for comfort, expert-led days of wildlife immersion" style={inputStyle} />
+            </div>
+
             {/* ITINERARY — full width */}
             <div style={{ gridColumn: '1 / -1' }}>
               <label style={labelStyle}>Day-by-Day Itinerary</label>
@@ -1017,6 +1025,8 @@ const TourManagement = memo(() => {
                     <input type="text" value={val('passport_validity')} onChange={e => setReq('passport_validity', e.target.value)} placeholder="Passport validity" style={inputStyle} />
                     <input type="text" value={val('visa_required')} onChange={e => setReq('visa_required', e.target.value)} placeholder="Visa required" style={inputStyle} />
                     <input type="text" value={val('vaccinations')} onChange={e => setReq('vaccinations', e.target.value)} placeholder="Vaccinations" style={inputStyle} />
+                    <input type="text" value={val('optional_addon')} onChange={e => setReq('optional_addon', e.target.value)} placeholder="Optional add-on (e.g. Airport transfer + dinner $50/guest)" style={{...inputStyle, gridColumn:'1/-1'}} />
+                    <input type="text" value={val('deposit_notes')} onChange={e => setReq('deposit_notes', e.target.value)} placeholder="Deposit notes (e.g. park regulations and safety)" style={{...inputStyle, gridColumn:'1/-1'}} />
                   </div>
                 )
               })()}
