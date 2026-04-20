@@ -1,5 +1,6 @@
 import React from 'react'
-import { HiSparkles, HiPalette, HiBriefcase, HiTruck, HiGlobe, HiUsers } from 'react-icons/hi2'
+import { HiSparkles, HiBriefcase, HiTruck, HiUsers } from 'react-icons/hi2'
+import { HiGlobe, HiLightBulb } from 'react-icons/hi'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -39,7 +40,7 @@ const Manufacturing = () => {
             <p className="text-gray-600">Branded travel wear and cultural fashion</p>
           </div>
           <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
-            <HiPalette size={36} style={{ color: '#000000', marginBottom: '16px' }} />
+            <HiLightBulb size={36} style={{ color: '#000000', marginBottom: '16px' }} />
             <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Cultural Goods</h2>
             <p className="text-gray-600">Authentic local crafts and souvenirs</p>
           </div>

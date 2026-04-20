@@ -1,15 +1,15 @@
 import React from 'react'
-import { HiGlobe, HiLightningBolt, HiUsers, HiOfficeBuilding, HiArrowTrendingUp, HiLockClosed, HiArrowRight } from 'react-icons/hi2'
+import { HiGlobeAlt, HiLightningBolt, HiUsers, HiOfficeBuilding, HiArrowCircleUp, HiLockClosed, HiArrowRight } from 'react-icons/hi'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 const Trade = () => {
   const features = [
-    { icon: HiGlobe, title: 'Global Trade Network', desc: 'Connect with businesses across continents for seamless trade relationships and commerce opportunities.' },
+    { icon: HiGlobeAlt, title: 'Global Trade Network', desc: 'Connect with businesses across continents for seamless trade relationships and commerce opportunities.' },
     { icon: HiLightningBolt, title: 'Fast Transactions', desc: 'Streamlined processes enabling quick negotiation and execution of trade agreements.' },
     { icon: HiUsers, title: 'Partnership Focused', desc: 'Build long-term relationships with verified vendors, buyers, and distributors worldwide.' },
     { icon: HiOfficeBuilding, title: 'Enterprise Solutions', desc: 'Scalable solutions tailored for businesses of all sizes, from startups to large corporations.' },
-    { icon: HiArrowTrendingUp, title: 'Market Insights', desc: 'Access real-time market data and trends to make informed business decisions.' },
+    { icon: HiArrowCircleUp, title: 'Market Insights', desc: 'Access real-time market data and trends to make informed business decisions.' },
     { icon: HiLockClosed, title: 'Secure & Verified', desc: 'All partners verified for credibility, ensuring safe and reliable trade transactions.' }
   ]
 

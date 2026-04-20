@@ -1,5 +1,6 @@
 import React from 'react'
-import { HiBriefcase, HiUsers, HiGlobe, HiChartBar, HiDocument } from 'react-icons/hi2'
+import { HiBriefcase, HiUsers, HiChartBar, HiDocument } from 'react-icons/hi2'
+import { HiGlobe } from 'react-icons/hi'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 

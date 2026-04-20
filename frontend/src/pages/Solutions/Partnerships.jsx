@@ -1,5 +1,6 @@
 import React from 'react'
-import { HiBuildingLibrary, HiCode, HiUsers, HiGlobalAlt, HiSparkles } from 'react-icons/hi2'
+import { HiUsers, HiSparkles, HiGlobe } from 'react-icons/hi'
+import { HiCodeBracketSquare, HiBuildingLibrary} from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -39,7 +40,7 @@ const Partnerships = () => {
             <p className="text-gray-600">Hotels, airlines, tour operators and travel service providers</p>
           </div>
           <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
-            <HiCode size={36} style={{ color: '#000000', marginBottom: '16px' }} />
+            <HiCodeBracketSquare size={36} style={{ color: '#000000', marginBottom: '16px' }} />
             <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Tech Partnerships</h2>
             <p className="text-gray-600">ODIETECH integration and digital innovation development</p>
           </div>
