@@ -1,5 +1,5 @@
 import React from 'react'
-import { Target, Lightbulb, Users, Globe, TrendingUp, Heart } from 'lucide-react'
+import { HiTarget, HiLightBulb, HiUsers, HiGlobe, HiArrowTrendingUp, HiHeart } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -77,7 +77,7 @@ const VisionMission = () => {
               const IconComponent = pillar.icon
               return (
                 <div key={idx} className="card p-6 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all" style={{ textAlign: 'center' }}>
-                  <IconComponent size={36} style={{ color: '#0ea5e9', margin: '0 auto 16px', display: 'block' }} />
+                  <IconComponent size={36} style={{ color: '#000000', margin: '0 auto 16px', display: 'block' }} />
                   <h3 style={{ fontWeight: 'bold', marginBottom: '8px', color: '#0c1f32', fontSize: '1.1rem' }}>{pillar.title}</h3>
                   <p style={{ color: '#666', fontSize: '0.95rem' }}>{pillar.desc}</p>
                 </div>

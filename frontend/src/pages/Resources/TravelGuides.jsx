@@ -1,17 +1,16 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
-import { BookOpen, Map, Mountain, Compass, Download, ArrowRight } from 'lucide-react'
+import { HiBookOpen, HiMap, HiSparkles, HiCompass, HiDownload, HiArrowRight } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 const TravelGuides = () => {
   const guides = [
-    { country: 'Rwanda', highlights: 'Gorillas, Volcanoes, Lakes', best: 'Year-round', icon: Mountain },
-    { country: 'Kenya', highlights: 'Safari, Wildlife, Coast', best: 'July-September', icon: Compass },
-    { country: 'Ghana', highlights: 'Culture, History, Beaches', best: 'December-March', icon: BookOpen },
-    { country: 'Morocco', highlights: 'Deserts, Mountains, Medinas', best: 'October-April', icon: Map },
-    { country: 'Tanzania', highlights: 'Kilimanjaro, Zanzibar, Safari', best: 'June-October', icon: Mountain },
-    { country: 'Ethiopia', highlights: 'Lalibela, Addis Ababa, Danakil', best: 'October-March', icon: BookOpen },
+    { country: 'Rwanda', highlights: 'Gorillas, Volcanoes, Lakes', best: 'Year-round', icon: HiSparkles },
+    { country: 'Kenya', highlights: 'Safari, Wildlife, Coast', best: 'July-September', icon: HiCompass },
+    { country: 'Ghana', highlights: 'Culture, History, Beaches', best: 'December-March', icon: HiBookOpen },
+    { country: 'Morocco', highlights: 'Deserts, Mountains, Medinas', best: 'October-April', icon: HiMap },
+    { country: 'Tanzania', highlights: 'Kilimanjaro, Zanzibar, Safari', best: 'June-October', icon: HiSparkles },
+    { country: 'Ethiopia', highlights: 'Lalibela, Addis Ababa, Danakil', best: 'October-March', icon: HiBookOpen },
   ]
 
   return (
@@ -48,7 +47,7 @@ const TravelGuides = () => {
               const IconComponent = guide.icon
               return (
                 <div key={idx} className="card p-6 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300">
-                  <IconComponent size={36} style={{ color: '#0ea5e9', marginBottom: '16px' }} />
+                  <IconComponent size={36} style={{ color: '#000000', marginBottom: '16px' }} />
                   <h3 style={{ fontSize: '1.4rem', fontWeight: 'bold', marginBottom: '12px', color: '#0c1f32' }}>{guide.country}</h3>
                   <div style={{ color: '#555', lineHeight: '2', marginBottom: '16px' }}>
                     <p style={{ marginBottom: '8px' }}><strong>Highlights:</strong> {guide.highlights}</p>
@@ -90,8 +89,8 @@ const TravelGuides = () => {
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
             boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
           }}>
-            <Download size={22} /> Explore Tours
-          </Link>
+            <HiDownload size={22} style={{ color: '#ffffff' }} /> Explore Guides
+          </a>
         </div>
       </section>
     </div>

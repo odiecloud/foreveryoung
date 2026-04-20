@@ -1,6 +1,5 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
-import { Hotel, Code, Users, Globe, ArrowRight, CheckCircle, Link2, Leaf, Network, Building2, Zap, TrendingUp } from 'lucide-react'
+import { HiBuildingLibrary, HiCode, HiUsers, HiGlobalAlt, HiSparkles } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -73,6 +72,24 @@ const Partnerships = () => (
               </div>
             )
           })}
+      {/* PARTNERSHIP CATEGORIES SECTION */}
+      <section className="py-16 px-4 animate-fade-in-up" style={{ background: '#f8fafc' }}>
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
+            <HiBuildingLibrary size={36} style={{ color: '#000000', marginBottom: '16px' }} />
+            <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Tourism Partnerships</h2>
+            <p className="text-gray-600">Hotels, airlines, tour operators and travel service providers</p>
+          </div>
+          <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
+            <HiCode size={36} style={{ color: '#000000', marginBottom: '16px' }} />
+            <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Tech Partnerships</h2>
+            <p className="text-gray-600">ODIETECH integration and digital innovation development</p>
+          </div>
+          <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
+            <HiUsers size={36} style={{ color: '#000000', marginBottom: '16px' }} />
+            <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>NGO & Government</h2>
+            <p className="text-gray-600">Community and sustainable development initiatives</p>
+          </div>
         </div>
       </div>
     </section>

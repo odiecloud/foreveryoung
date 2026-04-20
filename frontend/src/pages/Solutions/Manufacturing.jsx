@@ -1,6 +1,5 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
-import { Shirt, Palette, Briefcase, Truck, Globe, Users, ArrowRight, CheckCircle, Package, Zap, TrendingUp } from 'lucide-react'
+import { HiSparkles, HiPalette, HiBriefcase, HiTruck, HiGlobe, HiUsers } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -71,6 +70,24 @@ const Manufacturing = () => (
               </div>
             )
           })}
+      {/* INFO CARDS SECTION */}
+      <section className="py-16 px-4 animate-fade-in-up" style={{ background: '#f8fafc' }}>
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
+            <HiSparkles size={36} style={{ color: '#000000', marginBottom: '16px' }} />
+            <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Apparel</h2>
+            <p className="text-gray-600">Branded travel wear and cultural fashion</p>
+          </div>
+          <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
+            <HiPalette size={36} style={{ color: '#000000', marginBottom: '16px' }} />
+            <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Cultural Goods</h2>
+            <p className="text-gray-600">Authentic local crafts and souvenirs</p>
+          </div>
+          <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
+            <HiBriefcase size={36} style={{ color: '#000000', marginBottom: '16px' }} />
+            <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Travel Accessories</h2>
+            <p className="text-gray-600">High-quality travel products</p>
+          </div>
         </div>
       </div>
     </section>
@@ -95,6 +112,19 @@ const Manufacturing = () => (
               </div>
             )
           })}
+      {/* SUPPLY CHAIN SECTION */}
+      <section className="py-16 px-4 animate-fade-in-up" style={{ background: '#fff' }}>
+        <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="card p-8 bg-sky-50 rounded-2xl shadow hover:shadow-lg transition-all flex flex-col items-center text-center">
+            <HiTruck size={32} style={{ color: '#000000', marginBottom: '8px' }} />
+            <div className="font-bold text-lg mb-1">Supply Chain Integration</div>
+            <div className="text-gray-700 text-sm">Seamless integration with our tourism operations ensures quality and sustainability across the supply chain.</div>
+          </div>
+          <div className="card p-8 bg-sky-50 rounded-2xl shadow hover:shadow-lg transition-all flex flex-col items-center text-center">
+            <Globe size={32} className="text-sky-700 mb-2" />
+            <div className="font-bold text-lg mb-1">Export Pipeline via ODIECLOUD</div>
+            <div className="text-gray-700 text-sm">Leverage ODIECLOUD²π to reach global markets and scale your manufacturing operations.</div>
+          </div>
         </div>
       </div>
     </section>

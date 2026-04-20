@@ -1,6 +1,5 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
-import { Shield, Globe, AlertCircle, CheckCircle, MapPin, FileCheck } from 'lucide-react'
+import { HiShieldCheck, HiGlobe, HiExclamationCircle, HiCheckCircle, HiMapPin, HiDocument } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -43,7 +42,7 @@ const VisaRequirements = () => {
       {/* WARNING BANNER */}
       <section className="py-6 px-4" style={{ background: '#fff3cd' }}>
         <div className="max-w-4xl mx-auto flex items-center gap-3">
-          <AlertCircle size={24} style={{ color: '#ff9800', flexShrink: 0 }} />
+          <HiExclamationCircle size={24} style={{ color: '#ff9800', flexShrink: 0 }} />
           <p style={{ color: '#333', fontWeight: '600', margin: 0 }}>Entry requirements can change. Always check with your embassy before travel.</p>
         </div>
       </section>
@@ -53,7 +52,7 @@ const VisaRequirements = () => {
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {visaData.map((visa, idx) => (
             <div key={idx} className="card p-6 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border-l-4" style={{ borderLeftColor: '#0ea5e9' }}>
-              <MapPin size={28} style={{ color: '#0ea5e9', marginBottom: '12px' }} />
+              <HiMapPin size={28} style={{ color: '#000000', marginBottom: '12px' }} />
               <h3 style={{ fontSize: '1.3rem', fontWeight: 'bold', marginBottom: '12px', color: '#0c1f32' }}>{visa.country}</h3>
               <div style={{ color: '#555', lineHeight: '1.8', fontSize: '0.95rem' }}>
                 <p style={{ marginBottom: '8px' }}><strong>Visa Type:</strong> {visa.type}</p>
@@ -71,12 +70,12 @@ const VisaRequirements = () => {
         <div className="max-w-4xl mx-auto">
           <div style={{ padding: '32px', background: 'linear-gradient(135deg, rgba(244, 114, 182, 0.1) 0%, rgba(233, 64, 87, 0.08) 100%)', borderRadius: '16px', border: '2px solid rgba(244, 114, 182, 0.2)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
-              <FileCheck size={32} style={{ color: '#f472b6' }} />
+              <HiDocument size={32} style={{ color: '#f472b6' }} />
               <h2 style={{ fontSize: '1.6rem', fontWeight: 'bold', color: '#0c1f32', margin: 0 }}>Required Documents</h2>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px', color: '#555' }}>
-              <div style={{ display: 'flex', gap: '10px' }}><CheckCircle size={20} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Valid passport (6+ months validity)</span></div>
-              <div style={{ display: 'flex', gap: '10px' }}><CheckCircle size={20} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Return ticket</span></div>
+              <div style={{ display: 'flex', gap: '10px' }}><HiCheckCircle size={20} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Valid passport (6+ months validity)</span></div>
+              <div style={{ display: 'flex', gap: '10px' }}><HiCheckCircle size={20} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Return ticket</span></div>
               <div style={{ display: 'flex', gap: '10px' }}><CheckCircle size={20} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Proof of accommodation</span></div>
               <div style={{ display: 'flex', gap: '10px' }}><CheckCircle size={20} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Travel insurance (recommended)</span></div>
               <div style={{ display: 'flex', gap: '10px' }}><CheckCircle size={20} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Vaccination certificates (if required)</span></div>

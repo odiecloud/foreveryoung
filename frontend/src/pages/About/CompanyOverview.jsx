@@ -1,5 +1,5 @@
 import React from 'react'
-import { TrendingUp, Users, Globe, Star, Award, Zap } from 'lucide-react'
+import { HiArrowTrendingUp, HiUsers, HiGlobe, HiStar, HiAcademicCap, HiLightningBolt } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -52,7 +52,7 @@ const CompanyOverview = () => {
               const IconComponent = stat.icon
               return (
                 <div key={idx} style={{ textAlign: 'center', padding: '24px', background: '#fff', borderRadius: '12px', boxShadow: '0 2px 8px rgba(0,0,0,0.08)' }}>
-                  <IconComponent size={32} style={{ color: '#0ea5e9', margin: '0 auto 12px', display: 'block' }} />
+                  <IconComponent size={32} style={{ color: '#000000', margin: '0 auto 12px', display: 'block' }} />
                   <p style={{ fontSize: '2.2rem', fontWeight: 'black', color: '#0c1f32', margin: '0 0 8px' }}>{stat.number}</p>
                   <p style={{ fontSize: '1rem', color: '#666', fontWeight: 500 }}>{stat.label}</p>
                 </div>

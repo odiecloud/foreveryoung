@@ -1,6 +1,5 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
-import { Briefcase, Users, Globe, BarChart2, TrendingUp, ArrowRight, CheckCircle, DollarSign, Zap, Shield, Building2, Layers } from 'lucide-react'
+import { HiBriefcase, HiUsers, HiGlobe, HiChartBar, HiDocument } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -73,13 +72,27 @@ const Investment = () => (
       </div>
     </section>
 
-    {/* MARKET STATS */}
-    <div style={{ background: '#0f172a', padding: '28px 24px' }}>
-      <div style={{ maxWidth: '900px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))', gap: '24px', textAlign: 'center' }}>
-        {STATS.map(s => (
-          <div key={s.l}>
-            <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#38bdf8', lineHeight: 1 }}>{s.v}</div>
-            <div style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.5)', marginTop: '6px', fontWeight: 600 }}>{s.l}</div>
+      {/* INFO CARDS SECTION */}
+      <section className="py-16 px-4 animate-fade-in-up" style={{ background: '#f8fafc' }}>
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
+            <HiChartBar size={36} style={{ color: '#000000', marginBottom: '16px' }} />
+            <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Investment Thesis</h2>
+            <p className="text-gray-600">Tourism + Infrastructure + Digital Innovation = Exponential Growth</p>
+          </div>
+          <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
+            <HiGlobe size={36} style={{ color: '#000000', marginBottom: '16px' }} />
+            <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Market Opportunity</h2>
+            <p className="text-gray-600">Africa's tourism market is growing at 5.5% annually. The digital transformation of travel creates unprecedented opportunities for early investors.</p>
+          </div>
+          <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
+            <HiUsers size={36} style={{ color: '#000000', marginBottom: '16px' }} />
+            <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Investment Vehicles</h2>
+            <ul className="text-gray-600 text-left" style={{ listStyle: 'none', padding: 0 }}>
+              <li style={{ marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}><HiBriefcase size={18} style={{ color: '#000000' }} /> <strong>Equity Investment</strong> - Direct stake in Forever Young Tours</li>
+              <li style={{ marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}><HiUsers size={18} style={{ color: '#000000' }} /> <strong>Joint Ventures</strong> - Co-develop regional expansion</li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><HiGlobe size={18} style={{ color: '#000000' }} /> <strong>Strategic Partnerships</strong> - ODIECLOUD ecosystem integration</li>
+            </ul>
           </div>
         ))}
       </div>
@@ -126,12 +139,31 @@ const Investment = () => (
       </div>
     </section>
 
-    {/* WHY INVEST */}
-    <section style={{ padding: '80px 24px', background: '#f8fafc' }}>
-      <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
-        <div style={{ textAlign: 'center', marginBottom: '52px' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0369a1', letterSpacing: '0.1em', marginBottom: '12px', textTransform: 'uppercase' }}>THE INVESTMENT CASE</div>
-          <h2 style={{ fontSize: 'clamp(1.6rem,3vw,2.2rem)', fontWeight: 900, color: '#0f172a', letterSpacing: '-0.02em' }}>Why Invest in FYT?</h2>
+      {/* CTA SECTION */}
+      <section className="py-20 px-6 animate-fade-in-up" style={{
+        background: 'linear-gradient(135deg, rgba(14, 165, 233, 0.08) 0%, rgba(3, 105, 161, 0.06) 100%)'
+      }}>
+        <div className="max-w-2xl mx-auto text-center grid grid-cols-1 md:grid-cols-2 gap-8">
+          <a
+            href="#contact-investor"
+            className="inline-flex items-center gap-2 py-4 px-8 rounded-full text-white font-black text-lg transition-all hover:shadow-lg hover:-translate-y-0.5 justify-center"
+            style={{
+              background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
+              boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
+            }}
+          >
+            <HiDocument size={22} style={{ color: '#ffffff' }} /> Investor Contact Form
+          </a>
+          <a
+            href="#download-brief"
+            className="inline-flex items-center gap-2 py-4 px-8 rounded-full text-white font-black text-lg transition-all hover:shadow-lg hover:-translate-y-0.5 justify-center"
+            style={{
+              background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
+              boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
+            }}
+          >
+            <FileText size={22} /> Download Investor Brief
+          </a>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: '20px' }}>
           {WHY.map(w => {

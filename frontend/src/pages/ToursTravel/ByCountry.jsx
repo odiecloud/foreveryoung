@@ -1,7 +1,5 @@
-import React, { useMemo } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowRight, Calendar, MapPin } from 'lucide-react'
-import { useScopedTours } from '../../hooks/useConvex'
+import React from 'react'
+import { HiGlobe, HiFlag, HiMapPin, HiUsers, HiArrowRight, HiCalendar } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -87,6 +85,34 @@ const ByCountry = () => {
                       Explore {country.name} <ArrowRight size={16} />
                     </Link>
                   </div>
+                <div key={idx} className="card p-6 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300">
+                  <IconComponent size={36} style={{ color: '#000000', marginBottom: '16px' }} />
+                  <h3 style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#0c1f32', marginBottom: '8px' }}>{country.name}</h3>
+                  <p style={{ color: '#666', marginBottom: '12px', fontSize: '0.95rem' }}>{country.highlights}</p>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '16px' }}>
+                    <span style={{ color: '#0369a1', fontWeight: '600', fontSize: '0.9rem' }}>{country.tours} tours available</span>
+                  </div>
+                  <button 
+                    style={{ 
+                      display: 'flex', 
+                      alignItems: 'center', 
+                      gap: '8px',
+                      width: '100%',
+                      padding: '10px 16px', 
+                      background: '#0ea5e9', 
+                      color: 'white', 
+                      border: 'none', 
+                      borderRadius: '8px', 
+                      cursor: 'pointer', 
+                      fontWeight: '600',
+                      justifyContent: 'center',
+                      transition: 'background 0.2s'
+                    }}
+                    onMouseEnter={e => e.currentTarget.style.background = '#0369a1'}
+                    onMouseLeave={e => e.currentTarget.style.background = '#0ea5e9'}
+                  >
+                    Explore <HiArrowRight size={16} style={{ color: '#ffffff' }} />
+                  </button>
                 </div>
               )
             })}

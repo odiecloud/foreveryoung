@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { HelpCircle, ChevronDown, MessageCircle, ArrowRight } from 'lucide-react'
+import { HiQuestionMarkCircle, HiChevronDown, HiChatBubbleLeftRight, HiArrowRight } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -76,7 +75,7 @@ const FAQs = () => {
                 }}
               >
                 <span style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <HelpCircle size={20} style={{ color: '#0ea5e9', flexShrink: 0 }} />
+                  <HiQuestionMarkCircle size={20} style={{ color: '#000000', flexShrink: 0 }} />
                   {faq.q}
                 </span>
                 <ChevronDown size={20} style={{ color: '#0ea5e9', transform: openFAQ === idx ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.3s' }} />

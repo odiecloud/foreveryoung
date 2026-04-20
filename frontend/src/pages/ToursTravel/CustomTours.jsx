@@ -1,6 +1,5 @@
-import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { Wand2, MapPin, Users, DollarSign, ArrowRight, CheckCircle, Send, Compass, Mountain, Palmtree, Crown } from 'lucide-react'
+import React from 'react'
+import { HiSparkles, HiMapPin, HiCurrencyDollar, HiArrowRight } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 

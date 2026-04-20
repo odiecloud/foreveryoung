@@ -1,15 +1,14 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
-import { Download, BarChart3, Gift, Mail, Users, TrendingUp } from 'lucide-react'
+import { HiDownload, HiChartBar, HiGift, HiMail, HiUsers, HiArrowTrendingUp } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 const AffiliateToolkit = () => {
   const materials = [
-    { title: 'Email Templates', desc: 'Ready-to-use email copies for promotions', icon: Mail },
-    { title: 'Social Media Posts', desc: 'Instagram, Facebook, and TikTok content', icon: Users },
-    { title: 'Banner Ads', desc: '300x250, 728x90, and custom sizes', icon: Download },
-    { title: 'Landing Pages', desc: 'Custom pages for your affiliate links', icon: TrendingUp },
+    { title: 'Email Templates', desc: 'Ready-to-use email copies for promotions', icon: HiMail },
+    { title: 'Social Media Posts', desc: 'Instagram, Facebook, and TikTok content', icon: HiUsers },
+    { title: 'Banner Ads', desc: '300x250, 728x90, and custom sizes', icon: HiDownload },
+    { title: 'Landing Pages', desc: 'Custom pages for your affiliate links', icon: HiArrowTrendingUp },
   ]
 
   return (
@@ -47,7 +46,7 @@ const AffiliateToolkit = () => {
               const IconComponent = mat.icon
               return (
                 <div key={idx} className="card p-6 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all">
-                  <IconComponent size={32} style={{ color: '#0ea5e9', marginBottom: '16px' }} />
+                  <IconComponent size={32} style={{ color: '#000000', marginBottom: '16px' }} />
                   <h3 style={{ fontWeight: 'bold', marginBottom: '8px', color: '#0c1f32' }}>{mat.title}</h3>
                   <p style={{ color: '#666', marginBottom: '16px', fontSize: '0.95rem' }}>{mat.desc}</p>
                   <Link to="/contact" style={{ display: 'block', padding: '10px 16px', background: '#0ea5e9', color: 'white', borderRadius: '8px', fontSize: '0.9rem', fontWeight: 600, textDecoration: 'none', textAlign: 'center' }}>Download</Link>
@@ -62,19 +61,19 @@ const AffiliateToolkit = () => {
       <section className="py-16 px-4" style={{ background: '#fff' }}>
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="card p-8 bg-sky-50 rounded-2xl shadow hover:shadow-lg transition-all">
-            <BarChart3 size={32} style={{ color: '#0369a1', marginBottom: '16px' }} />
+            <HiChartBar size={32} style={{ color: '#f97316', marginBottom: '16px' }} />
             <h3 style={{ fontSize: '1.4rem', fontWeight: 'bold', marginBottom: '12px', color: '#0c1f32' }}>Commission Tracking</h3>
             <p style={{ color: '#555', marginBottom: '16px', lineHeight: '1.6' }}>Access your personalized affiliate dashboard to track clicks, conversions, and earnings in real-time.</p>
             <Link to="/dashboard" style={{ display: 'inline-block', padding: '10px 24px', background: 'linear-gradient(135deg, #ff6b6b, #ee5a6f)', color: 'white', borderRadius: '8px', fontWeight: 600, textDecoration: 'none' }}>Access Dashboard</Link>
           </div>
           <div className="card p-8 bg-orange-50 rounded-2xl shadow hover:shadow-lg transition-all">
-            <Gift size={32} style={{ color: '#f97316', marginBottom: '16px' }} />
+            <HiGift size={32} style={{ color: '#f97316', marginBottom: '16px' }} />
             <h3 style={{ fontSize: '1.4rem', fontWeight: 'bold', marginBottom: '12px', color: '#0c1f32' }}>Promotional Resources</h3>
             <ul style={{ color: '#555', lineHeight: '2', fontSize: '0.95rem', listStyle: 'none', padding: 0 }}>
-              <li style={{ display: 'flex', gap: '8px' }}><Download size={16} style={{ color: '#f97316', flexShrink: 0, marginTop: '2px' }} /> <span>Commission rates and structures</span></li>
-              <li style={{ display: 'flex', gap: '8px' }}><Download size={16} style={{ color: '#f97316', flexShrink: 0, marginTop: '2px' }} /> <span>Promoted tours and seasonal offers</span></li>
-              <li style={{ display: 'flex', gap: '8px' }}><Download size={16} style={{ color: '#f97316', flexShrink: 0, marginTop: '2px' }} /> <span>Marketing best practices guide</span></li>
-              <li style={{ display: 'flex', gap: '8px' }}><Download size={16} style={{ color: '#f97316', flexShrink: 0, marginTop: '2px' }} /> <span>Dedicated affiliate support</span></li>
+              <li style={{ display: 'flex', gap: '8px' }}><HiDownload size={16} style={{ color: '#f97316', flexShrink: 0, marginTop: '2px' }} /> <span>Commission rates and structures</span></li>
+              <li style={{ display: 'flex', gap: '8px' }}><HiDownload size={16} style={{ color: '#f97316', flexShrink: 0, marginTop: '2px' }} /> <span>Promoted tours and seasonal offers</span></li>
+              <li style={{ display: 'flex', gap: '8px' }}><HiDownload size={16} style={{ color: '#f97316', flexShrink: 0, marginTop: '2px' }} /> <span>Marketing best practices guide</span></li>
+              <li style={{ display: 'flex', gap: '8px' }}><HiDownload size={16} style={{ color: '#f97316', flexShrink: 0, marginTop: '2px' }} /> <span>Dedicated affiliate support</span></li>
             </ul>
           </div>
         </div>
@@ -91,8 +90,8 @@ const AffiliateToolkit = () => {
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
             boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
           }}>
-            <TrendingUp size={22} /> Join Affiliate Program
-          </Link>
+            <HiArrowTrendingUp size={22} style={{ color: '#ffffff' }} /> Join Affiliate Program
+          </a>
         </div>
       </section>
     </div>

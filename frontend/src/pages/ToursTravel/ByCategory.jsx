@@ -1,7 +1,5 @@
-import React, { useMemo } from 'react'
-import { Link } from 'react-router-dom'
-import { Mountain, Music, Leaf, Anchor, Train, Crown, ArrowRight } from 'lucide-react'
-import { useScopedTours } from '../../hooks/useConvex'
+import React from 'react'
+import { HiSparkles, HiMusic, HiLeaf, HiSparkles, HiSparkles, HiCrown, HiArrowRight } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -30,6 +28,14 @@ const ByCategory = () => {
     })
     return result
   }, [allTours])
+  const categories = [
+    { icon: HiSparkles, title: 'Adventure', desc: 'Mountain climbing, hiking, wildlife safari', count: '24 tours' },
+    { icon: HiMusic, title: 'Cultural', desc: 'Heritage sites, local communities, traditions', count: '18 tours' },
+    { icon: HiLeaf, title: 'Agro-tourism', desc: 'Farms, gardens, agricultural experiences', count: '12 tours' },
+    { icon: HiSparkles, title: 'Cruises', desc: 'Lake and ocean cruise experiences', count: '8 tours' },
+    { icon: HiSparkles, title: 'Rail', desc: 'Scenic train journeys across regions', count: '6 tours' },
+    { icon: HiCrown, title: 'Luxury', desc: 'High-end, exclusive experiences', count: '14 tours' },
+  ]
 
   return (
     <div style={{ minHeight: '100vh', background: '#fff', fontFamily: FONT }}>
@@ -79,6 +85,31 @@ const ByCategory = () => {
                       </Link>
                     </div>
                   </div>
+                <div key={idx} className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col">
+                  <IconComponent size={40} style={{ color: '#000000', marginBottom: '16px' }} />
+                  <h3 style={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#0c1f32', marginBottom: '8px' }}>{cat.title}</h3>
+                  <p style={{ color: '#666', marginBottom: '12px', fontSize: '0.95rem', flex: 1 }}>{cat.desc}</p>
+                  <p style={{ color: '#0369a1', fontWeight: '600', marginBottom: '16px' }}>{cat.count}</p>
+                  <button 
+                    style={{ 
+                      display: 'flex', 
+                      alignItems: 'center', 
+                      gap: '8px',
+                      justifyContent: 'center',
+                      padding: '10px 16px', 
+                      background: '#0ea5e9', 
+                      color: 'white', 
+                      border: 'none', 
+                      borderRadius: '8px', 
+                      cursor: 'pointer', 
+                      fontWeight: '600',
+                      transition: 'background 0.2s'
+                    }}
+                    onMouseEnter={e => e.currentTarget.style.background = '#0369a1'}
+                    onMouseLeave={e => e.currentTarget.style.background = '#0ea5e9'}
+                  >
+                    Explore <HiArrowRight size={16} style={{ color: '#ffffff' }} />
+                  </button>
                 </div>
               )
             })}
@@ -94,6 +125,19 @@ const ByCategory = () => {
           <Link to="/tours" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '16px 36px', borderRadius: '9999px', background: 'linear-gradient(135deg, #0ea5e9, #0369a1)', color: 'white', fontWeight: 800, fontSize: '1rem', textDecoration: 'none', boxShadow: '0 4px 20px rgba(14,165,233,0.3)', fontFamily: FONT }}>
             Browse All Tours <ArrowRight size={20} />
           </Link>
+      {/* CTA SECTION */}
+      <section className="py-20 px-6 animate-fade-in-up" style={{
+        background: 'linear-gradient(135deg, rgba(14, 165, 233, 0.08) 0%, rgba(3, 105, 161, 0.06) 100%)'
+      }}>
+        <div className="max-w-2xl mx-auto text-center">
+          <h2 className="text-4xl font-black text-gray-900 mb-4" style={{ fontFamily: FONT }}>Find Your Perfect Adventure</h2>
+          <p className="text-lg text-gray-700 mb-8 font-semibold" style={{ fontFamily: FONT }}>Browse all available tours and book your next journey across Africa.</p>
+          <a href="#filter" className="inline-flex items-center gap-2 py-4 px-8 rounded-full text-white font-black text-lg transition-all hover:shadow-lg hover:-translate-y-0.5 justify-center" style={{
+            background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
+            boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
+          }}>
+            Browse Tours <HiArrowRight size={22} style={{ color: '#ffffff' }} />
+          </a>
         </div>
       </section>
     </div>

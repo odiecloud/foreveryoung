@@ -1,7 +1,5 @@
-import React, { useMemo } from 'react'
-import { Link } from 'react-router-dom'
-import { Star, MapPin, Clock, ArrowRight, CheckCircle, Crown } from 'lucide-react'
-import { useScopedTours } from '../../hooks/useConvex'
+import React from 'react'
+import { HiStar, HiMapPin, HiCalendar, HiArrowRight, HiCheckCircle } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -89,6 +87,19 @@ const SignatureCircuits = () => {
                     <Link to="/contact" style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '10px 20px', background: 'linear-gradient(135deg, #0ea5e9, #0369a1)', color: 'white', borderRadius: '8px', fontWeight: 700, fontSize: '0.9rem', textDecoration: 'none' }}>
                       Enquire Now <ArrowRight size={16} />
                     </Link>
+      {/* CIRCUITS SECTION */}
+      <section className="py-20 px-4 animate-fade-in-up" style={{ maxWidth: '1200px', margin: '0 auto' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '40px' }}>
+          {circuits.map((circuit, idx) => (
+            <div key={idx} className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300">
+              <HiStar size={36} style={{ color: '#000000', marginBottom: '16px' }} />
+              <h3 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '10px', color: '#0c1f32' }}>{circuit.title}</h3>
+              <p style={{ color: '#666', marginBottom: '20px' }}>{circuit.desc}</p>
+              <div style={{ marginBottom: '20px' }}>
+                {circuit.highlights.map((highlight, i) => (
+                  <div key={i} style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '10px', color: '#555' }}>
+                    <HiCheckCircle size={18} style={{ color: '#22c55e', flexShrink: 0 }} />
+                    <span>{highlight}</span>
                   </div>
                 </div>
               </div>
@@ -133,6 +144,39 @@ const SignatureCircuits = () => {
           <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '16px 36px', borderRadius: '9999px', background: 'linear-gradient(135deg, #0ea5e9, #0369a1)', color: 'white', fontWeight: 800, fontSize: '1rem', textDecoration: 'none', boxShadow: '0 4px 20px rgba(14,165,233,0.3)', fontFamily: FONT }}>
             Get Expert Advice <ArrowRight size={20} />
           </Link>
+              <button style={{
+                padding: '12px 25px',
+                background: 'linear-gradient(135deg, #0ea5e9, #0369a1)',
+                color: 'white',
+                border: 'none',
+                borderRadius: '6px',
+                cursor: 'pointer',
+                fontWeight: '600',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                justifyContent: 'center'
+              }}>
+                Book Now <HiArrowRight size={18} style={{ color: '#ffffff' }} />
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA SECTION */}
+      <section className="py-20 px-6 animate-fade-in-up" style={{
+        background: 'linear-gradient(135deg, rgba(14, 165, 233, 0.08) 0%, rgba(3, 105, 161, 0.06) 100%)'
+      }}>
+        <div className="max-w-2xl mx-auto text-center">
+          <h2 className="text-4xl font-black text-gray-900 mb-4" style={{ fontFamily: FONT }}>Ready for Your Signature Experience?</h2>
+          <p className="text-lg text-gray-700 mb-8 font-semibold" style={{ fontFamily: FONT }}>Book your premium circuit today and immerse yourself in unforgettable travel.</p>
+          <a href="#contact" className="inline-flex items-center gap-2 py-4 px-8 rounded-full text-white font-black text-lg transition-all hover:shadow-lg hover:-translate-y-0.5 justify-center" style={{
+            background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
+            boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
+          }}>
+            Get Expert Advice <HiArrowRight size={22} style={{ color: '#ffffff' }} />
+          </a>
         </div>
       </section>
     </div>

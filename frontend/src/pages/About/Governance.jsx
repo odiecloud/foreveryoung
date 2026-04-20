@@ -1,5 +1,5 @@
 import React from 'react'
-import { Shield, Gavel, Leaf, Eye, Users, TrendingUp } from 'lucide-react'
+import { HiShieldCheck, HiGavel, HiLeaf, HiEye, HiUsers, HiArrowTrendingUp } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -55,7 +55,7 @@ const Governance = () => {
               const IconComponent = prin.icon
               return (
                 <div key={idx} className="card p-6 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all" style={{ textAlign: 'center' }}>
-                  <IconComponent size={32} style={{ color: '#0ea5e9', margin: '0 auto 16px', display: 'block' }} />
+                  <IconComponent size={32} style={{ color: '#000000', margin: '0 auto 16px', display: 'block' }} />
                   <h3 style={{ fontWeight: 'bold', marginBottom: '8px', color: '#0c1f32' }}>{prin.title}</h3>
                   <p style={{ color: '#666', fontSize: '0.9rem' }}>{prin.desc}</p>
                 </div>

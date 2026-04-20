@@ -1,6 +1,5 @@
-import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { DollarSign, Users, Crown, TrendingUp, CheckCircle, ArrowRight, Star, Globe, Zap, Shield, BookOpen, Award, ChevronDown, ChevronUp } from 'lucide-react'
+import React from 'react'
+import { HiUsers, HiChartBar, HiCrown, HiInformationCircle, HiCurrencyDollar, HiRocketLaunch, HiOfficeBuilding } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -235,25 +234,47 @@ const BusinessOpportunities = () => {
                 </div>
               )
             })}
+      {/* INFO CARDS SECTION */}
+      <section className="py-16 px-4 animate-fade-in-up" style={{ background: '#f8fafc' }}>
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
+            <HiInformationCircle size={36} style={{ color: '#000000', marginBottom: '16px' }} />
+            <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>About AAL (An Affiliate Life)</h2>
+            <p className="text-gray-600">An Affiliate Life is our comprehensive partner program designed to empower entrepreneurs and travel enthusiasts to build sustainable income.</p>
+          </div>
+          <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
+            <HiCurrencyDollar size={36} style={{ color: '#000000', marginBottom: '16px' }} />
+            <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Commission Model</h2>
+            <p className="text-gray-600">Earn competitive commissions on bookings, referrals, and membership sales. Scale your income as your network grows.</p>
+          </div>
+          <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
+            <HiRocketLaunch size={36} style={{ color: '#000000', marginBottom: '16px' }} />
+            <h2 className="text-xl font-black mb-2" style={{ fontFamily: FONT }}>Growth Pathways</h2>
+            <p className="text-gray-600">Multiple ways to grow your income and impact as you progress through the program.</p>
           </div>
         </div>
       </section>
 
-      {/* ── HOW IT WORKS ── */}
-      <section style={{ padding: '80px 24px', background: '#f8fafc' }}>
-        <div style={{ maxWidth: '900px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '52px' }}>
-            <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0369a1', letterSpacing: '0.1em', marginBottom: '12px', textTransform: 'uppercase' }}>THE PROCESS</div>
-            <h2 style={{ fontSize: 'clamp(1.6rem,3vw,2.2rem)', fontWeight: 900, color: '#0f172a', letterSpacing: '-0.02em' }}>How It Works</h2>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(250px,1fr))', gap: '20px' }}>
-            {STEPS.map((step, i) => (
-              <div key={step.n} style={{ background: 'white', borderRadius: '16px', padding: '24px', border: '1.5px solid #e2e8f0', position: 'relative' }}>
-                <div style={{ fontSize: '2.5rem', fontWeight: 900, color: '#e2e8f0', lineHeight: 1, marginBottom: '12px' }}>{step.n}</div>
-                <div style={{ fontWeight: 800, fontSize: '0.95rem', color: '#0f172a', marginBottom: '6px' }}>{step.title}</div>
-                <div style={{ fontSize: '0.83rem', color: '#64748b', lineHeight: 1.6 }}>{step.desc}</div>
-              </div>
-            ))}
+      {/* INCOME PATHWAYS SECTION */}
+      <section className="py-16 px-4 animate-fade-in-up" style={{ background: '#fff' }}>
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl font-black text-center mb-10" style={{ fontFamily: FONT }}>Income Pathways</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="card p-6 bg-sky-50 rounded-2xl shadow hover:shadow-lg transition-all flex flex-col items-center text-center">
+              <HiChartBar size={32} style={{ color: '#000000', marginBottom: '8px' }} />
+              <div className="font-bold text-lg mb-1">Advisor</div>
+              <div className="text-gray-700 text-sm">Entry-level partner earning base commissions</div>
+            </div>
+            <div className="card p-6 bg-sky-50 rounded-2xl shadow hover:shadow-lg transition-all flex flex-col items-center text-center">
+              <HiUsers size={32} style={{ color: '#000000', marginBottom: '8px' }} />
+              <div className="font-bold text-lg mb-1">Senior</div>
+              <div className="text-gray-700 text-sm">Mid-tier with higher commissions and team bonuses</div>
+            </div>
+            <div className="card p-6 bg-sky-50 rounded-2xl shadow hover:shadow-lg transition-all flex flex-col items-center text-center">
+              <HiCrown size={32} style={{ color: '#000000', marginBottom: '8px' }} />
+              <div className="font-bold text-lg mb-1">Executive</div>
+              <div className="text-gray-700 text-sm">Top-tier with premium benefits and strategic partnerships</div>
+            </div>
           </div>
         </div>
       </section>

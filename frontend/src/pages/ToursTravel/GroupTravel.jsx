@@ -1,7 +1,5 @@
-import React, { useMemo } from 'react'
-import { Link } from 'react-router-dom'
-import { Users, CheckCircle, ArrowRight, Calendar, MapPin, Clock, DollarSign } from 'lucide-react'
-import { useScopedTours } from '../../hooks/useConvex'
+import React from 'react'
+import { HiUsers, HiCheckCircle, HiArrowRight, HiCalendar } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 

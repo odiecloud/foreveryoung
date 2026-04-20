@@ -1,33 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { HiMenu, HiX, HiGlobeAlt, HiMail, HiChevronDown } from 'react-icons/hi'
-import {
-  Briefcase,
-  Building2,
-  Coins,
-  Factory,
-  Users,
-  Globe,
-  Map,
-  Tag,
-  Layers,
-  Users2,
-  Sparkles,
-  Plane,
-  BookOpen,
-  Shield,
-  Heart,
-  Backpack,
-  HelpCircle,
-  Settings,
-  Info,
-  Target,
-  CheckCircle,
-  Scale,
-  UserPlus,
-  Mail,
-  Package,
-  Network,
-} from 'lucide-react';
+import { HiMenu, HiX, HiGlobeAlt, HiMail, HiChevronDown, HiBriefcase, HiOfficeBuilding, HiCurrencyDollar, HiCog, HiUserGroup, HiGlobe, HiMap, HiTag, HiViewBoards, HiUsers, HiSparkles, HiCube, HiPaperAirplane, HiBookOpen, HiShieldCheck, HiHeart, HiQuestionMarkCircle, HiInformationCircle, HiLightningBolt, HiCheckCircle, HiScale, HiUserAdd } from 'react-icons/hi'
 import { Link, useLocation } from 'react-router-dom'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
@@ -36,10 +8,8 @@ const Navbar = ({ topbarVisible }) => {
   const location = useLocation()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
-  const [openDropdown, setOpenDropdown] = useState(null)
   const [mobileOpenDropdown, setMobileOpenDropdown] = useState(null)
 
-  // Pages with light/white backgrounds need an opaque navbar so text is visible
   const DARK_HERO_PAGES = ['/', '/tours', '/solutions', '/travel', '/calendar', '/membership', '/blog']
   const forceOpaque = !DARK_HERO_PAGES.includes(location.pathname)
 
@@ -49,13 +19,9 @@ const Navbar = ({ topbarVisible }) => {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Close mobile menu when viewport resizes above 1024px
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > 1024) {
-        setMobileMenuOpen(false)
-        setMobileOpenDropdown(null)
-      }
+      if (window.innerWidth > 1024) { setMobileMenuOpen(false); setMobileOpenDropdown(null) }
     }
     window.addEventListener('resize', handleResize, { passive: true })
     return () => window.removeEventListener('resize', handleResize)
@@ -66,72 +32,66 @@ const Navbar = ({ topbarVisible }) => {
     return () => { document.body.style.overflow = '' }
   }, [mobileMenuOpen])
 
-  // Navigation structure with dropdowns
   const navItems = [
     {
-      label: 'Solutions',
-      to: '/solutions',
-      hasDropdown: true,
+      label: 'Solutions', to: '/solutions', hasDropdown: true,
       dropdownItems: [
-        { label: 'Trade & Commerce', to: '/solutions/trade', icon: <Briefcase size={16} /> },
-        { label: 'Business Opportunities', to: '/solutions/business-opportunities', icon: <Building2 size={16} /> },
-        { label: 'Investment', to: '/solutions/investment', icon: <Coins size={16} /> },
-        { label: 'Manufacturing', to: '/solutions/manufacturing', icon: <Factory size={16} /> },
-        { label: 'Career Opportunities', to: '/solutions/careers', icon: <Users size={16} /> },
-        { label: 'Partnerships', to: '/solutions/partnerships', icon: <Network size={16} /> },
+        { label: 'Trade & Commerce', to: '/solutions/trade', icon: <HiBriefcase size={18} /> },
+        { label: 'Business Opportunities', to: '/solutions/business-opportunities', icon: <HiOfficeBuilding size={18} /> },
+        { label: 'Investment', to: '/solutions/investment', icon: <HiCurrencyDollar size={18} /> },
+        { label: 'Manufacturing', to: '/solutions/manufacturing', icon: <HiCog size={18} /> },
+        { label: 'Career Opportunities', to: '/solutions/careers', icon: <HiUserGroup size={18} /> },
+        { label: 'Partnerships', to: '/solutions/partnerships', icon: <HiGlobe size={18} /> },
       ]
     },
     {
-      label: 'Tours & Travel',
-      to: '/tours',
-      hasDropdown: true,
+      label: 'Tours & Travel', to: '/tours', hasDropdown: true,
       dropdownItems: [
-        { label: 'All Tours', to: '/tours', icon: <Globe size={16} /> },
-        { label: 'Signature Circuits', to: '/tours/signature-circuits', icon: <Map size={16} /> },
-        { label: 'By Country', to: '/tours/by-country', icon: <Tag size={16} /> },
-        { label: 'By Category', to: '/tours/by-category', icon: <Layers size={16} /> },
-        { label: 'Group Travel', to: '/tours/group-travel', icon: <Users2 size={16} /> },
-        { label: 'Custom Tours', to: '/tours/custom-tours', icon: <Sparkles size={16} /> },
-        { label: 'Corporate & MICE', to: '/tours/corporate-mice', icon: <Package size={16} /> },
-        { label: 'Travel Services', to: '/tours/travel-services', icon: <Plane size={16} /> },
+        { label: 'All Tours', to: '/tours', icon: <HiGlobe size={18} /> },
+        { label: 'Signature Circuits', to: '/tours/signature-circuits', icon: <HiMap size={18} /> },
+        { label: 'By Country', to: '/tours/by-country', icon: <HiTag size={18} /> },
+        { label: 'By Category', to: '/tours/by-category', icon: <HiViewBoards size={18} /> },
+        { label: 'Group Travel', to: '/travel', icon: <HiUsers size={18} /> },
+        { label: 'Custom Tours', to: '/tours/custom-tours', icon: <HiSparkles size={18} /> },
+        { label: 'Corporate & MICE', to: '/tours/corporate-mice', icon: <HiCube size={18} /> },
+        { label: 'Travel Services', to: '/tours/travel-services', icon: <HiPaperAirplane size={18} /> },
       ]
     },
     { label: 'Shop', to: 'https://shop.iforeveryoungtours.com/', external: true, hasDropdown: false },
     {
-      label: 'Resources',
-      to: '/resources',
-      hasDropdown: true,
+      label: 'Resources', to: '/resources', hasDropdown: true,
       dropdownItems: [
-        { label: 'Travel Guides', to: '/resources/travel-guides', icon: <BookOpen size={16} /> },
-        { label: 'Visa & Entry Requirements', to: '/resources/visa-requirements', icon: <Shield size={16} /> },
-        { label: 'Health & Safety', to: '/resources/health-safety', icon: <Heart size={16} /> },
-        { label: 'Packing Lists', to: '/resources/packing-lists', icon: <Backpack size={16} /> },
-        { label: 'FAQs', to: '/resources/faqs', icon: <HelpCircle size={16} /> },
-        { label: 'Affiliate Toolkit', to: '/resources/affiliate-toolkit', icon: <Settings size={16} /> },
+        { label: 'Travel Guides', to: '/resources/travel-guides', icon: <HiBookOpen size={18} /> },
+        { label: 'Visa & Entry Requirements', to: '/resources/visa-requirements', icon: <HiShieldCheck size={18} /> },
+        { label: 'Health & Safety', to: '/resources/health-safety', icon: <HiHeart size={18} /> },
+        { label: 'Packing Lists', to: '/resources/packing-lists', icon: <HiBriefcase size={18} /> },
+        { label: 'FAQs', to: '/resources/faqs', icon: <HiQuestionMarkCircle size={18} /> },
+        { label: 'Affiliate Toolkit', to: '/resources/affiliate-toolkit', icon: <HiCog size={18} /> },
       ]
     },
     { label: 'Blog', to: '/blog', hasDropdown: false },
     { label: 'Calendar', to: '/calendar', hasDropdown: false },
     {
-      label: 'About',
-      to: '/about',
-      hasDropdown: true,
+      label: 'About', to: '/about', hasDropdown: true,
       dropdownItems: [
-        { label: 'Company Overview', to: '/about/company-overview', icon: <Info size={16} /> },
-        { label: 'Vision & Mission', to: '/about/vision-mission', icon: <Target size={16} /> },
-        { label: 'ODIECLOUD²π Ecosystem', to: '/about/odie-cloud', icon: <Network size={16} /> },
-        { label: 'Leadership', to: '/about/leadership', icon: <CheckCircle size={16} /> },
-        { label: 'Governance', to: '/about/governance', icon: <Scale size={16} /> },
-        { label: 'Careers', to: '/about/careers', icon: <UserPlus size={16} /> },
-        { label: 'Contact Us', to: '/contact', icon: <Mail size={16} /> },
+        { label: 'Company Overview', to: '/about/company-overview', icon: <HiInformationCircle size={18} /> },
+        { label: 'Vision & Mission', to: '/about/vision-mission', icon: <HiLightningBolt size={18} /> },
+        { label: 'ODIECLOUD Ecosystem', to: '/about/odie-cloud', icon: <HiGlobe size={18} /> },
+        { label: 'Leadership', to: '/about/leadership', icon: <HiCheckCircle size={18} /> },
+        { label: 'Governance', to: '/about/governance', icon: <HiScale size={18} /> },
+        { label: 'Careers', to: '/about/careers', icon: <HiUserAdd size={18} /> },
+        { label: 'Contact Us', to: '/contact', icon: <HiMail size={18} /> },
       ]
     },
     { label: 'Press', to: '/press', hasDropdown: false },
   ]
 
-  const textColor = (forceOpaque || isScrolled) ? '#111827' : '#ffffff'
-  const hoverBg = (forceOpaque || isScrolled) ? 'rgba(14,165,233,0.09)' : 'rgba(255,255,255,0.12)'
-  const hoverColor = (forceOpaque || isScrolled) ? '#0284c7' : '#bae6fd'
+  const opaque = forceOpaque || isScrolled
+  const textColor = opaque ? '#111827' : '#ffffff'
+  const hoverBg = opaque ? 'rgba(14,165,233,0.09)' : 'rgba(255,255,255,0.12)'
+  const hoverColor = opaque ? '#0284c7' : '#bae6fd'
+  // Icons always black when opaque, white on dark hero
+  const iconColor = opaque ? '#111827' : '#ffffff'
 
   return (
     <>
@@ -140,12 +100,11 @@ const Navbar = ({ topbarVisible }) => {
           position: fixed;
           top: 0; left: 0; right: 0;
           z-index: 1000;
-          transition: background 0.35s ease, backdrop-filter 0.35s ease,
-                      box-shadow 0.35s ease, padding-top 0.35s ease;
+          transition: background 0.35s ease, backdrop-filter 0.35s ease, box-shadow 0.35s ease, padding-top 0.35s ease;
           overflow: visible;
         }
         .fyt-header.scrolled {
-          background: rgba(255,255,255,0.82) !important;
+          background: rgba(255,255,255,0.92) !important;
           backdrop-filter: blur(18px) !important;
           -webkit-backdrop-filter: blur(18px) !important;
           box-shadow: 0 2px 24px rgba(14,165,233,0.10) !important;
@@ -154,45 +113,27 @@ const Navbar = ({ topbarVisible }) => {
         .fyt-header.top {
           background: transparent !important;
           backdrop-filter: none !important;
-          -webkit-backdrop-filter: none !important;
           box-shadow: none !important;
           border-bottom: none !important;
         }
-
         .fyt-desktop-row {
-          display: flex;
-          align-items: center;
-          height: 64px;
-          gap: 12px;
+          display: flex; align-items: center; height: 64px; gap: 12px;
         }
         .fyt-mobile-row { display: none; }
 
         @media (max-width: 1024px) {
           .fyt-desktop-row { display: none !important; }
           .fyt-mobile-row {
-            display: flex !important;
-            align-items: center;
-            height: 64px;
-            position: relative;
-          }
-          .fyt-dropdown {
-            position: fixed !important;
-            top: auto;
-            left: auto;
-            right: 10px;
-            width: calc(100% - 60px);
-            max-width: 320px;
+            display: flex !important; align-items: center; height: 64px; position: relative;
           }
         }
 
+        /* Drawer */
         .fyt-drawer {
-          position: fixed;
-          top: 0; left: 0; bottom: 0;
-          width: min(320px, 85vw);
-          z-index: 1300;
-          display: flex;
-          flex-direction: column;
-          background: rgba(224,242,254,0.82);
+          position: fixed; top: 0; left: 0; bottom: 0;
+          width: min(320px, 85vw); z-index: 1300;
+          display: flex; flex-direction: column;
+          background: rgba(224,242,254,0.92);
           backdrop-filter: blur(24px) saturate(180%);
           -webkit-backdrop-filter: blur(24px) saturate(180%);
           border-right: 1px solid rgba(14,165,233,0.18);
@@ -204,100 +145,94 @@ const Navbar = ({ topbarVisible }) => {
         .fyt-drawer.open { transform: translateX(0); }
 
         .fyt-overlay {
-          position: fixed; inset: 0;
-          z-index: 1299;
+          position: fixed; inset: 0; z-index: 1299;
           background: rgba(12,31,50,0.45);
           backdrop-filter: blur(2px);
-          -webkit-backdrop-filter: blur(2px);
-          opacity: 0;
-          pointer-events: none;
+          opacity: 0; pointer-events: none;
           transition: opacity 0.3s ease;
         }
         .fyt-overlay.open { opacity: 1; pointer-events: all; }
 
+        /* Desktop dropdown — smooth CSS transition with delay */
+        .fyt-nav-item { position: relative; }
         .fyt-dropdown {
           position: absolute;
-          top: 100%;
+          top: calc(100% + 8px);
           left: 50%;
-          transform: translateX(-50%);
-          background: rgba(255,255,255,0.98);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
-          border-radius: 12px;
+          transform: translateX(-50%) translateY(-12px);
+          background: rgba(255,255,255,0.99);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+          border-radius: 14px;
           border: 1px solid rgba(14,165,233,0.15);
-          box-shadow: 0 10px 32px rgba(14,165,233,0.15), 0 4px 12px rgba(0,0,0,0.08);
-          min-width: 420px;
+          box-shadow: 0 20px 56px rgba(14,165,233,0.18), 0 4px 16px rgba(0,0,0,0.10);
+          min-width: 260px;
           z-index: 10000;
-          margin-top: 4px;
-          padding: 8px;
-          animation: slideDown 0.2s ease-out;
+          padding: 10px;
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+          transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s;
         }
-
+        .fyt-nav-item:hover .fyt-dropdown,
+        .fyt-dropdown:hover {
+          opacity: 1;
+          visibility: visible;
+          pointer-events: all;
+          transform: translateX(-50%) translateY(0);
+          transition-delay: 0s, 0s, 0s;
+        }
+        /* Keep dropdown visible when hovering near it */
+        .fyt-nav-item {
+          position: relative;
+          z-index: 10001;
+        }
+        .fyt-nav-item::after {
+          content: '';
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          height: 16px;
+          pointer-events: auto;
+        }
         .fyt-dropdown-grid {
           display: grid;
           grid-template-columns: 1fr 1fr;
-          gap: 2px;
+          gap: 3px;
         }
-
-        @keyframes slideDown {
-          from {
-            opacity: 0;
-            transform: translateY(-6px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
+        .fyt-dropdown-link {
+          display: flex; align-items: center; gap: 10px;
+          padding: 14px 18px; border-radius: 9px;
+          font-family: ${FONT}; font-weight: 600; font-size: 14px;
+          color: #0c1f32; text-decoration: none;
+          transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+          white-space: nowrap;
         }
-
-        .fyt-dropdown-item {
-          padding: 11px 16px;
-          font-family: ${FONT};
-          font-weight: 500;
-          font-size: 14px;
-          color: #0c1f32;
-          cursor: pointer;
-          transition: background 0.15s ease, color 0.15s ease;
-          display: block;
-          width: 100%;
-        }
-
-        .fyt-dropdown-item:first-child {
-          border-radius: 10px 10px 0 0;
-        }
-
-        .fyt-dropdown-item:last-child {
-          border-radius: 0 0 10px 10px;
-        }
-
-        .fyt-dropdown-item:hover {
-          background: rgba(14, 165, 233, 0.12);
+        .fyt-dropdown-link:hover {
+          background: rgba(14,165,233,0.10);
           color: #0369a1;
+          transform: translateX(2px);
+        }
+        .fyt-dropdown-link .fyt-icon {
+          color: #000000; flex-shrink: 0; display: flex; align-items: center;
         }
 
-        .fyt-dropdown-item.disabled {
-          color: #bfdbfe;
-          cursor: not-allowed;
+        /* Hero text responsive */
+        @media (max-width: 480px) {
+          .hero-tagline { font-size: 1.55rem !important; }
+          .hero-sub { font-size: 0.88rem !important; }
+          .hero-btns { flex-direction: column !important; align-items: stretch !important; }
+          .hero-btns a { text-align: center !important; justify-content: center !important; }
         }
-
-        .fyt-dropdown-item.disabled:hover {
-          background: transparent;
-          color: #bfdbfe;
-        }
-
-        @media (max-width: 1024px) {
-          .fyt-dropdown {
-            min-width: 200px;
-          }
-          .fyt-dropdown-item {
-            font-size: 13px;
-            padding: 10px 14px;
-          }
+        @media (max-width: 360px) {
+          .hero-tagline { font-size: 1.35rem !important; }
         }
       `}</style>
 
       <div className={`fyt-overlay ${mobileMenuOpen ? 'open' : ''}`} onClick={() => setMobileMenuOpen(false)} />
 
+      {/* MOBILE DRAWER */}
       <div className={`fyt-drawer ${mobileMenuOpen ? 'open' : ''}`}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px 20px 16px', borderBottom: '1px solid rgba(14,165,233,0.15)' }}>
           <Link to="/" onClick={() => setMobileMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
@@ -307,7 +242,7 @@ const Navbar = ({ topbarVisible }) => {
               <div style={{ fontFamily: FONT, fontSize: '10px', fontWeight: 500, color: '#587089' }}>Live Bold. Stay Forever Young.</div>
             </div>
           </Link>
-          <button onClick={() => setMobileMenuOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '6px', borderRadius: '8px', color: '#0c1f32', display: 'flex' }}>
+          <button onClick={() => setMobileMenuOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '6px', borderRadius: '8px', color: '#111827', display: 'flex' }}>
             <HiX style={{ width: '22px', height: '22px' }} />
           </button>
         </div>
@@ -323,65 +258,36 @@ const Navbar = ({ topbarVisible }) => {
                 >{item.label}</a>
               ) : (
                 <>
-                  {/* Parent button */}
-                  <button
-                    onClick={() => setMobileOpenDropdown(mobileOpenDropdown === item.label ? null : item.label)}
-                    style={{
-                      width: '100%', padding: '12px 14px', borderRadius: '10px',
-                      fontFamily: FONT, fontSize: '1rem', fontWeight: 600, color: '#0c1f32',
-                      background: mobileOpenDropdown === item.label ? 'rgba(14,165,233,0.12)' : 'transparent',
-                      border: 'none', cursor: 'pointer', textAlign: 'left',
-                      display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                      transition: 'background 0.15s'
-                    }}
-                    onMouseEnter={e => { if (mobileOpenDropdown !== item.label) e.currentTarget.style.background = 'rgba(14,165,233,0.08)' }}
-                    onMouseLeave={e => { if (mobileOpenDropdown !== item.label) e.currentTarget.style.background = 'transparent' }}
-                  >
-                    {item.label}
-                    {item.hasDropdown && (
-                      <HiChevronDown
-                        size={16}
-                        style={{
-                          transform: mobileOpenDropdown === item.label ? 'rotate(180deg)' : 'rotate(0deg)',
-                          transition: 'transform 0.22s ease',
-                          color: '#0369a1',
-                          flexShrink: 0
-                        }}
-                      />
-                    )}
-                  </button>
-
-                  {/* Inline sub-items — NOT a dropdown, just indented list */}
+                  {item.hasDropdown ? (
+                    <button
+                      onClick={() => setMobileOpenDropdown(mobileOpenDropdown === item.label ? null : item.label)}
+                      style={{ width: '100%', padding: '12px 14px', borderRadius: '10px', fontFamily: FONT, fontSize: '1rem', fontWeight: 600, color: '#0c1f32', background: mobileOpenDropdown === item.label ? 'rgba(14,165,233,0.12)' : 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left', display: 'flex', justifyContent: 'space-between', alignItems: 'center', transition: 'background 0.15s' }}
+                      onMouseEnter={e => { if (mobileOpenDropdown !== item.label) e.currentTarget.style.background = 'rgba(14,165,233,0.08)' }}
+                      onMouseLeave={e => { if (mobileOpenDropdown !== item.label) e.currentTarget.style.background = 'transparent' }}
+                    >
+                      {item.label}
+                      <HiChevronDown size={16} style={{ transform: mobileOpenDropdown === item.label ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.22s ease', color: '#111827', flexShrink: 0 }} />
+                    </button>
+                  ) : (
+                    <Link
+                      to={item.to}
+                      onClick={() => setMobileMenuOpen(false)}
+                      style={{ display: 'block', padding: '12px 14px', borderRadius: '10px', fontFamily: FONT, fontSize: '1rem', fontWeight: 600, color: '#0c1f32', textDecoration: 'none', transition: 'background 0.15s' }}
+                      onMouseEnter={e => e.currentTarget.style.background = 'rgba(14,165,233,0.12)'}
+                      onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                    >{item.label}</Link>
+                  )}
                   {item.hasDropdown && mobileOpenDropdown === item.label && (
-                    <div style={{
-                      marginLeft: '8px',
-                      marginTop: '2px',
-                      marginBottom: '4px',
-                      borderLeft: '2px solid rgba(14,165,233,0.25)',
-                      paddingLeft: '8px'
-                    }}>
-                      {item.dropdownItems?.map(subitem => (
-                        <Link
-                          key={subitem.to}
-                          to={subitem.to}
+                    <div style={{ marginLeft: '8px', marginTop: '2px', marginBottom: '4px', borderLeft: '2px solid rgba(14,165,233,0.25)', paddingLeft: '8px' }}>
+                      {item.dropdownItems?.map(sub => (
+                        <Link key={sub.to} to={sub.to}
                           onClick={() => { setMobileMenuOpen(false); setMobileOpenDropdown(null) }}
-                          style={{
-                            display: 'flex', alignItems: 'center', gap: '10px',
-                            padding: '10px 12px', borderRadius: '8px',
-                            fontFamily: FONT, fontWeight: 500, fontSize: '0.9rem',
-                            color: '#374151', textDecoration: 'none',
-                            transition: 'background 0.15s, color 0.15s',
-                            marginBottom: '1px'
-                          }}
+                          style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 12px', borderRadius: '8px', fontFamily: FONT, fontWeight: 600, fontSize: '0.95rem', color: '#374151', textDecoration: 'none', transition: 'background 0.15s, color 0.15s', marginBottom: '1px' }}
                           onMouseEnter={e => { e.currentTarget.style.background = 'rgba(14,165,233,0.1)'; e.currentTarget.style.color = '#0369a1' }}
                           onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#374151' }}
                         >
-                          {subitem.icon && (
-                            <span style={{ display: 'flex', alignItems: 'center', color: '#0ea5e9', flexShrink: 0 }}>
-                              {subitem.icon}
-                            </span>
-                          )}
-                          {subitem.label}
+                          {sub.icon && <span style={{ display: 'flex', alignItems: 'center', color: '#111827', flexShrink: 0 }}>{sub.icon}</span>}
+                          {sub.label}
                         </Link>
                       ))}
                     </div>
@@ -407,28 +313,26 @@ const Navbar = ({ topbarVisible }) => {
         </div>
       </div>
 
-      <header className={`fyt-header ${forceOpaque || isScrolled ? 'scrolled' : 'top'}`} style={{ paddingTop: topbarVisible ? '32px' : '0px' }}>
+      {/* HEADER */}
+      <header className={`fyt-header ${opaque ? 'scrolled' : 'top'}`} style={{ paddingTop: topbarVisible ? '32px' : '0px' }}>
         <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 20px' }}>
+
+          {/* DESKTOP */}
           <div className="fyt-desktop-row">
             <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none', flexShrink: 0 }}>
               <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width: '48px', height: '48px' }} />
               <div>
                 <div style={{ fontFamily: FONT, fontSize: '15px', fontWeight: 900, color: textColor, lineHeight: 1.2, transition: 'color 0.3s', whiteSpace: 'nowrap' }}>Forever Young Tours</div>
-                <div style={{ fontFamily: FONT, fontSize: '10.5px', fontWeight: 500, color: (forceOpaque || isScrolled) ? '#6b7280' : '#bae6fd', transition: 'color 0.3s', whiteSpace: 'nowrap' }}>Live Bold. Stay Forever Young.</div>
+                <div style={{ fontFamily: FONT, fontSize: '10.5px', fontWeight: 500, color: opaque ? '#6b7280' : '#bae6fd', transition: 'color 0.3s', whiteSpace: 'nowrap' }}>Live Bold. Stay Forever Young.</div>
               </div>
             </Link>
 
             <nav style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '2px', position: 'relative' }}>
               {navItems.map(item => (
-                <div 
-                  key={item.label} 
-                  style={{ position: 'relative' }}
-                  onMouseEnter={() => item.hasDropdown && setOpenDropdown(item.label)}
-                  onMouseLeave={() => item.hasDropdown && setOpenDropdown(null)}
-                >
+                <div key={item.label} className="fyt-nav-item">
                   {item.external ? (
                     <a href={item.to} target="_blank" rel="noopener noreferrer"
-                      style={{ fontFamily: FONT, fontSize: '14px', fontWeight: 600, color: textColor, padding: '6px 10px', borderRadius: '8px', textDecoration: 'none', transition: 'color 0.2s, background 0.2s', whiteSpace: 'nowrap' }}
+                      style={{ fontFamily: FONT, fontSize: '14px', fontWeight: 600, color: textColor, padding: '6px 10px', borderRadius: '8px', textDecoration: 'none', transition: 'color 0.2s, background 0.2s', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center' }}
                       onMouseEnter={e => { e.currentTarget.style.color = hoverColor; e.currentTarget.style.background = hoverBg }}
                       onMouseLeave={e => { e.currentTarget.style.color = textColor; e.currentTarget.style.background = 'transparent' }}
                     >{item.label}</a>
@@ -440,19 +344,15 @@ const Navbar = ({ topbarVisible }) => {
                         onMouseLeave={e => { e.currentTarget.style.color = textColor; e.currentTarget.style.background = 'transparent' }}
                       >
                         {item.label}
-                        {item.hasDropdown && <HiChevronDown size={16} />}
+                        {item.hasDropdown && <HiChevronDown size={15} style={{ color: iconColor, transition: 'color 0.3s' }} />}
                       </Link>
-                      {item.hasDropdown && openDropdown === item.label && (
+                      {item.hasDropdown && (
                         <div className="fyt-dropdown">
                           <div className="fyt-dropdown-grid">
-                            {item.dropdownItems?.map(subitem => (
-                              <Link key={subitem.to} to={subitem.to}
-                                style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px', borderRadius: '8px', fontFamily: FONT, fontWeight: 500, fontSize: '13px', color: '#0c1f32', textDecoration: 'none', transition: 'background 0.15s' }}
-                                onMouseEnter={e => { e.currentTarget.style.background = 'rgba(14,165,233,0.1)'; e.currentTarget.style.color = '#0369a1' }}
-                                onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#0c1f32' }}
-                              >
-                                {subitem.icon && <span style={{ display: 'flex', alignItems: 'center', color: '#0ea5e9', flexShrink: 0 }}>{subitem.icon}</span>}
-                                <span style={{ whiteSpace: 'nowrap' }}>{subitem.label}</span>
+                            {item.dropdownItems?.map(sub => (
+                              <Link key={sub.to} to={sub.to} className="fyt-dropdown-link">
+                                {sub.icon && <span className="fyt-icon">{sub.icon}</span>}
+                                {sub.label}
                               </Link>
                             ))}
                           </div>
@@ -471,18 +371,19 @@ const Navbar = ({ topbarVisible }) => {
                 onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(14,165,233,0.25)' }}
               >Become a Member</Link>
               <a href="https://iforeveryoungtours.com" target="_blank" rel="noopener noreferrer" title="Website"
-                style={{ width: '34px', height: '34px', borderRadius: '8px', color: textColor, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'color 0.2s, background 0.2s' }}
+                style={{ width: '34px', height: '34px', borderRadius: '8px', color: iconColor, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'color 0.2s, background 0.2s' }}
                 onMouseEnter={e => { e.currentTarget.style.color = hoverColor; e.currentTarget.style.background = hoverBg }}
-                onMouseLeave={e => { e.currentTarget.style.color = textColor; e.currentTarget.style.background = 'transparent' }}
+                onMouseLeave={e => { e.currentTarget.style.color = iconColor; e.currentTarget.style.background = 'transparent' }}
               ><HiGlobeAlt style={{ width: '20px', height: '20px' }} /></a>
               <a href="mailto:info@iforeveryoungtours.com" title="Email"
-                style={{ width: '34px', height: '34px', borderRadius: '8px', color: textColor, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'color 0.2s, background 0.2s' }}
+                style={{ width: '34px', height: '34px', borderRadius: '8px', color: iconColor, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'color 0.2s, background 0.2s' }}
                 onMouseEnter={e => { e.currentTarget.style.color = hoverColor; e.currentTarget.style.background = hoverBg }}
-                onMouseLeave={e => { e.currentTarget.style.color = textColor; e.currentTarget.style.background = 'transparent' }}
+                onMouseLeave={e => { e.currentTarget.style.color = iconColor; e.currentTarget.style.background = 'transparent' }}
               ><HiMail style={{ width: '20px', height: '20px' }} /></a>
             </div>
           </div>
 
+          {/* MOBILE ROW */}
           <div className="fyt-mobile-row">
             <button onClick={() => setMobileMenuOpen(true)}
               style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '8px', flexShrink: 0 }}
@@ -497,7 +398,7 @@ const Navbar = ({ topbarVisible }) => {
               <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width: '38px', height: '38px' }} />
               <div>
                 <div style={{ fontFamily: FONT, fontSize: '13px', fontWeight: 900, color: textColor, lineHeight: 1.2, whiteSpace: 'nowrap', transition: 'color 0.3s' }}>Forever Young Tours</div>
-                <div style={{ fontFamily: FONT, fontSize: '9.5px', fontWeight: 500, color: (forceOpaque || isScrolled) ? '#6b7280' : '#bae6fd', whiteSpace: 'nowrap', transition: 'color 0.3s' }}>Live Bold. Stay Forever Young.</div>
+                <div style={{ fontFamily: FONT, fontSize: '9.5px', fontWeight: 500, color: opaque ? '#6b7280' : '#bae6fd', whiteSpace: 'nowrap', transition: 'color 0.3s' }}>Live Bold. Stay Forever Young.</div>
               </div>
             </Link>
 

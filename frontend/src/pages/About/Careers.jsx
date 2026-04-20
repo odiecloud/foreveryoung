@@ -1,5 +1,5 @@
 import React from 'react'
-import { Briefcase, Users, Award, Zap, Send, ArrowRight } from 'lucide-react'
+import { HiBriefcase, HiUsers, HiAcademicCap, HiLightningBolt, HiPaperAirplane, HiArrowRight } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -55,7 +55,7 @@ const Careers = () => {
               const IconComponent = reason.icon
               return (
                 <div key={idx} className="card p-6 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all" style={{ textAlign: 'center' }}>
-                  <IconComponent size={32} style={{ color: '#0ea5e9', margin: '0 auto 16px', display: 'block' }} />
+                  <IconComponent size={32} style={{ color: '#000000', margin: '0 auto 16px', display: 'block' }} />
                   <h3 style={{ fontWeight: 'bold', marginBottom: '8px', color: '#0c1f32' }}>{reason.title}</h3>
                   <p style={{ color: '#666', fontSize: '0.9rem' }}>{reason.desc}</p>
                 </div>
@@ -83,7 +83,7 @@ const Careers = () => {
                     {pos.location} • {pos.dept}
                   </p>
                 </div>
-                <ArrowRight size={20} style={{ color: '#0ea5e9', flexShrink: 0 }} />
+                <HiArrowRight size={20} style={{ color: '#0369a1', flexShrink: 0 }} />
               </a>
             ))}
           </div>

@@ -1,6 +1,5 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
-import { MapPin, Plane, Heart, Music, CreditCard, Globe, ArrowRight, Shield, Phone, Clock } from 'lucide-react'
+import { HiMapPin, HiPaperAirplane, HiHeart, HiMusic, HiCreditCard, HiGlobe, HiArrowRight } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -90,6 +89,14 @@ const TravelServices = () => (
               <div style={{ fontWeight: 800, fontSize: '0.9rem', color: '#0f172a' }}>{b.title}</div>
               <div style={{ fontSize: '0.8rem', color: '#64748b' }}>{b.desc}</div>
             </div>
+          <div key={service.title} style={{ padding: '25px', background: '#f0f9ff', borderRadius: '10px', border: '2px solid #b3e5fc', display: 'flex', flexDirection: 'column' }}>
+            <ServiceIcon size={40} style={{ color: '#000000', marginBottom: '15px' }} />
+            <h3 style={{ fontSize: '1.3rem', fontWeight: 'bold', marginBottom: '10px' }}>{service.title}</h3>
+            <p style={{ color: '#555', marginBottom: '20px', flex: 1, lineHeight: '1.6' }}>{service.desc}</p>
+            <button style={{ padding: '10px 20px', background: '#0ea5e9', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 600 }}>
+              {service.cta}
+            </button>
+          </div>
           )
         })}
       </div>
