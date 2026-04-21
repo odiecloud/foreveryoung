@@ -29,14 +29,14 @@ const VisionMission = () => {
           paddingBottom: '80px',
           paddingLeft: '24px',
           paddingRight: '24px',
-          background: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 60%, #0ea5e9 100%)',
+          backgroundImage: 'url(/images/Vision%20&%20Mission.jpg)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
           position: 'relative',
           overflow: 'hidden',
         }}
       >
-        <div className="absolute inset-0 opacity-20">
-          <img src="/images/Global Curated Experiences.jpg" alt="" className="w-full h-full object-cover" />
-        </div>
+        <div className="absolute inset-0" style={{ background: 'rgba(12, 74, 110, 0.5)' }}></div>
         <div className="max-w-4xl mx-auto px-6 relative z-10">
           <h1 className="text-5xl font-black mb-6" style={{ fontFamily: FONT }}>Vision & Mission</h1>
           <p className="text-xl max-w-2xl mx-auto font-semibold text-sky-100" style={{ fontFamily: FONT }}>
