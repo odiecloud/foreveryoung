@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { useTours } from '../hooks/useConvex'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useScopedTours } from '../hooks/useConvex'
 import TourCard from '../components/TourCard'
 import LoadingSpinner from '../components/LoadingSpinner'
-import { Search, Mountain, Users, Ship, Building2, Leaf, Trophy, Mic2, Bus, Train } from 'lucide-react'
+import { Search, Mountain, Users, Ship, Building2, Leaf, Trophy, Mic2, Bus, Train, ArrowRight, Sparkles, MapPin, Clock, DollarSign } from 'lucide-react'
+import { useQuery } from 'convex/react'
+import { api } from '../../../convex/_generated/api'
+import { useRequireSubscription } from '../hooks/useRequireSubscription'
 
 const FONT = "'Inter', system-ui, sans-serif"
 
@@ -21,9 +24,13 @@ const CATEGORIES = [
 ]
 
 const Tours = () => {
-  const toursRaw = useTours(undefined)          // undefined = still loading
+  const navigate = useNavigate()
+  const { requireSubscription } = useRequireSubscription()
+  const toursRaw = useScopedTours('active')          // undefined = still loading
   const tours = toursRaw ?? []
   const isLoading = toursRaw === undefined
+
+  const recommendedTourId = useQuery(api.systemSettings.getRecommendedTourId, {})
 
   const [searchParams, setSearchParams] = useSearchParams()
   const [searchTerm, setSearchTerm] = useState('')
@@ -59,6 +66,21 @@ const Tours = () => {
 
   const activeCategoryLabel = CATEGORIES.find(c => c.value === selectedCategory)?.label || ''
 
+  const featuredTour = (() => {
+    if (!recommendedTourId || recommendedTourId === 'null') return null
+    const t = tours.find(x => x._id === recommendedTourId)
+    return t ?? null
+  })()
+
+  const showFeatured = !!featuredTour && !selectedCategory && !searchTerm
+
+  const handleFeaturedClick = () => {
+    if (!featuredTour) return
+    if (requireSubscription()) {
+      navigate(`/tour/${featuredTour._id}`)
+    }
+  }
+
   return (
     <div>
       {/* HERO */}
@@ -92,6 +114,66 @@ const Tours = () => {
           </div>
         </div>
       </section>
+
+      {/* FEATURED (ADMIN RECOMMENDED) */}
+      {showFeatured ? (
+        <section style={{ padding: '28px 24px 0', background: '#fff' }}>
+          <div style={{ maxWidth: '1152px', margin: '0 auto' }}>
+            <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-[0_20px_70px_rgba(2,8,23,0.08)]">
+              <button
+                type="button"
+                onClick={handleFeaturedClick}
+                className="w-full text-left block"
+              >
+                <div className="relative h-56 md:h-72" style={{ background: 'linear-gradient(135deg, #0c4a6e, #0ea5e9)' }}>
+                  {featuredTour.imageUrl ? (
+                    <img
+                      src={featuredTour.imageUrl}
+                      alt={featuredTour.name}
+                      className="absolute inset-0 w-full h-full object-cover"
+                      onError={(e) => (e.currentTarget.style.display = 'none')}
+                    />
+                  ) : null}
+                  <div className="absolute inset-0 bg-gradient-to-r from-slate-950/70 via-slate-950/35 to-slate-950/10" />
+                  <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-end">
+                    <div className="inline-flex items-center gap-2 w-fit rounded-full bg-white/15 border border-white/20 px-3 py-1 text-white/90 text-xs font-black mb-3">
+                      <Sparkles className="w-4 h-4" />
+                      Recommended
+                    </div>
+                    <h2 className="text-white font-black" style={{ fontFamily: FONT, fontSize: 'clamp(1.4rem, 2.8vw, 2.2rem)', lineHeight: 1.1, letterSpacing: '-0.02em' }}>
+                      {featuredTour.name}
+                    </h2>
+                    <div className="mt-3 flex flex-wrap gap-2 text-[12px]">
+                      {featuredTour.destination ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-white/15 border border-white/20 px-3 py-1 text-white/90 font-semibold">
+                          <MapPin className="w-3.5 h-3.5" />
+                          {featuredTour.destination}
+                        </span>
+                      ) : null}
+                      {typeof featuredTour.durationDays === 'number' ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-white/15 border border-white/20 px-3 py-1 text-white/90 font-semibold">
+                          <Clock className="w-3.5 h-3.5" />
+                          {featuredTour.durationDays} days
+                        </span>
+                      ) : null}
+                      {typeof featuredTour.price === 'number' ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-white/15 border border-white/20 px-3 py-1 text-white/90 font-semibold">
+                          <DollarSign className="w-3.5 h-3.5" />
+                          {featuredTour.price}
+                        </span>
+                      ) : null}
+                    </div>
+                    <div className="mt-5 inline-flex items-center gap-2 text-white font-black text-sm">
+                      View details
+                      <ArrowRight className="w-4 h-4" />
+                    </div>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {/* CATEGORY FILTER — clean horizontal pill row */}
       <section style={{ background: '#fff', borderBottom: '1px solid #e2e8f0', padding: '0' }}>
@@ -135,7 +217,7 @@ const Tours = () => {
       </section>
 
       {/* TOURS GRID */}
-      <section style={{ padding: '64px 24px', background: '#fff', minHeight: '400px' }}>
+      <section style={{ padding: '48px 24px 64px', background: '#fff', minHeight: '400px' }}>
         <div style={{ maxWidth: '1152px', margin: '0 auto' }}>
 
           {/* Section heading */}

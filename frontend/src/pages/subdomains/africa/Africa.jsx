@@ -2,7 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, MapPin, Clock, DollarSign } from 'lucide-react'
 import Footer from '../../../components/Footer'
-import { useToursByRegion, useRegions, useCountriesByRegion } from '../../../hooks/useConvex'
+import { useScopedTours, useScopedCountries } from '../../../hooks/useConvex'
 import useReveal from '../../../hooks/useReveal'
 
 const FONT = "'Inter', system-ui, sans-serif"
@@ -19,10 +19,8 @@ const AFRICA_COUNTRIES = [
 
 const Africa = () => {
   useReveal()
-  const regions = useRegions('active') ?? []
-  const africaRegion = regions.find(r => r.name?.toLowerCase().includes('africa'))
-  const tours = useToursByRegion(africaRegion?._id) ?? []
-  const countries = useCountriesByRegion(africaRegion?._id) ?? []
+  const tours = useScopedTours('active') ?? []
+  const countries = useScopedCountries('active') ?? []
 
   // Merge Convex countries with static display data
   const displayCountries = AFRICA_COUNTRIES.map(ac => {

@@ -32,24 +32,35 @@ export const getById = query({
 export const getBySlug = query({
   args: { slug: v.string() },
   handler: async (ctx, args) => {
-    const tours = await ctx.db.query("tours").collect();
-    return tours.find((t) => t.slug === args.slug) || null;
+    const tour = await ctx.db
+      .query("tours")
+      .withIndex("by_slug", (q) => q.eq("slug", args.slug))
+      .unique();
+    return tour ?? null;
   },
 });
 
 export const getByCountry = query({
   args: { countryId: v.id("countries") },
   handler: async (ctx, args) => {
-    const tours = await ctx.db.query("tours").take(50);
-    return tours.filter((t) => t.countryId === args.countryId && t.status === "active");
+    const tours = await ctx.db
+      .query("tours")
+      .withIndex("by_country", (q) => q.eq("countryId", args.countryId))
+      .take(200);
+
+    return tours.filter((t) => t.status === "active");
   },
 });
 
 export const getByRegion = query({
   args: { regionId: v.id("regions") },
   handler: async (ctx, args) => {
-    const tours = await ctx.db.query("tours").take(50);
-    return tours.filter((t) => t.regionId === args.regionId && t.status === "active");
+    const tours = await ctx.db
+      .query("tours")
+      .withIndex("by_region", (q) => q.eq("regionId", args.regionId))
+      .take(200);
+
+    return tours.filter((t) => t.status === "active");
   },
 });
 
@@ -88,8 +99,19 @@ export const create = mutation({
     name: v.string(),
     slug: v.string(),
     description: v.optional(v.string()),
+    shortDescription: v.optional(v.string()),
+    longDescription: v.optional(v.string()),
+    heroEyebrow: v.optional(v.string()),
+    heroTitle: v.optional(v.string()),
+    heroDescription: v.optional(v.string()),
+    itinerarySubtitle: v.optional(v.string()),
     destination: v.string(),
     destinationCountry: v.string(),
+    travelStyle: v.optional(v.string()),
+    bestFor: v.optional(v.string()),
+    inclusionsSummary: v.optional(v.string()),
+    supportLevel: v.optional(v.string()),
+    bookingType: v.optional(v.string()),
     countryId: v.optional(v.id("countries")),
     regionId: v.optional(v.id("regions")),
     category: v.union(
@@ -107,6 +129,9 @@ export const create = mutation({
     basePrice: v.optional(v.number()),
     duration: v.string(),
     durationDays: v.number(),
+    durationNights: v.optional(v.number()),
+    startDay: v.optional(v.string()),
+    endDay: v.optional(v.string()),
     maxParticipants: v.optional(v.number()),
     minParticipants: v.optional(v.number()),
     imageUrl: v.optional(v.string()),
@@ -154,6 +179,16 @@ export const create = mutation({
     groupSizeMin: v.optional(v.number()),
     groupSizeMax: v.optional(v.number()),
     featured: v.optional(v.boolean()),
+
+    // Structured payloads (JSON strings)
+    tourFeaturesJson: v.optional(v.string()),
+    tourHighlightsJson: v.optional(v.string()),
+    itineraryDaysJson: v.optional(v.string()),
+    pricingTiersJson: v.optional(v.string()),
+    requirementsJson: v.optional(v.string()),
+    benefitsJson: v.optional(v.string()),
+    tourImagesJson: v.optional(v.string()),
+    reviewsJson: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
     // Only pick fields that exist in the schema — extra fields cause validation errors
@@ -161,8 +196,19 @@ export const create = mutation({
       name: args.name,
       slug: args.slug,
       description: args.description,
+      shortDescription: args.shortDescription,
+      longDescription: args.longDescription,
+      heroEyebrow: args.heroEyebrow,
+      heroTitle: args.heroTitle,
+      heroDescription: args.heroDescription,
+      itinerarySubtitle: args.itinerarySubtitle,
       destination: args.destination,
       destinationCountry: args.destinationCountry,
+      travelStyle: args.travelStyle,
+      bestFor: args.bestFor,
+      inclusionsSummary: args.inclusionsSummary,
+      supportLevel: args.supportLevel,
+      bookingType: args.bookingType,
       countryId: args.countryId,
       regionId: args.regionId,
       category: args.category,
@@ -172,6 +218,9 @@ export const create = mutation({
       depositPercent: args.depositPercent,
       duration: args.duration,
       durationDays: args.durationDays,
+      durationNights: args.durationNights,
+      startDay: args.startDay,
+      endDay: args.endDay,
       maxParticipants: args.maxParticipants ?? args.groupSizeMax ?? 0,
       minParticipants: args.minParticipants ?? args.groupSizeMin ?? 1,
       imageUrl: args.imageUrl,
@@ -208,6 +257,15 @@ export const create = mutation({
       metaTitle: args.metaTitle,
       metaDescription: args.metaDescription,
       keywords: args.keywords,
+
+      tourFeaturesJson: args.tourFeaturesJson,
+      tourHighlightsJson: args.tourHighlightsJson,
+      itineraryDaysJson: args.itineraryDaysJson,
+      pricingTiersJson: args.pricingTiersJson,
+      requirementsJson: args.requirementsJson,
+      benefitsJson: args.benefitsJson,
+      tourImagesJson: args.tourImagesJson,
+      reviewsJson: args.reviewsJson,
       // Required schema fields with defaults
       bookingCount: 0,
       averageRating: 0,
@@ -232,8 +290,19 @@ export const update = mutation({
     name: v.optional(v.string()),
     slug: v.optional(v.string()),
     description: v.optional(v.string()),
+    shortDescription: v.optional(v.string()),
+    longDescription: v.optional(v.string()),
+    heroEyebrow: v.optional(v.string()),
+    heroTitle: v.optional(v.string()),
+    heroDescription: v.optional(v.string()),
+    itinerarySubtitle: v.optional(v.string()),
     destination: v.optional(v.string()),
     destinationCountry: v.optional(v.string()),
+    travelStyle: v.optional(v.string()),
+    bestFor: v.optional(v.string()),
+    inclusionsSummary: v.optional(v.string()),
+    supportLevel: v.optional(v.string()),
+    bookingType: v.optional(v.string()),
     countryId: v.optional(v.id("countries")),
     regionId: v.optional(v.id("regions")),
     category: v.optional(v.union(
@@ -245,6 +314,9 @@ export const update = mutation({
     basePrice: v.optional(v.number()),
     duration: v.optional(v.string()),
     durationDays: v.optional(v.number()),
+    durationNights: v.optional(v.number()),
+    startDay: v.optional(v.string()),
+    endDay: v.optional(v.string()),
     maxParticipants: v.optional(v.number()),
     minParticipants: v.optional(v.number()),
     imageUrl: v.optional(v.string()),
@@ -291,13 +363,27 @@ export const update = mutation({
     // Accepted from form but mapped to minParticipants/maxParticipants
     groupSizeMin: v.optional(v.number()),
     groupSizeMax: v.optional(v.number()),
+
+    // Structured payloads (JSON strings)
+    tourFeaturesJson: v.optional(v.string()),
+    tourHighlightsJson: v.optional(v.string()),
+    itineraryDaysJson: v.optional(v.string()),
+    pricingTiersJson: v.optional(v.string()),
+    requirementsJson: v.optional(v.string()),
+    benefitsJson: v.optional(v.string()),
+    tourImagesJson: v.optional(v.string()),
+    reviewsJson: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
     const { id, groupSizeMin, groupSizeMax, ...rest } = args;
     const ALLOWED_FIELDS = new Set([
-      'name', 'slug', 'description', 'destination', 'destinationCountry',
+      'name', 'slug', 'description', 'shortDescription', 'longDescription',
+      'heroEyebrow', 'heroTitle', 'heroDescription', 'itinerarySubtitle',
+      'destination', 'destinationCountry', 'travelStyle', 'bestFor',
+      'inclusionsSummary', 'supportLevel', 'bookingType',
       'countryId', 'regionId', 'category', 'price', 'basePrice', 'duration',
-      'durationDays', 'maxParticipants', 'minParticipants', 'imageUrl',
+      'durationDays', 'durationNights', 'startDay', 'endDay',
+      'maxParticipants', 'minParticipants', 'imageUrl',
       'startDate', 'tourType', 'status', 'featured', 'inclusions',
       'exclusions', 'itinerary', 'availableDates', 'difficultyLevel',
       'tourCode', 'currency', 'depositPercent', 'paymentPlan',
@@ -305,7 +391,10 @@ export const update = mutation({
       'experiences', 'flights', 'insurance', 'personalExpenses', 'gallery',
       'videos', 'endDate', 'seatsRemaining', 'tourManager', 'emergencyContact',
       'riskLevel', 'accommodationPerDay', 'activitiesPerDay', 'metaTitle',
-      'metaDescription', 'keywords'
+      'metaDescription', 'keywords',
+      'tourFeaturesJson', 'tourHighlightsJson', 'itineraryDaysJson',
+      'pricingTiersJson', 'requirementsJson', 'benefitsJson', 'tourImagesJson',
+      'reviewsJson'
     ]);
     const updates: Record<string, any> = { updatedAt: Date.now() };
     for (const [k, v] of Object.entries(rest)) {

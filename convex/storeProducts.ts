@@ -65,28 +65,37 @@ export const search = query({
 
 export const create = mutation({
   args: {
-    categoryId: v.id("storeCategories"),
+    categoryId: v.optional(v.id("storeCategories")),
     name: v.string(),
-    slug: v.string(),
+    slug: v.optional(v.string()),
     description: v.optional(v.string()),
     price: v.number(),
+    salePrice: v.optional(v.number()),
     originalPrice: v.optional(v.number()),
-    stockQuantity: v.number(),
+    stockQuantity: v.optional(v.number()),
+    stock: v.optional(v.number()),
+    imageUrl: v.optional(v.string()),
+    category: v.optional(v.string()),
+    isFeatured: v.optional(v.boolean()),
+    isOnSale: v.optional(v.boolean()),
     status: v.union(v.literal("active"), v.literal("inactive"), v.literal("draft")),
   },
   handler: async (ctx, args) => {
-    const discountPercentage = args.originalPrice
+    const slug = args.slug || args.name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
+    const stockQty = args.stockQuantity ?? args.stock ?? 0
+    const discountPercentage = args.originalPrice && args.originalPrice > args.price
       ? Math.round(((args.originalPrice - args.price) / args.originalPrice) * 100)
       : 0;
-
     return await ctx.db.insert("storeProducts", {
       ...args,
+      slug,
+      stockQuantity: stockQty,
       discountPercentage,
-      stockStatus: args.stockQuantity > 10 ? "in_stock" : args.stockQuantity > 0 ? "low_stock" : "out_of_stock",
+      stockStatus: stockQty > 10 ? "in_stock" : stockQty > 0 ? "low_stock" : "out_of_stock",
       rating: 0,
       reviewCount: 0,
-      isFeatured: false,
-      isOnSale: discountPercentage > 0,
+      isFeatured: args.isFeatured ?? false,
+      isOnSale: args.isOnSale ?? discountPercentage > 0,
       views: 0,
       createdAt: Date.now(),
       updatedAt: Date.now(),

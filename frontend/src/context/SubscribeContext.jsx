@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react'
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react'
 
 const SubscribeContext = createContext()
 
@@ -13,6 +13,7 @@ export const useSubscribe = () => {
 export const SubscribeProvider = ({ children }) => {
   const [subscription, setSubscription] = useState(null)
   const [showPopup, setShowPopup] = useState(false)
+  const onSuccessRef = useRef(null)
 
   // Load subscription from localStorage on mount
   useEffect(() => {
@@ -26,16 +27,6 @@ export const SubscribeProvider = ({ children }) => {
     }
   }, [])
 
-  // Show popup if no subscription (after a small delay for better UX)
-  useEffect(() => {
-    if (!subscription) {
-      const timer = setTimeout(() => {
-        setShowPopup(true)
-      }, 1000)
-      return () => clearTimeout(timer)
-    }
-  }, [subscription])
-
   const saveSubscription = (data) => {
     const subscriptionData = {
       email: data.email,
@@ -46,6 +37,12 @@ export const SubscribeProvider = ({ children }) => {
     setSubscription(subscriptionData)
     localStorage.setItem('subscription', JSON.stringify(subscriptionData))
     setShowPopup(false)
+
+    const onSuccess = onSuccessRef.current
+    onSuccessRef.current = null
+    if (typeof onSuccess === 'function') {
+      onSuccess()
+    }
   }
 
   const clearSubscription = () => {
@@ -57,7 +54,8 @@ export const SubscribeProvider = ({ children }) => {
     setShowPopup(false)
   }
 
-  const openPopup = () => {
+  const openPopup = (onSuccess) => {
+    onSuccessRef.current = typeof onSuccess === 'function' ? onSuccess : null
     setShowPopup(true)
   }
 

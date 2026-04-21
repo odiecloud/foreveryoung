@@ -44,7 +44,7 @@ const ODIECLOUDEcosystem = () => {
         }}
       >
         <div className="absolute inset-0 opacity-20">
-          <img src="/images/World Landmarks & Travel Inspiration.jpg" alt="" className="w-full h-full object-cover" />
+          <img src="/images/Global Curated Experiences.jpg" alt="" className="w-full h-full object-cover" />
         </div>
         <div className="max-w-4xl mx-auto px-6 relative z-10">
           <h1 className="text-5xl font-black mb-6" style={{ fontFamily: FONT }}>ODIECLOUD²π Ecosystem</h1>

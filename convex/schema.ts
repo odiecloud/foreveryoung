@@ -111,9 +111,19 @@ export default defineSchema({
     name: v.string(),
     slug: v.string(),
     description: v.optional(v.string()),
+    shortDescription: v.optional(v.string()),
     longDescription: v.optional(v.string()),
+    heroEyebrow: v.optional(v.string()),
+    heroTitle: v.optional(v.string()),
+    heroDescription: v.optional(v.string()),
+    itinerarySubtitle: v.optional(v.string()),
     destination: v.string(),
     destinationCountry: v.string(),
+    travelStyle: v.optional(v.string()),
+    bestFor: v.optional(v.string()),
+    inclusionsSummary: v.optional(v.string()),
+    supportLevel: v.optional(v.string()),
+    bookingType: v.optional(v.string()),
     countryId: v.optional(v.id("countries")),
     regionId: v.optional(v.id("regions")),
     category: v.union(
@@ -133,6 +143,9 @@ export default defineSchema({
     depositPercent: v.optional(v.number()),
     duration: v.string(),
     durationDays: v.number(),
+    durationNights: v.optional(v.number()),
+    startDay: v.optional(v.string()),
+    endDay: v.optional(v.string()),
     maxParticipants: v.number(),
     minAge: v.number(),
     minParticipants: v.number(),
@@ -223,6 +236,16 @@ export default defineSchema({
     tourCode: v.optional(v.string()),
     createdAt: v.number(),
     updatedAt: v.number(),
+
+    // Structured data captured from admin form as JSON strings
+    tourFeaturesJson: v.optional(v.string()),
+    tourHighlightsJson: v.optional(v.string()),
+    itineraryDaysJson: v.optional(v.string()),
+    pricingTiersJson: v.optional(v.string()),
+    requirementsJson: v.optional(v.string()),
+    benefitsJson: v.optional(v.string()),
+    tourImagesJson: v.optional(v.string()),
+    reviewsJson: v.optional(v.string()),
   })
     .index("by_country", ["countryId"])
     .index("by_region", ["regionId"])
@@ -640,16 +663,28 @@ export default defineSchema({
     settingKey: v.string(),
     settingValue: v.optional(v.string()),
     settingType: v.union(v.literal("string"), v.literal("number"), v.literal("boolean"), v.literal("json")),
-    description: v.optional(v.string()),
     updatedAt: v.number(),
   })
     .index("by_key", ["settingKey"]),
+
+  // Subscription / Lead capture
+  subscriptionLeads: defineTable({
+    name: v.string(),
+    email: v.string(),
+    whatsapp: v.optional(v.string()),
+    country: v.string(),
+    host: v.optional(v.string()),
+    tourId: v.optional(v.id("tours")),
+    createdAt: v.number(),
+  })
+    .index("by_email", ["email"])
+    .index("by_createdAt", ["createdAt"])
+    .index("by_tourId", ["tourId"]),
 
   storeSettings: defineTable({
     settingKey: v.string(),
     settingValue: v.optional(v.string()),
     settingType: v.optional(v.string()),
-    description: v.optional(v.string()),
     updatedAt: v.number(),
   })
     .index("by_key", ["settingKey"]),

@@ -24,6 +24,20 @@ export const useTourBySlug = (slug) => {
   return useQuery(api.tours.getBySlug, { slug });
 };
 
+export const useCountryBySlug = (slug) => {
+  return useQuery(
+    api.countries.getBySlug,
+    slug && slug !== 'undefined' ? { slug } : 'skip'
+  );
+};
+
+export const useRegionBySlug = (slug) => {
+  return useQuery(
+    api.regions.getBySlug,
+    slug && slug !== 'undefined' ? { slug } : 'skip'
+  );
+};
+
 export const useToursByCountry = (countryId) => {
   return useQuery(
     api.tours.getByCountry,
@@ -36,6 +50,70 @@ export const useToursByRegion = (regionId) => {
     api.tours.getByRegion,
     regionId && regionId !== 'undefined' ? { regionId } : 'skip'
   );
+};
+
+const getSubdomainSlug = () => {
+  if (typeof window === 'undefined') return null;
+
+  const host = window.location.hostname;
+  if (!host) return null;
+
+  // localhost / IPs: treat as no subdomain
+  if (host === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(host)) return null;
+
+  const parts = host.split('.').filter(Boolean);
+  // needs at least subdomain + domain + tld
+  if (parts.length < 3) return null;
+
+  const sub = parts[0];
+  if (!sub || sub === 'www') return null;
+  return sub;
+};
+
+// If you are on `rwanda.example.com` => fetch Rwanda tours.
+// If you are on `africa.example.com` => fetch Africa-region tours.
+// Otherwise => fetch all tours.
+export const useScopedTours = (status = 'active') => {
+  const slug = getSubdomainSlug();
+  const country = useCountryBySlug(slug);
+  const region = useRegionBySlug(slug);
+
+  const toursByCountry = useToursByCountry(country?._id);
+  const toursByRegion = useToursByRegion(region?._id);
+  const allTours = useTours(status);
+
+  if (slug) {
+    if (country) return toursByCountry;
+    if (region) return toursByRegion;
+
+    // Still resolving (or unknown slug): keep loading state until we know.
+    if (country === undefined || region === undefined) return undefined;
+    return [];
+  }
+
+  return allTours;
+};
+
+// If you are on `africa.example.com` => fetch Africa countries.
+// If you are on `rwanda.example.com` => returns [Rwanda] once resolved.
+// Otherwise => fetch all countries.
+export const useScopedCountries = (status = 'active') => {
+  const slug = getSubdomainSlug();
+  const country = useCountryBySlug(slug);
+  const region = useRegionBySlug(slug);
+
+  const countriesByRegion = useCountriesByRegion(region?._id);
+  const allCountries = useCountries(status);
+
+  if (slug) {
+    if (country) return [country];
+    if (region) return countriesByRegion;
+
+    if (country === undefined || region === undefined) return undefined;
+    return [];
+  }
+
+  return allCountries;
 };
 
 export const useCreateTour = () => {
@@ -227,13 +305,21 @@ export const useDeleteUser = () => {
   return useMutation(api.users.remove);
 };
 
+export const useChangePassword = () => {
+  return useMutation(api.users.changePassword);
+};
+
+export const useRehashPasswords = () => {
+  return useMutation(api.users.rehashPlainPasswords);
+};
+
 // ===== AUTHENTICATION HOOKS =====
 export const useRegister = () => {
   return useMutation(api.users.register);
 };
 
 export const useLogin = () => {
-  return useQuery(api.users.login, { email: "", password: "" }).then?.(() => null) ?? null;
+  return useMutation(api.users.login);
 };
 
 export const useLoginMutation = () => {
@@ -241,7 +327,10 @@ export const useLoginMutation = () => {
 };
 
 export const useGetCurrentUser = (userId) => {
-  return userId ? useQuery(api.users.getCurrentUser, { userId }) : null;
+  return useQuery(
+    api.users.getCurrentUser,
+    userId && userId !== 'undefined' && userId !== 'null' ? { userId } : 'skip'
+  );
 };
 
 // ===== NOTIFICATIONS HOOKS =====

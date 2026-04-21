@@ -57,16 +57,27 @@ export const create = mutation({
   args: {
     regionId: v.id("regions"),
     name: v.string(),
-    slug: v.string(),
-    countryCode: v.string(),
+    slug: v.optional(v.string()),
+    countryCode: v.optional(v.string()),
     description: v.optional(v.string()),
     currency: v.optional(v.string()),
     capital: v.optional(v.string()),
+    imageUrl: v.optional(v.string()),
     status: v.union(v.literal("active"), v.literal("inactive")),
   },
   handler: async (ctx, args) => {
+    const slug = args.slug || args.name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
+    const countryCode = args.countryCode || ''
     return await ctx.db.insert("countries", {
-      ...args,
+      regionId: args.regionId,
+      name: args.name,
+      slug,
+      countryCode,
+      description: args.description,
+      currency: args.currency,
+      capital: args.capital,
+      imageUrl: args.imageUrl,
+      status: args.status,
       featured: false,
       createdAt: Date.now(),
       updatedAt: Date.now(),
