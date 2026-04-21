@@ -93,7 +93,7 @@ const CareerOpportunities = () => {
               boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
             }}
           >
-            <Users size={22} /> Get in Touch
+            <HiUsers size={22} style={{ color: '#ffffff' }} /> Get in Touch
           </a>
         </div>
       </section>

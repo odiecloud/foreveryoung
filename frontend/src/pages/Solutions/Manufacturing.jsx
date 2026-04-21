@@ -61,7 +61,7 @@ const Manufacturing = () => {
             <div className="text-gray-700 text-sm">Seamless integration with our tourism operations ensures quality and sustainability across the supply chain.</div>
           </div>
           <div className="card p-8 bg-sky-50 rounded-2xl shadow hover:shadow-lg transition-all flex flex-col items-center text-center">
-            <Globe size={32} className="text-sky-700 mb-2" />
+            <HiGlobe size={32} style={{ color: '#000000', marginBottom: '8px' }} />
             <div className="font-bold text-lg mb-1">Export Pipeline via ODIECLOUD</div>
             <div className="text-gray-700 text-sm">Leverage ODIECLOUD²π to reach global markets and scale your manufacturing operations.</div>
           </div>
@@ -87,7 +87,7 @@ const Manufacturing = () => {
               boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
             }}
           >
-            <Users size={22} /> Partnership Opportunities
+            <HiUsers size={22} style={{ color: '#ffffff' }} /> Partnership Opportunities
           </a>
         </div>
       </section>

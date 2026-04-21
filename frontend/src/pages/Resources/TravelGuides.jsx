@@ -1,12 +1,12 @@
 import React from 'react'
-import { HiBookOpen, HiMap, HiSparkles, HiCompass, HiDownload, HiArrowRight } from 'react-icons/hi2'
+import { HiBookOpen, HiMap, HiSparkles, HiArrowRight, HiGlobeAlt } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 const TravelGuides = () => {
   const guides = [
     { country: 'Rwanda', highlights: 'Gorillas, Volcanoes, Lakes', best: 'Year-round', icon: HiSparkles },
-    { country: 'Kenya', highlights: 'Safari, Wildlife, Coast', best: 'July-September', icon: HiCompass },
+    { country: 'Kenya', highlights: 'Safari, Wildlife, Coast', best: 'July-September', icon: HiGlobeAlt },
     { country: 'Ghana', highlights: 'Culture, History, Beaches', best: 'December-March', icon: HiBookOpen },
     { country: 'Morocco', highlights: 'Deserts, Mountains, Medinas', best: 'October-April', icon: HiMap },
     { country: 'Tanzania', highlights: 'Kilimanjaro, Zanzibar, Safari', best: 'June-October', icon: HiSparkles },
@@ -91,7 +91,7 @@ const TravelGuides = () => {
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
             boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
           }}>
-            <HiDownload size={22} style={{ color: '#ffffff' }} /> Explore Guides
+            <HiArrowRight size={22} style={{ color: '#ffffff' }} /> Explore Guides
           </a>
         </div>
       </section>

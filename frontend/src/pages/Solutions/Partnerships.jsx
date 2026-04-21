@@ -57,7 +57,7 @@ const Partnerships = () => {
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-black text-center mb-10" style={{ fontFamily: FONT }}>Why Partner With Us</h2>
           <div className="card p-8 bg-sky-50 rounded-2xl shadow hover:shadow-lg transition-all flex flex-col items-center text-center">
-            <HiGlobalAlt size={32} style={{ color: '#000000', marginBottom: '16px' }} />
+            <HiGlobe size={32} style={{ color: '#000000', marginBottom: '16px' }} />
             <p className="text-gray-700 text-lg">Access to a growing network of travelers, entrepreneurs, and businesses. Mutual growth through shared values and vision.</p>
           </div>
         </div>
@@ -82,7 +82,7 @@ const Partnerships = () => {
               boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
             }}
           >
-            <Shirt size={22} /> Apply for Partnership
+            <HiUsers size={22} style={{ color: '#ffffff' }} /> Apply for Partnership
           </a>
         </div>
       </section>

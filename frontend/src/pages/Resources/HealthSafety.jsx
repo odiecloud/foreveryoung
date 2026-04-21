@@ -1,5 +1,5 @@
 import React from 'react'
-import { HiHeart, HiShieldCheck, HiExclamationTriangle, HiCheckCircle, HiSparkles, HiDownload, HiExclamationCircle } from 'react-icons/hi2'
+import { HiHeart, HiShieldCheck, HiExclamationTriangle, HiCheckCircle, HiSparkles, HiExclamationCircle, HiArrowRight } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -93,7 +93,7 @@ const HealthSafety = () => {
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
             boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
           }}>
-            <Download size={22} /> Download Checklist
+            <HiArrowRight size={22} style={{ color: '#ffffff' }} /> Download Checklist
           </a>
         </div>
       </section>

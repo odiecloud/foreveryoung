@@ -1,6 +1,6 @@
 import React from 'react'
 import { HiUsers, HiChartBar, HiInformationCircle, HiCurrencyDollar, HiOfficeBuilding } from 'react-icons/hi'
-import { HiRocketLaunch} from 'react-icons/hi2'
+import { HiRocketLaunch, HiUser} from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -68,7 +68,7 @@ const BusinessOpportunities = () => {
               <div className="text-gray-700 text-sm">Mid-tier with higher commissions and team bonuses</div>
             </div>
             <div className="card p-6 bg-sky-50 rounded-2xl shadow hover:shadow-lg transition-all flex flex-col items-center text-center">
-              <HiCrown size={32} style={{ color: '#000000', marginBottom: '8px' }} />
+              <HiUser size={32} style={{ color: '#000000', marginBottom: '8px' }} />
               <div className="font-bold text-lg mb-1">Executive</div>
               <div className="text-gray-700 text-sm">Top-tier with premium benefits and strategic partnerships</div>
             </div>

@@ -1,13 +1,13 @@
 import React from 'react'
-import { HiDownload, HiChartBar, HiGift, HiMail, HiUsers, HiArrowTrendingUp } from 'react-icons/hi2'
+import { HiUser, HiChartBar, HiGift, HiUsers, HiArrowTrendingUp } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 const AffiliateToolkit = () => {
   const materials = [
-    { title: 'Email Templates', desc: 'Ready-to-use email copies for promotions', icon: HiMail },
+    { title: 'Email Templates', desc: 'Ready-to-use email copies for promotions', icon: HiGift },
     { title: 'Social Media Posts', desc: 'Instagram, Facebook, and TikTok content', icon: HiUsers },
-    { title: 'Banner Ads', desc: '300x250, 728x90, and custom sizes', icon: HiDownload },
+    { title: 'Banner Ads', desc: '300x250, 728x90, and custom sizes', icon: HiUser },
     { title: 'Landing Pages', desc: 'Custom pages for your affiliate links', icon: HiArrowTrendingUp },
   ]
 
@@ -74,10 +74,10 @@ const AffiliateToolkit = () => {
             <HiGift size={32} style={{ color: '#f97316', marginBottom: '16px' }} />
             <h3 style={{ fontSize: '1.4rem', fontWeight: 'bold', marginBottom: '12px', color: '#0c1f32' }}>Promotional Resources</h3>
             <ul style={{ color: '#555', lineHeight: '2', fontSize: '0.95rem', listStyle: 'none', padding: 0 }}>
-              <li style={{ display: 'flex', gap: '8px' }}><HiDownload size={16} style={{ color: '#f97316', flexShrink: 0, marginTop: '2px' }} /> <span>Commission rates and structures</span></li>
-              <li style={{ display: 'flex', gap: '8px' }}><HiDownload size={16} style={{ color: '#f97316', flexShrink: 0, marginTop: '2px' }} /> <span>Promoted tours and seasonal offers</span></li>
-              <li style={{ display: 'flex', gap: '8px' }}><HiDownload size={16} style={{ color: '#f97316', flexShrink: 0, marginTop: '2px' }} /> <span>Marketing best practices guide</span></li>
-              <li style={{ display: 'flex', gap: '8px' }}><HiDownload size={16} style={{ color: '#f97316', flexShrink: 0, marginTop: '2px' }} /> <span>Dedicated affiliate support</span></li>
+              <li style={{ display: 'flex', gap: '8px' }}><HiUsers size={16} style={{ color: '#f97316', flexShrink: 0, marginTop: '2px' }} /> <span>Commission rates and structures</span></li>
+              <li style={{ display: 'flex', gap: '8px' }}><HiUsers size={16} style={{ color: '#f97316', flexShrink: 0, marginTop: '2px' }} /> <span>Promoted tours and seasonal offers</span></li>
+              <li style={{ display: 'flex', gap: '8px' }}><HiUsers size={16} style={{ color: '#f97316', flexShrink: 0, marginTop: '2px' }} /> <span>Marketing best practices guide</span></li>
+              <li style={{ display: 'flex', gap: '8px' }}><HiUsers size={16} style={{ color: '#f97316', flexShrink: 0, marginTop: '2px' }} /> <span>Dedicated affiliate support</span></li>
             </ul>
           </div>
         </div>

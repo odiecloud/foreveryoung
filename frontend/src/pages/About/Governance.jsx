@@ -1,16 +1,16 @@
 import React from 'react'
-import { HiShieldCheck, HiGavel, HiLeaf, HiEye, HiUsers, HiArrowTrendingUp } from 'react-icons/hi2'
+import { HiShieldCheck, HiUser, HiGlobeAlt, HiEye, HiUsers, HiArrowTrendingUp } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 const Governance = () => {
   const principles = [
-    { title: 'Transparency', desc: 'Open communication and clear reporting', icon: Eye },
-    { title: 'Accountability', desc: 'Responsibility for actions and decisions', icon: Shield },
-    { title: 'Integrity', desc: 'Ethical practices in all operations', icon: Gavel },
-    { title: 'Sustainability', desc: 'Long-term value and environmental care', icon: Leaf },
-    { title: 'Community', desc: 'Stakeholder engagement and benefit-sharing', icon: Users },
-    { title: 'Growth', desc: 'Continuous improvement and innovation', icon: TrendingUp },
+    { title: 'Transparency', desc: 'Open communication and clear reporting', icon: HiEye },
+    { title: 'Accountability', desc: 'Responsibility for actions and decisions', icon: HiShieldCheck },
+    { title: 'Integrity', desc: 'Ethical practices in all operations', icon: HiUser },
+    { title: 'Sustainability', desc: 'Long-term value and environmental care', icon: HiGlobeAlt },
+    { title: 'Community', desc: 'Stakeholder engagement and benefit-sharing', icon: HiUsers },
+    { title: 'Growth', desc: 'Continuous improvement and innovation', icon: HiArrowTrendingUp },
   ]
 
   const boardFunctions = [
@@ -72,7 +72,7 @@ const Governance = () => {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '24px' }}>
             {boardFunctions.map((func, idx) => (
               <div key={idx} className="card p-6 bg-white rounded-2xl shadow-md hover:shadow-lg transition-all">
-                <Gavel size={32} style={{ color: '#0369a1', marginBottom: '12px' }} />
+                <HiUser size={32} style={{ color: '#0369a1', marginBottom: '12px' }} />
                 <h3 style={{ fontWeight: 'bold', marginBottom: '8px', color: '#0c1f32' }}>{func.title}</h3>
                 <p style={{ color: '#666', fontSize: '0.9rem' }}>{func.desc}</p>
               </div>
@@ -87,22 +87,22 @@ const Governance = () => {
           <h2 style={{ fontSize: '2.5rem', fontWeight: 'bold', textAlign: 'center', marginBottom: '40px', color: '#0c1f32' }}>Compliance & Policies</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div style={{ padding: '24px', background: '#e0f2fe', borderRadius: '12px', border: '2px solid #0ea5e9' }}>
-              <Shield size={32} style={{ color: '#0369a1', marginBottom: '12px' }} />
+              <HiShieldCheck size={32} style={{ color: '#0369a1', marginBottom: '12px' }} />
               <h4 style={{ fontWeight: 'bold', marginBottom: '8px', color: '#0c1f32' }}>Code of Conduct</h4>
               <p style={{ color: '#555', fontSize: '0.9rem' }}>Ethical standards for all employees, partners, and stakeholders</p>
             </div>
             <div style={{ padding: '24px', background: '#fef3c7', borderRadius: '12px', border: '2px solid #f97316' }}>
-              <Eye size={32} style={{ color: '#b45309', marginBottom: '12px' }} />
+              <HiEye size={32} style={{ color: '#b45309', marginBottom: '12px' }} />
               <h4 style={{ fontWeight: 'bold', marginBottom: '8px', color: '#0c1f32' }}>Whistleblower Protection</h4>
               <p style={{ color: '#555', fontSize: '0.9rem' }}>Safe channels for reporting ethical concerns</p>
             </div>
             <div style={{ padding: '24px', background: '#dbeafe', borderRadius: '12px', border: '2px solid #3b82f6' }}>
-              <Users size={32} style={{ color: '#1e40af', marginBottom: '12px' }} />
+              <HiUsers size={32} style={{ color: '#1e40af', marginBottom: '12px' }} />
               <h4 style={{ fontWeight: 'bold', marginBottom: '8px', color: '#0c1f32' }}>Community Rights</h4>
               <p style={{ color: '#555', fontSize: '0.9rem' }}>Fair treatment and benefit-sharing with local communities</p>
             </div>
             <div style={{ padding: '24px', background: '#dcfce7', borderRadius: '12px', border: '2px solid #22c55e' }}>
-              <Leaf size={32} style={{ color: '#166534', marginBottom: '12px' }} />
+              <HiGlobeAlt size={32} style={{ color: '#166534', marginBottom: '12px' }} />
               <h4 style={{ fontWeight: 'bold', marginBottom: '8px', color: '#0c1f32' }}>Environmental Policy</h4>
               <p style={{ color: '#555', fontSize: '0.9rem' }}>Commitment to sustainable and responsible practices</p>
             </div>
@@ -121,7 +121,7 @@ const Governance = () => {
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
             boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
           }}>
-            <Shield size={22} /> Learn More
+            <HiShieldCheck size={22} style={{ color: '#ffffff' }} /> Learn More
           </a>
         </div>
       </section>

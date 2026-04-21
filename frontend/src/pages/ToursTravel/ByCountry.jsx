@@ -1,16 +1,17 @@
 import React from 'react'
-import { HiGlobe, HiFlag, HiMapPin, HiUsers, HiArrowRight, HiCalendar } from 'react-icons/hi2'
+import { HiFlag, HiMapPin, HiUsers, HiArrowRight, HiCalendar } from 'react-icons/hi2'
+import { HiGlobe } from 'react-icons/hi'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 const ByCountry = () => {
   const countries = [
-    { name: 'Rwanda', image: 'Rwanda', highlights: 'Gorillas, Volcanoes, Lakes', tours: 12, icon: Flag },
-    { name: 'Kenya', image: 'Kenya', highlights: 'Safari, Wildlife, Beaches', tours: 18, icon: MapPin },
-    { name: 'Ghana', image: 'Ghana', highlights: 'Culture, History, Heritage', tours: 10, icon: Users },
-    { name: 'Morocco', image: 'Morocco', highlights: 'Deserts, Mountains, Medinas', tours: 15, icon: Globe },
-    { name: 'Tanzania', image: 'Tanzania', highlights: 'Kilimanjaro, Zanzibar, Safari', tours: 16, icon: MapPin },
-    { name: 'Ethiopia', image: 'Ethiopia', highlights: 'Lalibela, Ancient History', tours: 8, icon: Flag },
+    { name: 'Rwanda', image: 'Rwanda', highlights: 'Gorillas, Volcanoes, Lakes', tours: 12, icon: HiFlag },
+    { name: 'Kenya', image: 'Kenya', highlights: 'Safari, Wildlife, Beaches', tours: 18, icon: HiMapPin },
+    { name: 'Ghana', image: 'Ghana', highlights: 'Culture, History, Heritage', tours: 10, icon: HiUsers },
+    { name: 'Morocco', image: 'Morocco', highlights: 'Deserts, Mountains, Medinas', tours: 15, icon: HiGlobe },
+    { name: 'Tanzania', image: 'Tanzania', highlights: 'Kilimanjaro, Zanzibar, Safari', tours: 16, icon: HiMapPin },
+    { name: 'Ethiopia', image: 'Ethiopia', highlights: 'Lalibela, Ancient History', tours: 8, icon: HiFlag },
   ]
 
   return (
@@ -92,7 +93,7 @@ const ByCountry = () => {
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
             boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
           }}>
-            <Calendar size={22} /> View All Departures
+            <HiCalendar size={22} style={{ color: '#ffffff' }} /> View All Departures
           </a>
         </div>
       </section>

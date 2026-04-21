@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { useTourById } from '../hooks/useConvex'
 import { AuthContext } from '../context/AuthContext'
 import LoadingSpinner from '../components/LoadingSpinner'
-import { MapPin, Clock, Users, Star, Calendar, DollarSign, CheckCircle, AlertCircle, Check, X, Shield, Phone, Tag, Globe, Layers } from 'lucide-react'
+import { HiLocationMarker, HiClock, HiUsers, HiStar, HiCalendar, HiCurrencyDollar, HiCheckCircle, HiXCircle, HiShieldCheck, HiPhone, HiTag, HiGlobe, HiViewBoards, HiExclamationCircle, HiTruck, HiCake, HiTicket, HiSparkles, HiInformationCircle, HiUserGroup, HiChartBar } from 'react-icons/hi'
 
 const FONT = "'Inter', system-ui, -apple-system, sans-serif"
 
@@ -33,15 +33,13 @@ const ListSection = ({ title, content, icon: Icon, color = '#16a34a', bgColor = 
   return (
     <div style={{ marginBottom: '28px' }}>
       <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-        {Icon && <Icon size={18} style={{ color }} />}
+        <Icon size={20} style={{ color }} />
         {title}
       </h3>
       <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
         {items.map((item, i) => (
-          <li key={i} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', marginBottom: '8px', fontSize: '0.9rem', color: '#374151', fontFamily: FONT }}>
-            <span style={{ width: '20px', height: '20px', borderRadius: '50%', background: bgColor, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '1px' }}>
-              <Icon size={11} style={{ color }} />
-            </span>
+          <li key={i} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', marginBottom: '10px', fontSize: '0.9rem', color: '#374151', fontFamily: FONT, padding: '10px 14px', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+            <Icon size={16} style={{ color, flexShrink: 0, marginTop: '2px' }} />
             {item.trim()}
           </li>
         ))}
@@ -76,7 +74,7 @@ const TourDetail = () => {
       <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f8fafc', paddingTop: '120px' }}>
         <div style={{ textAlign: 'center', maxWidth: '400px', padding: '24px' }}>
           <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: '#fee2e2', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
-            <AlertCircle size={28} style={{ color: '#dc2626' }} />
+            <HiExclamationCircle size={32} style={{ color: '#dc2626' }} />
           </div>
           <h2 style={{ fontSize: '1.5rem', fontWeight: 900, color: '#0c1f32', marginBottom: '12px', fontFamily: FONT }}>Tour Not Found</h2>
           <p style={{ color: '#587089', marginBottom: '24px', fontFamily: FONT }}>This tour may have been removed or the link is incorrect.</p>
@@ -117,9 +115,9 @@ const TourDetail = () => {
             {tour.name}
           </h1>
           <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
-            {tour.destination && <span style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'rgba(255,255,255,0.9)', fontSize: '0.9rem', fontFamily: FONT }}><MapPin size={15} />{tour.destination}</span>}
-            {tour.durationDays && <span style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'rgba(255,255,255,0.9)', fontSize: '0.9rem', fontFamily: FONT }}><Clock size={15} />{tour.durationDays} days</span>}
-            {(tour.minParticipants || tour.maxParticipants) && <span style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'rgba(255,255,255,0.9)', fontSize: '0.9rem', fontFamily: FONT }}><Users size={15} />{tour.minParticipants || 1}–{tour.maxParticipants || 20} people</span>}
+            {tour.destination && <span style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'rgba(255,255,255,0.9)', fontSize: '0.9rem', fontFamily: FONT }}><HiLocationMarker size={16} />{tour.destination}</span>}
+            {tour.durationDays && <span style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'rgba(255,255,255,0.9)', fontSize: '0.9rem', fontFamily: FONT }}><HiClock size={16} />{tour.durationDays} days</span>}
+            {(tour.minParticipants || tour.maxParticipants) && <span style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'rgba(255,255,255,0.9)', fontSize: '0.9rem', fontFamily: FONT }}><HiUsers size={16} />{tour.minParticipants || 1}–{tour.maxParticipants || 20} people</span>}
           </div>
         </div>
       </div>
@@ -134,21 +132,22 @@ const TourDetail = () => {
             {/* Quick facts bar */}
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '28px', padding: '16px 20px', background: 'white', borderRadius: '14px', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
               {[
-                { icon: Clock, label: 'Duration', value: tour.durationDays ? `${tour.durationDays} days` : null },
-                { icon: Users, label: 'Group', value: (tour.minParticipants || tour.maxParticipants) ? `${tour.minParticipants || 1}–${tour.maxParticipants || 20}` : null },
-                { icon: Tag, label: 'Type', value: tour.tourType ? tour.tourType.charAt(0).toUpperCase() + tour.tourType.slice(1) : null },
-                { icon: Shield, label: 'Difficulty', value: tour.difficultyLevel ? diff.label : null },
-                { icon: Calendar, label: 'Start', value: tour.startDate || null },
-                { icon: Globe, label: 'Country', value: tour.destinationCountry || null },
+                { icon: HiClock, label: 'Duration', value: tour.durationDays ? `${tour.durationDays} days` : null },
+                { icon: HiUsers, label: 'Group', value: (tour.minParticipants || tour.maxParticipants) ? `${tour.minParticipants || 1}–${tour.maxParticipants || 20}` : null },
+                { icon: HiTag, label: 'Type', value: tour.tourType ? tour.tourType.charAt(0).toUpperCase() + tour.tourType.slice(1) : null },
+                { icon: HiShieldCheck, label: 'Difficulty', value: tour.difficultyLevel ? diff.label : null },
+                { icon: HiCalendar, label: 'Start', value: tour.startDate || null },
+                { icon: HiGlobe, label: 'Country', value: tour.destinationCountry || null },
               ].filter(f => f.value).map(f => (
-                <div key={f.label} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 12px', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-                  <f.icon size={14} style={{ color: '#0ea5e9' }} />
+                <div key={f.label} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 14px', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                  <f.icon size={16} style={{ color: '#0ea5e9' }} />
                   <span style={{ fontSize: '0.75rem', color: '#587089', fontFamily: FONT }}>{f.label}:</span>
                   <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0c1f32', fontFamily: FONT }}>{f.value}</span>
                 </div>
               ))}
               {tour.difficultyLevel && (
-                <span style={{ padding: '6px 12px', borderRadius: '8px', fontSize: '0.78rem', fontWeight: 700, fontFamily: FONT, background: diff.bg, color: diff.color }}>
+                <span style={{ padding: '8px 14px', borderRadius: '8px', fontSize: '0.78rem', fontWeight: 700, fontFamily: FONT, background: diff.bg, color: diff.color, display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <HiChartBar size={14} />
                   {diff.label}
                 </span>
               )}
@@ -182,18 +181,56 @@ const TourDetail = () => {
 
             {/* Inclusions */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '28px' }}>
-              <ListSection title="What's Included" content={tour.inclusions} icon={CheckCircle} color="#16a34a" bgColor="#dcfce7" />
-              <ListSection title="Not Included" content={tour.exclusions} icon={X} color="#dc2626" bgColor="#fee2e2" />
+              {/* What's Included */}
+              {tour.inclusions && (
+                <div style={{ background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', padding: '20px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+                  <h2 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <HiCheckCircle size={20} style={{ color: '#16a34a' }} />
+                    What's Included
+                  </h2>
+                  {tour.inclusions.split('\n').filter(i => i.trim()).map((item, i) => (
+                    <div key={i} style={{ marginBottom: i === tour.inclusions.split('\n').filter(i => i.trim()).length - 1 ? '0' : '12px', padding: '12px', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
+                        <HiCheckCircle size={16} style={{ color: '#16a34a' }} />
+                        <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#16a34a', fontFamily: FONT, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Included</span>
+                      </div>
+                      <p style={{ fontSize: '0.875rem', color: '#374151', fontFamily: FONT }}>{item.trim()}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Not Included */}
+              {tour.exclusions && (
+                <div style={{ background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', padding: '20px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+                  <h2 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <HiXCircle size={20} style={{ color: '#dc2626' }} />
+                    Not Included
+                  </h2>
+                  {tour.exclusions.split('\n').filter(i => i.trim()).map((item, i) => (
+                    <div key={i} style={{ marginBottom: i === tour.exclusions.split('\n').filter(i => i.trim()).length - 1 ? '0' : '12px', padding: '12px', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
+                        <HiXCircle size={16} style={{ color: '#dc2626' }} />
+                        <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#dc2626', fontFamily: FONT, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Not Included</span>
+                      </div>
+                      <p style={{ fontSize: '0.875rem', color: '#374151', fontFamily: FONT }}>{item.trim()}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Transport, Meals, Permits */}
             {(tour.transport || tour.meals || tour.permits) && (
               <div style={{ marginBottom: '28px', background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', padding: '20px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-                <h2 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '14px' }}>Inclusions Detail</h2>
-                {tour.transport && <div style={{ marginBottom: '10px' }}><span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0369a1', fontFamily: FONT, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Transport</span><p style={{ fontSize: '0.875rem', color: '#374151', fontFamily: FONT, marginTop: '4px' }}>{tour.transport}</p></div>}
-                {tour.meals && <div style={{ marginBottom: '10px' }}><span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0369a1', fontFamily: FONT, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Meals</span><p style={{ fontSize: '0.875rem', color: '#374151', fontFamily: FONT, marginTop: '4px' }}>{tour.meals}</p></div>}
-                {tour.permits && <div style={{ marginBottom: '10px' }}><span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0369a1', fontFamily: FONT, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Permits & Experiences</span><p style={{ fontSize: '0.875rem', color: '#374151', fontFamily: FONT, marginTop: '4px' }}>{tour.permits}</p></div>}
-                {tour.experiences && <div><span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0369a1', fontFamily: FONT, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Special Experiences</span><p style={{ fontSize: '0.875rem', color: '#374151', fontFamily: FONT, marginTop: '4px' }}>{tour.experiences}</p></div>}
+                <h2 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <HiInformationCircle size={20} style={{ color: '#0ea5e9' }} />
+                  Inclusions Detail
+                </h2>
+                {tour.transport && <div style={{ marginBottom: '12px', padding: '12px', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}><div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}><HiTruck size={16} style={{ color: '#0ea5e9' }} /><span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0369a1', fontFamily: FONT, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Transport</span></div><p style={{ fontSize: '0.875rem', color: '#374151', fontFamily: FONT }}>{tour.transport}</p></div>}
+                {tour.meals && <div style={{ marginBottom: '12px', padding: '12px', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}><div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}><HiCake size={16} style={{ color: '#0ea5e9' }} /><span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0369a1', fontFamily: FONT, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Meals</span></div><p style={{ fontSize: '0.875rem', color: '#374151', fontFamily: FONT }}>{tour.meals}</p></div>}
+                {tour.permits && <div style={{ marginBottom: '12px', padding: '12px', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}><div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}><HiTicket size={16} style={{ color: '#0ea5e9' }} /><span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0369a1', fontFamily: FONT, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Permits & Experiences</span></div><p style={{ fontSize: '0.875rem', color: '#374151', fontFamily: FONT }}>{tour.permits}</p></div>}
+                {tour.experiences && <div style={{ padding: '12px', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}><div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}><HiSparkles size={16} style={{ color: '#0ea5e9' }} /><span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0369a1', fontFamily: FONT, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Special Experiences</span></div><p style={{ fontSize: '0.875rem', color: '#374151', fontFamily: FONT }}>{tour.experiences}</p></div>}
               </div>
             )}
 
@@ -201,29 +238,13 @@ const TourDetail = () => {
             {tour.availableDates && (
               <div style={{ marginBottom: '28px', background: '#f0f9ff', borderRadius: '12px', border: '1px solid #bae6fd', padding: '18px 20px' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Calendar size={16} style={{ color: '#0ea5e9' }} /> Available Dates
+                  <HiCalendar size={18} style={{ color: '#0ea5e9' }} /> Available Dates
                 </h3>
                 <p style={{ fontSize: '0.875rem', color: '#374151', fontFamily: FONT, lineHeight: 1.65 }}>{tour.availableDates}</p>
               </div>
             )}
 
-            {/* Tour Details */}
-            <div style={{ background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', padding: '20px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)', marginBottom: '28px' }}>
-              <h2 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '12px' }}>Tour Details</h2>
-              <DetailRow label="Tour Code" value={tour.tourCode} />
-              <DetailRow label="Category" value={tour.category?.replace(/_/g, ' ')} />
-              <DetailRow label="Tour Type" value={tour.tourType} />
-              <DetailRow label="Duration" value={tour.durationDays ? `${tour.durationDays} days` : null} />
-              <DetailRow label="Group Size" value={(tour.minParticipants || tour.maxParticipants) ? `${tour.minParticipants || 1}–${tour.maxParticipants || 20} people` : null} />
-              <DetailRow label="Difficulty" value={tour.difficultyLevel ? diff.label : null} />
-              <DetailRow label="Start Date" value={tour.startDate} />
-              <DetailRow label="End Date" value={tour.endDate} />
-              <DetailRow label="Seats Remaining" value={tour.seatsRemaining ? `${tour.seatsRemaining} seats` : null} />
-              <DetailRow label="Tour Manager" value={tour.tourManager} />
-              <DetailRow label="Emergency Contact" value={tour.emergencyContact} />
-              <DetailRow label="Risk Level" value={tour.riskLevel} />
-              <DetailRow label="Status" value={tour.status} />
-            </div>
+
 
           </div>
 
@@ -277,7 +298,7 @@ const TourDetail = () => {
             {/* Star rating */}
             <div style={{ background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', padding: '16px 20px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                {[...Array(5)].map((_, i) => <Star key={i} size={16} style={{ fill: '#f59e0b', color: '#f59e0b' }} />)}
+                {[...Array(5)].map((_, i) => <HiStar key={i} size={18} style={{ color: '#f59e0b' }} />)}
                 <span style={{ fontWeight: 800, color: '#0c1f32', fontFamily: FONT }}>4.8</span>
               </div>
               <p style={{ fontSize: '0.78rem', color: '#587089', fontFamily: FONT }}>Based on 148 reviews</p>

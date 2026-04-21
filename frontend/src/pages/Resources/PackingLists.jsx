@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { HiSparkles, HiCheck, HiLightningBolt, HiCrown, HiArrowRight } from 'react-icons/hi2'
+import { HiSparkles, HiCheck, HiBolt, HiMusicalNote, HiArrowRight, HiBriefcase } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -14,8 +14,8 @@ const PackingLists = () => {
 
   const categories = [
     { id: 'general', label: 'General Trip', icon: HiSparkles },
-    { id: 'adventure', label: 'Adventure Trip', icon: HiLightningBolt },
-    { id: 'luxury', label: 'Luxury Trip', icon: HiCrown },
+    { id: 'adventure', label: 'Adventure Trip', icon: HiBolt },
+    { id: 'luxury', label: 'Luxury Trip', icon: HiMusicalNote },
   ]
 
   return (
@@ -88,7 +88,7 @@ const PackingLists = () => {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '12px' }}>
             {lists[selectedList].map((item, idx) => (
               <div key={idx} style={{ padding: '14px 16px', background: '#f0f9ff', borderRadius: '8px', border: '1px solid #b3e5fc', display: 'flex', gap: '10px', alignItems: 'center' }}>
-                <Check size={18} style={{ color: '#0ea5e9', flexShrink: 0 }} />
+                <HiCheck size={18} style={{ color: '#0ea5e9', flexShrink: 0 }} />
                 <span style={{ color: '#555', fontWeight: 500 }}>{item}</span>
               </div>
             ))}
@@ -107,7 +107,7 @@ const PackingLists = () => {
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
             boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
           }}>
-            <Backpack size={22} /> Download Your List
+            <HiBriefcase size={22} style={{ color: '#ffffff' }} /> Download Your List
           </a>
         </div>
       </section>

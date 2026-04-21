@@ -1,5 +1,5 @@
 import React from 'react'
-import { HiShieldCheck, HiGlobe, HiExclamationCircle, HiCheckCircle, HiMapPin, HiDocument } from 'react-icons/hi2'
+import { HiShieldCheck, HiGlobeAlt, HiExclamationCircle, HiCheckCircle, HiMapPin, HiDocument } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -78,9 +78,9 @@ const VisaRequirements = () => {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px', color: '#555' }}>
               <div style={{ display: 'flex', gap: '10px' }}><HiCheckCircle size={20} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Valid passport (6+ months validity)</span></div>
               <div style={{ display: 'flex', gap: '10px' }}><HiCheckCircle size={20} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Return ticket</span></div>
-              <div style={{ display: 'flex', gap: '10px' }}><CheckCircle size={20} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Proof of accommodation</span></div>
-              <div style={{ display: 'flex', gap: '10px' }}><CheckCircle size={20} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Travel insurance (recommended)</span></div>
-              <div style={{ display: 'flex', gap: '10px' }}><CheckCircle size={20} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Vaccination certificates (if required)</span></div>
+              <div style={{ display: 'flex', gap: '10px' }}><HiCheckCircle size={20} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Proof of accommodation</span></div>
+              <div style={{ display: 'flex', gap: '10px' }}><HiCheckCircle size={20} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Travel insurance (recommended)</span></div>
+              <div style={{ display: 'flex', gap: '10px' }}><HiCheckCircle size={20} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Vaccination certificates (if required)</span></div>
             </div>
           </div>
         </div>
@@ -97,7 +97,7 @@ const VisaRequirements = () => {
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
             boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
           }}>
-            <Shield size={22} /> Get Visa Assistance
+            <HiShieldCheck size={22} style={{ color: '#ffffff' }} /> Get Visa Assistance
           </a>
         </div>
       </section>

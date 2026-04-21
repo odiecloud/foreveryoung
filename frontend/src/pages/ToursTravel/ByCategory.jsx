@@ -1,16 +1,17 @@
 import React from 'react'
-import { HiSparkles, HiMusic, HiLeaf, HiCrown, HiArrowRight } from 'react-icons/hi2'
+import { HiSparkles, HiArrowLeft, HiMusicalNote, HiArrowRight } from 'react-icons/hi2'
+import { HiTag } from 'react-icons/hi'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 const ByCategory = () => {
   const categories = [
     { icon: HiSparkles, title: 'Adventure', desc: 'Mountain climbing, hiking, wildlife safari', count: '24 tours' },
-    { icon: HiMusic, title: 'Cultural', desc: 'Heritage sites, local communities, traditions', count: '18 tours' },
-    { icon: HiLeaf, title: 'Agro-tourism', desc: 'Farms, gardens, agricultural experiences', count: '12 tours' },
+    { icon: HiMusicalNote, title: 'Cultural', desc: 'Heritage sites, local communities, traditions', count: '18 tours' },
+    { icon: HiArrowLeft, title: 'Agro-tourism', desc: 'Farms, gardens, agricultural experiences', count: '12 tours' },
     { icon: HiSparkles, title: 'Cruises', desc: 'Lake and ocean cruise experiences', count: '8 tours' },
     { icon: HiSparkles, title: 'Rail', desc: 'Scenic train journeys across regions', count: '6 tours' },
-    { icon: HiCrown, title: 'Luxury', desc: 'High-end, exclusive experiences', count: '14 tours' },
+    { icon: HiTag, title: 'Luxury', desc: 'High-end, exclusive experiences', count: '14 tours' },
   ]
 
   return (

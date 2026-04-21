@@ -1,5 +1,5 @@
 import React from 'react'
-import { HiMapPin, HiPaperAirplane, HiHeart, HiMusic, HiCreditCard, HiGlobe, HiArrowRight } from 'react-icons/hi2'
+import { HiMapPin, HiPaperAirplane, HiHeart, HiMusicalNote, HiCreditCard, HiGlobeAlt, HiArrowRight } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -35,37 +35,37 @@ const TravelServices = () => {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '25px', marginTop: '40px' }}>
         {[
           {
-            icon: MapPin,
+            icon: HiMapPin,
             title: 'Visa Assistance',
             desc: 'Expert guidance on visa applications and requirements for all destinations.',
             cta: 'Get Visa Help'
           },
           {
-            icon: Plane,
+            icon: HiPaperAirplane,
             title: 'Airport Transfers',
             desc: 'Seamless pickup and drop-off services with professional drivers.',
             cta: 'Book Transfer'
           },
           {
-            icon: Heart,
+            icon: HiHeart,
             title: 'Travel Insurance',
             desc: 'Comprehensive coverage for medical, lost luggage, and trip cancellation.',
             cta: 'Get Insured'
           },
           {
-            icon: Music,
+            icon: HiMusicalNote,
             title: 'Concierge Services',
             desc: 'VIP support for restaurant reservations, entertainment, and special requests.',
             cta: 'Contact Concierge'
           },
           {
-            icon: CreditCard,
+            icon: HiCreditCard,
             title: 'Payment Solutions',
             desc: 'Flexible payment plans and currency exchange assistance.',
             cta: 'Learn More'
           },
           {
-            icon: Globe,
+            icon: HiGlobeAlt,
             title: 'Travel Guides',
             desc: 'Comprehensive guides for each destination with local tips and recommendations.',
             cta: 'Explore Guides'

@@ -1,5 +1,5 @@
 import React from 'react'
-import { HiMicrophone, HiTarget, HiSparkles, HiGlobe, HiArrowRight, HiCheckCircle } from 'react-icons/hi2'
+import { HiMicrophone, HiSparkles, HiGlobeAlt, HiArrowRight, HiCheckCircle, HiUsers } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -36,10 +36,10 @@ const CorporateMICE = () => {
         <h2 style={{ fontSize: '1.8rem', fontWeight: 'bold', marginBottom: '15px' }}>Event Categories</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px', marginTop: '20px' }}>
           {[
-            { icon: Mic, title: 'Conferences', desc: 'Professional gatherings with world-class venues' },
-            { icon: Target, title: 'Incentive Travel', desc: 'Reward programs that inspire and motivate' },
-            { icon: Shirt, title: 'Business Retreats', desc: 'Team building and strategic planning' },
-            { icon: Globe, title: 'Product Launches', desc: 'Memorable global launch events' },
+            { icon: HiMicrophone, title: 'Conferences', desc: 'Professional gatherings with world-class venues' },
+            { icon: HiSparkles, title: 'Incentive Travel', desc: 'Reward programs that inspire and motivate' },
+            { icon: HiUsers, title: 'Business Retreats', desc: 'Team building and strategic planning' },
+            { icon: HiGlobeAlt, title: 'Product Launches', desc: 'Memorable global launch events' },
           ].map(event => {
             const EventIcon = event.icon
             return (
@@ -56,11 +56,11 @@ const CorporateMICE = () => {
       <section style={{ marginBottom: '40px' }}>
         <h2 style={{ fontSize: '1.8rem', fontWeight: 'bold', marginBottom: '15px' }}>Full-Service Support</h2>
         <ul style={{ color: '#555', lineHeight: '2', fontSize: '1.1rem' }}>
-          <li style={{ display: 'flex', gap: '10px', alignItems: 'center' }}><CheckCircle size={18} style={{ color: '#22c55e', flexShrink: 0 }} /> Venue selection and management</li>
-          <li style={{ display: 'flex', gap: '10px', alignItems: 'center' }}><CheckCircle size={18} style={{ color: '#22c55e', flexShrink: 0 }} /> Accommodation and transportation</li>
-          <li style={{ display: 'flex', gap: '10px', alignItems: 'center' }}><CheckCircle size={18} style={{ color: '#22c55e', flexShrink: 0 }} /> Catering and dining experiences</li>
-          <li style={{ display: 'flex', gap: '10px', alignItems: 'center' }}><CheckCircle size={18} style={{ color: '#22c55e', flexShrink: 0 }} /> Team-building activities</li>
-          <li style={{ display: 'flex', gap: '10px', alignItems: 'center' }}><CheckCircle size={18} style={{ color: '#22c55e', flexShrink: 0 }} /> Post-event analysis and reporting</li>
+          <li style={{ display: 'flex', gap: '10px', alignItems: 'center' }}><HiCheckCircle size={18} style={{ color: '#22c55e', flexShrink: 0 }} /> Venue selection and management</li>
+          <li style={{ display: 'flex', gap: '10px', alignItems: 'center' }}><HiCheckCircle size={18} style={{ color: '#22c55e', flexShrink: 0 }} /> Accommodation and transportation</li>
+          <li style={{ display: 'flex', gap: '10px', alignItems: 'center' }}><HiCheckCircle size={18} style={{ color: '#22c55e', flexShrink: 0 }} /> Catering and dining experiences</li>
+          <li style={{ display: 'flex', gap: '10px', alignItems: 'center' }}><HiCheckCircle size={18} style={{ color: '#22c55e', flexShrink: 0 }} /> Team-building activities</li>
+          <li style={{ display: 'flex', gap: '10px', alignItems: 'center' }}><HiCheckCircle size={18} style={{ color: '#22c55e', flexShrink: 0 }} /> Post-event analysis and reporting</li>
         </ul>
       </section>
 

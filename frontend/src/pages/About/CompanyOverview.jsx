@@ -1,21 +1,21 @@
 import React from 'react'
-import { HiArrowTrendingUp, HiUsers, HiGlobe, HiStar, HiAcademicCap, HiLightningBolt } from 'react-icons/hi2'
+import { HiArrowTrendingUp, HiUsers, HiGlobeAlt, HiStar, HiAcademicCap, HiBolt, HiShieldCheck } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 const CompanyOverview = () => {
   const stats = [
-    { number: '10,000+', label: 'Happy Travelers', icon: Users },
-    { number: '50+', label: 'Partner Businesses', icon: TrendingUp },
-    { number: '15+', label: 'Destination Countries', icon: Globe },
-    { number: '100%', label: 'Satisfaction Rate', icon: Star },
+    { number: '10,000+', label: 'Happy Travelers', icon: HiUsers },
+    { number: '50+', label: 'Partner Businesses', icon: HiArrowTrendingUp },
+    { number: '15+', label: 'Destination Countries', icon: HiGlobeAlt },
+    { number: '100%', label: 'Satisfaction Rate', icon: HiStar },
   ]
 
   const values = [
-    { title: 'Authentic Experiences', desc: 'Genuine cultural immersion and real connections', icon: Award },
-    { title: 'Exceptional Service', desc: 'White-glove service at every touchpoint', icon: Star },
-    { title: 'Innovation First', desc: 'Cutting-edge technology and creative solutions', icon: Zap },
-    { title: 'Sustainability', desc: 'Responsible tourism protecting our planet', icon: Globe },
+    { title: 'Authentic Experiences', desc: 'Genuine cultural immersion and real connections', icon: HiShieldCheck },
+    { title: 'Exceptional Service', desc: 'White-glove service at every touchpoint', icon: HiStar },
+    { title: 'Innovation First', desc: 'Cutting-edge technology and creative solutions', icon: HiBolt },
+    { title: 'Sustainability', desc: 'Responsible tourism protecting our planet', icon: HiGlobeAlt },
   ]
 
   return (
@@ -105,7 +105,7 @@ const CompanyOverview = () => {
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
             boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
           }}>
-            <TrendingUp size={22} /> Explore Tours
+            <HiArrowTrendingUp size={22} style={{ color: '#ffffff' }} /> Explore Tours
           </a>
         </div>
       </section>

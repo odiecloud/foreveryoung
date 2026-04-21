@@ -1,5 +1,6 @@
 import React from 'react'
-import { HiDatabase, HiLightningBolt, HiMapPin, HiRocketLaunch, HiLink, HiChartBar } from 'react-icons/hi2'
+import { HiBolt, HiMapPin, HiRocketLaunch, HiLink, HiChartBar } from 'react-icons/hi2'
+import { HiDatabase } from 'react-icons/hi'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -7,22 +8,22 @@ const ODIECLOUDEcosystem = () => {
   const components = [
     {
       title: 'ODIETECH',
-      icon: Database,
+      icon: HiDatabase,
       desc: 'Our technology backbone providing seamless integrations, real-time data analytics, and enterprise-grade infrastructure for travel operations.',
     },
     {
       title: 'ODIEXA',
-      icon: Zap,
+      icon: HiBolt,
       desc: 'Experience architecture platform designing immersive human-centered journeys that transform travelers through authentic cultural connections.',
     },
     {
       title: 'ODIE TRAVEL',
-      icon: MapPin,
+      icon: HiMapPin,
       desc: 'Comprehensive travel management system connecting destinations, accommodations, guides, and experiences into seamless itineraries.',
     },
     {
       title: 'ODIE VENTURES',
-      icon: Rocket,
+      icon: HiRocketLaunch,
       desc: 'Investment and entrepreneurship arm supporting travel startups, local guides, and sustainable tourism initiatives across Africa.',
     },
   ]
@@ -106,7 +107,7 @@ const ODIECLOUDEcosystem = () => {
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
             boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
           }}>
-            <Rocket size={22} /> Explore Tours
+            <HiRocketLaunch size={22} style={{ color: '#ffffff' }} /> Explore Tours
           </a>
         </div>
       </section>

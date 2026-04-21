@@ -1,5 +1,5 @@
 import React from 'react'
-import { HiMagnifyingGlass, HiCompass, HiArrowRight } from 'react-icons/hi2'
+import { HiMagnifyingGlass, HiArrowRight } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 

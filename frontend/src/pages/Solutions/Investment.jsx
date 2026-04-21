@@ -79,7 +79,7 @@ const Investment = () => {
               boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
             }}
           >
-            <FileText size={22} /> Download Investor Brief
+            <HiDocument size={22} style={{ color: '#ffffff' }} /> Download Investor Brief
           </a>
         </div>
       </section>

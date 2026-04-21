@@ -267,7 +267,7 @@ const Trade = () => {
               boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
             }}
           >
-            <ArrowRight size={22} /> Become a Trade Partner
+            <HiArrowRight size={22} /> Become a Trade Partner
           </a>
         </div>
       </section>

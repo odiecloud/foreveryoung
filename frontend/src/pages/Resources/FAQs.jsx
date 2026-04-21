@@ -78,7 +78,7 @@ const FAQs = () => {
                   <HiQuestionMarkCircle size={20} style={{ color: '#000000', flexShrink: 0 }} />
                   {faq.q}
                 </span>
-                <ChevronDown size={20} style={{ color: '#0ea5e9', transform: openFAQ === idx ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.3s' }} />
+                <HiChevronDown size={20} style={{ color: '#0ea5e9', transform: openFAQ === idx ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.3s' }} />
               </button>
               {openFAQ === idx && (
                 <div style={{ padding: '18px 20px', background: '#f0f9ff', borderBottomLeftRadius: '10px', borderBottomRightRadius: '10px', color: '#555', lineHeight: '1.8' }}>
@@ -101,7 +101,7 @@ const FAQs = () => {
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
             boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
           }}>
-            <MessageCircle size={22} /> Contact Support
+            <HiChatBubbleLeftRight size={22} style={{ color: '#ffffff' }} /> Contact Support
           </a>
         </div>
       </section>
