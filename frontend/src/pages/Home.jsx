@@ -5,6 +5,27 @@ import FeaturedDestination from '../components/FeaturedDestination'
 import { CheckCircle, Zap, Globe, Star, ArrowRight, Briefcase, Lightbulb, Users, TrendingUp, MapPin, Clock } from 'lucide-react'
 import { useNavigate, Link } from 'react-router-dom'
 
+const SLUG_MAP = {
+  'Rwanda': 'visit-rw', 'Kenya': 'visit-ke', 'Ghana': 'visit-gh',
+  'Morocco': 'visit-ma', 'Tanzania': 'visit-tz', 'South Africa': 'visit-za',
+  'Uganda': 'visit-ug', 'Nigeria': 'visit-ng', 'Egypt': 'visit-eg',
+  'Africa': 'africa', 'Caribbean': 'caribbean', 'Europe': 'europe',
+  'Asia': 'asia', 'North America': 'north-america', 'South America': 'south-america',
+  'Oceania': 'oceania',
+}
+const COUNTRY_SLUGS = new Set(['visit-rw','visit-ke','visit-gh','visit-ma','visit-tz','visit-za','visit-ug','visit-ng','visit-eg'])
+
+const getDestinationHref = (name) => {
+  const slug = SLUG_MAP[name]
+  if (!slug) return `/tours`
+  const isLocalDev = typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(window.location.hostname))
+  if (isLocalDev) return COUNTRY_SLUGS.has(slug) ? `/subdomains/country/${slug}` : `/subdomains/${slug}`
+  const parts = window.location.hostname.split('.')
+  const base = parts.length >= 2 ? parts.slice(-2).join('.') : 'iforeveryoungtours.com'
+  return `https://${slug}.${base}`
+}
+
 const Home = () => {
   const featuredToursRaw = useFeaturedTours()
   const featuredTours = featuredToursRaw ?? []
@@ -635,7 +656,7 @@ const Home = () => {
                     {country.desc}
                   </p>
                   <a
-                    href="/tours"
+                    href={getDestinationHref(country.name)}
                     style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '7px 16px', borderRadius: '9999px', background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.35)', color: 'white', fontSize: '0.8rem', fontWeight: 700, fontFamily: FONT, textDecoration: 'none', transition: 'background 0.2s' }}
                     onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.32)'}
                     onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.18)'}

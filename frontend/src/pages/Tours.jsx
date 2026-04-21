@@ -217,7 +217,7 @@ const Tours = () => {
       </section>
 
       {/* TOURS GRID */}
-      <section style={{ padding: '48px 24px 64px', background: '#fff', minHeight: '400px' }}>
+      <section style={{ padding: '48px 24px 64px', background: 'linear-gradient(180deg,#f0f9ff 0%,#e0f2fe 100%)', minHeight: '400px' }}>
         <div style={{ maxWidth: '1152px', margin: '0 auto' }}>
 
           {/* Section heading */}
@@ -254,7 +254,7 @@ const Tours = () => {
               </div>
             ) : null
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(310px, 1fr))', gap: '26px' }}>
               {filteredTours.map((tour, idx) => (
                 <TourCard key={tour._id || idx} tour={tour} />
               ))}

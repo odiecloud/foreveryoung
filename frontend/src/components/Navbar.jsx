@@ -10,7 +10,7 @@ const Navbar = ({ topbarVisible }) => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileOpenDropdown, setMobileOpenDropdown] = useState(null)
 
-  const DARK_HERO_PAGES = ['/', '/tours', '/solutions', '/travel', '/calendar', '/membership', '/blog']
+  const DARK_HERO_PAGES = ['/', '/tours', '/solutions', '/travel', '/calendar', '/membership', '/blog', '/tours/all', '/tours/signature-circuits', '/tours/by-country', '/tours/by-category', '/tours/group-travel', '/tours/custom-tours', '/tours/corporate-mice', '/tours/travel-services']
   const forceOpaque = !DARK_HERO_PAGES.includes(location.pathname)
 
   useEffect(() => {
@@ -51,7 +51,7 @@ const Navbar = ({ topbarVisible }) => {
         { label: 'Signature Circuits', to: '/tours/signature-circuits', icon: <HiMap size={18} /> },
         { label: 'By Country', to: '/tours/by-country', icon: <HiTag size={18} /> },
         { label: 'By Category', to: '/tours/by-category', icon: <HiViewBoards size={18} /> },
-        { label: 'Group Travel', to: '/travel', icon: <HiUsers size={18} /> },
+        { label: 'Group Travel', to: '/tours/group-travel', icon: <HiUsers size={18} /> },
         { label: 'Custom Tours', to: '/tours/custom-tours', icon: <HiSparkles size={18} /> },
         { label: 'Corporate & MICE', to: '/tours/corporate-mice', icon: <HiCube size={18} /> },
         { label: 'Travel Services', to: '/tours/travel-services', icon: <HiPaperAirplane size={18} /> },
