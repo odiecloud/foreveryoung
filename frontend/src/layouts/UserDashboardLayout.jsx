@@ -97,8 +97,19 @@ const UserDashboardLayout = ({ children, activeTab, setActiveTab }) => {
         })}
       </nav>
 
+      {/* VISIT WEBSITE */}
+      <div style={{ paddingBottom: '8px' }}>
+        <button onClick={() => navigate('/')}
+          style={{ width: '100%', padding: '10px 12px', background: 'rgba(14,165,233,0.08)', border: '1px solid rgba(14,165,233,0.2)', borderRadius: '9px', color: '#7dd3fc', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.875rem', fontWeight: 600, fontFamily: FONT, transition: 'all 0.18s' }}
+          onMouseEnter={e => { e.currentTarget.style.background = 'rgba(14,165,233,0.18)'; e.currentTarget.style.color = '#bae6fd' }}
+          onMouseLeave={e => { e.currentTarget.style.background = 'rgba(14,165,233,0.08)'; e.currentTarget.style.color = '#7dd3fc' }}>
+          <Globe size={16} style={{ flexShrink: 0 }} />
+          Visit Website
+        </button>
+      </div>
+
       {/* LOGOUT */}
-      <div style={{ paddingTop: '16px', borderTop: '1px solid rgba(255,255,255,0.08)', marginTop: '16px' }}>
+      <div style={{ paddingTop: '16px', borderTop: '1px solid rgba(255,255,255,0.08)', marginTop: '8px' }}>
         <button onClick={handleLogout}
           style={{ width: '100%', padding: '10px 12px', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.2)', borderRadius: '9px', color: '#fca5a5', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.875rem', fontWeight: 600, fontFamily: FONT, transition: 'all 0.18s' }}
           onMouseEnter={e => { e.currentTarget.style.background = 'rgba(239,68,68,0.2)'; e.currentTarget.style.color = '#fecaca' }}

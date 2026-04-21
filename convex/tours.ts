@@ -64,6 +64,60 @@ export const getByRegion = query({
   },
 });
 
+export const getByDestinationCountry = query({
+  args: { countryName: v.string() },
+  handler: async (ctx, args) => {
+    const name = args.countryName.toLowerCase()
+    const all = await ctx.db.query("tours").take(500)
+    return all.filter(
+      (t) => t.status === "active" &&
+        t.destinationCountry?.toLowerCase().includes(name)
+    )
+  },
+})
+
+export const getByDestinationCountries = query({
+  args: { countryNames: v.array(v.string()) },
+  handler: async (ctx, args) => {
+    const lowerNames = args.countryNames.map((n) => n.toLowerCase())
+    const all = await ctx.db.query("tours").take(500)
+    return all.filter(
+      (t) =>
+        t.status === "active" &&
+        lowerNames.some((n) => t.destinationCountry?.toLowerCase().includes(n))
+    )
+  },
+})
+
+export const backfillCountryRegionLinks = mutation({
+  args: {},
+  handler: async (ctx) => {
+    const [tours, countries, regions] = await Promise.all([
+      ctx.db.query("tours").take(1000),
+      ctx.db.query("countries").collect(),
+      ctx.db.query("regions").collect(),
+    ])
+
+    let updated = 0
+    for (const tour of tours) {
+      if (tour.countryId && tour.regionId) continue
+      const dc = tour.destinationCountry?.toLowerCase() ?? ""
+      const match = countries.find((c) => dc.includes(c.name.toLowerCase()))
+      if (!match) continue
+      const region = match.regionId
+        ? regions.find((r) => r._id === match.regionId)
+        : null
+      await ctx.db.patch(tour._id, {
+        countryId: tour.countryId ?? match._id,
+        regionId: tour.regionId ?? (region?._id ?? undefined),
+        updatedAt: Date.now(),
+      })
+      updated++
+    }
+    return { updated, total: tours.length }
+  },
+})
+
 export const getFeatured = query({
   handler: async (ctx) => {
     const tours = await ctx.db.query("tours").take(50);

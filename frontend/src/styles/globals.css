@@ -267,3 +267,8 @@ body, #root {
 .reveal-section .reveal-item:nth-child(10) { transition-delay: 720ms; }
 .reveal-section .reveal-item:nth-child(11) { transition-delay: 800ms; }
 .reveal-section .reveal-item:nth-child(12) { transition-delay: 880ms; }
+
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.45; }
+}

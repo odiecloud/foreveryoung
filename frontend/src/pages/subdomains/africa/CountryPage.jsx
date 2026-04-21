@@ -1,145 +1,242 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Clock, Users } from 'lucide-react'
-import {
-  HiOutlineGlobe, HiOutlineCamera, HiOutlineStar, HiOutlineLocationMarker,
-  HiOutlineSun, HiOutlineHeart, HiOutlineLightningBolt, HiOutlineSparkles,
-  HiOutlineMap, HiOutlineFlag
-} from 'react-icons/hi'
+import { ArrowRight, Clock, Users, MapPin, Star, Globe, Camera, Sun, Heart, Flag, Map } from 'lucide-react'
 import Footer from '../../../components/Footer'
-import { useCountries, useToursByCountry } from '../../../hooks/useConvex'
+import SubdomainNav from '../SubdomainNav'
+import { useCountryBySlug, useToursByCountry, useToursByDestinationCountry } from '../../../hooks/useConvex'
 import useReveal from '../../../hooks/useReveal'
 
 const FONT = "'Inter', system-ui, sans-serif"
 
-// Map icon string keys to react-icons/hi components
-const ICON_MAP = {
-  globe: HiOutlineGlobe,
-  camera: HiOutlineCamera,
-  star: HiOutlineStar,
-  location: HiOutlineLocationMarker,
-  sun: HiOutlineSun,
-  heart: HiOutlineHeart,
-  lightning: HiOutlineLightningBolt,
-  sparkles: HiOutlineSparkles,
-  map: HiOutlineMap,
-  flag: HiOutlineFlag,
+const ICON_MAP = { globe: Globe, camera: Camera, star: Star, location: MapPin, sun: Sun, heart: Heart, map: Map, flag: Flag }
+
+const TOUR_CATEGORIES = [
+  { label: 'All Tours', value: null },
+  { label: 'Adventure', value: 'adventure_tours' },
+  { label: 'Cultural', value: 'cultural_tours' },
+  { label: 'City Breaks', value: 'city_break_tours' },
+  { label: 'Agro Tours', value: 'agro_tours' },
+  { label: 'Rail Tours', value: 'rail_tours' },
+  { label: 'Conferences', value: 'conference_tours' },
+  { label: 'Cruises', value: 'cruises_tours' },
+]
+
+const COUNTRY_DATA = {
+  'visit-rw': {
+    name: 'Rwanda', heroImage: '/images/Rwanda.jpg',
+    description: 'The Land of a Thousand Hills — where mountain gorillas roam ancient rainforests, rolling green hills stretch to the horizon, and a resilient nation has built one of Africa\'s most inspiring success stories.',
+    highlights: [
+      { icon: 'globe', title: 'Mountain Gorillas', desc: 'Trek through Volcanoes National Park to encounter endangered mountain gorillas in their natural habitat.' },
+      { icon: 'map', title: 'Nyungwe Forest', desc: "One of Africa's oldest rainforests — home to chimpanzees, colobus monkeys, and 300+ bird species." },
+      { icon: 'location', title: 'Thousand Hills', desc: "Rwanda's iconic rolling green hills create some of the most breathtaking landscapes on the continent." },
+      { icon: 'star', title: 'Kigali City', desc: "One of Africa's cleanest and safest capitals — vibrant culture, world-class cuisine, and rich history." },
+      { icon: 'sun', title: 'Akagera National Park', desc: "Big Five safari experiences in Rwanda's only savanna national park, bordering Tanzania." },
+      { icon: 'heart', title: 'Lake Kivu', desc: 'Stunning freshwater lake on the Congo border — perfect for relaxation, kayaking, and island hopping.' },
+    ],
+  },
+  'visit-ke': {
+    name: 'Kenya', heroImage: '/images/Kenya.jpg',
+    description: 'The safari capital of the world — where the Great Migration thunders across the Maasai Mara, snow-capped Kilimanjaro frames vast elephant herds, and the Indian Ocean coast offers paradise-level beaches.',
+    highlights: [
+      { icon: 'sun', title: 'Maasai Mara', desc: "Witness the Great Migration — over 1.5 million wildebeest crossing the Mara River in one of nature's greatest spectacles." },
+      { icon: 'location', title: 'Mount Kenya', desc: "Africa's second highest peak offers world-class trekking through moorlands, glaciers, and alpine meadows." },
+      { icon: 'globe', title: 'Amboseli', desc: 'Iconic views of Kilimanjaro framing vast elephant herds — one of the most photographed landscapes in Africa.' },
+      { icon: 'heart', title: 'Diani Beach', desc: 'Pristine white sand beaches on the Indian Ocean coast — snorkeling, diving, and luxury beach resorts.' },
+      { icon: 'star', title: 'Nairobi National Park', desc: "The world's only national park within a capital city — lions, rhinos, and giraffes against a city skyline." },
+      { icon: 'flag', title: 'Maasai Culture', desc: 'Engage with the iconic Maasai people — their traditions, beadwork, and warrior culture are unforgettable.' },
+    ],
+  },
+  'visit-tz': {
+    name: 'Tanzania', heroImage: '/images/Tanzania.jpg',
+    description: 'Africa\'s crown jewel — where the Serengeti hosts the world\'s greatest wildlife spectacle, Kilimanjaro pierces the clouds, and Zanzibar\'s spice-scented beaches await at the end of every adventure.',
+    highlights: [
+      { icon: 'sun', title: 'Serengeti', desc: 'Witness millions of wildebeest and zebra migrate across the endless golden plains in the greatest show on Earth.' },
+      { icon: 'location', title: 'Mt. Kilimanjaro', desc: "Africa's highest peak at 5,895m — the world's tallest free-standing mountain and a bucket-list climb." },
+      { icon: 'heart', title: 'Zanzibar', desc: 'Turquoise waters, coral reefs, spice farms, and historic Stone Town on the Indian Ocean island paradise.' },
+      { icon: 'globe', title: 'Ngorongoro Crater', desc: "The world's largest intact volcanic caldera — a natural enclosure sheltering 30,000+ animals including the Big Five." },
+      { icon: 'star', title: 'Selous Reserve', desc: "Africa's largest game reserve — remote, wild, and home to more elephants than anywhere else on the continent." },
+      { icon: 'camera', title: 'Tarangire Park', desc: "Famous for its ancient baobab trees and massive elephant herds — a photographer's dream destination." },
+    ],
+  },
+  'visit-gh': {
+    name: 'Ghana', heroImage: '/images/Ghana.jpg',
+    description: 'Gateway to West Africa — where ancient empires shaped the continent, vibrant culture pulses through every city, warm hospitality is legendary, and the roots of the African diaspora run deep.',
+    highlights: [
+      { icon: 'flag', title: 'Cape Coast Castle', desc: "UNESCO World Heritage Site — a powerful testament to the transatlantic slave trade and African resilience." },
+      { icon: 'globe', title: 'Kumasi & Ashanti', desc: "Home of the Ashanti Kingdom — explore traditional crafts, kente cloth weaving, and royal palaces." },
+      { icon: 'sun', title: 'Mole National Park', desc: "Ghana's largest wildlife sanctuary — elephants, antelopes, baboons, and over 300 bird species." },
+      { icon: 'heart', title: 'Accra Nightlife', desc: "Vibrant capital city with world-class Afrobeats music scene, art galleries, and incredible street food." },
+      { icon: 'location', title: 'Kakum Canopy Walk', desc: "Walk 40m above the rainforest floor on suspension bridges through pristine tropical forest." },
+      { icon: 'star', title: 'Volta Region', desc: "Breathtaking landscapes, waterfalls, and Lake Volta — the world's largest artificial lake by surface area." },
+    ],
+  },
+  'visit-za': {
+    name: 'South Africa', heroImage: '/images/Southafrica.jpg',
+    description: 'The Rainbow Nation — where Cape Town\'s iconic Table Mountain meets world-class wine estates, the Big Five roam Kruger National Park, and eleven official languages tell a story of extraordinary diversity.',
+    highlights: [
+      { icon: 'location', title: 'Cape Town', desc: "One of the world's most beautiful cities — Table Mountain, Boulders Beach penguins, and Cape Winelands." },
+      { icon: 'sun', title: 'Kruger National Park', desc: "Africa's premier safari destination — 20,000 sq km of wilderness with the Big Five and 500+ bird species." },
+      { icon: 'heart', title: 'Garden Route', desc: "South Africa's most scenic drive — dramatic coastline, ancient forests, whale watching, and charming towns." },
+      { icon: 'star', title: 'Winelands', desc: "Stellenbosch, Franschhoek, and Paarl — world-class wine, gourmet food, and Cape Dutch architecture." },
+      { icon: 'globe', title: 'Drakensberg', desc: "The 'Dragon Mountains' offer spectacular hiking, ancient San rock art, and breathtaking amphitheatre views." },
+      { icon: 'flag', title: 'Robben Island', desc: "UNESCO Heritage Site where Nelson Mandela was imprisoned — a moving and essential piece of history." },
+    ],
+  },
+  'visit-ma': {
+    name: 'Morocco', heroImage: '/images/Morroco.jpg',
+    description: 'Where the Sahara meets the Atlantic — ancient medinas echo with centuries of trade, the Atlas Mountains shelter Berber villages, and the golden dunes of the Sahara stretch endlessly to the horizon.',
+    highlights: [
+      { icon: 'location', title: 'Marrakech Medina', desc: "Lose yourself in the maze of souks, riads, and the legendary Jemaa el-Fna square — a UNESCO heritage site." },
+      { icon: 'sun', title: 'Sahara Desert', desc: "Camel trek into the golden dunes of Erg Chebbi at sunrise — the most iconic experience in all of Morocco." },
+      { icon: 'globe', title: 'Fes el-Bali', desc: "The world's largest car-free urban area — medieval alleyways, the famous tanneries, and historic madrasas." },
+      { icon: 'heart', title: 'Chefchaouen', desc: "The legendary 'Blue City' — a dreamlike medina painted in shades of blue nestled in the Rif Mountains." },
+      { icon: 'star', title: 'Atlas Mountains', desc: "Hike through Berber villages, dramatic gorges, and the highest peak in North Africa — Jebel Toubkal at 4,167m." },
+      { icon: 'camera', title: 'Essaouira', desc: "A windswept Atlantic coastal city with a beautifully preserved Portuguese rampart and vibrant arts scene." },
+    ],
+  },
+  'visit-ug': {
+    name: 'Uganda', heroImage: '/images/ajaaibu-91xw4_T51mE-unsplash.jpg',
+    description: 'The Pearl of Africa — where mountain gorillas and chimpanzees share ancient forests, the mighty Nile begins its 6,000km journey, and the equator runs through one of the continent\'s most biodiverse nations.',
+    highlights: [
+      { icon: 'globe', title: 'Bwindi Forest', desc: "Home to almost half the world's remaining mountain gorillas — a once-in-a-lifetime trekking experience." },
+      { icon: 'sun', title: 'Source of the Nile', desc: "Witness the birth of the world's longest river at Jinja — home to world-class white-water rafting and kayaking." },
+      { icon: 'heart', title: 'Queen Elizabeth Park', desc: "Famous for its tree-climbing lions and massive hippo pods along the Kazinga Channel." },
+      { icon: 'star', title: 'Kibale Forest', desc: "The world's best place to trek chimpanzees — a tropical paradise with 13 primate species." },
+      { icon: 'location', title: 'Rwenzori Mountains', desc: "'Mountains of the Moon' — glaciers, crater lakes, and dramatic equatorial peaks along the DRC border." },
+      { icon: 'flag', title: 'Lake Victoria', desc: "Africa's largest lake — a vast inland sea spanning three countries with island communities and rich fishing traditions." },
+    ],
+  },
+  'visit-ng': {
+    name: 'Nigeria', heroImage: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg',
+    description: 'Africa\'s most populous nation and largest economy — a powerhouse of culture, music, film, and entrepreneurship where over 250 ethnic groups create an extraordinary mosaic of traditions and ambitions.',
+    highlights: [
+      { icon: 'star', title: 'Lagos', desc: "Africa's largest city — a relentless energy hub with world-class restaurants, beaches, art, and nightlife." },
+      { icon: 'globe', title: 'Afrobeats Culture', desc: "The global epicentre of Afrobeats music — attend live shows, recording studios, and music festivals." },
+      { icon: 'heart', title: 'Yankari Game Reserve', desc: "Nigeria's premier safari park — elephants, baboons, and warm spring pools in the northern savanna." },
+      { icon: 'location', title: 'Abuja Architecture', desc: "A planned capital city with striking modernist architecture, the National Mosque, and Aso Rock landmark." },
+      { icon: 'sun', title: 'Calabar Festival', desc: "West Africa's biggest street party — a month-long celebration of culture, music, and masquerade in December." },
+      { icon: 'camera', title: 'Lekki Conservation', desc: "Walk Africa's longest canopy walkway through mangrove forests just outside Lagos city." },
+    ],
+  },
+  'visit-eg': {
+    name: 'Egypt', heroImage: 'https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1600&q=80',
+    description: 'The cradle of civilization — where the Great Pyramids of Giza have stood for 4,500 years, the Nile Valley harbours the world\'s greatest concentration of ancient monuments, and modern Cairo buzzes with 20 million souls.',
+    highlights: [
+      { icon: 'star', title: 'Giza Pyramids', desc: "The last surviving Wonder of the Ancient World — the Great Pyramid, Sphinx, and Valley Temple await." },
+      { icon: 'location', title: 'Luxor Temples', desc: "The world's greatest open-air museum — Karnak, Valley of the Kings, and Hatshepsut's mortuary temple." },
+      { icon: 'sun', title: 'Nile River Cruise', desc: "Sail between Luxor and Aswan on a traditional felucca or luxury cruise, passing ancient temples at every bend." },
+      { icon: 'heart', title: 'Red Sea Riviera', desc: "Hurghada and Sharm el-Sheikh — world-class coral reefs, crystal waters, and luxury beach resorts." },
+      { icon: 'globe', title: 'Cairo Museum', desc: "The Egyptian Museum houses over 120,000 artifacts including the treasures of Tutankhamun's tomb." },
+      { icon: 'camera', title: 'Abu Simbel', desc: "Ramesses II's massive rock temples, relocated to save them from rising Nile waters — a UNESCO masterpiece." },
+    ],
+  },
 }
 
-const CountryPage = ({ countryName, heroImage, description, highlights = [] }) => {
+const getImageSrc = (src) => {
+  if (!src) return null
+  if (src.startsWith('data:') || src.startsWith('http')) return src
+  return `/images/${src}`
+}
+
+const TourSkeleton = () => (
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(310px, 1fr))', gap: '24px' }}>
+    {[1,2,3].map(i => (
+      <div key={i} style={{ borderRadius: '20px', overflow: 'hidden', border: '2px solid rgba(14,165,233,0.1)', animation: 'skeleton-pulse 1.6s ease-in-out infinite', animationDelay: `${i * 0.15}s` }}>
+        <div style={{ height: '185px', background: '#e2e8f0' }} />
+        <div style={{ padding: '20px 22px 22px' }}>
+          <div style={{ height: '15px', background: '#e2e8f0', borderRadius: '8px', marginBottom: '10px', width: '78%' }} />
+          <div style={{ height: '11px', background: '#e2e8f0', borderRadius: '6px', marginBottom: '6px' }} />
+          <div style={{ height: '11px', background: '#e2e8f0', borderRadius: '6px', width: '60%' }} />
+        </div>
+      </div>
+    ))}
+  </div>
+)
+
+const CountryPage = ({ countrySlug }) => {
   useReveal()
-  const allCountries = useCountries('active') ?? []
-  const country = allCountries.find(c => c.name?.toLowerCase() === countryName.toLowerCase())
-  const tours = useToursByCountry(country?._id) ?? []
+  const [activeCategory, setActiveCategory] = useState(null)
+
+  const data = COUNTRY_DATA[countrySlug] || {}
+  const { name: countryName = countrySlug, heroImage = '', description = '', highlights = [] } = data
+
+  useEffect(() => { document.title = `${countryName} Tours | Forever Young Tours` }, [countryName])
+
+  const country = useCountryBySlug(countrySlug)
+  const idTours = useToursByCountry(country?._id)
+  const nameTours = useToursByDestinationCountry(countryName)
+
+  const rawTours = (idTours && idTours.length > 0) ? idTours : nameTours
+  const isLoadingTours = idTours === undefined && nameTours === undefined
+  const allTours = rawTours ?? []
+  const filteredTours = activeCategory ? allTours.filter(t => t.category === activeCategory) : allTours
+
+  const getTourHref = (id) => {
+    const isLocalDev = typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(window.location.hostname))
+    return isLocalDev ? `/subdomains/country/${countrySlug}/tour/${id}` : `/tour/${id}`
+  }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#f8fafc' }}>
+    <div style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: FONT }}>
+      <SubdomainNav label={countryName} />
 
-      {/* HERO — full viewport, parallax, no top bar */}
-      <section style={{
-        height: '100vh', minHeight: '600px', position: 'relative',
-        overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center'
-      }}>
-        {/* Background image — clearer, same style as home page */}
-        <div style={{
-          position: 'absolute', inset: 0,
-          backgroundImage: `url(${heroImage})`,
-          backgroundSize: 'cover', backgroundPosition: 'center',
-          backgroundAttachment: 'fixed',
-          opacity: 0.85
-        }} />
-        {/* Lighter overlay so image is more visible */}
-        <div style={{
-          position: 'absolute', inset: 0,
-          background: 'linear-gradient(135deg, rgba(12,74,110,0.45) 0%, rgba(3,105,161,0.35) 60%, rgba(14,165,233,0.2) 100%)'
-        }} />
-
-        <div style={{ position: 'relative', zIndex: 10, textAlign: 'center', padding: '0 24px', maxWidth: '800px' }}>
-          {/* "Discover Rwanda" badge — same position as "Explore the Continent" on Africa page */}
-          <div style={{
-            display: 'inline-flex', alignItems: 'center', gap: '10px',
-            padding: '8px 22px', borderRadius: '9999px',
-            background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)',
-            marginBottom: '24px'
-          }}>
-            <span style={{
-              color: 'rgba(255,255,255,0.6)', fontSize: '16px',
-              fontWeight: 900, fontFamily: FONT, letterSpacing: '0.04em'
-            }}>
-              Discover
-            </span>
-            <span style={{
-              color: 'white', fontSize: '0.9rem',
-              fontWeight: 900, fontFamily: FONT, letterSpacing: '0.04em'
-            }}>
-              {countryName}
-            </span>
+      {/* ── HERO ── */}
+      <section style={{ height: '100vh', minHeight: '640px', position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ position: 'absolute', inset: 0, backgroundImage: `url(${heroImage})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, rgba(12,31,50,0.78) 0%, rgba(3,105,161,0.5) 55%, rgba(14,165,233,0.28) 100%)' }} />
+        <div style={{ position: 'relative', zIndex: 10, textAlign: 'center', padding: '0 24px', maxWidth: '800px', margin: '0 auto' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '7px 20px', borderRadius: '9999px', background: 'rgba(255,255,255,0.12)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.25)', marginBottom: '24px' }}>
+            <MapPin size={12} style={{ color: '#7dd3fc' }} />
+            <span style={{ color: 'rgba(255,255,255,0.9)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase' }}>Forever Young Tours · Africa</span>
           </div>
-
-          <h1 style={{
-            fontSize: 'clamp(3rem, 8vw, 5.5rem)', fontWeight: 900, color: 'white',
-            lineHeight: 1, letterSpacing: '-0.04em', fontFamily: FONT,
-            marginBottom: '20px', textShadow: '0 2px 16px rgba(0,0,0,0.3)'
-          }}>
+          <h1 style={{ fontSize: 'clamp(3.5rem, 8vw, 6rem)', fontWeight: 900, color: 'white', lineHeight: 0.95, letterSpacing: '-0.04em', marginBottom: '22px', textShadow: '0 4px 20px rgba(0,0,0,0.4)' }}>
             {countryName}
           </h1>
-          <p style={{
-            fontSize: 'clamp(1rem, 2vw, 1.15rem)', color: 'rgba(255,255,255,0.9)',
-            fontFamily: FONT, lineHeight: 1.65, maxWidth: '580px',
-            margin: '0 auto 36px'
-          }}>
+          <p style={{ fontSize: 'clamp(1rem, 2vw, 1.15rem)', color: 'rgba(255,255,255,0.88)', lineHeight: 1.68, marginBottom: '40px', maxWidth: '580px', margin: '0 auto 40px' }}>
             {description}
           </p>
-          <a
-            href="#tours"
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: '8px',
-              padding: '14px 32px', borderRadius: '9999px', background: 'white',
-              color: '#0369a1', fontWeight: 700, fontSize: '1rem', fontFamily: FONT,
-              textDecoration: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.2)',
-              transition: 'transform 0.2s'
-            }}
-            onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-2px)'}
-            onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}
-          >
-            View Tours <ArrowRight style={{ width: '18px', height: '18px' }} />
-          </a>
+          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <a href="#tours" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '13px 30px', borderRadius: '9999px', background: 'white', color: '#0369a1', fontWeight: 800, fontSize: '0.95rem', textDecoration: 'none', boxShadow: '0 6px 28px rgba(0,0,0,0.28)', transition: 'transform 0.2s' }}
+              onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-2px)'}
+              onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}>
+              View Tours <ArrowRight size={16} />
+            </a>
+            <a href="#highlights" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '13px 30px', borderRadius: '9999px', background: 'rgba(255,255,255,0.12)', backdropFilter: 'blur(10px)', border: '2px solid rgba(255,255,255,0.38)', color: 'white', fontWeight: 700, fontSize: '0.95rem', textDecoration: 'none', transition: 'transform 0.2s' }}
+              onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-2px)'}
+              onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}>
+              Why Visit
+            </a>
+          </div>
+        </div>
+        <div style={{ position: 'absolute', bottom: '32px', left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', opacity: 0.55 }}>
+          <span style={{ color: 'white', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' }}>Scroll</span>
+          <div style={{ width: '1px', height: '40px', background: 'linear-gradient(to bottom, white, transparent)' }} />
         </div>
       </section>
 
-      {/* HIGHLIGHTS — react-icons, no emojis */}
+      {/* ── HIGHLIGHTS ── */}
       {highlights.length > 0 && (
-        <section className="reveal-section" style={{ padding: '80px 24px', background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
+        <section id="highlights" className="reveal-section" style={{ padding: '96px 24px', background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
           <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-            <h2 className="reveal-item" style={{
-              fontSize: 'clamp(1.8rem, 3vw, 2.6rem)', fontWeight: 900, color: '#0c1f32',
-              fontFamily: FONT, marginBottom: '48px', textAlign: 'center', letterSpacing: '-0.03em'
-            }}>
-              Why Visit {countryName}
-            </h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '20px' }}>
+            <div className="reveal-item" style={{ textAlign: 'center', marginBottom: '60px' }}>
+              <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#dbeafe', color: '#1d4ed8', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '14px' }}>Experiences</span>
+              <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '12px' }}>Why Visit {countryName}</h2>
+              <p style={{ fontSize: '1.05rem', color: '#587089', maxWidth: '480px', margin: '0 auto', lineHeight: 1.65 }}>Discover what makes {countryName} one of Africa's most extraordinary destinations.</p>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '20px' }}>
               {highlights.map((h, i) => {
-                const IconComp = ICON_MAP[h.icon] || HiOutlineStar
+                const IconComp = ICON_MAP[h.icon] || Star
                 return (
-                  <div key={i} className="reveal-item" style={{
-                    background: 'white', borderRadius: '16px', padding: '28px 24px',
-                    border: '2px solid rgba(14,165,233,0.12)',
-                    boxShadow: '0 4px 16px rgba(14,165,233,0.07)',
-                    transition: 'transform 0.2s, box-shadow 0.2s'
-                  }}
-                    onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(14,165,233,0.14)' }}
-                    onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(14,165,233,0.07)' }}
-                  >
-                    <div style={{
-                      width: '44px', height: '44px', borderRadius: '12px',
-                      background: 'linear-gradient(135deg, #e0f2fe, #bae6fd)',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      marginBottom: '14px'
-                    }}>
-                      <IconComp style={{ width: '22px', height: '22px', color: '#0369a1' }} />
+                  <div key={i} className="reveal-item"
+                    style={{ background: 'white', borderRadius: '18px', padding: '28px 24px', border: '2px solid rgba(14,165,233,0.1)', boxShadow: '0 4px 16px rgba(14,165,233,0.07)', transition: 'all 0.25s' }}
+                    onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-5px)'; e.currentTarget.style.boxShadow = '0 14px 36px rgba(14,165,233,0.14)' }}
+                    onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(14,165,233,0.07)' }}>
+                    <div style={{ width: '46px', height: '46px', borderRadius: '14px', background: 'linear-gradient(135deg, #e0f2fe, #bae6fd)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px' }}>
+                      <IconComp size={22} style={{ color: '#0369a1' }} />
                     </div>
-                    <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '6px' }}>{h.title}</h3>
-                    <p style={{ fontSize: '0.875rem', color: '#587089', fontFamily: FONT, lineHeight: 1.6 }}>{h.desc}</p>
+                    <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#0c1f32', marginBottom: '7px' }}>{h.title}</h3>
+                    <p style={{ fontSize: '0.875rem', color: '#587089', lineHeight: 1.62 }}>{h.desc}</p>
                   </div>
                 )
               })}
@@ -148,62 +245,60 @@ const CountryPage = ({ countryName, heroImage, description, highlights = [] }) =
         </section>
       )}
 
-      {/* TOURS */}
-      <section id="tours" className="reveal-section" style={{ padding: '80px 24px', background: 'linear-gradient(180deg, #cffafe 0%, #e0f2fe 100%)' }}>
+      {/* ── TOURS ── */}
+      <section id="tours" className="reveal-section" style={{ padding: '96px 24px', background: 'linear-gradient(180deg, #ecfeff 0%, #cffafe 100%)' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <h2 className="reveal-item" style={{
-            fontSize: 'clamp(1.8rem, 3vw, 2.6rem)', fontWeight: 900, color: '#0c1f32',
-            fontFamily: FONT, marginBottom: '48px', textAlign: 'center', letterSpacing: '-0.03em'
-          }}>
-            Tours in {countryName}
-          </h2>
-          {tours.length > 0 ? (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
-              {tours.map((tour, i) => (
-                <div key={tour._id} className="reveal-item" style={{
-                  background: 'white', borderRadius: '16px', overflow: 'hidden',
-                  border: '2px solid rgba(14,165,233,0.12)',
-                  boxShadow: '0 4px 20px rgba(14,165,233,0.07)',
-                  transition: 'transform 0.2s, box-shadow 0.2s'
-                }}
-                  onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-5px)'; e.currentTarget.style.boxShadow = '0 12px 36px rgba(14,165,233,0.15)' }}
-                  onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 20px rgba(14,165,233,0.07)' }}
-                >
-                  {/* Tour image — show both URL and base64 */}
-                  <div style={{ height: '180px', background: 'linear-gradient(135deg, #0c4a6e, #0ea5e9)', position: 'relative', overflow: 'hidden' }}>
-                    {tour.imageUrl && (
-                      <img
-                        src={tour.imageUrl}
-                        alt={tour.name}
-                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                        onError={e => { e.currentTarget.style.display = 'none' }}
-                      />
+          <div className="reveal-item" style={{ textAlign: 'center', marginBottom: '52px' }}>
+            <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#cffafe', color: '#0369a1', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '14px' }}>Curated</span>
+            <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '12px' }}>Tours in {countryName}</h2>
+            <p style={{ fontSize: '1.05rem', color: '#587089', maxWidth: '480px', margin: '0 auto', lineHeight: 1.65 }}>Premium experiences handpicked by our {countryName} specialists.</p>
+          </div>
+
+          {/* Category filter */}
+          <div className="reveal-item" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center', marginBottom: '48px' }}>
+            {TOUR_CATEGORIES.map(cat => {
+              const active = activeCategory === cat.value
+              return (
+                <button key={cat.label} onClick={() => setActiveCategory(cat.value)}
+                  style={{ padding: '8px 20px', borderRadius: '9999px', fontSize: '0.82rem', fontWeight: 600, cursor: 'pointer', fontFamily: FONT, border: active ? 'none' : '1.5px solid #cbd5e1', background: active ? 'linear-gradient(135deg, #0ea5e9, #0369a1)' : 'white', color: active ? 'white' : '#374151', boxShadow: active ? '0 4px 16px rgba(14,165,233,0.32)' : 'none', transition: 'all 0.2s', transform: active ? 'translateY(-1px)' : 'none' }}>
+                  {cat.label}
+                </button>
+              )
+            })}
+          </div>
+
+          {isLoadingTours ? <TourSkeleton /> : filteredTours.length > 0 ? (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(310px, 1fr))', gap: '24px' }}>
+              {filteredTours.map(tour => (
+                <div key={tour._id} className="reveal-item"
+                  style={{ background: 'white', borderRadius: '20px', overflow: 'hidden', border: '2px solid rgba(14,165,233,0.1)', boxShadow: '0 4px 20px rgba(14,165,233,0.07)', transition: 'all 0.28s ease' }}
+                  onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = '0 16px 44px rgba(14,165,233,0.16)' }}
+                  onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 20px rgba(14,165,233,0.07)' }}>
+                  <div style={{ height: '185px', background: 'linear-gradient(135deg, #0c4a6e, #0ea5e9)', position: 'relative', overflow: 'hidden' }}>
+                    {tour.imageUrl && <img src={getImageSrc(tour.imageUrl)} alt={tour.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => e.currentTarget.style.display = 'none'} />}
+                    <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.35) 0%, transparent 60%)' }} />
+                    {tour.category && (
+                      <div style={{ position: 'absolute', top: '12px', left: '12px', background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)', padding: '3px 10px', borderRadius: '9999px', border: '1px solid rgba(255,255,255,0.3)' }}>
+                        <span style={{ color: 'white', fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>{tour.category.replace(/_/g, ' ')}</span>
+                      </div>
                     )}
-                    <div style={{ position: 'absolute', top: '12px', left: '12px', background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)', padding: '4px 10px', borderRadius: '9999px' }}>
-                      <span style={{ color: 'white', fontSize: '0.72rem', fontWeight: 700, fontFamily: FONT, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                        {tour.category?.replace(/_/g, ' ')}
-                      </span>
-                    </div>
+                    {tour.featured && (
+                      <div style={{ position: 'absolute', top: '12px', right: '12px', background: 'rgba(245,158,11,0.95)', padding: '3px 10px', borderRadius: '9999px' }}>
+                        <span style={{ color: 'white', fontSize: '0.68rem', fontWeight: 700 }}>⭐ Featured</span>
+                      </div>
+                    )}
                   </div>
                   <div style={{ padding: '20px 22px 22px' }}>
-                    <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '10px' }}>{tour.name}</h3>
-                    {tour.description && (
-                      <p style={{ fontSize: '0.85rem', color: '#587089', fontFamily: FONT, lineHeight: 1.55, marginBottom: '14px', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-                        {tour.description}
-                      </p>
-                    )}
-                    <div style={{ display: 'flex', gap: '16px', marginBottom: '16px' }}>
-                      <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem', color: '#587089', fontFamily: FONT }}>
-                        <Clock style={{ width: '13px', height: '13px', color: '#0ea5e9' }} />{tour.durationDays} days
-                      </span>
-                      <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem', color: '#587089', fontFamily: FONT }}>
-                        <Users style={{ width: '13px', height: '13px', color: '#0ea5e9' }} />Max {tour.maxParticipants}
-                      </span>
+                    <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#0c1f32', marginBottom: '8px', lineHeight: 1.35 }}>{tour.name}</h3>
+                    {tour.description && <p style={{ fontSize: '0.82rem', color: '#587089', lineHeight: 1.58, marginBottom: '12px', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{tour.description}</p>}
+                    <div style={{ display: 'flex', gap: '14px', marginBottom: '16px' }}>
+                      {tour.durationDays && <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.78rem', color: '#587089' }}><Clock size={12} style={{ color: '#0ea5e9' }} />{tour.durationDays} days</span>}
+                      {tour.maxParticipants && <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.78rem', color: '#587089' }}><Users size={12} style={{ color: '#0ea5e9' }} />Max {tour.maxParticipants}</span>}
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span style={{ fontSize: '1.2rem', fontWeight: 900, color: '#0369a1', fontFamily: FONT }}>${tour.price}</span>
-                      <Link to="/membership" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 18px', borderRadius: '9999px', background: 'linear-gradient(135deg, #0ea5e9, #0369a1)', color: 'white', fontSize: '0.82rem', fontWeight: 700, fontFamily: FONT, textDecoration: 'none' }}>
-                        Book Now <ArrowRight style={{ width: '12px', height: '12px' }} />
+                      <span style={{ fontSize: '1.25rem', fontWeight: 900, color: '#0369a1' }}>${tour.price}</span>
+                      <Link to={getTourHref(tour._id)} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '8px 18px', borderRadius: '9999px', background: 'linear-gradient(135deg, #0ea5e9, #0369a1)', color: 'white', fontSize: '0.78rem', fontWeight: 700, textDecoration: 'none', boxShadow: '0 4px 12px rgba(14,165,233,0.3)' }}>
+                        View <ArrowRight size={12} />
                       </Link>
                     </div>
                   </div>
@@ -211,33 +306,37 @@ const CountryPage = ({ countryName, heroImage, description, highlights = [] }) =
               ))}
             </div>
           ) : (
-            <div className="reveal-item" style={{ textAlign: 'center', padding: '60px 24px', background: 'white', borderRadius: '16px', border: '2px solid rgba(14,165,233,0.12)' }}>
-              <p style={{ color: '#587089', fontFamily: FONT, fontSize: '1rem', marginBottom: '20px' }}>
-                Tours for {countryName} are coming soon. Become a member for early access.
+            <div className="reveal-item" style={{ textAlign: 'center', padding: '72px 24px', background: 'white', borderRadius: '20px', border: '2px solid rgba(14,165,233,0.1)' }}>
+              <Globe size={52} style={{ color: '#bae6fd', marginBottom: '18px' }} />
+              <p style={{ color: '#587089', fontSize: '1rem', marginBottom: '24px' }}>
+                {activeCategory ? 'No tours in this category yet — check back soon.' : `Tours for ${countryName} are coming soon. Become a member for early access.`}
               </p>
-              <Link to="/membership" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 28px', borderRadius: '9999px', background: 'linear-gradient(135deg, #0ea5e9, #0369a1)', color: 'white', fontWeight: 700, fontFamily: FONT, textDecoration: 'none' }}>
-                Become a Member <ArrowRight style={{ width: '16px', height: '16px' }} />
-              </Link>
+              {!activeCategory && (
+                <Link to="/membership" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 28px', borderRadius: '9999px', background: 'linear-gradient(135deg, #0ea5e9, #0369a1)', color: 'white', fontWeight: 700, textDecoration: 'none' }}>
+                  Become a Member <ArrowRight size={14} />
+                </Link>
+              )}
             </div>
           )}
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="reveal-section" style={{ padding: '80px 24px', background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', textAlign: 'center' }}>
-        <h2 className="reveal-item" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.6rem)', fontWeight: 900, color: 'white', fontFamily: FONT, marginBottom: '14px', letterSpacing: '-0.03em' }}>
-          Plan Your {countryName} Journey
-        </h2>
-        <p className="reveal-item" style={{ fontSize: '1rem', color: 'rgba(255,255,255,0.85)', fontFamily: FONT, marginBottom: '32px', maxWidth: '480px', margin: '0 auto 32px' }}>
-          Become a member to unlock exclusive pricing, early access, and private tours.
-        </p>
-        <div className="reveal-item" style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link to="/membership" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '13px 28px', borderRadius: '9999px', background: 'white', color: '#0369a1', fontWeight: 700, fontSize: '0.95rem', fontFamily: FONT, textDecoration: 'none', boxShadow: '0 4px 16px rgba(0,0,0,0.2)' }}>
-            Become a Member <ArrowRight style={{ width: '16px', height: '16px' }} />
-          </Link>
-          <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '13px 28px', borderRadius: '9999px', border: '2px solid rgba(255,255,255,0.5)', color: 'white', fontWeight: 700, fontSize: '0.95rem', fontFamily: FONT, textDecoration: 'none' }}>
-            Custom Tour Request
-          </Link>
+      {/* ── CTA ── */}
+      <section className="reveal-section" style={{ padding: '96px 24px', background: 'linear-gradient(135deg, #0c1f32 0%, #0369a1 100%)', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', inset: 0, opacity: 0.04, backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '48px 48px' }} />
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, color: 'white', letterSpacing: '-0.03em', marginBottom: '16px' }}>Plan Your {countryName} Journey</h2>
+          <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.78)', marginBottom: '40px', maxWidth: '460px', margin: '0 auto 40px' }}>
+            Become a member to unlock exclusive pricing, early access, and private tours.
+          </p>
+          <div style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Link to="/membership" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 32px', borderRadius: '9999px', background: 'white', color: '#0369a1', fontWeight: 800, fontSize: '0.95rem', textDecoration: 'none', boxShadow: '0 6px 28px rgba(0,0,0,0.28)' }}>
+              Become a Member <ArrowRight size={16} />
+            </Link>
+            <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 32px', borderRadius: '9999px', border: '2px solid rgba(255,255,255,0.38)', color: 'white', fontWeight: 700, fontSize: '0.95rem', textDecoration: 'none' }}>
+              Custom Tour Request
+            </Link>
+          </div>
         </div>
       </section>
 

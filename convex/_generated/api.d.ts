@@ -21,6 +21,7 @@ import type * as storeProducts from "../storeProducts.js";
 import type * as subscriptionLeads from "../subscriptionLeads.js";
 import type * as systemSettings from "../systemSettings.js";
 import type * as tourManagement from "../tourManagement.js";
+import type * as tourReviews from "../tourReviews.js";
 import type * as tours from "../tours.js";
 import type * as users from "../users.js";
 
@@ -44,6 +45,7 @@ declare const fullApi: ApiFromModules<{
   subscriptionLeads: typeof subscriptionLeads;
   systemSettings: typeof systemSettings;
   tourManagement: typeof tourManagement;
+  tourReviews: typeof tourReviews;
   tours: typeof tours;
   users: typeof users;
 }>;

@@ -52,7 +52,21 @@ export const useToursByRegion = (regionId) => {
   );
 };
 
-const getSubdomainSlug = () => {
+export const useToursByDestinationCountry = (countryName) => {
+  return useQuery(
+    api.tours.getByDestinationCountry,
+    countryName ? { countryName } : 'skip'
+  );
+};
+
+export const useToursByDestinationCountries = (countryNames) => {
+  return useQuery(
+    api.tours.getByDestinationCountries,
+    countryNames && countryNames.length > 0 ? { countryNames } : 'skip'
+  );
+};
+
+export const getSubdomainSlug = () => {
   if (typeof window === 'undefined') return null;
 
   const host = window.location.hostname;
@@ -331,6 +345,30 @@ export const useGetCurrentUser = (userId) => {
     api.users.getCurrentUser,
     userId && userId !== 'undefined' && userId !== 'null' ? { userId } : 'skip'
   );
+};
+
+// ===== TOUR REVIEWS HOOKS =====
+export const useTourReviews = (tourId, status) => {
+  return useQuery(
+    api.tourReviews.getByTour,
+    tourId && tourId !== 'undefined' ? { tourId, status } : 'skip'
+  ) ?? [];
+};
+
+export const useAllReviews = (status) => {
+  return useQuery(api.tourReviews.getAll, status ? { status } : {}) ?? [];
+};
+
+export const useCreateReview = () => {
+  return useMutation(api.tourReviews.create);
+};
+
+export const useUpdateReviewStatus = () => {
+  return useMutation(api.tourReviews.updateStatus);
+};
+
+export const useDeleteReview = () => {
+  return useMutation(api.tourReviews.remove);
 };
 
 // ===== NOTIFICATIONS HOOKS =====

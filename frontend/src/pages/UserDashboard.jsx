@@ -10,6 +10,13 @@ import { MapPin, Users, DollarSign, CheckCircle, Clock, AlertCircle, Package, St
 
 const FONT = "'Inter', system-ui, sans-serif"
 
+const getImageSrc = (imageUrl) => {
+  if (!imageUrl) return null
+  if (imageUrl.startsWith('data:') || imageUrl.startsWith('http')) return imageUrl
+  if (imageUrl.startsWith('/') && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(imageUrl)) return imageUrl
+  return `data:image/jpeg;base64,${imageUrl}`
+}
+
 const UserDashboard = () => {
   const navigate = useNavigate()
   const { user } = useContext(AuthContext)
@@ -25,10 +32,12 @@ const UserDashboard = () => {
   const [bookingFilter, setBookingFilter] = useState('all')
   const [selectedTourForBooking, setSelectedTourForBooking] = useState(null)
   const [bookingFormData, setBookingFormData] = useState({
-    participants: 1,
-    travelDate: '',
-    specialRequests: '',
+    fullName: '', email: '', whatsapp: '', nationality: '',
+    departureDate: '', dateOfBirth: '', groupSize: '1', tier: 'Premium',
+    rooming: 'King', language: 'English', source: '', dietary: '', notes: '',
+    passportConfirmed: false,
   })
+  const [bookingStep, setBookingStep] = useState(1)
   const [bookingLoading, setBookingLoading] = useState(false)
   const [bookingError, setBookingError] = useState(null)
   const [selectedBookingForDetails, setSelectedBookingForDetails] = useState(null)
@@ -54,52 +63,53 @@ const UserDashboard = () => {
 
   const handleBookNow = useCallback((tour) => {
     setSelectedTourForBooking(tour)
+    setBookingStep(1)
     setActiveTab('booking')
   }, [])
 
   const handleBookingFormChange = useCallback((e) => {
-    const { name, value } = e.target
-    if (name === 'participants') {
-      setBookingFormData((prev) => ({ ...prev, [name]: parseInt(value) || 1 }))
-    } else {
-      setBookingFormData((prev) => ({ ...prev, [name]: value }))
-    }
+    const { name, value, type, checked } = e.target
+    setBookingFormData((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }))
   }, [])
 
   const calculateTotal = useCallback(() => {
     if (!selectedTourForBooking) return 0
-    return (selectedTourForBooking.price || 0) * bookingFormData.participants
-  }, [selectedTourForBooking, bookingFormData.participants])
+    const n = bookingFormData.groupSize === '6+' ? 6 : parseInt(bookingFormData.groupSize) || 1
+    return (selectedTourForBooking.price || 0) * n
+  }, [selectedTourForBooking, bookingFormData.groupSize])
 
   const handleBookingSubmit = useCallback(async (e) => {
     e.preventDefault()
-    setBookingError(null)
-
-    if (!bookingFormData.travelDate) {
-      const msg = 'Please select a travel date'
-      setBookingError(msg)
-      toast.warning(msg)
-      return
-    }
-
+    if (!bookingFormData.passportConfirmed) { toast.warning('Please confirm your passport is valid'); return }
     setBookingLoading(true)
-
+    setBookingError(null)
     try {
-      const travelDate = new Date(bookingFormData.travelDate).getTime()
+      const n = bookingFormData.groupSize === '6+' ? 6 : parseInt(bookingFormData.groupSize) || 1
+      const extraInfo = [
+        `Nationality: ${bookingFormData.nationality}`,
+        `DOB: ${bookingFormData.dateOfBirth}`,
+        `Tier: ${bookingFormData.tier}`,
+        `Room: ${bookingFormData.rooming}`,
+        `Language: ${bookingFormData.language}`,
+        `Source: ${bookingFormData.source}`,
+        bookingFormData.dietary ? `Dietary: ${bookingFormData.dietary}` : null,
+        bookingFormData.notes ? `Notes: ${bookingFormData.notes}` : null,
+      ].filter(Boolean).join(' | ')
       await createBooking({
         tourId: selectedTourForBooking._id,
-        customerName: `${user.firstName} ${user.lastName}`,
-        customerEmail: user.email,
-        travelDate: travelDate,
-        participants: parseInt(bookingFormData.participants) || 1,
+        customerName: bookingFormData.fullName,
+        customerEmail: bookingFormData.email,
+        customerPhone: bookingFormData.whatsapp,
+        travelDate: new Date(bookingFormData.departureDate).getTime(),
+        participants: n,
         totalAmount: calculateTotal(),
         userId: userId,
-        specialRequests: bookingFormData.specialRequests,
+        specialRequests: extraInfo,
       })
-
-      toast.success('Booking confirmed')
+      toast.success('Booking submitted successfully!')
       setSelectedTourForBooking(null)
-      setBookingFormData({ participants: 1, travelDate: '', specialRequests: '' })
+      setBookingFormData({ fullName:'', email:'', whatsapp:'', nationality:'', departureDate:'', dateOfBirth:'', groupSize:'1', tier:'Premium', rooming:'King', language:'English', source:'', dietary:'', notes:'', passportConfirmed:false })
+      setBookingStep(1)
       setActiveTab('bookings')
     } catch (err) {
       const errorMsg = err.message || 'Booking failed. Please try again.'
@@ -108,7 +118,7 @@ const UserDashboard = () => {
     } finally {
       setBookingLoading(false)
     }
-  }, [selectedTourForBooking, bookingFormData, createBooking, user, userId, calculateTotal])
+  }, [selectedTourForBooking, bookingFormData, createBooking, userId, calculateTotal])
 
   const getStatusColor = useCallback((status) => {
     const colors = {
@@ -171,7 +181,7 @@ const UserDashboard = () => {
           </div>
 
           {/* Filter Tabs */}
-          <div className="flex gap-3 mb-6 overflow-x-auto pb-2">
+          <div style={{ display:'flex', gap:'12px', marginBottom:'18px', overflowX:'auto', paddingBottom:'6px' }}>
             {['all', 'pending', 'confirmed', 'completed'].map((tab) => (
               <button key={tab} onClick={()=>setBookingFilter(tab)}
                 style={{ padding:'8px 18px', borderRadius:'20px', fontWeight:700, whiteSpace:'nowrap', fontSize:'0.82rem', fontFamily:FONT, cursor:'pointer', transition:'all 0.18s', border:'none',
@@ -446,7 +456,7 @@ const UserDashboard = () => {
 
                 {/* Image */}
                 <div style={{ width:'100%', height:'172px', overflow:'hidden', background:'linear-gradient(135deg,#0f172a,#1e3a5f)', position:'relative' }}>
-                  {tour.imageUrl && <img src={tour.imageUrl} alt={tour.name} style={{ width:'100%', height:'100%', objectFit:'cover' }} onError={e=>e.currentTarget.style.display='none'}/>}
+                  {getImageSrc(tour.imageUrl) && <img src={getImageSrc(tour.imageUrl)} alt={tour.name} style={{ width:'100%', height:'100%', objectFit:'cover' }} onError={e=>e.currentTarget.style.display='none'}/>}
                   <div style={{ position:'absolute', inset:0, background:'linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 50%)' }}/>
                   {tour.category && (
                     <div style={{ position:'absolute', top:'10px', left:'10px', padding:'3px 9px', borderRadius:'20px', background:'rgba(255,255,255,0.15)', backdropFilter:'blur(8px)', border:'1px solid rgba(255,255,255,0.25)', color:'white', fontSize:'0.65rem', fontWeight:700, letterSpacing:'0.06em', textTransform:'uppercase' }}>
@@ -542,85 +552,158 @@ const UserDashboard = () => {
                   boxShadow: '0 10px 40px rgba(14, 165, 233, 0.08)',
                 }}
               >
-                <h2 style={{ fontSize: '1.8rem', fontWeight: 900, color: '#0c1f32', fontFamily: FONT, marginBottom: '24px' }}>
-                  Complete Your Booking
-                </h2>
+                <h2 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#0c1f32', fontFamily: FONT, marginBottom: '20px' }}>Complete Your Booking</h2>
+
+                {/* Step Indicator */}
+                <div style={{ display:'flex', alignItems:'center', marginBottom:'24px' }}>
+                  {['Personal','Travel','Preferences','Confirm'].map((label, i) => {
+                    const s = i + 1; const done = s < bookingStep; const active = s === bookingStep
+                    return (
+                      <React.Fragment key={s}>
+                        <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:'3px' }}>
+                          <div style={{ width:'26px', height:'26px', borderRadius:'50%', background: done||active ? 'linear-gradient(135deg,#0ea5e9,#0369a1)' : '#e2e8f0', display:'flex', alignItems:'center', justifyContent:'center', color: done||active ? 'white' : '#94a3b8', fontSize:'0.7rem', fontWeight:800 }}>
+                            {done ? <CheckCircle size={13}/> : s}
+                          </div>
+                          <span style={{ fontSize:'0.58rem', fontWeight: active?800:500, color: active?'#0369a1':'#94a3b8', whiteSpace:'nowrap', fontFamily:FONT }}>{label}</span>
+                        </div>
+                        {i < 3 && <div style={{ flex:1, height:'2px', background: done ? '#0ea5e9' : '#e2e8f0', marginBottom:'14px' }}/>}
+                      </React.Fragment>
+                    )
+                  })}
+                </div>
 
                 {bookingError && (
-                  <div className="mb-6 p-4 rounded-xl flex items-start gap-3" style={{ background: '#fee2e2', border: '1px solid #fca5a5' }}>
-                    <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
-                    <p style={{ color: '#dc2626', fontFamily: FONT, fontSize: '0.9rem' }}>{bookingError}</p>
+                  <div style={{ marginBottom:'14px', padding:'10px 14px', borderRadius:'10px', background:'#fee2e2', border:'1px solid #fca5a5', display:'flex', gap:'8px', alignItems:'flex-start' }}>
+                    <AlertCircle size={15} style={{ color:'#dc2626', flexShrink:0, marginTop:'2px' }}/>
+                    <p style={{ color:'#dc2626', fontFamily:FONT, fontSize:'0.875rem', margin:0 }}>{bookingError}</p>
                   </div>
                 )}
 
-                <form onSubmit={handleBookingSubmit} className="space-y-6">
-                  {/* Participants */}
-                  <div>
-                    <label style={{ display: 'block', marginBottom: '6px', fontSize: '0.85rem', fontWeight: 700, color: '#0c1f32', fontFamily: FONT }}>
-                      Number of Participants *
-                    </label>
-                    <div className="relative">
-                      <Users className="absolute left-3 top-3 w-5 h-5 text-sky-400" />
-                      <input
-                        type="number"
-                        name="participants"
-                        value={bookingFormData.participants}
-                        onChange={handleBookingFormChange}
-                        min="1"
-                        max="20"
-                        className="w-full pl-10 pr-4 py-3 rounded-xl border focus:outline-none focus:ring-2"
-                        style={{ borderColor: '#e0f2fe', fontFamily: FONT }}
-                      />
-                    </div>
-                  </div>
+                <form onSubmit={handleBookingSubmit}>
+                  {(() => {
+                    const fld = { width:'100%', padding:'10px 14px', border:'1.5px solid #e2e8f0', borderRadius:'10px', fontSize:'0.875rem', fontFamily:FONT, boxSizing:'border-box', outline:'none', background:'white', color:'#0f172a' }
+                    const lbl = { display:'block', fontSize:'0.68rem', fontWeight:700, color:'#64748b', textTransform:'uppercase', letterSpacing:'0.06em', marginBottom:'5px', fontFamily:FONT }
+                    const fo = e => e.target.style.borderColor = '#0ea5e9'
+                    const fb = e => e.target.style.borderColor = '#e2e8f0'
 
-                  {/* Travel Date */}
-                  <div>
-                    <label style={{ display: 'block', marginBottom: '6px', fontSize: '0.85rem', fontWeight: 700, color: '#0c1f32', fontFamily: FONT }}>
-                      Preferred Travel Date *
-                    </label>
-                    <div className="relative">
-                      <Calendar className="absolute left-3 top-3 w-5 h-5 text-sky-400" />
-                      <input
-                        type="date"
-                        name="travelDate"
-                        value={bookingFormData.travelDate}
-                        onChange={handleBookingFormChange}
-                        className="w-full pl-10 pr-4 py-3 rounded-xl border focus:outline-none focus:ring-2"
-                        style={{ borderColor: '#e0f2fe', fontFamily: FONT }}
-                      />
-                    </div>
-                  </div>
+                    if (bookingStep === 1) return (
+                      <div style={{ display:'flex', flexDirection:'column', gap:'14px' }}>
+                        {[{name:'fullName',label:'Full Name *',type:'text',ph:'As on passport'},{name:'email',label:'Email Address *',type:'email',ph:'your@email.com'},{name:'whatsapp',label:'WhatsApp Number *',type:'tel',ph:'+250 7XX XXX XXX'},{name:'nationality',label:'Nationality *',type:'text',ph:'e.g. Rwandan'}].map(f=>(
+                          <div key={f.name}>
+                            <label style={lbl}>{f.label}</label>
+                            <input type={f.type} name={f.name} value={bookingFormData[f.name]} onChange={handleBookingFormChange} placeholder={f.ph} required style={fld} onFocus={fo} onBlur={fb}/>
+                          </div>
+                        ))}
+                      </div>
+                    )
 
-                  {/* Special Requests */}
-                  <div>
-                    <label style={{ display: 'block', marginBottom: '6px', fontSize: '0.85rem', fontWeight: 700, color: '#0c1f32', fontFamily: FONT }}>
-                      Special Requests (Optional)
-                    </label>
-                    <textarea
-                      name="specialRequests"
-                      value={bookingFormData.specialRequests}
-                      onChange={handleBookingFormChange}
-                      placeholder="Any special requirements or preferences..."
-                      rows="4"
-                      className="w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-2"
-                      style={{ borderColor: '#e0f2fe', fontFamily: FONT, resize: 'none' }}
-                    />
-                  </div>
+                    if (bookingStep === 2) {
+                      const minDep = new Date(); minDep.setDate(minDep.getDate()+30)
+                      const maxDOB = new Date(); maxDOB.setFullYear(maxDOB.getFullYear()-15)
+                      return (
+                        <div style={{ display:'flex', flexDirection:'column', gap:'14px' }}>
+                          <div>
+                            <label style={lbl}>Departure Date * <span style={{ color:'#94a3b8', fontWeight:400, textTransform:'none' }}>(min 30 days from today)</span></label>
+                            <input type="date" name="departureDate" value={bookingFormData.departureDate} onChange={handleBookingFormChange} min={minDep.toISOString().split('T')[0]} required style={fld} onFocus={fo} onBlur={fb}/>
+                          </div>
+                          <div>
+                            <label style={lbl}>Date of Birth * <span style={{ color:'#94a3b8', fontWeight:400, textTransform:'none' }}>(min age 15)</span></label>
+                            <input type="date" name="dateOfBirth" value={bookingFormData.dateOfBirth} onChange={handleBookingFormChange} max={maxDOB.toISOString().split('T')[0]} required style={fld} onFocus={fo} onBlur={fb}/>
+                          </div>
+                          <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'12px' }}>
+                            <div>
+                              <label style={lbl}>Group Size *</label>
+                              <select name="groupSize" value={bookingFormData.groupSize} onChange={handleBookingFormChange} required style={fld}>
+                                {['1','2','3','4','5','6+'].map(v=><option key={v} value={v}>{v} {v==='1'?'person':'people'}</option>)}
+                              </select>
+                            </div>
+                            <div>
+                              <label style={lbl}>Package Tier *</label>
+                              <select name="tier" value={bookingFormData.tier} onChange={handleBookingFormChange} required style={fld}>
+                                <option value="Premium">Premium</option>
+                                <option value="Luxury">Luxury</option>
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+                      )
+                    }
 
-                  {/* Submit */}
-                  <button
-                    type="submit"
-                    disabled={bookingLoading}
-                    className="w-full py-4 rounded-xl text-white font-bold text-lg transition-all hover:shadow-lg disabled:opacity-50"
-                    style={{
-                      background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
-                      boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)',
-                      fontFamily: FONT,
-                    }}
-                  >
-                    {bookingLoading ? 'Processing...' : 'Submit Booking Request'}
-                  </button>
+                    if (bookingStep === 3) return (
+                      <div style={{ display:'flex', flexDirection:'column', gap:'14px' }}>
+                        <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'12px' }}>
+                          <div>
+                            <label style={lbl}>Room Type *</label>
+                            <select name="rooming" value={bookingFormData.rooming} onChange={handleBookingFormChange} required style={fld}>
+                              {['King','Queen','Full/Double','Twin/Single'].map(v=><option key={v} value={v}>{v}</option>)}
+                            </select>
+                          </div>
+                          <div>
+                            <label style={lbl}>Tour Language *</label>
+                            <select name="language" value={bookingFormData.language} onChange={handleBookingFormChange} required style={fld}>
+                              {['English','French','Spanish','Chinese'].map(v=><option key={v} value={v}>{v}</option>)}
+                            </select>
+                          </div>
+                        </div>
+                        <div>
+                          <label style={lbl}>How did you hear about us? *</label>
+                          <select name="source" value={bookingFormData.source} onChange={handleBookingFormChange} required style={fld}>
+                            <option value="">Select…</option>
+                            {['Google','Facebook','Instagram','Referral','Other'].map(v=><option key={v} value={v}>{v}</option>)}
+                          </select>
+                        </div>
+                        <div>
+                          <label style={lbl}>Dietary Restrictions <span style={{ color:'#94a3b8', fontWeight:400, textTransform:'none' }}>(optional)</span></label>
+                          <input type="text" name="dietary" value={bookingFormData.dietary} onChange={handleBookingFormChange} placeholder="e.g. Vegetarian, nut allergy…" style={fld} onFocus={fo} onBlur={fb}/>
+                        </div>
+                        <div>
+                          <label style={lbl}>Special Requests / Fitness Level <span style={{ color:'#94a3b8', fontWeight:400, textTransform:'none' }}>(optional)</span></label>
+                          <textarea name="notes" value={bookingFormData.notes} onChange={handleBookingFormChange} rows={3} placeholder="Any special requirements or your fitness level…" style={{...fld, resize:'vertical'}} onFocus={fo} onBlur={fb}/>
+                        </div>
+                      </div>
+                    )
+
+                    if (bookingStep === 4) return (
+                      <div style={{ display:'flex', flexDirection:'column', gap:'16px' }}>
+                        <div style={{ background:'#f8fafc', borderRadius:'12px', padding:'14px 16px', border:'1px solid #e2e8f0', fontSize:'0.85rem', fontFamily:FONT }}>
+                          <div style={{ fontWeight:800, color:'#0f172a', marginBottom:'10px' }}>Review Your Details</div>
+                          {[['Tour',selectedTourForBooking?.name],['Name',bookingFormData.fullName],['Email',bookingFormData.email],['WhatsApp',bookingFormData.whatsapp],['Nationality',bookingFormData.nationality],['Departure',bookingFormData.departureDate],['Group Size',`${bookingFormData.groupSize} ${bookingFormData.groupSize==='1'?'person':'people'}`],['Tier',bookingFormData.tier],['Room',bookingFormData.rooming],['Language',bookingFormData.language],bookingFormData.source?['Source',bookingFormData.source]:null].filter(Boolean).map(([k,v])=>(
+                            <div key={k} style={{ display:'flex', justifyContent:'space-between', padding:'5px 0', borderBottom:'1px solid #f1f5f9' }}>
+                              <span style={{ color:'#64748b', fontWeight:600 }}>{k}</span>
+                              <span style={{ color:'#0f172a', fontWeight:700, textAlign:'right', maxWidth:'58%' }}>{v}</span>
+                            </div>
+                          ))}
+                          <div style={{ display:'flex', justifyContent:'space-between', padding:'8px 0 0', fontWeight:900, color:'#0369a1' }}>
+                            <span>Total</span><span>${calculateTotal()}</span>
+                          </div>
+                        </div>
+                        <label style={{ display:'flex', alignItems:'flex-start', gap:'12px', cursor:'pointer', padding:'14px', background:'#f0f9ff', borderRadius:'12px', border:`2px solid ${bookingFormData.passportConfirmed?'#0ea5e9':'#bae6fd'}`, transition:'border-color 0.2s' }}>
+                          <input type="checkbox" name="passportConfirmed" checked={bookingFormData.passportConfirmed} onChange={handleBookingFormChange} style={{ marginTop:'2px', width:'18px', height:'18px', accentColor:'#0369a1', flexShrink:0 }}/>
+                          <span style={{ fontSize:'0.875rem', color:'#0c4a6e', fontFamily:FONT, fontWeight:600, lineHeight:1.5 }}>I confirm I have a valid passport that will not expire within 6 months of the departure date. *</span>
+                        </label>
+                      </div>
+                    )
+                  })()}
+
+                  {/* Navigation */}
+                  <div style={{ display:'flex', justifyContent:'space-between', marginTop:'24px', gap:'10px' }}>
+                    {bookingStep > 1
+                      ? <button type="button" onClick={()=>setBookingStep(s=>s-1)} style={{ padding:'10px 20px', background:'#f1f5f9', color:'#374151', border:'none', borderRadius:'10px', cursor:'pointer', fontWeight:700, fontSize:'0.875rem', fontFamily:FONT, display:'flex', alignItems:'center', gap:'6px' }}><ArrowLeft size={13}/> Back</button>
+                      : <div/>}
+                    {bookingStep < 4
+                      ? <button type="button" onClick={()=>{
+                          const f = bookingFormData
+                          if (bookingStep===1 && (!f.fullName||!f.email||!f.whatsapp||!f.nationality)) { toast.warning('Please fill in all required fields'); return }
+                          if (bookingStep===2 && (!f.departureDate||!f.dateOfBirth)) { toast.warning('Please fill in all required fields'); return }
+                          if (bookingStep===3 && !f.source) { toast.warning('Please select how you heard about us'); return }
+                          setBookingStep(s=>s+1)
+                        }} style={{ padding:'10px 26px', background:'linear-gradient(135deg,#0ea5e9,#0369a1)', color:'white', border:'none', borderRadius:'10px', cursor:'pointer', fontWeight:700, fontSize:'0.875rem', fontFamily:FONT, display:'flex', alignItems:'center', gap:'6px', marginLeft:'auto', boxShadow:'0 4px 12px rgba(14,165,233,0.25)' }}>
+                          Next <ArrowLeft size={13} style={{ transform:'rotate(180deg)' }}/>
+                        </button>
+                      : <button type="submit" disabled={bookingLoading||!bookingFormData.passportConfirmed} style={{ padding:'10px 26px', background:'linear-gradient(135deg,#0ea5e9,#0369a1)', color:'white', border:'none', borderRadius:'10px', cursor:'pointer', fontWeight:700, fontSize:'0.875rem', fontFamily:FONT, boxShadow:'0 4px 12px rgba(14,165,233,0.25)', opacity:bookingFormData.passportConfirmed?1:0.5, marginLeft:'auto' }}>
+                          {bookingLoading ? 'Submitting…' : 'Submit Booking'}
+                        </button>}
+                  </div>
                 </form>
               </div>
             </div>
@@ -645,10 +728,10 @@ const UserDashboard = () => {
                     <p style={{ fontSize: '1rem', fontWeight: 700, color: '#0c1f32', fontFamily: FONT }}>{selectedTourForBooking.name}</p>
                   </div>
 
-                  {/* Participants */}
+                  {/* Group Size */}
                   <div className="pb-4 border-b" style={{ borderColor: 'rgba(14, 165, 233, 0.2)' }}>
-                    <p style={{ fontSize: '0.8rem', color: '#999', fontFamily: FONT, marginBottom: '2px' }}>Participants</p>
-                    <p style={{ fontSize: '1rem', fontWeight: 700, color: '#0c1f32', fontFamily: FONT }}>{bookingFormData.participants} person{bookingFormData.participants > 1 ? 's' : ''}</p>
+                    <p style={{ fontSize: '0.8rem', color: '#999', fontFamily: FONT, marginBottom: '2px' }}>Group Size</p>
+                    <p style={{ fontSize: '1rem', fontWeight: 700, color: '#0c1f32', fontFamily: FONT }}>{bookingFormData.groupSize} {bookingFormData.groupSize === '1' ? 'person' : 'people'}</p>
                   </div>
 
                   {/* Price */}

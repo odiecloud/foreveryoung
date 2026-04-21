@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom'
 import { ConvexProvider, ConvexReactClient } from 'convex/react'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
@@ -72,11 +72,26 @@ import Opportunities from './pages/Opportunities'
 import AdminDashboard from './pages/Admin/Dashboard'
 import TourManagement from './pages/Admin/TourManagement'
 import BlogManagement from './pages/Admin/BlogManagement'
-import BookingForm from './components/BookingForm'
 import UserDashboard from './pages/UserDashboard'
+import SubdomainRouter from './pages/subdomains/SubdomainRouter'
+import SubdomainTourDetail from './pages/subdomains/SubdomainTourDetail'
 import Africa from './pages/subdomains/africa/Africa'
 import Rwanda from './pages/subdomains/africa/rwanda/index'
 import Kenya from './pages/subdomains/africa/kenya/index'
+import Tanzania from './pages/subdomains/africa/tanzania/index'
+import Ghana from './pages/subdomains/africa/ghana/index'
+import SouthAfrica from './pages/subdomains/africa/south-africa/index'
+import Morocco from './pages/subdomains/africa/morocco/index'
+import Uganda from './pages/subdomains/africa/uganda/index'
+import Nigeria from './pages/subdomains/africa/nigeria/index'
+import Egypt from './pages/subdomains/africa/egypt/index'
+import Caribbean from './pages/subdomains/caribbean/Caribbean'
+import Europe from './pages/subdomains/europe/Europe'
+import Asia from './pages/subdomains/asia/Asia'
+import NorthAmerica from './pages/subdomains/north-america/NorthAmerica'
+import SouthAmerica from './pages/subdomains/south-america/SouthAmerica'
+import Oceania from './pages/subdomains/oceania/Oceania'
+import { getSubdomainSlug } from './hooks/useConvex'
 
 // Scroll to top component
 function ScrollToTop() {
@@ -90,7 +105,33 @@ function ScrollToTop() {
 }
 
 
+const SubdomainTourDetailDev = () => {
+  const { slug } = useParams()
+  return <SubdomainTourDetail subdomain={slug || 'africa'} />
+}
+
 function App() {
+  const subdomain = getSubdomainSlug()
+
+  // ── Production subdomain mode ───────────────────────────────────
+  // e.g. africa.iforeveryoungtours.com  or  visit-rw.iforeveryoungtours.com
+  if (subdomain) {
+    return (
+      <ConvexProvider client={convex}>
+        <AuthProvider>
+          <DataCacheProvider>
+            <SubscribeProvider>
+              <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+                <ToastContainer position="top-right" autoClose={4000} hideProgressBar={false} newestOnTop closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover theme="light" />
+                <SubdomainRouter subdomain={subdomain} />
+              </BrowserRouter>
+            </SubscribeProvider>
+          </DataCacheProvider>
+        </AuthProvider>
+      </ConvexProvider>
+    )
+  }
+
   return (
     <ConvexProvider client={convex}>
       <AuthProvider>
@@ -194,13 +235,31 @@ function App() {
               <Route path="/admin/store" element={<Navigate to="/admin/dashboard?tab=store" replace />} />
               <Route path="/admin/system-stats" element={<Navigate to="/admin/dashboard" replace />} />
 
-              {/* Booking Form */}
-              <Route path="/booking/:tourId" element={<ProtectedRoute><BookingForm /></ProtectedRoute>} />
-
-              {/* Subdomain Pages — no navbar, own layout */}
+              {/* ── Subdomain Dev Routes (localhost only) ── */}
+              {/* Tour detail within a continent subdomain dev path */}
+              <Route path="/subdomains/:slug/tour/:tourId" element={<SubdomainTourDetailDev />} />
+              {/* Tour detail within a country subdomain dev path */}
+              <Route path="/subdomains/country/:slug/tour/:tourId" element={<SubdomainTourDetailDev />} />
+              {/* Continent pages */}
               <Route path="/subdomains/africa" element={<Africa />} />
+              <Route path="/subdomains/caribbean" element={<Caribbean />} />
+              <Route path="/subdomains/europe" element={<Europe />} />
+              <Route path="/subdomains/asia" element={<Asia />} />
+              <Route path="/subdomains/north-america" element={<NorthAmerica />} />
+              <Route path="/subdomains/south-america" element={<SouthAmerica />} />
+              <Route path="/subdomains/oceania" element={<Oceania />} />
+              {/* African country pages — path mirrors subdomain slug */}
               <Route path="/subdomains/africa/rwanda" element={<Rwanda />} />
               <Route path="/subdomains/africa/kenya" element={<Kenya />} />
+              <Route path="/subdomains/country/visit-rw" element={<Rwanda />} />
+              <Route path="/subdomains/country/visit-ke" element={<Kenya />} />
+              <Route path="/subdomains/country/visit-tz" element={<Tanzania />} />
+              <Route path="/subdomains/country/visit-gh" element={<Ghana />} />
+              <Route path="/subdomains/country/visit-za" element={<SouthAfrica />} />
+              <Route path="/subdomains/country/visit-ma" element={<Morocco />} />
+              <Route path="/subdomains/country/visit-ug" element={<Uganda />} />
+              <Route path="/subdomains/country/visit-ng" element={<Nigeria />} />
+              <Route path="/subdomains/country/visit-eg" element={<Egypt />} />
             </Routes>
           </BrowserRouter>
         </SubscribeProvider>

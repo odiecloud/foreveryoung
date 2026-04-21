@@ -14,10 +14,11 @@ import Countries from './Countries'
 import Regions from './Regions'
 import Store from './Store'
 import SubscriptionLeads from './SubscriptionLeads'
+import ReviewsManagement from './ReviewsManagement'
 import {
   LayoutDashboard, TrendingUp, Map, Calendar, BookOpen, Settings2,
   LogOut, Menu, X, Users as UsersIcon, Globe, MapPin, ShoppingBag,
-  Bell, ChevronRight, Plane, Mail
+  Bell, ChevronRight, Plane, Mail, Star
 } from 'lucide-react'
 
 const FONT = "'Inter', system-ui, sans-serif"
@@ -44,6 +45,7 @@ const NAV_GROUPS = [
     items: [
       { id: 'blogs',     label: 'Blog',       icon: BookOpen },
       { id: 'store',     label: 'Store',      icon: ShoppingBag },
+      { id: 'reviews',   label: 'Reviews',    icon: Star,        badgeKey: 'reviews' },
     ]
   },
   {
@@ -68,6 +70,7 @@ const PAGE_TITLES = {
   bookings: 'Booking Management',
   users: 'User Management',
   leads: 'Subscription Leads',
+  reviews: 'Tour Reviews',
   blogs: 'Blog Management',
   store: 'Store Management',
   countries: 'Countries',
@@ -377,6 +380,7 @@ const Dashboard = () => {
             {activeTab === 'users'      && <Users />}
             {activeTab === 'leads'      && <SubscriptionLeads />}
             {activeTab === 'blogs'      && <BlogManagement />}
+            {activeTab === 'reviews'    && <ReviewsManagement />}
             {activeTab === 'store'      && <Store />}
             {activeTab === 'countries'  && <Countries />}
             {activeTab === 'regions'    && <Regions />}

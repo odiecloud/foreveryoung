@@ -1,7 +1,8 @@
 import React from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
   X, MapPin, Clock, Users, CheckCircle, AlertCircle,
-  Star, Calendar, Tag, Globe, DollarSign, Info, Shield
+  Star, Calendar, Tag, Globe, DollarSign, Info, Shield, ExternalLink
 } from 'lucide-react'
 
 const getImageSrc = (imageUrl) => {
@@ -31,7 +32,11 @@ const InfoRow = ({ icon: Icon, label, value, color = '#0ea5e9', FONT }) => {
 }
 
 const TourDetailModal = ({ tour, onClose, onBookNow, FONT = FONT_DEFAULT }) => {
+  const navigate = useNavigate()
   if (!tour) return null
+
+  const avgRating = tour.averageRating || tour.rating || 0
+  const reviewCount = tour.reviewCount || 0
 
   const difficultyConfig = {
     easy:        { color: '#16a34a', bg: '#dcfce7', label: 'Easy' },
@@ -151,8 +156,9 @@ const TourDetailModal = ({ tour, onClose, onBookNow, FONT = FONT_DEFAULT }) => {
             )}
             {/* Star rating */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 14px', borderRadius: '9999px', background: '#fef9c3', border: '1px solid #fde68a' }}>
-              {[...Array(5)].map((_, i) => <Star key={i} size={13} style={{ fill: '#f59e0b', color: '#f59e0b' }} />)}
-              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#92400e', fontFamily: FONT, marginLeft: '4px' }}>4.8</span>
+              {[...Array(5)].map((_, i) => <Star key={i} size={13} style={{ fill: i < Math.round(avgRating || 5) ? '#f59e0b' : '#e2e8f0', color: i < Math.round(avgRating || 5) ? '#f59e0b' : '#e2e8f0' }} />)}
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#92400e', fontFamily: FONT, marginLeft: '4px' }}>{avgRating > 0 ? avgRating.toFixed(1) : 'New'}</span>
+              {reviewCount > 0 && <span style={{ fontSize: '0.72rem', color: '#b45309', fontFamily: FONT, marginLeft: '3px' }}>({reviewCount})</span>}
             </div>
           </div>
 
@@ -264,22 +270,32 @@ const TourDetailModal = ({ tour, onClose, onBookNow, FONT = FONT_DEFAULT }) => {
           </div>
 
           {/* ACTION BUTTONS */}
-          <div style={{ display: 'flex', gap: '12px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <button
+                onClick={onBookNow}
+                style={{ flex: 2, padding: '14px 24px', background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', color: 'white', border: 'none', borderRadius: '10px', fontWeight: 800, cursor: 'pointer', fontSize: '1rem', fontFamily: FONT, boxShadow: '0 4px 20px rgba(14,165,233,0.3)', transition: 'transform 0.2s, box-shadow 0.2s' }}
+                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 28px rgba(14,165,233,0.4)' }}
+                onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 20px rgba(14,165,233,0.3)' }}
+              >
+                Book Now
+              </button>
+              <button
+                onClick={onClose}
+                style={{ flex: 1, padding: '14px 20px', background: 'white', color: '#0369a1', border: '2px solid #bae6fd', borderRadius: '10px', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem', fontFamily: FONT, transition: 'border-color 0.2s' }}
+                onMouseEnter={e => e.currentTarget.style.borderColor = '#0369a1'}
+                onMouseLeave={e => e.currentTarget.style.borderColor = '#bae6fd'}
+              >
+                Close
+              </button>
+            </div>
             <button
-              onClick={onBookNow}
-              style={{ flex: 2, padding: '14px 24px', background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', color: 'white', border: 'none', borderRadius: '10px', fontWeight: 800, cursor: 'pointer', fontSize: '1rem', fontFamily: FONT, boxShadow: '0 4px 20px rgba(14,165,233,0.3)', transition: 'transform 0.2s, box-shadow 0.2s' }}
-              onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 28px rgba(14,165,233,0.4)' }}
-              onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 20px rgba(14,165,233,0.3)' }}
+              onClick={() => { onClose(); navigate(`/tours/${tour.slug || tour._id}`) }}
+              style={{ width: '100%', padding: '10px 16px', background: 'transparent', color: '#0369a1', border: '1.5px solid #bae6fd', borderRadius: '10px', fontWeight: 600, cursor: 'pointer', fontSize: '0.85rem', fontFamily: FONT, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '7px', transition: 'all 0.18s' }}
+              onMouseEnter={e => { e.currentTarget.style.background = '#f0f9ff'; e.currentTarget.style.borderColor = '#0369a1' }}
+              onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = '#bae6fd' }}
             >
-              Book Now
-            </button>
-            <button
-              onClick={onClose}
-              style={{ flex: 1, padding: '14px 24px', background: 'white', color: '#0369a1', border: '2px solid #bae6fd', borderRadius: '10px', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem', fontFamily: FONT, transition: 'border-color 0.2s' }}
-              onMouseEnter={e => e.currentTarget.style.borderColor = '#0369a1'}
-              onMouseLeave={e => e.currentTarget.style.borderColor = '#bae6fd'}
-            >
-              Close
+              <ExternalLink size={14}/> View Full Tour Details Page
             </button>
           </div>
         </div>
