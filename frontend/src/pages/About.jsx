@@ -13,7 +13,9 @@ const About = () => {
           paddingBottom: '80px',
           paddingLeft: '24px',
           paddingRight: '24px',
-          background: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 60%, #0ea5e9 100%)',
+          backgroundImage: 'url(/images/andrew-neel-cckf4TsHAuw-unsplash.jpg)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
           position: 'relative',
           overflow: 'hidden'
         }}

@@ -23,14 +23,14 @@ const Trade = () => {
           paddingBottom: '80px',
           paddingLeft: '24px',
           paddingRight: '24px',
-          background: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 60%, #0ea5e9 100%)',
+          backgroundImage: 'url(/images/trade%20and%20commerce.jpg)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
           position: 'relative',
           overflow: 'hidden',
         }}
       >
-        <div className="absolute inset-0 opacity-20">
-          <img src="/images/World Landmarks & Travel Inspiration.jpg" alt="" className="w-full h-full object-cover" />
-        </div>
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(12, 74, 110, 0.4), rgba(12, 74, 110, 0.7))' }}></div>
         <div className="max-w-4xl mx-auto px-6 relative z-10">
           <h1 className="text-5xl font-black mb-6" style={{ fontFamily: FONT }}>Trade & Commerce</h1>
           <p className="text-xl max-w-2xl mx-auto font-semibold text-sky-100" style={{ fontFamily: FONT }}>
@@ -57,7 +57,7 @@ const Trade = () => {
             onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)' }}
           >
             <span>Become a Trade Partner</span>
-            <HiArrowRight style={{ width: '20px', height: '20px', color: '#000000' }} />
+            <HiArrowRight style={{ width: '20px', height: '20px', color: '#0369a1' }} />
           </button>
         </div>
       </section>
