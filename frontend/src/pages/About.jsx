@@ -20,9 +20,7 @@ const About = () => {
           overflow: 'hidden'
         }}
       >
-        <div className="absolute inset-0 opacity-20">
-          <img src="/images/Global Curated Experiences.jpg" alt="" className="w-full h-full object-cover" />
-        </div>
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(12, 74, 110, 0.4), rgba(12, 74, 110, 0.7))' }}></div>
         <div className="max-w-6xl mx-auto px-6 text-center">
           <h1 className="text-5xl md:text-6xl font-black mb-6 relative z-10" style={{ fontFamily: 'Inter, sans-serif' }}>
             About Forever Young Tours

@@ -21,7 +21,7 @@ const GroupTravel = () => {
           overflow: 'hidden',
         }}
       >
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg,rgba(12,31,50,0.72) 0%,rgba(3,105,161,0.55) 100%)' }} />
+        <div className="absolute inset-0" style={{ background: 'rgba(12, 74, 110, 0.5)' }}></div>
         <div className="max-w-4xl mx-auto px-6 relative z-10">
           <h1 className="text-5xl font-black mb-6" style={{ fontFamily: FONT }}>Group Travel</h1>
           <p className="text-xl max-w-2xl mx-auto font-semibold text-sky-100" style={{ fontFamily: FONT }}>
