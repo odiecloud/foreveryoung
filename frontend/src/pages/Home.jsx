@@ -181,16 +181,19 @@ const Home = () => {
           }
           .hero-circle { display: none !important; }
         }
-        /* Responsive hero height — much shorter on mobile to show next section */
+        /* Responsive hero height
+           border-box is global via Tailwind preflight, so height includes paddingTop.
+           marginTop:-64px + height:calc(100vh+64px) = section fills exactly 0 to 100vh.
+        */
         .home-hero-section {
-          height: 100vh;
-          min-height: 700px;
+          height: calc(100vh + 64px);
+          min-height: 764px;
         }
         /* Nest Hub (1024x600) */
         @media (max-width: 1024px) and (max-height: 600px) {
           .home-hero-section {
-            height: 100vh !important;
-            min-height: 600px !important;
+            height: calc(100vh + 64px) !important;
+            min-height: 664px !important;
           }
           .home-hero-content {
             padding-top: calc(4rem + 8px) !important;
@@ -206,32 +209,32 @@ const Home = () => {
         }
         @media (max-width: 1024px) {
           .home-hero-section {
-            height: 85vh !important;
-            min-height: 600px !important;
+            height: calc(85vh + 64px) !important;
+            min-height: 664px !important;
           }
         }
         @media (max-width: 768px) {
           .home-hero-section {
-            height: 80vh !important;
-            min-height: 550px !important;
+            height: calc(80vh + 64px) !important;
+            min-height: 614px !important;
           }
         }
         @media (max-width: 640px) {
           .home-hero-section {
-            height: 75vh !important;
-            min-height: 500px !important;
+            height: calc(75vh + 64px) !important;
+            min-height: 564px !important;
           }
         }
         @media (max-width: 480px) {
           .home-hero-section {
-            height: 70vh !important;
-            min-height: 480px !important;
+            height: calc(70vh + 64px) !important;
+            min-height: 544px !important;
           }
         }
         @media (max-width: 380px) {
           .home-hero-section {
-            height: 68vh !important;
-            min-height: 450px !important;
+            height: calc(68vh + 64px) !important;
+            min-height: 514px !important;
           }
         }
       `}</style>
