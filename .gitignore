@@ -47,3 +47,5 @@ skills-lock.json
 # OS generated files
 .DS_Store
 Thumbs.db
+
+convex/_generated/

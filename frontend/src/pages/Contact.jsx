@@ -43,8 +43,8 @@ const Contact = () => {
           overflow: 'hidden'
         }}
       >
-        <div className="absolute inset-0 opacity-20">
-          <img src="/images/Global Curated Experiences.jpg" alt="" className="w-full h-full object-cover" />
+        <div className="absolute inset-0 opacity-60">
+          <img src="/images/Get in Touch.jpg" alt="" className="w-full h-full object-cover" />
         </div>
         <div className="max-w-6xl mx-auto px-6 relative z-10">
           <h1 className="text-5xl font-black mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>Get in Touch</h1>

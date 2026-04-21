@@ -48,69 +48,62 @@ const Footer = () => {
     <footer style={{ background: BG, fontFamily: FONT, color: 'white' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 32px' }}>
 
-        {/* TOP ROW — Logo centered with description below */}
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: '12px', padding: '40px 0 32px' }}>
-          {/* Brand Logo */}
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width: '82px', height: 'auto' }} />
-          </div>
-          {/* Description */}
-          <div style={{ maxWidth: '600px' }}>
-            <div style={{ fontSize: '0.95rem', fontWeight: 400, color: TEXT_MUTED, lineHeight: 1.5 }}>Curated global tours, cultural discovery, and premium travel experiences—built for explorers who live bold.</div>
-          </div>
-        </div>
-
-        {/* DIVIDER */}
-        <div style={{ height: '1px', background: DIVIDER }} />
-
-        {/* MAIN COLUMNS */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '32px', padding: '36px 0 32px' }}>
-
-          <div>
-            <ColHeading>Ecosystem</ColHeading>
-            <FooterLink to="/business-opportunities">Business Opportunities</FooterLink>
-            <FooterLink to="/trade">Trade & Commerce</FooterLink>
-            <FooterLink to="/careers">Career Opportunities</FooterLink>
-            <FooterLink to="/partnerships">partnerships</FooterLink>
+        {/* TOP ROW — Logo and description on the left, columns on the right */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '48px', padding: '40px 0 32px', alignItems: 'start' }}>
+          {/* Left: Logo + Description */}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', textAlign: 'center' }}>
+            <div>
+              <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width: '120px', height: 'auto' }} />
+            </div>
+            <div style={{ maxWidth: '320px' }}>
+              <p style={{ fontSize: '0.9rem', fontWeight: 400, color: TEXT_MUTED, lineHeight: 1.6, margin: 0 }}>Curated global tours, cultural discovery, and premium travel experiences—built for explorers who live bold.</p>
+            </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <ColHeading>Quick Links</ColHeading>
-            <FooterLink to="/tours">Explore Tours</FooterLink>
-            <FooterLink to="/solutions">Solutions</FooterLink>
-            <FooterLink to="/travel">Travel Services</FooterLink>
-            <FooterLink to="/calendar">Tour Calendar</FooterLink>
-            <FooterLink to="/membership">Become a Member</FooterLink>
-            <FooterLink to="/blog">Blog</FooterLink>
-            <FooterLink to="/about">About Us</FooterLink>
-            <FooterLink to="/contact">Contact</FooterLink>
-          </div>
+          {/* Right: Footer Columns */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '32px' }}>
+            <div>
+              <ColHeading>Ecosystem</ColHeading>
+              <FooterLink to="/solutions/business-opportunities">Business Opportunities</FooterLink>
+              <FooterLink to="/solutions/trade">Trade & Commerce</FooterLink>
+              <FooterLink to="/solutions/career-opportunities">Career Opportunities</FooterLink>
+              <FooterLink to="/solutions/partnerships">Partnerships</FooterLink>
+            </div>
 
-          {/* Services */}
-          <div>
-            <ColHeading>Core Services</ColHeading>
-            <FooterLink to="/tours">Group Travel & Tours</FooterLink>
-            <FooterLink to="/solutions">Technology Services</FooterLink>
-            <FooterLink to="/business-opportunities">Business Development</FooterLink>
-            <FooterLink to="/investment">Investment Banking</FooterLink>
-          </div>
+            <div>
+              <ColHeading>Quick Links</ColHeading>
+              <FooterLink to="/tours">Explore Tours</FooterLink>
+              <FooterLink to="/solutions">Solutions</FooterLink>
+              <FooterLink to="/travel">Travel Services</FooterLink>
+              <FooterLink to="/calendar">Tour Calendar</FooterLink>
+              <FooterLink to="/membership">Become a Member</FooterLink>
+              <FooterLink to="/blog">Blog</FooterLink>
+              <FooterLink to="/about">About Us</FooterLink>
+              <FooterLink to="/contact">Contact</FooterLink>
+            </div>
 
-          {/* Legal */}
-          <div>
-            <ColHeading>Legal & More</ColHeading>
-            <FooterLink to="/privacy">Privacy Policy</FooterLink>
-            <FooterLink to="/terms">Terms & Conditions</FooterLink>
-            <FooterLink to="/disclaimers">Disclaimers</FooterLink>
-            <FooterLink to="/disclaimers">Compliance</FooterLink>
-          </div> 
+            <div>
+              <ColHeading>Core Services</ColHeading>
+              <FooterLink to="/tours">Group Travel & Tours</FooterLink>
+              <FooterLink to="/solutions/technology">Technology Services</FooterLink>
+              <FooterLink to="/solutions/business-opportunities">Business Development</FooterLink>
+              <FooterLink to="/solutions/investment">Investment Banking</FooterLink>
+            </div>
 
-          {/* Actions */}
-          <div>
-            <ColHeading>Actions</ColHeading>
-            <FooterLink to="/membership">Become a Member</FooterLink>
-            <FooterLink to="/tours">Explore Tours</FooterLink>
-            <FooterLink to="/membership">Join as a Partner</FooterLink>
+            <div>
+              <ColHeading>Legal & More</ColHeading>
+              <FooterLink to="/privacy">Privacy Policy</FooterLink>
+              <FooterLink to="/terms">Terms & Conditions</FooterLink>
+              <FooterLink to="/disclaimers">Disclaimers</FooterLink>
+              <FooterLink to="/about/governance">Compliance</FooterLink>
+              
+              <div style={{ marginTop: '24px' }}>
+                <ColHeading>Actions</ColHeading>
+                <FooterLink to="/membership">Become a Member</FooterLink>
+                <FooterLink to="/tours">Explore Tours</FooterLink>
+                <FooterLink to="/solutions/partnerships">Join as a Partner</FooterLink>
+              </div>
+            </div>
           </div>
         </div>
 

@@ -8,18 +8,25 @@ const Press = () => {
     <div style={{ background: '#f8fafc', minHeight: '100vh' }}>
       {/* HERO SECTION */}
       <div style={{ 
-        background: 'linear-gradient(135deg, #0c4a6e 0%, #0ea5e9 100%)',
+        backgroundImage: 'url(/images/bank-phrom-Tzm3Oyu_6sk-unsplash.jpg)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
         color: 'white',
         padding: 'clamp(60px, 12vw, 100px) 24px',
         textAlign: 'center',
-        marginTop: '80px'
+        marginTop: '80px',
+        position: 'relative',
+        overflow: 'hidden'
       }}>
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(12, 74, 110, 0.4), rgba(12, 74, 110, 0.7))' }}></div>
         <h1 style={{ 
           fontSize: 'clamp(2rem, 6vw, 3.5rem)',
           fontWeight: 900,
           fontFamily: FONT,
           marginBottom: '16px',
-          lineHeight: 1.1
+          lineHeight: 1.1,
+          position: 'relative',
+          zIndex: 10
         }}>
           Press & Media
         </h1>
@@ -30,7 +37,9 @@ const Press = () => {
           color: 'rgba(255,255,255,0.9)',
           maxWidth: '700px',
           margin: '0 auto',
-          lineHeight: 1.6
+          lineHeight: 1.6,
+          position: 'relative',
+          zIndex: 10
         }}>
           Latest news, press releases, and media resources about Forever Young Tours
         </p>
