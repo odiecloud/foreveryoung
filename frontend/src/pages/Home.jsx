@@ -15,9 +15,9 @@ const Home = () => {
   const [heroImageIndex, setHeroImageIndex] = useState(0)
 
   const heroImages = [
-    'eden-biggin-Kj0FA4htHNs-unsplash.jpg',
-    'scott-carroll-favQn8WgRyk-unsplash.jpg',
-    'al-abelarde-JTL1sXlJz2U-unsplash.jpg',
+    'nathalie-lays-746phvt-D9w-unsplash.jpg',
+    'aj-robsin-BuQ1RZckYW4-unsplash.jpg',
+    'tholaal-mohamed-0VGDSqt_-Ew-unsplash.jpg',
   ]
 
   const carouselImages = [
@@ -160,31 +160,69 @@ const Home = () => {
           }
           .hero-circle { display: none !important; }
         }
-        /* Responsive hero height — not 100vh on tablets */
-        @media (max-width: 1024px) and (min-width: 481px) {
+        /* Responsive hero height — much shorter on mobile to show next section */
+        .home-hero-section {
+          height: 100vh;
+          min-height: 700px;
+        }
+        /* Nest Hub (1024x600) */
+        @media (max-width: 1024px) and (max-height: 600px) {
           .home-hero-section {
-            height: auto !important;
-            min-height: 100vh !important;
-            padding-bottom: 48px;
+            height: 100vh !important;
+            min-height: 600px !important;
+          }
+          .home-hero-content {
+            padding-top: calc(4rem + 8px) !important;
+          }
+          .home-hero-content h1 {
+            font-size: 1.5rem !important;
+            margin-bottom: 0.75rem !important;
+          }
+          .home-hero-content p {
+            font-size: 0.85rem !important;
+            margin-bottom: 1rem !important;
+          }
+        }
+        @media (max-width: 1024px) {
+          .home-hero-section {
+            height: 85vh !important;
+            min-height: 600px !important;
+          }
+        }
+        @media (max-width: 768px) {
+          .home-hero-section {
+            height: 80vh !important;
+            min-height: 550px !important;
+          }
+        }
+        @media (max-width: 640px) {
+          .home-hero-section {
+            height: 75vh !important;
+            min-height: 500px !important;
           }
         }
         @media (max-width: 480px) {
           .home-hero-section {
-            height: auto !important;
-            min-height: 100svh !important;
-            padding-bottom: 40px;
+            height: 70vh !important;
+            min-height: 480px !important;
+          }
+        }
+        @media (max-width: 380px) {
+          .home-hero-section {
+            height: 68vh !important;
+            min-height: 450px !important;
           }
         }
       `}</style>
       
       {/* HERO SECTION - FULL BLEED WITH CAROUSEL */}
       <section className="home-hero-section" style={{
-        height: '100vh',
-        minHeight: '560px',
         position: 'relative',
         overflow: 'hidden',
         display: 'flex',
-        alignItems: 'center'
+        alignItems: 'center',
+        marginTop: '-64px',
+        paddingTop: '64px'
       }}>
         {/* HERO CAROUSEL - rotating background images */}
         {heroImages.map((img, idx) => (
@@ -232,33 +270,50 @@ const Home = () => {
               Experience curated global travel that bridges the gap between luxury and professional growth.
               Every journey is a strategic gateway for meaningful connections and sustainable impact.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'nowrap' }}>
               <a
                 href="/tours"
-                className="inline-flex items-center justify-center gap-2 rounded-full text-white font-bold transition-all hover:shadow-lg hover:-translate-y-0.5"
                 style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px',
+                  borderRadius: '9999px',
+                  color: 'white',
+                  fontWeight: 700,
+                  transition: 'all 0.2s',
                   background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
                   boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)',
-                  fontSize: 'clamp(0.82rem, 2vw, 0.95rem)',
-                  padding: 'clamp(10px, 2vw, 12px) clamp(18px, 3vw, 24px)'
+                  fontSize: 'clamp(0.75rem, 2vw, 0.95rem)',
+                  padding: 'clamp(9px, 2vw, 12px) clamp(16px, 3vw, 24px)',
+                  whiteSpace: 'nowrap',
+                  textDecoration: 'none'
                 }}
               >
                 Plan Your Next Journey
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight style={{ width: '16px', height: '16px' }} />
               </a>
               <a
                 href="/membership"
-                className="inline-flex items-center justify-center gap-2 rounded-full font-bold transition-all hover:shadow-lg hover:-translate-y-0.5 border-2"
                 style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px',
+                  borderRadius: '9999px',
+                  fontWeight: 700,
+                  transition: 'all 0.2s',
                   background: 'rgba(255, 255, 255, 0.15)',
-                  borderColor: 'rgba(255, 255, 255, 0.4)',
+                  border: '2px solid rgba(255, 255, 255, 0.4)',
                   color: 'white',
-                  fontSize: 'clamp(0.82rem, 2vw, 0.95rem)',
-                  padding: 'clamp(10px, 2vw, 12px) clamp(18px, 3vw, 24px)'
+                  fontSize: 'clamp(0.75rem, 2vw, 0.95rem)',
+                  padding: 'clamp(9px, 2vw, 12px) clamp(16px, 3vw, 24px)',
+                  whiteSpace: 'nowrap',
+                  textDecoration: 'none'
                 }}
               >
                 Join Our Community
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight style={{ width: '16px', height: '16px' }} />
               </a>
             </div>
           </div>
@@ -762,7 +817,7 @@ const Home = () => {
           >
             {/* Background Image */}
             <img
-              src="/images/chris-8iCdRKKoG7g-unsplash.jpg"
+              src="/images/pietro-de-grandi-T7K4aEPoGGk-unsplash.jpg"
               alt="Ready to Explore"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
@@ -795,12 +850,6 @@ const Home = () => {
                     className="inline-flex items-center gap-2 py-4 px-8 rounded-full font-bold text-base transition-all hover:shadow-lg hover:-translate-y-0.5 border-2 border-white text-white bg-transparent hover:bg-white hover:bg-opacity-10"
                   >
                     Explore Tours
-                  </a>
-                  <a
-                    href="/contact"
-                    className="inline-flex items-center gap-2 py-4 px-8 rounded-full font-bold text-base transition-all hover:shadow-lg hover:-translate-y-0.5 border-2 border-white text-white bg-transparent hover:bg-white hover:bg-opacity-10"
-                  >
-                    Request Custom Planning
                   </a>
                 </div>
               </div>

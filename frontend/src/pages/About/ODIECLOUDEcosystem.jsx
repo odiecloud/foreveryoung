@@ -1,5 +1,6 @@
 import React from 'react'
-import { Database, Zap, MapPin, Rocket, Link2, BarChart3 } from 'lucide-react'
+import { HiBolt, HiMapPin, HiRocketLaunch, HiLink, HiChartBar } from 'react-icons/hi2'
+import { HiDatabase } from 'react-icons/hi'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -7,22 +8,22 @@ const ODIECLOUDEcosystem = () => {
   const components = [
     {
       title: 'ODIETECH',
-      icon: Database,
+      icon: HiDatabase,
       desc: 'Our technology backbone providing seamless integrations, real-time data analytics, and enterprise-grade infrastructure for travel operations.',
     },
     {
       title: 'ODIEXA',
-      icon: Zap,
+      icon: HiBolt,
       desc: 'Experience architecture platform designing immersive human-centered journeys that transform travelers through authentic cultural connections.',
     },
     {
       title: 'ODIE TRAVEL',
-      icon: MapPin,
+      icon: HiMapPin,
       desc: 'Comprehensive travel management system connecting destinations, accommodations, guides, and experiences into seamless itineraries.',
     },
     {
       title: 'ODIE VENTURES',
-      icon: Rocket,
+      icon: HiRocketLaunch,
       desc: 'Investment and entrepreneurship arm supporting travel startups, local guides, and sustainable tourism initiatives across Africa.',
     },
   ]
@@ -77,17 +78,17 @@ const ODIECLOUDEcosystem = () => {
           <h2 style={{ fontSize: '2.5rem', fontWeight: 'bold', textAlign: 'center', marginBottom: '48px', color: '#0c1f32' }}>Forever Young Tours Integration</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div style={{ padding: '24px', background: '#fff', borderRadius: '12px', boxShadow: '0 2px 8px rgba(0,0,0,0.08)' }}>
-              <BarChart3 size={32} style={{ color: '#0ea5e9', marginBottom: '12px' }} />
+              <HiChartBar size={32} style={{ color: '#000000', marginBottom: '12px' }} />
               <h4 style={{ fontWeight: 'bold', marginBottom: '8px', color: '#0c1f32' }}>Data & Analytics</h4>
               <p style={{ color: '#666', fontSize: '0.9rem' }}>Real-time insights into traveler behavior, tour performance, and market trends</p>
             </div>
             <div style={{ padding: '24px', background: '#fff', borderRadius: '12px', boxShadow: '0 2px 8px rgba(0,0,0,0.08)' }}>
-              <Link2 size={32} style={{ color: '#0ea5e9', marginBottom: '12px' }} />
+              <HiLink size={32} style={{ color: '#000000', marginBottom: '12px' }} />
               <h4 style={{ fontWeight: 'bold', marginBottom: '8px', color: '#0c1f32' }}>Seamless Connectivity</h4>
               <p style={{ color: '#666', fontSize: '0.9rem' }}>Integrated bookings, payments, communications across all tour platforms</p>
             </div>
             <div style={{ padding: '24px', background: '#fff', borderRadius: '12px', boxShadow: '0 2px 8px rgba(0,0,0,0.08)' }}>
-              <Rocket size={32} style={{ color: '#0ea5e9', marginBottom: '12px' }} />
+              <HiRocketLaunch size={32} style={{ color: '#000000', marginBottom: '12px' }} />
               <h4 style={{ fontWeight: 'bold', marginBottom: '8px', color: '#0c1f32' }}>Innovation Labs</h4>
               <p style={{ color: '#666', fontSize: '0.9rem' }}>Cutting-edge features, AI-powered recommendations, and emerging tech integration</p>
             </div>
@@ -106,7 +107,7 @@ const ODIECLOUDEcosystem = () => {
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
             boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
           }}>
-            <Rocket size={22} /> Explore Tours
+            <HiRocketLaunch size={22} style={{ color: '#ffffff' }} /> Explore Tours
           </a>
         </div>
       </section>

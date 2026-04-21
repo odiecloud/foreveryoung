@@ -1,17 +1,16 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
-import { Globe, Zap, Users, Building2, TrendingUp, Lock, ArrowRight } from 'lucide-react'
+import { HiGlobeAlt, HiLightningBolt, HiUsers, HiOfficeBuilding, HiArrowCircleUp, HiLockClosed, HiArrowRight } from 'react-icons/hi'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 const Trade = () => {
   const features = [
-    { icon: Globe, title: 'Global Trade Network', desc: 'Connect with businesses across continents for seamless trade relationships and commerce opportunities.' },
-    { icon: Zap, title: 'Fast Transactions', desc: 'Streamlined processes enabling quick negotiation and execution of trade agreements.' },
-    { icon: Users, title: 'Partnership Focused', desc: 'Build long-term relationships with verified vendors, buyers, and distributors worldwide.' },
-    { icon: Building2, title: 'Enterprise Solutions', desc: 'Scalable solutions tailored for businesses of all sizes, from startups to large corporations.' },
-    { icon: TrendingUp, title: 'Market Insights', desc: 'Access real-time market data and trends to make informed business decisions.' },
-    { icon: Lock, title: 'Secure & Verified', desc: 'All partners verified for credibility, ensuring safe and reliable trade transactions.' }
+    { icon: HiGlobeAlt, title: 'Global Trade Network', desc: 'Connect with businesses across continents for seamless trade relationships and commerce opportunities.' },
+    { icon: HiLightningBolt, title: 'Fast Transactions', desc: 'Streamlined processes enabling quick negotiation and execution of trade agreements.' },
+    { icon: HiUsers, title: 'Partnership Focused', desc: 'Build long-term relationships with verified vendors, buyers, and distributors worldwide.' },
+    { icon: HiOfficeBuilding, title: 'Enterprise Solutions', desc: 'Scalable solutions tailored for businesses of all sizes, from startups to large corporations.' },
+    { icon: HiArrowCircleUp, title: 'Market Insights', desc: 'Access real-time market data and trends to make informed business decisions.' },
+    { icon: HiLockClosed, title: 'Secure & Verified', desc: 'All partners verified for credibility, ensuring safe and reliable trade transactions.' }
   ]
 
   return (
@@ -30,32 +29,36 @@ const Trade = () => {
         }}
       >
         <div className="absolute inset-0 opacity-20">
-          <img src="/images/Global Curated Experiences.jpg" alt="" className="w-full h-full object-cover" />
+          <img src="/images/World Landmarks & Travel Inspiration.jpg" alt="" className="w-full h-full object-cover" />
         </div>
         <div className="max-w-4xl mx-auto px-6 relative z-10">
           <h1 className="text-5xl font-black mb-6" style={{ fontFamily: FONT }}>Trade & Commerce</h1>
           <p className="text-xl max-w-2xl mx-auto font-semibold text-sky-100" style={{ fontFamily: FONT }}>
             Position FYT as a gateway for cross-border commerce and diaspora trade engagement
           </p>
-          <Link to="/contact"
+          <button
             style={{
               marginTop: '32px',
               padding: '14px 32px',
               background: 'white',
               color: '#0369a1',
+              border: 'none',
               borderRadius: '9999px',
               fontSize: '1rem',
               fontWeight: 700,
+              cursor: 'pointer',
               boxShadow: '0 4px 20px rgba(0,0,0,0.15)',
+              transition: 'transform 0.2s, box-shadow 0.2s',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '8px',
-              textDecoration: 'none'
+              gap: '8px'
             }}
+            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 6px 28px rgba(0,0,0,0.2)' }}
+            onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)' }}
           >
             <span>Become a Trade Partner</span>
-            <ArrowRight size={20} />
-          </Link>
+            <HiArrowRight style={{ width: '20px', height: '20px', color: '#000000' }} />
+          </button>
         </div>
       </section>
 
@@ -91,7 +94,7 @@ const Trade = () => {
               onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = '0 12px 24px rgba(14,165,233,0.15)' }}
               onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 12px rgba(14,165,233,0.08)' }}
               >
-                <Icon style={{ width: '40px', height: '40px', color: '#0369a1', marginBottom: '16px' }} />
+                <Icon style={{ width: '40px', height: '40px', color: '#000000', marginBottom: '16px' }} />
                 <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0c1f32', marginBottom: '10px' }}>
                   {feature.title}
                 </h3>
@@ -122,7 +125,22 @@ const Trade = () => {
               <p style={{ color: '#587089', lineHeight: 1.7, marginBottom: '16px' }}>
                 We connect businesses across borders, enabling seamless trade relationships and commerce opportunities through our extensive network of verified partners.
               </p>
-              <Link to="/contact" style={{ display: 'inline-block', background: 'transparent', color: '#0369a1', border: '2px solid #0369a1', padding: '10px 20px', borderRadius: '6px', fontSize: '0.9rem', fontWeight: 600, textDecoration: 'none' }}>Learn More</Link>
+              <button style={{
+                background: 'transparent',
+                color: '#0369a1',
+                border: '2px solid #0369a1',
+                padding: '10px 20px',
+                borderRadius: '6px',
+                fontSize: '0.9rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                transition: 'all 0.2s'
+              }}
+              onMouseEnter={e => { e.target.style.background = '#0369a1'; e.target.style.color = 'white' }}
+              onMouseLeave={e => { e.target.style.background = 'transparent'; e.target.style.color = '#0369a1' }}
+              >
+                Learn More
+              </button>
             </div>
 
             <div>
@@ -130,7 +148,22 @@ const Trade = () => {
               <p style={{ color: '#587089', lineHeight: 1.7, marginBottom: '16px' }}>
                 Integrated with our comprehensive ecosystem for supply chain optimization, logistics coordination, and business intelligence powered by cutting-edge technology.
               </p>
-              <Link to="/solutions/investment" style={{ display: 'inline-block', color: '#0369a1', border: '2px solid #0369a1', padding: '10px 20px', borderRadius: '6px', fontSize: '0.9rem', fontWeight: 600, textDecoration: 'none' }}>Explore</Link>
+              <button style={{
+                background: 'transparent',
+                color: '#0369a1',
+                border: '2px solid #0369a1',
+                padding: '10px 20px',
+                borderRadius: '6px',
+                fontSize: '0.9rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                transition: 'all 0.2s'
+              }}
+              onMouseEnter={e => { e.target.style.background = '#0369a1'; e.target.style.color = 'white' }}
+              onMouseLeave={e => { e.target.style.background = 'transparent'; e.target.style.color = '#0369a1' }}
+              >
+                Explore
+              </button>
             </div>
 
             <div>
@@ -138,7 +171,22 @@ const Trade = () => {
               <p style={{ color: '#587089', lineHeight: 1.7, marginBottom: '16px' }}>
                 Leverage tourism to facilitate trade in souvenirs, cultural goods, and regional exports. Connect producers directly with international customers through our platform.
               </p>
-              <Link to="/solutions/manufacturing" style={{ display: 'inline-block', color: '#0369a1', border: '2px solid #0369a1', padding: '10px 20px', borderRadius: '6px', fontSize: '0.9rem', fontWeight: 600, textDecoration: 'none' }}>Discover</Link>
+              <button style={{
+                background: 'transparent',
+                color: '#0369a1',
+                border: '2px solid #0369a1',
+                padding: '10px 20px',
+                borderRadius: '6px',
+                fontSize: '0.9rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                transition: 'all 0.2s'
+              }}
+              onMouseEnter={e => { e.target.style.background = '#0369a1'; e.target.style.color = 'white' }}
+              onMouseLeave={e => { e.target.style.background = 'transparent'; e.target.style.color = '#0369a1' }}
+              >
+                Discover
+              </button>
             </div>
           </div>
         </div>
@@ -163,12 +211,66 @@ const Trade = () => {
             Join our global trade network and connect with opportunities worldwide
           </p>
           <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/contact" style={{ padding: '14px 32px', background: 'white', color: '#0369a1', borderRadius: '8px', fontSize: '1rem', fontWeight: 700, textDecoration: 'none', display: 'inline-block' }}>Become a Supplier</Link>
-            <Link to="/contact" style={{ padding: '14px 32px', background: 'transparent', color: 'white', border: '2px solid white', borderRadius: '8px', fontSize: '1rem', fontWeight: 700, textDecoration: 'none', display: 'inline-block' }}>Become a Buyer</Link>
+            <button style={{
+              padding: '14px 32px',
+              background: 'white',
+              color: '#0369a1',
+              border: 'none',
+              borderRadius: '8px',
+              fontSize: '1rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+              boxShadow: '0 4px 16px rgba(0,0,0,0.1)',
+              transition: 'all 0.2s'
+            }}
+            onMouseEnter={e => { e.target.style.transform = 'translateY(-2px)'; e.target.style.boxShadow = '0 6px 24px rgba(0,0,0,0.15)' }}
+            onMouseLeave={e => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = '0 4px 16px rgba(0,0,0,0.1)' }}
+            >
+              Become a Supplier
+            </button>
+            <button style={{
+              padding: '14px 32px',
+              background: 'transparent',
+              color: 'white',
+              border: '2px solid white',
+              borderRadius: '8px',
+              fontSize: '1rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+              transition: 'all 0.2s'
+            }}
+            onMouseEnter={e => { e.target.style.background = 'rgba(255,255,255,0.1)' }}
+            onMouseLeave={e => { e.target.style.background = 'transparent' }}
+            >
+              Become a Buyer
+            </button>
           </div>
         </div>
       </section>
 
+      {/* CTA SECTION */}
+      <section className="py-20 px-6 animate-fade-in-up" style={{
+        background: 'linear-gradient(135deg, rgba(14, 165, 233, 0.08) 0%, rgba(3, 105, 161, 0.06) 100%)'
+      }}>
+        <div className="max-w-2xl mx-auto text-center">
+          <h2 className="text-4xl font-black text-gray-900 mb-4" style={{ fontFamily: FONT }}>
+            Ready to Trade?
+          </h2>
+          <p className="text-lg text-gray-700 mb-8 font-semibold" style={{ fontFamily: FONT }}>
+            Join our network of global trade partners and expand your business across Africa.
+          </p>
+          <a
+            href="#partnership"
+            className="inline-flex items-center gap-2 py-4 px-8 rounded-full text-white font-black text-lg transition-all hover:shadow-lg hover:-translate-y-0.5"
+            style={{
+              background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
+              boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
+            }}
+          >
+            <HiArrowRight size={22} /> Become a Trade Partner
+          </a>
+        </div>
+      </section>
     </div>
   )
 }

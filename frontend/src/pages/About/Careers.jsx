@@ -1,14 +1,14 @@
 import React from 'react'
-import { Briefcase, Users, Award, Zap, Send, ArrowRight } from 'lucide-react'
+import { HiBriefcase, HiUsers, HiAcademicCap, HiPaperAirplane, HiArrowRight, HiSparkles, HiBolt } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 const Careers = () => {
   const whyJoin = [
-    { title: 'Global Impact', desc: 'Help shape tourism across Africa and beyond', icon: Award },
-    { title: 'Growth Opportunities', desc: 'Career development with industry leaders', icon: Zap },
-    { title: 'Inclusive Culture', desc: 'Diverse team with shared mission', icon: Users },
-    { title: 'Competitive Benefits', desc: 'Competitive salaries and comprehensive benefits', icon: Briefcase },
+    { title: 'Global Impact', desc: 'Help shape tourism across Africa and beyond', icon: HiSparkles },
+    { title: 'Growth Opportunities', desc: 'Career development with industry leaders', icon: HiBolt },
+    { title: 'Inclusive Culture', desc: 'Diverse team with shared mission', icon: HiUsers },
+    { title: 'Competitive Benefits', desc: 'Competitive salaries and comprehensive benefits', icon: HiBriefcase },
   ]
 
   const openPositions = [
@@ -55,7 +55,7 @@ const Careers = () => {
               const IconComponent = reason.icon
               return (
                 <div key={idx} className="card p-6 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all" style={{ textAlign: 'center' }}>
-                  <IconComponent size={32} style={{ color: '#0ea5e9', margin: '0 auto 16px', display: 'block' }} />
+                  <IconComponent size={32} style={{ color: '#000000', margin: '0 auto 16px', display: 'block' }} />
                   <h3 style={{ fontWeight: 'bold', marginBottom: '8px', color: '#0c1f32' }}>{reason.title}</h3>
                   <p style={{ color: '#666', fontSize: '0.9rem' }}>{reason.desc}</p>
                 </div>
@@ -83,7 +83,7 @@ const Careers = () => {
                     {pos.location} • {pos.dept}
                   </p>
                 </div>
-                <ArrowRight size={20} style={{ color: '#0ea5e9', flexShrink: 0 }} />
+                <HiArrowRight size={20} style={{ color: '#0369a1', flexShrink: 0 }} />
               </a>
             ))}
           </div>
@@ -94,7 +94,7 @@ const Careers = () => {
       <section className="py-20 px-4">
         <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="card p-8 bg-sky-50 rounded-2xl shadow-lg">
-            <Users size={40} style={{ color: '#0369a1', marginBottom: '16px' }} />
+            <HiUsers size={40} style={{ color: '#0369a1', marginBottom: '16px' }} />
             <h3 style={{ fontSize: '1.8rem', fontWeight: 'bold', marginBottom: '12px', color: '#0c1f32' }}>10,000 Interns Program</h3>
             <p style={{ color: '#555', lineHeight: '1.8', fontSize: '0.95rem', marginBottom: '16px' }}>
               Our commitment to develop 10,000 interns across Africa, providing hands-on experience in tourism, technology, and community development.
@@ -105,7 +105,7 @@ const Careers = () => {
           </div>
 
           <div className="card p-8 bg-orange-50 rounded-2xl shadow-lg">
-            <Briefcase size={40} style={{ color: '#f97316', marginBottom: '16px' }} />
+            <HiBriefcase size={40} style={{ color: '#f97316', marginBottom: '16px' }} />
             <h3 style={{ fontSize: '1.8rem', fontWeight: 'bold', marginBottom: '12px', color: '#0c1f32' }}>Applications Open</h3>
             <p style={{ color: '#555', lineHeight: '1.8', fontSize: '0.95rem', marginBottom: '16px' }}>
               We're actively recruiting talented individuals passionate about travel, technology, and making a difference in African communities.
@@ -128,7 +128,7 @@ const Careers = () => {
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
             boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
           }}>
-            <Send size={22} /> Submit Application
+            <HiPaperAirplane size={22} style={{ color: '#ffffff' }} /> Submit Application
           </a>
         </div>
       </section>

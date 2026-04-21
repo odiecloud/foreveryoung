@@ -1,14 +1,14 @@
 import React from 'react'
-import { Target, Lightbulb, Users, Globe, TrendingUp, Heart } from 'lucide-react'
+import { HiLightBulb, HiUsers, HiGlobeAlt, HiArrowTrendingUp, HiHeart, HiSparkles } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 const VisionMission = () => {
   const pillars = [
-    { title: 'Cultural Preservation', desc: 'Protect and celebrate African heritage', icon: Heart },
-    { title: 'Economic Empowerment', desc: 'Create sustainable livelihoods for communities', icon: TrendingUp },
-    { title: 'Environmental Stewardship', desc: 'Conserve natural ecosystems and biodiversity', icon: Globe },
-    { title: 'Personal Growth', desc: 'Transform travelers through authentic experiences', icon: Lightbulb },
+    { title: 'Cultural Preservation', desc: 'Protect and celebrate African heritage', icon: HiHeart },
+    { title: 'Economic Empowerment', desc: 'Create sustainable livelihoods for communities', icon: HiArrowTrendingUp },
+    { title: 'Environmental Stewardship', desc: 'Conserve natural ecosystems and biodiversity', icon: HiGlobeAlt },
+    { title: 'Personal Growth', desc: 'Transform travelers through authentic experiences', icon: HiLightBulb },
   ]
 
   const goals2030 = [
@@ -50,7 +50,7 @@ const VisionMission = () => {
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* VISION */}
           <div className="card p-8 bg-sky-50 rounded-2xl shadow-lg">
-            <Target size={40} style={{ color: '#0369a1', marginBottom: '16px' }} />
+            <HiSparkles size={40} style={{ color: '#0369a1', marginBottom: '16px' }} />
             <h2 style={{ fontSize: '1.8rem', fontWeight: 'black', marginBottom: '12px', color: '#0c1f32' }}>Our Vision</h2>
             <p style={{ color: '#555', lineHeight: '1.8', fontSize: '1rem' }}>
               To be Africa's most trusted and transformative travel platform, creating meaningful connections between global travelers and authentic African experiences while driving sustainable economic and cultural impact.
@@ -59,7 +59,7 @@ const VisionMission = () => {
 
           {/* MISSION */}
           <div className="card p-8 bg-orange-50 rounded-2xl shadow-lg">
-            <Lightbulb size={40} style={{ color: '#f97316', marginBottom: '16px' }} />
+            <HiLightBulb size={40} style={{ color: '#f97316', marginBottom: '16px' }} />
             <h2 style={{ fontSize: '1.8rem', fontWeight: 'black', marginBottom: '12px', color: '#0c1f32' }}>Our Mission</h2>
             <p style={{ color: '#555', lineHeight: '1.8', fontSize: '1rem' }}>
               To curate exceptional, culturally immersive travel experiences that celebrate African diversity, empower local communities, and inspire travelers to become ambassadors for sustainable tourism and cultural appreciation.
@@ -77,7 +77,7 @@ const VisionMission = () => {
               const IconComponent = pillar.icon
               return (
                 <div key={idx} className="card p-6 bg-white rounded-2xl shadow-md hover:shadow-xl transition-all" style={{ textAlign: 'center' }}>
-                  <IconComponent size={36} style={{ color: '#0ea5e9', margin: '0 auto 16px', display: 'block' }} />
+                  <IconComponent size={36} style={{ color: '#000000', margin: '0 auto 16px', display: 'block' }} />
                   <h3 style={{ fontWeight: 'bold', marginBottom: '8px', color: '#0c1f32', fontSize: '1.1rem' }}>{pillar.title}</h3>
                   <p style={{ color: '#666', fontSize: '0.95rem' }}>{pillar.desc}</p>
                 </div>
@@ -115,7 +115,7 @@ const VisionMission = () => {
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
             boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
           }}>
-            <TrendingUp size={22} /> Plan Your Journey
+            <HiArrowTrendingUp size={22} style={{ color: '#ffffff' }} /> Plan Your Journey
           </a>
         </div>
       </section>

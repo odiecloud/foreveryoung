@@ -1,21 +1,21 @@
 import React from 'react'
-import { TrendingUp, Users, Globe, Star, Award, Zap } from 'lucide-react'
+import { HiArrowTrendingUp, HiUsers, HiGlobeAlt, HiStar, HiAcademicCap, HiBolt, HiShieldCheck } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 const CompanyOverview = () => {
   const stats = [
-    { number: '10,000+', label: 'Happy Travelers', icon: Users },
-    { number: '50+', label: 'Partner Businesses', icon: TrendingUp },
-    { number: '15+', label: 'Destination Countries', icon: Globe },
-    { number: '100%', label: 'Satisfaction Rate', icon: Star },
+    { number: '10,000+', label: 'Happy Travelers', icon: HiUsers },
+    { number: '50+', label: 'Partner Businesses', icon: HiArrowTrendingUp },
+    { number: '15+', label: 'Destination Countries', icon: HiGlobeAlt },
+    { number: '100%', label: 'Satisfaction Rate', icon: HiStar },
   ]
 
   const values = [
-    { title: 'Authentic Experiences', desc: 'Genuine cultural immersion and real connections', icon: Award },
-    { title: 'Exceptional Service', desc: 'White-glove service at every touchpoint', icon: Star },
-    { title: 'Innovation First', desc: 'Cutting-edge technology and creative solutions', icon: Zap },
-    { title: 'Sustainability', desc: 'Responsible tourism protecting our planet', icon: Globe },
+    { title: 'Authentic Experiences', desc: 'Genuine cultural immersion and real connections', icon: HiShieldCheck },
+    { title: 'Exceptional Service', desc: 'White-glove service at every touchpoint', icon: HiStar },
+    { title: 'Innovation First', desc: 'Cutting-edge technology and creative solutions', icon: HiBolt },
+    { title: 'Sustainability', desc: 'Responsible tourism protecting our planet', icon: HiGlobeAlt },
   ]
 
   return (
@@ -52,7 +52,7 @@ const CompanyOverview = () => {
               const IconComponent = stat.icon
               return (
                 <div key={idx} style={{ textAlign: 'center', padding: '24px', background: '#fff', borderRadius: '12px', boxShadow: '0 2px 8px rgba(0,0,0,0.08)' }}>
-                  <IconComponent size={32} style={{ color: '#0ea5e9', margin: '0 auto 12px', display: 'block' }} />
+                  <IconComponent size={32} style={{ color: '#000000', margin: '0 auto 12px', display: 'block' }} />
                   <p style={{ fontSize: '2.2rem', fontWeight: 'black', color: '#0c1f32', margin: '0 0 8px' }}>{stat.number}</p>
                   <p style={{ fontSize: '1rem', color: '#666', fontWeight: 500 }}>{stat.label}</p>
                 </div>
@@ -105,7 +105,7 @@ const CompanyOverview = () => {
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
             boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
           }}>
-            <TrendingUp size={22} /> Explore Tours
+            <HiArrowTrendingUp size={22} style={{ color: '#ffffff' }} /> Explore Tours
           </a>
         </div>
       </section>

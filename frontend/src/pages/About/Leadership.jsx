@@ -1,5 +1,5 @@
 import React from 'react'
-import { Users, Award, Shield, Lightbulb } from 'lucide-react'
+import { HiUsers, HiAcademicCap, HiShieldCheck, HiLightBulb, HiSparkles } from 'react-icons/hi2'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -12,10 +12,10 @@ const Leadership = () => {
   ]
 
   const advisors = [
-    { title: 'Tourism Development Expert', icon: Award },
-    { title: 'Sustainable Finance Advisor', icon: Shield },
-    { title: 'Digital Innovation Consultant', icon: Lightbulb },
-    { title: 'Community Development Lead', icon: Users },
+    { title: 'Tourism Development Expert', icon: HiSparkles },
+    { title: 'Sustainable Finance Advisor', icon: HiShieldCheck },
+    { title: 'Digital Innovation Consultant', icon: HiLightBulb },
+    { title: 'Community Development Lead', icon: HiUsers },
   ]
 
   return (
@@ -104,7 +104,7 @@ const Leadership = () => {
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
             boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
           }}>
-            <Users size={22} /> View Open Positions
+            <HiUsers size={22} style={{ color: '#ffffff' }} /> View Open Positions
           </a>
         </div>
       </section>
