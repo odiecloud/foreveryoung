@@ -13,7 +13,7 @@ export const useSubscribe = () => {
 export const SubscribeProvider = ({ children }) => {
   const [subscription, setSubscription] = useState(null)
   const [showPopup, setShowPopup] = useState(false)
-  const onSuccessRef = useRef(null)
+  const [closedOnCurrentPage, setClosedOnCurrentPage] = useState(false)
 
   // Load subscription from localStorage on mount
   useEffect(() => {
@@ -32,6 +32,7 @@ export const SubscribeProvider = ({ children }) => {
       email: data.email,
       name: data.name,
       country: data.country,
+      whatsapp: data.whatsapp,
       subscribedAt: new Date().toISOString()
     }
     setSubscription(subscriptionData)
@@ -52,11 +53,20 @@ export const SubscribeProvider = ({ children }) => {
 
   const closePopup = () => {
     setShowPopup(false)
+    setClosedOnCurrentPage(true)
   }
 
-  const openPopup = (onSuccess) => {
-    onSuccessRef.current = typeof onSuccess === 'function' ? onSuccess : null
-    setShowPopup(true)
+  const openPopup = () => {
+    if (!closedOnCurrentPage && !subscription) {
+      setShowPopup(true)
+    }
+  }
+
+  const resetForNewPage = () => {
+    setClosedOnCurrentPage(false)
+    if (!subscription) {
+      setShowPopup(true)
+    }
   }
 
   return (
@@ -67,7 +77,8 @@ export const SubscribeProvider = ({ children }) => {
         clearSubscription,
         showPopup,
         closePopup,
-        openPopup
+        openPopup,
+        resetForNewPage
       }}
     >
       {children}

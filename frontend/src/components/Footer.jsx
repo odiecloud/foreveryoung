@@ -46,10 +46,10 @@ const ColHeading = ({ children }) => (
 const Footer = () => {
   return (
     <footer style={{ background: BG, fontFamily: FONT, color: 'white' }}>
-      <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 32px' }}>
+      <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 20px' }}>
 
         {/* TOP ROW — Logo and description on the left, columns on the right */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '48px', padding: '40px 0 32px', alignItems: 'start' }}>
+        <div className="footer-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '48px', padding: '40px 0 32px', alignItems: 'start' }}>
           {/* Left: Logo + Description */}
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', textAlign: 'center' }}>
             <div>
@@ -61,7 +61,7 @@ const Footer = () => {
           </div>
 
           {/* Right: Footer Columns */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '32px' }}>
+          <div className="footer-columns" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '32px' }}>
             <div>
               <ColHeading>Ecosystem</ColHeading>
               <FooterLink to="/solutions/business-opportunities">Business Opportunities</FooterLink>
@@ -111,7 +111,7 @@ const Footer = () => {
         <div style={{ height: '1px', background: DIVIDER }} />
 
         {/* BOTTOM ROW — Copyright left, Legal links right */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', padding: '20px 0' }}>
+        <div className="footer-bottom" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', padding: '20px 0' }}>
           <div style={{ flex: 1, minWidth: '280px' }}>
             <p style={{ color: TEXT_MUTED, fontSize: '0.85rem', margin: '3px 0 0', lineHeight: 1.5 }}>
               All Oderson Holdings subsidiaries are Members of the ODIECLOUD²π Ecosystem.
@@ -130,17 +130,59 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Mobile: Center logo */}
+        {/* Responsive Styles */}
         <style>{`
-          @media (max-width: 640px) {
-            footer > div > div:last-child {
+          /* Tablet and below */
+          @media (max-width: 1024px) {
+            .footer-columns {
+              grid-template-columns: repeat(2, 1fr) !important;
+              gap: 24px !important;
+            }
+          }
+
+          /* Mobile */
+          @media (max-width: 768px) {
+            .footer-grid {
+              grid-template-columns: 1fr !important;
+              gap: 32px !important;
+              padding: 32px 0 24px !important;
+            }
+            
+            .footer-columns {
+              grid-template-columns: 1fr !important;
+              gap: 28px !important;
+            }
+            
+            .footer-bottom {
               flex-direction: column !important;
               align-items: center !important;
               text-align: center !important;
+              padding: 16px 0 !important;
             }
-            footer .footer-logo-container {
+            
+            .footer-bottom > div {
+              min-width: 100% !important;
+            }
+            
+            .footer-logo-container {
               width: 100% !important;
               justify-content: center !important;
+              margin-top: 16px !important;
+            }
+          }
+
+          /* Small phones */
+          @media (max-width: 480px) {
+            footer > div {
+              padding: 0 16px !important;
+            }
+            
+            .footer-grid {
+              padding: 24px 0 20px !important;
+            }
+            
+            .footer-logo-container img {
+              height: 70px !important;
             }
           }
         `}</style>
