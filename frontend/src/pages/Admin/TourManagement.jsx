@@ -309,7 +309,7 @@ const TourManagement = memo(() => {
         minParticipants: parseInt(form.groupSizeMin)||1, maxParticipants: parseInt(form.groupSizeMax)||20,
         tourType: form.tourType, difficultyLevel: form.difficultyLevel||'moderate',
         status: form.status, travelStyle: form.travelStyle||undefined, bestFor: form.bestFor||undefined,
-        itinerary: form.itinerary||undefined, availableDates: form.availableDates||undefined,
+        availableDates: form.availableDates||undefined,
         inclusions: inclItems.filter(s=>s.trim()).length ? inclItems.filter(s=>s.trim()).join('\n') : undefined,
         exclusions: exclItems.filter(s=>s.trim()).length ? exclItems.filter(s=>s.trim()).join('\n') : undefined,
         transport: form.transport||undefined, meals: form.meals||undefined,

@@ -212,7 +212,7 @@ const BookingManagement = memo(() => {
                   <div>
                     <div style={{ fontSize:'0.68rem', fontWeight:700, color:'rgba(255,255,255,0.6)', letterSpacing:'0.1em', marginBottom:'4px' }}>BOOKING DETAILS</div>
                     <h2 style={{ fontSize:'1.25rem', fontWeight:900, color:'white', marginBottom:'4px' }}>#{(sb.bookingReference||sb._id)?.slice(-8)}</h2>
-                    <div style={{ display:'flex', alignItems:'center', gap:'6px', padding:'3px 10px', background:'rgba(255,255,255,0.2)', borderRadius:'20px', display:'inline-flex' }}>
+                    <div style={{ display:'inline-flex', alignItems:'center', gap:'6px', padding:'3px 10px', background:'rgba(255,255,255,0.2)', borderRadius:'20px' }}>
                       <span style={{ fontSize:'0.72rem', fontWeight:700, color:'white' }}>{sb.status?.toUpperCase()}</span>
                     </div>
                   </div>

@@ -8,7 +8,7 @@ import { useSubscribe } from '../context/SubscribeContext'
 
 const MainLayout = () => {
   const location = useLocation()
-  const { resetForNewPage } = useSubscribe()
+  const { resetForNewPage, subscription, openPopup } = useSubscribe()
   const prevPathname = useRef(location.pathname)
   useReveal() // global scroll-reveal on all pages
 
