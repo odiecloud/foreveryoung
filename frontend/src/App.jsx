@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom'
-import { ConvexProvider, ConvexReactClient } from 'convex/react'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import { AuthProvider } from './context/AuthContext'
@@ -8,8 +7,6 @@ import { DataCacheProvider } from './context/DataCacheContext'
 import { SubscribeProvider } from './context/SubscribeContext'
 import MainLayout from './layouts/MainLayout'
 import ProtectedRoute from './components/ProtectedRoute'
-
-const convex = new ConvexReactClient(import.meta.env.VITE_CONVEX_URL)
 
 // Main Pages
 import Home from './pages/Home'
@@ -117,23 +114,20 @@ function App() {
   // e.g. africa.iforeveryoungtours.com  or  visit-rw.iforeveryoungtours.com
   if (subdomain) {
     return (
-      <ConvexProvider client={convex}>
-        <AuthProvider>
-          <DataCacheProvider>
-            <SubscribeProvider>
-              <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-                <ToastContainer position="top-right" autoClose={4000} hideProgressBar={false} newestOnTop closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover theme="light" />
-                <SubdomainRouter subdomain={subdomain} />
-              </BrowserRouter>
-            </SubscribeProvider>
-          </DataCacheProvider>
-        </AuthProvider>
-      </ConvexProvider>
+      <AuthProvider>
+        <DataCacheProvider>
+          <SubscribeProvider>
+            <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+              <ToastContainer position="top-right" autoClose={4000} hideProgressBar={false} newestOnTop closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover theme="light" />
+              <SubdomainRouter subdomain={subdomain} />
+            </BrowserRouter>
+          </SubscribeProvider>
+        </DataCacheProvider>
+      </AuthProvider>
     )
   }
 
   return (
-    <ConvexProvider client={convex}>
       <AuthProvider>
         <DataCacheProvider>
           <SubscribeProvider>
@@ -265,7 +259,6 @@ function App() {
         </SubscribeProvider>
         </DataCacheProvider>
       </AuthProvider>
-    </ConvexProvider>
   )
 }
 
