@@ -1001,7 +1001,7 @@ const BookingForm = ({ tourId: tourIdProp, tourName: tourNameProp, tourPrice: to
 
           <div style={{ marginBottom: "20px", padding: "10px", backgroundColor: "#e7f3ff", borderRadius: "4px" }}>
             <small>
-              By clicking "Complete Booking", you agree to our terms and conditions. Your booking is not confirmed until payment is received.
+              By clicking "Complete Booking" you agree to our terms and conditions. Your booking is not confirmed until payment is received.
             </small>
           </div>
 
