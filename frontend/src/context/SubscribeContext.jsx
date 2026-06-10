@@ -13,7 +13,8 @@ export const useSubscribe = () => {
 export const SubscribeProvider = ({ children }) => {
   const [subscription, setSubscription] = useState(null)
   const [showPopup, setShowPopup] = useState(false)
-  const [closedOnCurrentPage, setClosedOnCurrentPage] = useState(false)
+  // Store the callback to run after successful subscription
+  const onSuccessRef = useRef(null)
 
   // Load subscription from localStorage on mount
   useEffect(() => {
@@ -39,6 +40,7 @@ export const SubscribeProvider = ({ children }) => {
     localStorage.setItem('subscription', JSON.stringify(subscriptionData))
     setShowPopup(false)
 
+    // Fire the pending callback (e.g. navigate to tour detail)
     const onSuccess = onSuccessRef.current
     onSuccessRef.current = null
     if (typeof onSuccess === 'function') {
@@ -53,17 +55,25 @@ export const SubscribeProvider = ({ children }) => {
 
   const closePopup = () => {
     setShowPopup(false)
-    setClosedOnCurrentPage(true)
+    // Don't clear the callback — user may click again
   }
 
-  const openPopup = () => {
-    if (!closedOnCurrentPage && !subscription) {
-      setShowPopup(true)
+  // Opens the popup. Optionally stores a callback to run after subscription.
+  const openPopup = (callback) => {
+    if (subscription) {
+      // Already subscribed — run callback directly
+      if (typeof callback === 'function') callback()
+      return
     }
+    if (typeof callback === 'function') {
+      onSuccessRef.current = callback
+    }
+    setShowPopup(true)
   }
 
+  // Called on every page navigation — always shows popup again if not subscribed
   const resetForNewPage = () => {
-    setClosedOnCurrentPage(false)
+    onSuccessRef.current = null
     if (!subscription) {
       setShowPopup(true)
     }

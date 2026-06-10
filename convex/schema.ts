@@ -834,5 +834,274 @@ export default defineSchema({
     updatedAt: v.number(),
   })
     .index("by_tour", ["tourId"]),
+
+  // USER DASHBOARD - Travel Documents
+  userDocuments: defineTable({
+    userId: v.id("users"),
+    bookingId: v.optional(v.id("bookings")),
+    documentType: v.union(
+      v.literal("passport"),
+      v.literal("visa"),
+      v.literal("insurance"),
+      v.literal("vaccination"),
+      v.literal("flight_ticket"),
+      v.literal("hotel_voucher"),
+      v.literal("itinerary"),
+      v.literal("other")
+    ),
+    documentName: v.string(),
+    documentUrl: v.optional(v.string()), // Cloudflare R2 URL (optional for legacy docs)
+    fileSize: v.optional(v.number()),
+    mimeType: v.optional(v.string()),
+    expiryDate: v.optional(v.number()),
+    issuedDate: v.optional(v.number()),
+    notes: v.optional(v.string()),
+    uploadedBy: v.optional(v.union(v.literal("user"), v.literal("admin"))),
+    status: v.union(v.literal("pending"), v.literal("verified"), v.literal("expired")),
+    // Legacy field names from old schema
+    fileType: v.optional(v.string()),
+    fileUrl: v.optional(v.string()),
+    title: v.optional(v.string()),
+    type: v.optional(v.string()),
+    // Admin verification metadata
+    verifiedAt: v.optional(v.number()),
+    verifiedBy: v.optional(v.id("users")),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_user", ["userId"])
+    .index("by_booking", ["bookingId"])
+    .index("by_type", ["documentType"])
+    .index("by_user_type", ["userId", "documentType"]),
+
+  // USER DASHBOARD - Travel Companions
+  travelCompanions: defineTable({
+    bookingId: v.id("bookings"),
+    userId: v.id("users"), // Owner of the booking
+    companionName: v.string(),
+    companionEmail: v.string(),
+    companionPhone: v.optional(v.string()),
+    relationship: v.optional(v.string()), // friend, family, spouse, colleague
+    dateOfBirth: v.optional(v.number()),
+    nationality: v.optional(v.string()),
+    passportNumber: v.optional(v.string()),
+    dietaryRequirements: v.optional(v.string()),
+    roomingPreference: v.optional(v.string()),
+    invitationStatus: v.union(
+      v.literal("pending"),
+      v.literal("accepted"),
+      v.literal("declined")
+    ),
+    invitedAt: v.number(),
+    respondedAt: v.optional(v.number()),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_booking", ["bookingId"])
+    .index("by_user", ["userId"])
+    .index("by_email", ["companionEmail"]),
+
+  // USER DASHBOARD - Wishlists
+  tourWishlists: defineTable({
+    userId: v.id("users"),
+    tourId: v.id("tours"),
+    notes: v.optional(v.string()),
+    priceAlertEnabled: v.boolean(),
+    lastPriceChecked: v.optional(v.number()),
+    targetPrice: v.optional(v.number()),
+    createdAt: v.number(),
+  })
+    .index("by_user", ["userId"])
+    .index("by_tour", ["tourId"])
+    .index("by_user_tour", ["userId", "tourId"]),
+
+  // USER DASHBOARD - User Rewards & Loyalty
+  userRewards: defineTable({
+    userId: v.id("users"),
+    pointsBalance: v.number(),
+    lifetimePoints: v.number(),
+    currentTier: v.union(
+      v.literal("bronze"),
+      v.literal("silver"),
+      v.literal("gold"),
+      v.literal("platinum")
+    ),
+    tierExpiresAt: v.optional(v.number()),
+    referralCount: v.number(),
+    bookingCount: v.number(),
+    reviewCount: v.number(),
+    lastActivityAt: v.number(),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_user", ["userId"])
+    .index("by_tier", ["currentTier"]),
+
+  // USER DASHBOARD - Points Transactions
+  rewardTransactions: defineTable({
+    userId: v.id("users"),
+    transactionType: v.union(
+      v.literal("earned_booking"),
+      v.literal("earned_review"),
+      v.literal("earned_referral"),
+      v.literal("redeemed_discount"),
+      v.literal("redeemed_upgrade"),
+      v.literal("bonus"),
+      v.literal("expired")
+    ),
+    points: v.number(), // positive for earned, negative for redeemed
+    bookingId: v.optional(v.id("bookings")),
+    description: v.string(),
+    expiresAt: v.optional(v.number()),
+    createdAt: v.number(),
+  })
+    .index("by_user", ["userId"])
+    .index("by_user_date", ["userId", "createdAt"]),
+
+  // USER DASHBOARD - Referrals
+  userReferrals: defineTable({
+    referrerId: v.id("users"),
+    referredEmail: v.string(),
+    referredUserId: v.optional(v.id("users")),
+    referralCode: v.string(),
+    status: v.union(
+      v.literal("pending"),
+      v.literal("registered"),
+      v.literal("completed")
+    ),
+    bonusPoints: v.number(),
+    bonusPaid: v.boolean(),
+    firstBookingId: v.optional(v.id("bookings")),
+    createdAt: v.number(),
+    completedAt: v.optional(v.number()),
+  })
+    .index("by_referrer", ["referrerId"])
+    .index("by_code", ["referralCode"])
+    .index("by_email", ["referredEmail"]),
+
+  // USER DASHBOARD - Travel Stats & Achievements
+  userTravelStats: defineTable({
+    userId: v.id("users"),
+    totalToursCompleted: v.number(),
+    totalCountriesVisited: v.number(),
+    totalDaysTraveled: v.number(),
+    totalDistanceKm: v.number(),
+    continentsVisited: v.string(), // JSON array
+    countriesVisited: v.string(), // JSON array
+    favoriteTourCategory: v.optional(v.string()),
+    totalSpent: v.number(),
+    carbonOffset: v.number(),
+    lastTripDate: v.optional(v.number()),
+    updatedAt: v.number(),
+  })
+    .index("by_user", ["userId"]),
+
+  // USER DASHBOARD - Achievements/Badges
+  userAchievements: defineTable({
+    userId: v.id("users"),
+    achievementType: v.string(), // "5_countries", "first_adventure", "africa_specialist", etc.
+    achievementName: v.string(),
+    achievementDescription: v.string(),
+    iconUrl: v.optional(v.string()),
+    unlockedAt: v.number(),
+  })
+    .index("by_user", ["userId"])
+    .index("by_type", ["achievementType"]),
+
+  // USER DASHBOARD - Messages/Support Tickets
+  userMessages: defineTable({
+    userId: v.id("users"),
+    bookingId: v.optional(v.id("bookings")),
+    subject: v.string(),
+    message: v.string(),
+    messageType: v.union(
+      v.literal("general"),
+      v.literal("booking_inquiry"),
+      v.literal("complaint"),
+      v.literal("feedback")
+    ),
+    status: v.union(
+      v.literal("open"),
+      v.literal("in_progress"),
+      v.literal("resolved"),
+      v.literal("closed")
+    ),
+    priority: v.union(v.literal("low"), v.literal("medium"), v.literal("high")),
+    assignedTo: v.optional(v.id("users")),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_user", ["userId"])
+    .index("by_status", ["status"]),
+
+  // USER DASHBOARD - Message Replies
+  messageReplies: defineTable({
+    messageId: v.id("userMessages"),
+    senderId: v.id("users"),
+    senderType: v.union(v.literal("user"), v.literal("admin")),
+    replyText: v.string(),
+    attachmentUrl: v.optional(v.string()),
+    createdAt: v.number(),
+  })
+    .index("by_message", ["messageId"]),
+
+  // USER DASHBOARD - ODIECLOUD Business Opportunities
+  businessOpportunities: defineTable({
+    title: v.string(),
+    opportunityType: v.union(
+      v.literal("investment"),
+      v.literal("trade"),
+      v.literal("manufacturing"),
+      v.literal("partnership")
+    ),
+    description: v.string(),
+    country: v.string(),
+    industry: v.optional(v.string()),
+    minInvestment: v.optional(v.number()),
+    expectedROI: v.optional(v.string()),
+    documentUrl: v.optional(v.string()), // PDF briefing
+    imageUrl: v.optional(v.string()),
+    contactEmail: v.optional(v.string()),
+    status: v.union(v.literal("active"), v.literal("closed")),
+    requiredTier: v.union(
+      v.literal("bronze"),
+      v.literal("silver"),
+      v.literal("gold"),
+      v.literal("platinum")
+    ),
+    viewCount: v.number(),
+    createdAt: v.number(),
+    expiresAt: v.optional(v.number()),
+  })
+    .index("by_type", ["opportunityType"])
+    .index("by_status", ["status"]),
+
+  // USER DASHBOARD - Opportunity Interest
+  opportunityInterests: defineTable({
+    userId: v.id("users"),
+    opportunityId: v.id("businessOpportunities"),
+    message: v.optional(v.string()),
+    contactRequested: v.boolean(),
+    status: v.union(v.literal("pending"), v.literal("contacted"), v.literal("closed")),
+    createdAt: v.number(),
+  })
+    .index("by_user", ["userId"])
+    .index("by_opportunity", ["opportunityId"]),
+
+  // Contact / Enquiry Messages
+  contactMessages: defineTable({
+    name: v.string(),
+    email: v.string(),
+    phone: v.optional(v.string()),
+    subject: v.optional(v.string()),
+    message: v.string(),
+    isRead: v.optional(v.boolean()),
+    readAt: v.optional(v.number()),
+    readBy: v.optional(v.string()),
+    status: v.optional(v.string()), // "new" | "read" | "archived"
+    createdAt: v.number(),
+  })
+    .index("by_email", ["email"])
+    .index("by_createdAt", ["createdAt"]),
 });
 

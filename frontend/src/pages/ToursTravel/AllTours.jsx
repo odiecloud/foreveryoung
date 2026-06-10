@@ -93,7 +93,7 @@ const AllTours = () => {
         if (duration === '14+' && d <= 14) return false
       }
       if (price) {
-        const p = tour.price || 0
+        const p = tour.price ?? tour.basePrice ?? 0
         if (price === '0-500'     && !(p >= 0    && p < 500))   return false
         if (price === '500-1000'  && !(p >= 500  && p < 1000))  return false
         if (price === '1000-2500' && !(p >= 1000 && p < 2500))  return false
@@ -233,8 +233,7 @@ const AllTours = () => {
                         </span>
                       )}
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span style={{ fontSize: '1.3rem', fontWeight: 900, color: '#0369a1', fontFamily: FONT }}>${tour.price}</span>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
                       <Link
                         to={`/tour/${tour._id}`}
                         style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '8px 18px', borderRadius: '9999px', background: 'linear-gradient(135deg,#0ea5e9,#0369a1)', color: 'white', fontSize: '0.78rem', fontWeight: 700, textDecoration: 'none', boxShadow: '0 4px 12px rgba(14,165,233,0.3)', fontFamily: FONT }}

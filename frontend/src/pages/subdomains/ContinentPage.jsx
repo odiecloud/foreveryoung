@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, MapPin, Clock, Users, Globe, ChevronRight, Star } from 'lucide-react'
 import Footer from '../../components/Footer'
 import SubdomainNav from './SubdomainNav'
-import { useRegionBySlug, useCountriesByRegion, useToursByRegion, useToursByRegionWithFallback } from '../../hooks/useConvex'
+import { useRegionBySlug, useCountriesByRegion, useToursByRegionWithFallback, useBackfillTourLinks } from '../../hooks/useConvex'
 import useReveal from '../../hooks/useReveal'
 
 const FONT = "'Inter', system-ui, sans-serif"
@@ -50,8 +50,15 @@ const ContinentPage = ({
 }) => {
   useReveal()
   const [activeCategory, setActiveCategory] = useState(null)
+  const backfill = useBackfillTourLinks()
 
   useEffect(() => { document.title = `${regionName} Tours | Forever Young Tours` }, [regionName])
+
+  // One-time backfill: links tours to their countryId/regionId via destinationCountry text
+  useEffect(() => {
+    backfill().catch(() => {})
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const region = useRegionBySlug(regionSlug)
 
@@ -248,8 +255,7 @@ const ContinentPage = ({
                       {tour.durationDays && <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.78rem', color: '#587089' }}><Clock size={12} style={{ color: '#0ea5e9' }} />{tour.durationDays} days</span>}
                       {tour.maxParticipants && <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.78rem', color: '#587089' }}><Users size={12} style={{ color: '#0ea5e9' }} />Max {tour.maxParticipants}</span>}
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span style={{ fontSize: '1.3rem', fontWeight: 900, color: accentTo }}>${tour.price}</span>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
                       <Link to={getTourHref(tour._id)} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '8px 18px', borderRadius: '9999px', background: gradient, color: 'white', fontSize: '0.78rem', fontWeight: 700, textDecoration: 'none', boxShadow: '0 4px 12px rgba(14,165,233,0.3)' }}>
                         View <ArrowRight size={12} />
                       </Link>

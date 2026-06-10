@@ -145,7 +145,7 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
     }
   })()
   const images = [...(imgSrc ? [imgSrc] : []), ...galleryImages]
-  const price = tour.price || tour.basePrice
+  const price = tour.price ?? tour.basePrice
   const handleBookNow = onBookNowProp
     ? () => onBookNowProp(tourId)
     : () => { if (user) navigate('/dashboard'); else navigate('/login') }
@@ -163,18 +163,11 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
     (tour.minParticipants || tour.maxParticipants) && { icon: HiUsers, label: `${tour.minParticipants || 1}–${tour.maxParticipants || 20} Pax`, sub: 'Group Size' },
     tour.meals && { icon: HiCake, label: 'Meals Included', sub: tour.meals.split(/[,.\n]/)[0].trim() },
     tour.transport && { icon: HiTruck, label: 'Transport', sub: tour.transport.split(/[,.\n]/)[0].trim() },
-    price && { icon: HiCurrencyDollar, label: `${tour.currency || 'USD'} ${price}`, sub: 'Per Person' },
     tour.difficultyLevel && { icon: HiChartBar, label: diff.label, sub: 'Difficulty' },
   ].filter(Boolean).slice(0, 4)
 
   const BookingCard = () => (
     <div style={{ background: 'white', borderRadius: '14px', border: '1px solid #e2e8f0', padding: '24px', boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }}>
-      <div style={{ marginBottom: '18px', paddingBottom: '18px', borderBottom: '1px solid #f1f5f9' }}>
-        <p style={{ fontSize: '0.72rem', color: '#94a3b8', fontFamily: FONT, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>Price per person</p>
-        <p style={{ fontSize: '2rem', fontWeight: 900, color: '#0369a1', fontFamily: FONT, lineHeight: 1, margin: 0 }}>
-          {tour.currency || 'USD'} {price || '—'}
-        </p>
-      </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '16px' }}>
         {[...Array(5)].map((_, i) => <HiStar key={i} size={16} style={{ color: i < Math.round(avgRating) ? '#f59e0b' : '#e2e8f0' }} />)}
         <span style={{ fontWeight: 800, color: '#0c1f32', fontFamily: FONT, fontSize: '0.9rem' }}>{avgRating > 0 ? avgRating.toFixed(1) : '—'}</span>
@@ -477,12 +470,11 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
       {/* STICKY MOBILE BOTTOM BAR */}
       {isMobile && (
         <div style={{ position: 'fixed', bottom: 0, left: 0, right: 0, background: 'white', borderTop: '1px solid #e2e8f0', padding: '12px 16px', display: 'flex', gap: '10px', alignItems: 'center', zIndex: 50, boxShadow: '0 -4px 16px rgba(0,0,0,0.1)' }}>
-          <div style={{ flex: 1 }}>
-            <p style={{ fontSize: '0.72rem', color: '#94a3b8', fontFamily: FONT, margin: 0 }}>From</p>
-            <p style={{ fontSize: '1.1rem', fontWeight: 900, color: '#0369a1', fontFamily: FONT, margin: 0 }}>{tour.currency || 'USD'} {price || '—'}</p>
-          </div>
-          <button onClick={handleBookNow} style={{ flex: 1, padding: '12px', background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', color: 'white', border: 'none', borderRadius: '9px', fontWeight: 800, cursor: 'pointer', fontSize: '0.95rem', fontFamily: FONT }}>
+          <button onClick={handleBookNow} style={{ flex: 1, padding: '14px', background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', color: 'white', border: 'none', borderRadius: '9px', fontWeight: 800, cursor: 'pointer', fontSize: '0.95rem', fontFamily: FONT }}>
             Book Now
+          </button>
+          <button onClick={() => onContactProp ? onContactProp() : navigate('/contact')} style={{ flex: 1, padding: '14px', background: 'transparent', color: '#0369a1', border: '2px solid #bae6fd', borderRadius: '9px', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem', fontFamily: FONT }}>
+            Contact
           </button>
         </div>
       )}
