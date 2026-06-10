@@ -5,11 +5,40 @@ import { useRequireSubscription } from '../hooks/useRequireSubscription'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
+const detectBase64Mime = (b64) => {
+  try {
+    const head = atob(b64.slice(0, 16))
+    if (head.startsWith('\x89PNG')) return 'image/png'
+    if (head.startsWith('GIF8')) return 'image/gif'
+    if (head.charCodeAt(0) === 0xFF && head.charCodeAt(1) === 0xD8) return 'image/jpeg'
+  } catch { /* ignore */ }
+  return 'image/jpeg'
+}
+
 const getImageSrc = (imageUrl) => {
-  if (!imageUrl) return null
-  if (imageUrl.startsWith('data:') || imageUrl.startsWith('http')) return imageUrl
-  if (imageUrl.startsWith('/') && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(imageUrl)) return imageUrl
-  return `data:image/jpeg;base64,${imageUrl}`
+  if (!imageUrl || typeof imageUrl !== 'string') return null
+  if (imageUrl.startsWith('data:')) return imageUrl
+  if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) return imageUrl
+  if (imageUrl.startsWith('/') && /\.(jpe?g|png|gif|webp|svg|avif)(\?.*)?$/i.test(imageUrl)) return imageUrl
+  if (imageUrl.length > 100) {
+    const clean = imageUrl.replace(/^data:[^,]+,/, '')
+    const mime = detectBase64Mime(clean)
+    return `data:${mime};base64,${clean}`
+  }
+  return null
+}
+
+const resolveTourImage = (tour) => {
+  // Try imageUrl first, then coverimagae (typo in schema), then first tourImagesJson entry
+  const src = getImageSrc(tour.imageUrl) || getImageSrc(tour.coverimagae)
+  if (src) return src
+  try {
+    const imgs = JSON.parse(tour.tourImagesJson || '[]')
+    if (Array.isArray(imgs) && imgs.length > 0) {
+      return getImageSrc(imgs[0]?.url || imgs[0]) || null
+    }
+  } catch { /* ignore */ }
+  return null
 }
 
 const TourCard = ({ tour, onViewDetails }) => {
@@ -17,16 +46,14 @@ const TourCard = ({ tour, onViewDetails }) => {
   const { requireSubscription } = useRequireSubscription()
 
   const handleViewDetails = () => {
-    if (requireSubscription()) {
-      if (onViewDetails) {
-        onViewDetails(tour)
-      } else {
-        navigate(`/tour/${tour._id}`)
-      }
+    if (onViewDetails) {
+      requireSubscription(() => onViewDetails(tour))
+    } else {
+      requireSubscription(() => navigate(`/tour/${tour._id}`))
     }
   }
 
-  const imgSrc = getImageSrc(tour.imageUrl)
+  const imgSrc = resolveTourImage(tour)
 
   return (
     <div
@@ -85,8 +112,7 @@ const TourCard = ({ tour, onViewDetails }) => {
             </span>
           )}
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <span style={{ fontSize: '1.3rem', fontWeight: 900, color: '#0369a1', fontFamily: FONT }}>${tour.price || 0}</span>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
           <button
             onClick={e => { e.stopPropagation(); handleViewDetails() }}
             style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '8px 18px', borderRadius: '9999px', background: 'linear-gradient(135deg,#0ea5e9,#0369a1)', color: 'white', fontSize: '0.78rem', fontWeight: 700, border: 'none', cursor: 'pointer', boxShadow: '0 4px 12px rgba(14,165,233,0.3)', fontFamily: FONT }}

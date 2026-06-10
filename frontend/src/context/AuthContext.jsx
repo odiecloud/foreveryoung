@@ -22,6 +22,11 @@ export const AuthProvider = ({ children }) => {
         const userData = JSON.parse(userDataStr)
         // Ensure user data is valid
         if (userData && userData._id) {
+          // Strip large base64 profile images from stored user data to prevent 431 errors
+          if (userData.profileImage && userData.profileImage.length > 500 && !userData.profileImage.startsWith('http')) {
+            delete userData.profileImage
+            localStorage.setItem('fyt_user', JSON.stringify(userData))
+          }
           setUser(userData)
           setError(null)
         } else {
@@ -88,9 +93,14 @@ export const AuthProvider = ({ children }) => {
       console.error('Invalid user data for loginUser')
       return
     }
-    setUser(userData)
-    localStorage.setItem('fyt_user', JSON.stringify(userData))
-    localStorage.setItem('fyt_userId', userData._id || userData.id)
+    // Strip large base64 profileImage before storing to prevent 431 errors
+    const safeData = { ...userData }
+    if (safeData.profileImage && safeData.profileImage.length > 500 && !safeData.profileImage.startsWith('http')) {
+      delete safeData.profileImage
+    }
+    setUser(safeData)
+    localStorage.setItem('fyt_user', JSON.stringify(safeData))
+    localStorage.setItem('fyt_userId', safeData._id || safeData.id)
   }, [])
 
   const clearError = useCallback(() => setError(null), [])

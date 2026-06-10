@@ -5,13 +5,27 @@ import {
   Star, Calendar, Tag, Globe, DollarSign, Info, Shield, ExternalLink
 } from 'lucide-react'
 
+const detectBase64Mime = (b64) => {
+  try {
+    const head = atob(b64.slice(0, 16))
+    if (head.startsWith('\x89PNG')) return 'image/png'
+    if (head.startsWith('GIF8')) return 'image/gif'
+    if (head.charCodeAt(0) === 0xFF && head.charCodeAt(1) === 0xD8) return 'image/jpeg'
+  } catch { /* ignore */ }
+  return 'image/jpeg'
+}
+
 const getImageSrc = (imageUrl) => {
-  if (!imageUrl) return null
-  if (imageUrl.startsWith('data:') || imageUrl.startsWith('http')) return imageUrl
-  // Only treat as file path if it looks like one (contains file extension)
-  if (imageUrl.startsWith('/') && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(imageUrl)) return imageUrl
-  // Otherwise assume raw base64
-  return `data:image/jpeg;base64,${imageUrl}`
+  if (!imageUrl || typeof imageUrl !== 'string') return null
+  if (imageUrl.startsWith('data:')) return imageUrl
+  if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) return imageUrl
+  if (imageUrl.startsWith('/') && /\.(jpe?g|png|gif|webp|svg|avif)(\?.*)?$/i.test(imageUrl)) return imageUrl
+  if (imageUrl.length > 100) {
+    const clean = imageUrl.replace(/^data:[^,]+,/, '')
+    const mime = detectBase64Mime(clean)
+    return `data:${mime};base64,${clean}`
+  }
+  return null
 }
 
 const FONT_DEFAULT = "'Inter', system-ui, sans-serif"

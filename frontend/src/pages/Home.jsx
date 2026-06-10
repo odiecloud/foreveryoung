@@ -886,10 +886,27 @@ const Home = () => {
 
 const HFONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
+const detectBase64MimeHome = (b64) => {
+  try {
+    const head = atob(b64.slice(0, 16))
+    if (head.startsWith('\x89PNG')) return 'image/png'
+    if (head.startsWith('GIF8')) return 'image/gif'
+    if (head.charCodeAt(0) === 0xFF && head.charCodeAt(1) === 0xD8) return 'image/jpeg'
+  } catch { /* ignore */ }
+  return 'image/jpeg'
+}
+
 const getImageSrcHome = (imageUrl) => {
-  if (!imageUrl) return null
-  if (imageUrl.startsWith('data:') || imageUrl.startsWith('http') || imageUrl.startsWith('/')) return imageUrl
-  return `data:image/jpeg;base64,${imageUrl}`
+  if (!imageUrl || typeof imageUrl !== 'string') return null
+  if (imageUrl.startsWith('data:')) return imageUrl
+  if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) return imageUrl
+  if (imageUrl.startsWith('/') && /\.(jpe?g|png|gif|webp|svg|avif)(\?.*)?$/i.test(imageUrl)) return imageUrl
+  if (imageUrl.length > 100) {
+    const clean = imageUrl.replace(/^data:[^,]+,/, '')
+    const mime = detectBase64MimeHome(clean)
+    return `data:${mime};base64,${clean}`
+  }
+  return null
 }
 
 const TourCardHome = ({ tour }) => {
@@ -945,8 +962,7 @@ const TourCardHome = ({ tour }) => {
             </span>
           )}
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <span style={{ fontSize: '1.3rem', fontWeight: 900, color: '#0369a1', fontFamily: HFONT }}>${tour.price || 0}</span>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
           <button
             onClick={e => { e.stopPropagation(); navigate(`/tour/${tour._id}`) }}
             style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '8px 18px', borderRadius: '9999px', background: 'linear-gradient(135deg,#0ea5e9,#0369a1)', color: 'white', fontSize: '0.78rem', fontWeight: 700, border: 'none', cursor: 'pointer', boxShadow: '0 4px 12px rgba(14,165,233,0.3)', fontFamily: HFONT }}
