@@ -270,32 +270,98 @@ const Home = () => {
             <h1
               className="font-black text-white leading-tight mb-6"
               style={{
-                fontSize: 'clamp(1.75rem, 5vw, 3.5rem)',
-                lineHeight: '1.05',
+                fontSize: 'clamp(2.2rem, 5vw, 4rem)',
+                lineHeight: '1.1',
                 letterSpacing: '-0.02em',
                 textShadow: '0 2px 8px rgba(0, 0, 0, 0.3)',
                 fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
                 fontWeight: 900
               }}
             >
-              Explore the World.<br />Unlock Opportunity.<br />Stay Forever Young.
+              Discover the world 
             </h1>
             <p
-              className="text-white mb-10 leading-relaxed"
+              className="text-white mb-6 leading-relaxed"
               style={{
-                fontSize: '1.025rem',
+                fontSize: '1.05rem',
                 color: 'rgba(255, 255, 255, 0.92)',
                 lineHeight: '1.6',
                 textShadow: '0 1px 4px rgba(0, 0, 0, 0.2)',
-                fontFamily: 'Inter, system-ui, -apple-system, sans-serif'
+                fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
+                fontWeight: 500
               }}
             >
-              Experience curated global travel that bridges the gap between luxury and professional growth.
-              Every journey is a strategic gateway for meaningful connections and sustainable impact.
+              Explore Africa's savannas, the Caribbean's turquoise shores, Asia's ancient temples, Europe's storybook villages, the Americas' wild frontiers, and the unmapped wonders beyond.
             </p>
-            <div style={{ display: 'flex', gap: '10px', flexWrap: 'nowrap' }}>
+            <p
+              className="text-white mb-8 leading-relaxed"
+              style={{
+                fontSize: '1.1rem',
+                color: '#fef3c7',
+                lineHeight: '1.5',
+                textShadow: '0 1px 4px rgba(0, 0, 0, 0.2)',
+                fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
+                fontWeight: 800
+              }}
+            >
+              Travel Bold. Stay Forever Young.
+            </p>
+            
+            {/* Stat Cards */}
+            <div style={{ display: 'flex', gap: '16px', justifyContent: 'flex-start', flexWrap: 'wrap', marginBottom: '32px' }}>
+              <div style={{
+                background: 'rgba(255, 255, 255, 0.12)',
+                backdropFilter: 'blur(10px)',
+                border: '1px solid rgba(255, 255, 255, 0.25)',
+                borderRadius: '16px',
+                padding: '20px 28px',
+                textAlign: 'center',
+                minWidth: '180px'
+              }}>
+                <div style={{
+                  fontSize: '2rem',
+                  fontWeight: 900,
+                  color: '#fff',
+                  lineHeight: 1,
+                  marginBottom: '8px',
+                  fontFamily: 'Inter, system-ui, -apple-system, sans-serif'
+                }}>10,000+</div>
+                <div style={{
+                  fontSize: '0.875rem',
+                  color: 'rgba(255, 255, 255, 0.85)',
+                  fontWeight: 600,
+                  fontFamily: 'Inter, system-ui, -apple-system, sans-serif'
+                }}>Destinations</div>
+              </div>
+              
+              <div style={{
+                background: 'rgba(255, 255, 255, 0.12)',
+                backdropFilter: 'blur(10px)',
+                border: '1px solid rgba(255, 255, 255, 0.25)',
+                borderRadius: '16px',
+                padding: '20px 28px',
+                textAlign: 'center',
+                minWidth: '180px'
+              }}>
+                <div style={{
+                  fontSize: '2rem',
+                  fontWeight: 900,
+                  color: '#fff',
+                  lineHeight: 1,
+                  marginBottom: '8px',
+                  fontFamily: 'Inter, system-ui, -apple-system, sans-serif'
+                }}>One</div>
+                <div style={{
+                  fontSize: '0.875rem',
+                  color: 'rgba(255, 255, 255, 0.85)',
+                  fontWeight: 600,
+                  fontFamily: 'Inter, system-ui, -apple-system, sans-serif'
+                }}>Trusted Travel Partner</div>
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'nowrap', justifyContent: 'flex-start' }}>
               <a
-                href="/tours"
+                href="/subdomains/africa"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -313,7 +379,7 @@ const Home = () => {
                   textDecoration: 'none'
                 }}
               >
-                Plan Your Next Journey
+                Discover Destinations
                 <ArrowRight style={{ width: '16px', height: '16px' }} />
               </a>
               <a

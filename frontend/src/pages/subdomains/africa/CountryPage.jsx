@@ -191,7 +191,7 @@ const CountryPage = ({ countrySlug }) => {
             <span style={{ color: 'rgba(255,255,255,0.9)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase' }}>Forever Young Tours · Africa</span>
           </div>
           <h1 style={{ fontSize: 'clamp(3.5rem, 8vw, 6rem)', fontWeight: 900, color: 'white', lineHeight: 0.95, letterSpacing: '-0.04em', marginBottom: '22px', textShadow: '0 4px 20px rgba(0,0,0,0.4)' }}>
-            {countryName}
+            DISCOVER {countryName.toUpperCase()}
           </h1>
           <p style={{ fontSize: 'clamp(1rem, 2vw, 1.15rem)', color: 'rgba(255,255,255,0.88)', lineHeight: 1.68, marginBottom: '40px', maxWidth: '580px', margin: '0 auto 40px' }}>
             {description}
@@ -200,12 +200,12 @@ const CountryPage = ({ countrySlug }) => {
             <a href="#tours" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '13px 30px', borderRadius: '9999px', background: 'white', color: '#0369a1', fontWeight: 800, fontSize: '0.95rem', textDecoration: 'none', boxShadow: '0 6px 28px rgba(0,0,0,0.28)', transition: 'transform 0.2s' }}
               onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-2px)'}
               onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}>
-              View Tours <ArrowRight size={16} />
+              Explore {countryName} <ArrowRight size={16} />
             </a>
             <a href="#highlights" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '13px 30px', borderRadius: '9999px', background: 'rgba(255,255,255,0.12)', backdropFilter: 'blur(10px)', border: '2px solid rgba(255,255,255,0.38)', color: 'white', fontWeight: 700, fontSize: '0.95rem', textDecoration: 'none', transition: 'transform 0.2s' }}
               onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-2px)'}
               onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}>
-              Why Visit
+              View Experiences
             </a>
           </div>
         </div>
@@ -220,9 +220,9 @@ const CountryPage = ({ countrySlug }) => {
         <section id="highlights" className="reveal-section" style={{ padding: '96px 24px', background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
           <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
             <div className="reveal-item" style={{ textAlign: 'center', marginBottom: '60px' }}>
-              <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#dbeafe', color: '#1d4ed8', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '14px' }}>Experiences</span>
-              <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '12px' }}>Why Visit {countryName}</h2>
-              <p style={{ fontSize: '1.05rem', color: '#587089', maxWidth: '480px', margin: '0 auto', lineHeight: 1.65 }}>Discover what makes {countryName} one of Africa's most extraordinary destinations.</p>
+              <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#dbeafe', color: '#1d4ed8', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '14px' }}>Featured Experiences</span>
+              <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '12px' }}>Discover {countryName}</h2>
+              <p style={{ fontSize: '1.05rem', color: '#587089', maxWidth: '480px', margin: '0 auto', lineHeight: 1.65 }}>Experience the best of {countryName} through these handpicked adventures.</p>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '20px' }}>
               {highlights.map((h, i) => {
@@ -245,13 +245,44 @@ const CountryPage = ({ countrySlug }) => {
         </section>
       )}
 
+      {/* ── TRAVEL INFORMATION ── */}
+      <section className="reveal-section" style={{ padding: '96px 24px', background: '#ffffff' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <div className="reveal-item" style={{ textAlign: 'center', marginBottom: '60px' }}>
+            <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#fef3c7', color: '#d97706', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '14px' }}>Travel Information</span>
+            <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '12px' }}>Plan Your Journey to {countryName}</h2>
+            <p style={{ fontSize: '1.05rem', color: '#587089', maxWidth: '600px', margin: '0 auto', lineHeight: 1.65 }}>Essential information for visiting {countryName} - visas, health, safety, and travel tips.</p>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
+            <div className="reveal-item" style={{ background: 'linear-gradient(135deg, #f0f9ff, #e0f2fe)', borderRadius: '18px', padding: '32px', border: '2px solid rgba(14,165,233,0.15)' }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0c1f32', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <Flag size={24} style={{ color: '#0ea5e9' }} /> Visa Requirements
+              </h3>
+              <p style={{ fontSize: '0.95rem', color: '#587089', lineHeight: 1.65 }}>Most nationalities can obtain a visa on arrival or apply for an e-visa. Check with your local embassy for specific requirements.</p>
+            </div>
+            <div className="reveal-item" style={{ background: 'linear-gradient(135deg, #f0fdf4, #dcfce7)', borderRadius: '18px', padding: '32px', border: '2px solid rgba(34,197,94,0.15)' }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0c1f32', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <Heart size={24} style={{ color: '#16a34a' }} /> Health & Safety
+              </h3>
+              <p style={{ fontSize: '0.95rem', color: '#587089', lineHeight: 1.65 }}>Yellow fever vaccination required. Malaria prophylaxis recommended. {countryName} is one of Africa's safest destinations.</p>
+            </div>
+            <div className="reveal-item" style={{ background: 'linear-gradient(135deg, #fef3c7, #fde68a)', borderRadius: '18px', padding: '32px', border: '2px solid rgba(234,179,8,0.15)' }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0c1f32', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <Sun size={24} style={{ color: '#d97706' }} /> Best Time to Visit
+              </h3>
+              <p style={{ fontSize: '0.95rem', color: '#587089', lineHeight: 1.65 }}>Year-round destination. Dry season (June-September) ideal for trekking. Book gorilla permits 6+ months in advance.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── TOURS ── */}
       <section id="tours" className="reveal-section" style={{ padding: '96px 24px', background: 'linear-gradient(180deg, #ecfeff 0%, #cffafe 100%)' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <div className="reveal-item" style={{ textAlign: 'center', marginBottom: '52px' }}>
-            <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#cffafe', color: '#0369a1', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '14px' }}>Curated</span>
-            <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '12px' }}>Tours in {countryName}</h2>
-            <p style={{ fontSize: '1.05rem', color: '#587089', maxWidth: '480px', margin: '0 auto', lineHeight: 1.65 }}>Premium experiences handpicked by our {countryName} specialists.</p>
+            <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#cffafe', color: '#0369a1', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '14px' }}>Featured Tours</span>
+            <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '12px' }}>{countryName} Travel Packages</h2>
+            <p style={{ fontSize: '1.05rem', color: '#587089', maxWidth: '480px', margin: '0 auto', lineHeight: 1.65 }}>Premium curated tours including {countryName} in 7 Days, Signature Circuits, and custom itineraries.</p>
           </div>
 
           {/* Category filter */}

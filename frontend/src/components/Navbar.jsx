@@ -34,6 +34,41 @@ const Navbar = ({ topbarVisible }) => {
 
   const navItems = [
     {
+      label: 'Discover the World', to: '/subdomains/africa', hasDropdown: true,
+      dropdownItems: [
+        { label: 'Africa', to: '/subdomains/africa', icon: <HiGlobe size={18} />, hasSubmenu: true,
+          submenu: [
+            { label: 'West Africa', to: '/subdomains/africa/west-africa' },
+            { label: 'East Africa', to: '/subdomains/africa/east-africa' },
+            { label: 'North Africa', to: '/subdomains/africa/north-africa' },
+            { label: 'Central Africa', to: '/subdomains/africa/central-africa' },
+            { label: 'Southern Africa', to: '/subdomains/africa/southern-africa' },
+          ]
+        },
+        { label: 'Europe', to: '/subdomains/europe', icon: <HiGlobe size={18} /> },
+        { label: 'Asia', to: '/subdomains/asia', icon: <HiGlobe size={18} />, hasSubmenu: true,
+          submenu: [
+            { label: 'South Asia', to: '/subdomains/asia/south-asia' },
+            { label: 'Southeast Asia', to: '/subdomains/asia/southeast-asia' },
+            { label: 'East Asia', to: '/subdomains/asia/east-asia' },
+            { label: 'Central Asia', to: '/subdomains/asia/central-asia' },
+          ]
+        },
+        { label: 'Middle East', to: '/subdomains/middle-east', icon: <HiGlobe size={18} /> },
+        { label: 'North America', to: '/subdomains/north-america', icon: <HiGlobe size={18} /> },
+        { label: 'South America', to: '/subdomains/south-america', icon: <HiGlobe size={18} /> },
+        { label: 'Central America', to: '/subdomains/central-america', icon: <HiGlobe size={18} /> },
+        { label: 'Caribbean', to: '/subdomains/caribbean', icon: <HiGlobe size={18} /> },
+        { label: 'Asia Pacific', to: '/subdomains/oceania', icon: <HiGlobe size={18} />, hasSubmenu: true,
+          submenu: [
+            { label: 'Australia', to: '/subdomains/oceania/australia' },
+            { label: 'New Zealand', to: '/subdomains/oceania/new-zealand' },
+            { label: 'Pacific Islands', to: '/subdomains/oceania/pacific-islands' },
+          ]
+        },
+      ]
+    },
+    {
       label: 'Solutions', to: '/solutions', hasDropdown: true,
       dropdownItems: [
         { label: 'Trade & Commerce', to: '/solutions/trade', icon: <HiBriefcase size={18} /> },
@@ -67,9 +102,10 @@ const Navbar = ({ topbarVisible }) => {
         { label: 'Packing Lists', to: '/resources/packing-lists', icon: <HiBriefcase size={18} /> },
         { label: 'FAQs', to: '/resources/faqs', icon: <HiQuestionMarkCircle size={18} /> },
         { label: 'Affiliate Toolkit', to: '/resources/affiliate-toolkit', icon: <HiCog size={18} /> },
+        { label: 'Blog', to: '/blog', icon: <HiBookOpen size={18} /> },
+        { label: 'Press', to: '/press', icon: <HiInformationCircle size={18} /> },
       ]
     },
-    { label: 'Blog', to: '/blog', hasDropdown: false },
     { label: 'Calendar', to: '/calendar', hasDropdown: false },
     {
       label: 'About', to: '/about', hasDropdown: true,
@@ -83,7 +119,6 @@ const Navbar = ({ topbarVisible }) => {
         { label: 'Contact Us', to: '/contact', icon: <HiMail size={18} /> },
       ]
     },
-    { label: 'Press', to: '/press', hasDropdown: false },
   ]
 
   const opaque = forceOpaque || isScrolled
