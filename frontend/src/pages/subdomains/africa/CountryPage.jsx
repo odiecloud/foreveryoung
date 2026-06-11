@@ -326,8 +326,7 @@ const CountryPage = ({ countrySlug }) => {
                       {tour.durationDays && <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.78rem', color: '#587089' }}><Clock size={12} style={{ color: '#0ea5e9' }} />{tour.durationDays} days</span>}
                       {tour.maxParticipants && <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.78rem', color: '#587089' }}><Users size={12} style={{ color: '#0ea5e9' }} />Max {tour.maxParticipants}</span>}
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span style={{ fontSize: '1.25rem', fontWeight: 900, color: '#0369a1' }}>${tour.price}</span>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
                       <Link to={getTourHref(tour._id)} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '8px 18px', borderRadius: '9999px', background: 'linear-gradient(135deg, #0ea5e9, #0369a1)', color: 'white', fontSize: '0.78rem', fontWeight: 700, textDecoration: 'none', boxShadow: '0 4px 12px rgba(14,165,233,0.3)' }}>
                         View <ArrowRight size={12} />
                       </Link>

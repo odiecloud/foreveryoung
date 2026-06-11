@@ -1,174 +1,117 @@
-import axios from 'axios'
+import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8787';
 
-export const apiClient = axios.create({
-  baseURL: API_BASE_URL,
+const api = axios.create({
+  baseURL: API_URL,
   headers: {
-    'Content-Type': 'application/json'
-  }
-})
+    'Content-Type': 'application/json',
+  },
+});
 
-// Add token to all requests if available
-apiClient.interceptors.request.use((config) => {
-  const token = localStorage.getItem('authToken')
+// Add auth token to requests if available
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('authToken');
   if (token) {
-    config.headers.Authorization = `Bearer ${token}`
+    config.headers.Authorization = `Bearer ${token}`;
   }
-  return config
-}, (error) => {
-  return Promise.reject(error)
-})
+  return config;
+});
 
-// Handle token expiration and refresh
-apiClient.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    if (error.response?.status === 401) {
-      // Token expired or invalid
-      localStorage.removeItem('authToken')
-      window.location.href = '/login'
+// Tours API
+export const toursAPI = {
+  getAll: async (status = 'active') => {
+    const { data } = await api.get('/api/tours', { params: { status } });
+    return data;
+  },
+  getFeatured: async () => {
+    const { data } = await api.get('/api/tours/featured');
+    return data;
+  },
+  getById: async (id) => {
+    const { data } = await api.get(`/api/tours/${id}`);
+    return data;
+  },
+  create: async (tourData) => {
+    const { data } = await api.post('/api/tours', tourData);
+    return data;
+  },
+  update: async (id, tourData) => {
+    const { data } = await api.put(`/api/tours/${id}`, tourData);
+    return data;
+  },
+  delete: async (id) => {
+    const { data } = await api.delete(`/api/tours/${id}`);
+    return data;
+  },
+};
+
+// Countries API
+export const countriesAPI = {
+  getAll: async () => {
+    const { data } = await api.get('/api/countries');
+    return data;
+  },
+  getFeatured: async () => {
+    const { data } = await api.get('/api/countries/featured');
+    return data;
+  },
+  getById: async (id) => {
+    const { data } = await api.get(`/api/countries/${id}`);
+    return data;
+  },
+};
+
+// Regions API
+export const regionsAPI = {
+  getAll: async () => {
+    const { data } = await api.get('/api/regions');
+    return data;
+  },
+  getById: async (id) => {
+    const { data } = await api.get(`/api/regions/${id}`);
+    return data;
+  },
+};
+
+// Users/Auth API
+export const authAPI = {
+  register: async (userData) => {
+    const { data } = await api.post('/api/users/register', userData);
+    return data;
+  },
+  login: async (credentials) => {
+    const { data } = await api.post('/api/users/login', credentials);
+    if (data.token) {
+      localStorage.setItem('authToken', data.token);
+      localStorage.setItem('user', JSON.stringify(data.user));
     }
-    return Promise.reject(error)
-  }
-)
+    return data;
+  },
+  logout: () => {
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('user');
+  },
+  getCurrentUser: () => {
+    const userStr = localStorage.getItem('user');
+    return userStr ? JSON.parse(userStr) : null;
+  },
+};
 
-// ============ AUTH ENDPOINTS ============
-export const auth = {
-  register: (data) => apiClient.post('/auth/register', data),
-  login: (data) => apiClient.post('/auth/login', data),
-  verify: () => apiClient.get('/auth/verify'),
-  logout: () => apiClient.post('/auth/logout'),
-}
+// Bookings API
+export const bookingsAPI = {
+  create: async (bookingData) => {
+    const { data } = await api.post('/api/bookings', bookingData);
+    return data;
+  },
+  getUserBookings: async (userId) => {
+    const { data } = await api.get(`/api/bookings/user/${userId}`);
+    return data;
+  },
+  getById: async (id) => {
+    const { data } = await api.get(`/api/bookings/${id}`);
+    return data;
+  },
+};
 
-// ============ HOME ENDPOINTS ============
-export const home = {
-  getHomeData: () => apiClient.get('/home'),
-}
-
-// ============ TOURS ENDPOINTS ============
-export const getTours = (params) => apiClient.get('/tours', { params })
-export const getFeaturedTours = () => apiClient.get('/tours/featured')
-export const getTourById = (id) => apiClient.get(`/tours/${id}`)
-export const getUpcomingTours = () => apiClient.get('/tours/schedule/upcoming')
-
-export const tours = {
-  getAll: (params) => apiClient.get('/tours', { params }),
-  getFeatured: () => apiClient.get('/tours/featured'),
-  getById: (id) => apiClient.get(`/tours/${id}`),
-  getUpcomingSchedules: () => apiClient.get('/tours/schedule/upcoming'),
-}
-
-// ============ COUNTRIES ENDPOINTS ============
-export const getCountries = (params) => apiClient.get('/countries', { params })
-export const getFeaturedCountries = () => apiClient.get('/countries/featured')
-export const getCountryById = (id) => apiClient.get(`/countries/${id}`)
-
-export const countries = {
-  getAll: (params) => apiClient.get('/countries', { params }),
-  getFeatured: () => apiClient.get('/countries/featured'),
-  getById: (id) => apiClient.get(`/countries/${id}`),
-}
-
-// ============ REGIONS ENDPOINTS ============
-export const getRegions = () => apiClient.get('/regions')
-export const getFeaturedRegions = () => apiClient.get('/regions/featured')
-export const getRegionById = (id) => apiClient.get(`/regions/${id}`)
-
-export const regions = {
-  getAll: () => apiClient.get('/regions'),
-  getFeatured: () => apiClient.get('/regions/featured'),
-  getById: (id) => apiClient.get(`/regions/${id}`),
-}
-
-// ============ USERS ENDPOINTS ============
-export const users = {
-  register: (data) => apiClient.post('/users/register', data),
-  login: (data) => apiClient.post('/users/login', data),
-  getProfile: () => apiClient.get('/users/profile/me'),
-  updateProfile: (data) => apiClient.put('/users/profile/me', data),
-  changePassword: (data) => apiClient.post('/users/change-password', data),
-  getById: (id) => apiClient.get(`/users/${id}`),
-}
-
-// ============ BOOKINGS ENDPOINTS ============
-export const bookings = {
-  create: (data) => apiClient.post('/bookings', data),
-  getAll: () => apiClient.get('/bookings'),
-  getById: (id) => apiClient.get(`/bookings/${id}`),
-  update: (id, data) => apiClient.put(`/bookings/${id}`, data),
-  cancel: (id) => apiClient.delete(`/bookings/${id}`),
-}
-
-// ============ BLOGS ENDPOINTS ============
-export const getBlogs = (params) => apiClient.get('/blogs', { params })
-export const getFeaturedBlogs = () => apiClient.get('/blogs/featured')
-export const getBlogBySlug = (slug) => apiClient.get(`/blogs/${slug}`)
-export const getBlogCategories = () => apiClient.get('/blogs/categories/all')
-
-export const blogs = {
-  getAll: (params) => apiClient.get('/blogs', { params }),
-  getFeatured: () => apiClient.get('/blogs/featured'),
-  getBySlug: (slug) => apiClient.get(`/blogs/${slug}`),
-  getCategories: () => apiClient.get('/blogs/categories/all'),
-}
-
-// ============ ADMIN ENDPOINTS ============
-export const admin = {
-  // Tours management
-  createTour: (data) => apiClient.post('/admin/tours', data),
-  updateTour: (id, data) => apiClient.put(`/admin/tours/${id}`, data),
-  deleteTour: (id) => apiClient.delete(`/admin/tours/${id}`),
-  
-  // Schedules management
-  createSchedule: (data) => apiClient.post('/admin/schedules', data),
-  updateSchedule: (id, data) => apiClient.put(`/admin/schedules/${id}`, data),
-  deleteSchedule: (id) => apiClient.delete(`/admin/schedules/${id}`),
-  
-  // Statistics
-  getStatistics: () => apiClient.get('/admin/statistics'),
-  
-  // Bookings
-  getAllBookings: () => apiClient.get('/admin/bookings'),
-  
-  // Users management
-  getAllUsers: () => apiClient.get('/admin/users'),
-  getUserById: (id) => apiClient.get(`/admin/users/${id}`),
-  updateUserStatus: (id, data) => apiClient.put(`/admin/users/${id}/status`, data),
-}
-
-// ============ UTILITY FUNCTIONS ============
-export const setAuthToken = (token) => {
-  if (token) {
-    localStorage.setItem('authToken', token)
-    apiClient.defaults.headers.common.Authorization = `Bearer ${token}`
-  } else {
-    localStorage.removeItem('authToken')
-    delete apiClient.defaults.headers.common.Authorization
-  }
-}
-
-export const clearAuthToken = () => {
-  localStorage.removeItem('authToken')
-  delete apiClient.defaults.headers.common.Authorization
-}
-
-export const getAuthToken = () => {
-  return localStorage.getItem('authToken')
-}
-
-export const isAuthenticated = () => {
-  return !!getAuthToken()
-}
-
-// ============ LEGACY NAMED EXPORTS (for backwards compatibility) ============
-export const registerUser = (data) => users.register(data)
-export const loginUser = (data) => users.login(data)
-export const getUserById = (id) => users.getById(id)
-export const createBooking = (data) => bookings.create(data)
-export const getUserBookings = () => bookings.getAll()
-export const getBookingById = (id) => bookings.getById(id)
-export const updateBooking = (id, data) => bookings.update(id, data)
-
-export default apiClient
-
+export default api;

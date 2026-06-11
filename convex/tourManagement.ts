@@ -30,7 +30,7 @@ export const createTour = mutation({
     const tourId = await ctx.db.insert("tours", {
       name: args.tourTitle,
       slug: slug,
-      code: args.tourCode,
+      tourCode: args.tourCode,
       destinationCountry: args.country,
       countryId: args.countryId,
       destination: args.city,

@@ -66,6 +66,26 @@ export const useToursByDestinationCountries = (countryNames) => {
   );
 };
 
+// Returns region tours when regionId is available, falls back to country-name-based lookup
+// when the region index returns nothing (tours not yet backfilled with regionId)
+export const useToursByRegionWithFallback = (regionId, countryNames) => {
+  const byRegion = useQuery(
+    api.tours.getByRegion,
+    regionId && regionId !== 'undefined' ? { regionId } : 'skip'
+  );
+  // Always run country fallback so it's ready if byRegion is empty
+  const byCountries = useQuery(
+    api.tours.getByDestinationCountries,
+    countryNames && countryNames.length > 0 ? { countryNames } : 'skip'
+  );
+  // If region query is still loading, propagate undefined
+  if (regionId && byRegion === undefined) return undefined;
+  // If region returned results, use them
+  if (byRegion && byRegion.length > 0) return byRegion;
+  // Fall back to country-name search
+  return byCountries;
+};
+
 export const getSubdomainSlug = () => {
   if (typeof window === 'undefined') return null;
 
@@ -377,4 +397,8 @@ export const useNotifications = (userId) => {
     api.notifications.getByUser,
     userId && userId !== 'undefined' ? { userId } : 'skip'
   ) ?? []
+};
+
+export const useBackfillTourLinks = () => {
+  return useMutation(api.tours.backfillCountryRegionLinks);
 };

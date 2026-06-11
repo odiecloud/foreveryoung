@@ -234,15 +234,18 @@ export const confirmBooking = mutation({
       updatedAt: Date.now(),
     });
 
-    // Create notification
-    await ctx.db.insert("notifications", {
-      userId: booking.userId || booking.advisorId!,
-      title: "Booking Confirmed",
-      message: `Your booking ${booking.bookingReference} has been confirmed!`,
-      type: "booking",
-      isRead: false,
-      createdAt: Date.now(),
-    });
+    // Create notification only if there's a user or advisor to notify
+    const notifyUserId = booking.userId ?? booking.advisorId;
+    if (notifyUserId) {
+      await ctx.db.insert("notifications", {
+        userId: notifyUserId,
+        title: "Booking Confirmed",
+        message: `Your booking ${booking.bookingReference} has been confirmed!`,
+        type: "booking",
+        isRead: false,
+        createdAt: Date.now(),
+      });
+    }
 
     return args.bookingId;
   },

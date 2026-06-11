@@ -17,6 +17,10 @@ export default defineConfig({
   plugins: [react(), removeModuleType()],
   server: {
     port: 3000,
+    hmr: true,
+    headers: {
+      'Cache-Control': 'no-store',
+    },
     proxy: {
       '/api': {
         target: 'http://localhost:5000',

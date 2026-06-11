@@ -8,6 +8,42 @@ import { useQuery } from 'convex/react'
 import { api } from '../../../convex/_generated/api'
 import { useRequireSubscription } from '../hooks/useRequireSubscription'
 
+// Detect MIME type from raw base64 magic bytes
+const detectBase64Mime = (b64) => {
+  try {
+    const head = atob(b64.slice(0, 16))
+    // PNG magic: \x89PNG
+    if (head.startsWith('\x89PNG')) return 'image/png'
+    // GIF magic: GIF87a or GIF89a
+    if (head.startsWith('GIF8')) return 'image/gif'
+    // WEBP: RIFF....WEBP
+    if (head.startsWith('RIFF') && head.slice(8, 12) === 'WEBP') return 'image/webp'
+    // JPEG: starts with \xFF\xD8
+    if (head.charCodeAt(0) === 0xFF && head.charCodeAt(1) === 0xD8) return 'image/jpeg'
+  } catch { /* ignore */ }
+  return 'image/jpeg' // default fallback
+}
+
+// Resolves any image value (URL, base64 with prefix, raw base64) to a valid src string
+const getImageSrc = (imageUrl) => {
+  if (!imageUrl || typeof imageUrl !== 'string') return null
+  // Already a valid data URI
+  if (imageUrl.startsWith('data:')) return imageUrl
+  // Absolute URL
+  if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) return imageUrl
+  // Real local path: starts with / AND has an image extension (not raw base64 /9j/...)
+  if (imageUrl.startsWith('/') && /\.(jpe?g|png|gif|webp|svg|avif)(\?.*)?$/i.test(imageUrl)) return imageUrl
+  // If it starts with /9j/ it's a raw JPEG base64 (not a real path)
+  // Anything else that's reasonably long is treated as raw base64
+  if (imageUrl.length > 100) {
+    // Strip any accidental data URI prefix that got doubled
+    const clean = imageUrl.startsWith('/9j/') ? imageUrl : imageUrl.replace(/^data:[^,]+,/, '')
+    const mime = detectBase64Mime(clean)
+    return `data:${mime};base64,${clean}`
+  }
+  return null
+}
+
 const FONT = "'Inter', system-ui, sans-serif"
 
 // Map display label → DB category value
@@ -67,18 +103,25 @@ const Tours = () => {
   const activeCategoryLabel = CATEGORIES.find(c => c.value === selectedCategory)?.label || ''
 
   const featuredTour = (() => {
-    if (!recommendedTourId || recommendedTourId === 'null') return null
+    // If still loading recommendedTourId, try to show first available tour as preview
+    if (recommendedTourId === undefined) {
+      // Still loading — try first featured or active tour as a placeholder
+      const firstFeatured = tours.find(t => t.featured) || tours[0] || null
+      return firstFeatured
+    }
+    if (!recommendedTourId || recommendedTourId === 'null') {
+      // No recommendation set — fallback to first featured/active tour
+      return tours.find(t => t.featured) || tours[0] || null
+    }
     const t = tours.find(x => x._id === recommendedTourId)
-    return t ?? null
+    return t ?? (tours.find(t => t.featured) || tours[0] || null)
   })()
 
   const showFeatured = !!featuredTour && !selectedCategory && !searchTerm
 
   const handleFeaturedClick = () => {
     if (!featuredTour) return
-    if (requireSubscription()) {
-      navigate(`/tour/${featuredTour._id}`)
-    }
+    requireSubscription(() => navigate(`/tour/${featuredTour._id}`))
   }
 
   return (
@@ -126,19 +169,33 @@ const Tours = () => {
                 className="w-full text-left block"
               >
                 <div className="relative h-56 md:h-72" style={{ background: 'linear-gradient(135deg, #0c4a6e, #0ea5e9)' }}>
-                  {featuredTour.imageUrl ? (
-                    <img
-                      src={featuredTour.imageUrl}
-                      alt={featuredTour.name}
-                      className="absolute inset-0 w-full h-full object-cover"
-                      onError={(e) => (e.currentTarget.style.display = 'none')}
-                    />
-                  ) : null}
+                  {(() => {
+                    // Resolve best available image: imageUrl → first tourImagesJson → coverimagae
+                    const src =
+                      getImageSrc(featuredTour.imageUrl) ||
+                      getImageSrc(featuredTour.coverimagae) ||
+                      (() => {
+                        try {
+                          const imgs = JSON.parse(featuredTour.tourImagesJson || '[]')
+                          return Array.isArray(imgs) && imgs.length > 0
+                            ? getImageSrc(imgs[0]?.url || imgs[0])
+                            : null
+                        } catch { return null }
+                      })()
+                    return src ? (
+                      <img
+                        src={src}
+                        alt={featuredTour.name}
+                        className="absolute inset-0 w-full h-full object-cover"
+                        onError={(e) => { e.currentTarget.style.display = 'none' }}
+                      />
+                    ) : null
+                  })()}
                   <div className="absolute inset-0 bg-gradient-to-r from-slate-950/70 via-slate-950/35 to-slate-950/10" />
                   <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-end">
                     <div className="inline-flex items-center gap-2 w-fit rounded-full bg-white/15 border border-white/20 px-3 py-1 text-white/90 text-xs font-black mb-3">
                       <Sparkles className="w-4 h-4" />
-                      Recommended
+                      {recommendedTourId && recommendedTourId !== 'null' && tours.find(x => x._id === recommendedTourId) ? 'Recommended' : 'Featured Tour'}
                     </div>
                     <h2 className="text-white font-black" style={{ fontFamily: FONT, fontSize: 'clamp(1.4rem, 2.8vw, 2.2rem)', lineHeight: 1.1, letterSpacing: '-0.02em' }}>
                       {featuredTour.name}
