@@ -92,6 +92,7 @@ const Navbar = ({ topbarVisible }) => {
         { label: 'Travel Services', to: '/tours/travel-services', icon: <HiPaperAirplane size={18} /> },
       ]
     },
+    { label: 'Experiences', to: '/experiences', hasDropdown: false },
     { label: 'Shop', to: 'https://shop.iforeveryoungtours.com/', external: true, hasDropdown: false },
     {
       label: 'Resources', to: '/resources', hasDropdown: true,

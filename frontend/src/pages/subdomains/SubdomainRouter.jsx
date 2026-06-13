@@ -9,13 +9,15 @@ import UserDashboard from '../UserDashboard'
 
 const PAGE_MAP = {
   // ── Continent pages ──────────────────────────────────────────────
-  'africa':        lazy(() => import('./africa/Africa')),
-  'caribbean':     lazy(() => import('./caribbean/Caribbean')),
-  'europe':        lazy(() => import('./europe/Europe')),
-  'asia':          lazy(() => import('./asia/Asia')),
-  'north-america': lazy(() => import('./north-america/NorthAmerica')),
-  'south-america': lazy(() => import('./south-america/SouthAmerica')),
-  'oceania':       lazy(() => import('./oceania/Oceania')),
+  'africa':         lazy(() => import('./africa/Africa')),
+  'caribbean':      lazy(() => import('./caribbean/Caribbean')),
+  'europe':         lazy(() => import('./europe/Europe')),
+  'asia':           lazy(() => import('./asia/Asia')),
+  'north-america':  lazy(() => import('./north-america/NorthAmerica')),
+  'south-america':  lazy(() => import('./south-america/SouthAmerica')),
+  'central-america': lazy(() => import('./central-america')),
+  'oceania':        lazy(() => import('./oceania/Oceania')),
+  'middle-east':    lazy(() => import('./middle-east/MiddleEast')),
 
   // ── African country pages (slugs match DB: visit-XX) ─────────────
   'visit-rw': lazy(() => import('./africa/rwanda')),
@@ -30,13 +32,15 @@ const PAGE_MAP = {
 }
 
 const LABEL_MAP = {
-  africa:           'Africa',
-  caribbean:        'The Caribbean',
-  europe:           'Europe',
-  asia:             'Asia',
-  'north-america':  'North America',
-  'south-america':  'South America',
-  oceania:          'Oceania',
+  africa:            'Africa',
+  caribbean:         'The Caribbean',
+  europe:            'Europe',
+  asia:              'Asia',
+  'north-america':   'North America',
+  'south-america':   'South America',
+  'central-america': 'Central America',
+  oceania:           'Oceania',
+  'middle-east':     'The Middle East',
   'visit-rw':       'Rwanda',
   'visit-ke':       'Kenya',
   'visit-tz':       'Tanzania',

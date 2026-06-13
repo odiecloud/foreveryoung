@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react'
 import LoadingSpinner from '../components/LoadingSpinner'
 import { useFeaturedTours, useFeaturedCountries, useRegionsWithCountries } from '../hooks/useConvex'
 import FeaturedDestination from '../components/FeaturedDestination'
+import SearchBar from '../components/SearchBar'
+import FeaturedOpportunities from '../components/FeaturedOpportunities'
 import { CheckCircle, Zap, Globe, Star, ArrowRight, Briefcase, Lightbulb, Users, TrendingUp, MapPin, Clock } from 'lucide-react'
 import { useNavigate, Link } from 'react-router-dom'
 
@@ -307,58 +309,7 @@ const Home = () => {
               Travel Bold. Stay Forever Young.
             </p>
             
-            {/* Stat Cards */}
-            <div style={{ display: 'flex', gap: '16px', justifyContent: 'flex-start', flexWrap: 'wrap', marginBottom: '32px' }}>
-              <div style={{
-                background: 'rgba(255, 255, 255, 0.12)',
-                backdropFilter: 'blur(10px)',
-                border: '1px solid rgba(255, 255, 255, 0.25)',
-                borderRadius: '16px',
-                padding: '20px 28px',
-                textAlign: 'center',
-                minWidth: '180px'
-              }}>
-                <div style={{
-                  fontSize: '2rem',
-                  fontWeight: 900,
-                  color: '#fff',
-                  lineHeight: 1,
-                  marginBottom: '8px',
-                  fontFamily: 'Inter, system-ui, -apple-system, sans-serif'
-                }}>10,000+</div>
-                <div style={{
-                  fontSize: '0.875rem',
-                  color: 'rgba(255, 255, 255, 0.85)',
-                  fontWeight: 600,
-                  fontFamily: 'Inter, system-ui, -apple-system, sans-serif'
-                }}>Destinations</div>
-              </div>
-              
-              <div style={{
-                background: 'rgba(255, 255, 255, 0.12)',
-                backdropFilter: 'blur(10px)',
-                border: '1px solid rgba(255, 255, 255, 0.25)',
-                borderRadius: '16px',
-                padding: '20px 28px',
-                textAlign: 'center',
-                minWidth: '180px'
-              }}>
-                <div style={{
-                  fontSize: '2rem',
-                  fontWeight: 900,
-                  color: '#fff',
-                  lineHeight: 1,
-                  marginBottom: '8px',
-                  fontFamily: 'Inter, system-ui, -apple-system, sans-serif'
-                }}>One</div>
-                <div style={{
-                  fontSize: '0.875rem',
-                  color: 'rgba(255, 255, 255, 0.85)',
-                  fontWeight: 600,
-                  fontFamily: 'Inter, system-ui, -apple-system, sans-serif'
-                }}>Trusted Travel Partner</div>
-              </div>
-            </div>
+
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'nowrap', justifyContent: 'flex-start' }}>
               <a
                 href="/subdomains/africa"
@@ -795,6 +746,9 @@ const Home = () => {
           })()}
         </div>
       </section>
+
+      {/* FEATURED OPPORTUNITIES SECTION */}
+      <FeaturedOpportunities />
 
       {/* FEATURED TOURS SECTION */}
       <section className="py-24 px-6 reveal-section" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>

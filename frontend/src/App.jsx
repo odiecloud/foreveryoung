@@ -66,6 +66,7 @@ import Calendar from './pages/Calendar'
 import Membership from './pages/Membership'
 import BecomeAnAdvisor from './pages/BecomeAnAdvisor'
 import Opportunities from './pages/Opportunities'
+import Experiences from './pages/Experiences'
 import AdminDashboard from './pages/Admin/Dashboard'
 import TourManagement from './pages/Admin/TourManagement'
 import BlogManagement from './pages/Admin/BlogManagement'
@@ -87,7 +88,9 @@ import Europe from './pages/subdomains/europe/Europe'
 import Asia from './pages/subdomains/asia/Asia'
 import NorthAmerica from './pages/subdomains/north-america/NorthAmerica'
 import SouthAmerica from './pages/subdomains/south-america/SouthAmerica'
+import CentralAmerica from './pages/subdomains/central-america'
 import Oceania from './pages/subdomains/oceania/Oceania'
+import MiddleEast from './pages/subdomains/middle-east/MiddleEast'
 import { getSubdomainSlug } from './hooks/useConvex'
 
 // Scroll to top component
@@ -198,6 +201,7 @@ function App() {
                 <Route path="/membership" element={<Membership />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/press" element={<Press />} />
+                <Route path="/experiences" element={<Experiences />} />
                 <Route path="/become-an-advisor" element={<BecomeAnAdvisor />} />
                 <Route path="/become-a-partner" element={<BecomeAnAdvisor />} />
                 <Route path="/opportunities" element={<Opportunities />} />
@@ -241,7 +245,9 @@ function App() {
               <Route path="/subdomains/asia" element={<Asia />} />
               <Route path="/subdomains/north-america" element={<NorthAmerica />} />
               <Route path="/subdomains/south-america" element={<SouthAmerica />} />
+              <Route path="/subdomains/central-america" element={<CentralAmerica />} />
               <Route path="/subdomains/oceania" element={<Oceania />} />
+              <Route path="/subdomains/middle-east" element={<MiddleEast />} />
               {/* African country pages — path mirrors subdomain slug */}
               <Route path="/subdomains/africa/rwanda" element={<Rwanda />} />
               <Route path="/subdomains/africa/kenya" element={<Kenya />} />
