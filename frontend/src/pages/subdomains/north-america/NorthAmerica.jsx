@@ -20,7 +20,7 @@ const NorthAmerica = () => (
     regionSlug="north-america"
     regionName="North America"
     tagline="Epic adventures from coast to coast — where skyscraper cities meet vast wilderness, ancient Mayan civilizations, Arctic splendour, and the world's most iconic road trips await."
-    heroImage="/images/americas.jpg"
+    heroImage="/images/sophia-simoes-caxORE4n3ic-unsplash.jpg"
     accentFrom="#1c1917"
     accentTo="#b45309"
     staticCountries={countries}

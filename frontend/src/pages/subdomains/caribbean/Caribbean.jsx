@@ -23,7 +23,7 @@ const Caribbean = () => (
     regionSlug="caribbean"
     regionName="The Caribbean"
     tagline="Island paradise awaits — from pristine white-sand beaches to vibrant carnival rhythms, crystal-clear waters, and cultures shaped by the crossroads of the world."
-    heroImage="/images/caribbean.jpg"
+    heroImage="/images/omar-eagle-bG_xVUDGiQw-unsplash.jpg"
     accentFrom="#0c4a6e"
     accentTo="#0891b2"
     staticCountries={countries}

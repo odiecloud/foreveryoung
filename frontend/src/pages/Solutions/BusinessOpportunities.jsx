@@ -1,6 +1,7 @@
 import React from 'react'
 import { HiUsers, HiChartBar, HiInformationCircle, HiCurrencyDollar, HiOfficeBuilding } from 'react-icons/hi'
 import { HiRocketLaunch, HiUser} from 'react-icons/hi2'
+import OpportunityForm from '../../components/OpportunityForm'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -99,6 +100,9 @@ const BusinessOpportunities = () => {
           </a>
         </div>
       </section>
+
+      {/* CONTACT FORM */}
+      <OpportunityForm type="Business Opportunities" title="Start Your Business Journey" />
     </div>
   )
 }

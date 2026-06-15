@@ -23,7 +23,7 @@ const Asia = () => (
     regionSlug="asia"
     regionName="Asia"
     tagline="The world's largest continent — ancient temples, neon-lit megacities, sacred mountains, and tropical paradise islands. Where every journey transforms your perspective on the world."
-    heroImage="/images/asia.jpg"
+    heroImage="/images/christian-joudrey-9bdt03k4ujw-unsplash.jpg"
     accentFrom="#7c2d12"
     accentTo="#dc2626"
     staticCountries={countries}

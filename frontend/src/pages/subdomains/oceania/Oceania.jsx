@@ -21,7 +21,7 @@ const Oceania = () => (
     regionSlug="oceania"
     regionName="Oceania"
     tagline="Where the Pacific meets paradise — coral seas, dramatic fjords, ancient Aboriginal dreamtime, Maori traditions, and the world's most extraordinary wildlife await your discovery."
-    heroImage="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1600&q=80"
+    heroImage="/images/philip-davis-D36S9FOHl-g-unsplash.jpg"
     accentFrom="#0c4a6e"
     accentTo="#0284c7"
     staticCountries={countries}

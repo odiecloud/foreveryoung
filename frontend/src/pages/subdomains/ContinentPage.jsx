@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, MapPin, Clock, Users, Globe, ChevronRight, Star } from 'lucide-react'
+import { ArrowRight, MapPin, Clock, Users, Globe, ChevronRight, Star, Search } from 'lucide-react'
 import Footer from '../../components/Footer'
 import SubdomainNav from './SubdomainNav'
 import { useRegionBySlug, useCountriesByRegion, useToursByRegionWithFallback, useBackfillTourLinks } from '../../hooks/useConvex'
@@ -50,7 +50,9 @@ const ContinentPage = ({
 }) => {
   useReveal()
   const [activeCategory, setActiveCategory] = useState(null)
+  const [countrySearchTerm, setCountrySearchTerm] = useState('')
   const backfill = useBackfillTourLinks()
+  const [tourSearchTerm, setTourSearchTerm] = useState('')
 
   useEffect(() => { document.title = `${regionName} Tours | Forever Young Tours` }, [regionName])
 
@@ -71,15 +73,31 @@ const ContinentPage = ({
   const rawTours = useToursByRegionWithFallback(region?._id, resolvedCountryNames)
   const isLoadingTours = region === undefined || (region !== null && rawTours === undefined)
   const allTours = rawTours ?? []
-  const filteredTours = activeCategory ? allTours.filter(t => t.category === activeCategory) : allTours
+  const filteredTours = useMemo(() => {
+    let tours = activeCategory ? allTours.filter(t => t.category === activeCategory) : allTours
+    if (tourSearchTerm.trim()) {
+      const term = tourSearchTerm.toLowerCase()
+      tours = tours.filter(t => 
+        t.name?.toLowerCase().includes(term) || 
+        t.description?.toLowerCase().includes(term)
+      )
+    }
+    return tours
+  }, [allTours, activeCategory, tourSearchTerm])
 
   // Merge static fallback with live Convex countries
-  const displayCountries = staticCountries.length > 0
+  const baseCountries = staticCountries.length > 0
     ? staticCountries.map(sc => {
         const cx = convexCountries.find(c => c.name?.toLowerCase() === sc.name.toLowerCase())
         return { ...sc, convexImg: cx?.imageUrl }
       })
     : convexCountries.map(c => ({ name: c.name, img: c.imageUrl, desc: c.description || '', convexImg: null }))
+
+  const displayCountries = useMemo(() => {
+    if (!countrySearchTerm.trim()) return baseCountries
+    const term = countrySearchTerm.toLowerCase()
+    return baseCountries.filter(c => c.name.toLowerCase().includes(term))
+  }, [baseCountries, countrySearchTerm])
 
   const getTourHref = (id) => {
     const isLocalDev = typeof window !== 'undefined' &&
@@ -108,11 +126,7 @@ const ContinentPage = ({
           inset: 0;
           background-size: cover;
           background-position: center;
-          background-attachment: scroll;
-          will-change: transform;
-        }
-        @media (min-width: 769px) {
-          .cp-hero-bg { background-attachment: fixed; }
+          background-attachment: fixed !important;
         }
         .cp-stats-grid {
           display: grid;
@@ -232,14 +246,11 @@ const ContinentPage = ({
         <div
           className="cp-hero-bg"
           style={{
-            backgroundImage: heroImage ? `url(${heroImage})` : 'none',
-            background: heroImage ? undefined : gradient,
+            backgroundImage: `url(${heroImage || '/images/africa.jpg'})`,
           }}
         />
         {/* Overlay */}
-        {heroImage && (
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, rgba(12,31,50,0.65) 0%, rgba(3,105,161,0.35) 55%, rgba(14,165,233,0.18) 100%)' }} />
-        )}
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, rgba(12,31,50,0.76) 0%, rgba(3,105,161,0.48) 55%, rgba(14,165,233,0.26) 100%)' }} />
         {/* Content */}
         <div style={{ position: 'relative', zIndex: 10, textAlign: 'center', padding: '0 20px', maxWidth: '820px', margin: '0 auto', width: '100%' }}>
           <span style={{
@@ -253,11 +264,11 @@ const ContinentPage = ({
             Forever Young Tours · {regionName}
           </span>
           <h1 style={{
-            fontSize: 'clamp(2.4rem, 8vw, 5.5rem)', fontWeight: 900, color: 'white',
+            fontSize: '70px', fontWeight: 900, color: 'white',
             lineHeight: 0.98, letterSpacing: '-0.04em', marginBottom: '20px',
             textShadow: '0 4px 20px rgba(0,0,0,0.4)', fontFamily: FONT,
           }}>
-            Discover {regionName}
+            <span style={{ fontWeight: 300, letterSpacing: '0.1em' }}>DISCOVER</span> {regionName.toUpperCase()}
           </h1>
           <p style={{
             fontSize: 'clamp(0.92rem, 2.2vw, 1.15rem)', color: 'rgba(255,255,255,0.86)',
@@ -319,7 +330,7 @@ const ContinentPage = ({
       {displayCountries.length > 0 && (
         <section id="destinations" className="reveal-section cp-section-pad" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
           <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
-            <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(36px, 6vw, 60px)' }}>
+            <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(24px, 4vw, 36px)' }}>
               <span style={{
                 display: 'inline-block', padding: '5px 16px', borderRadius: '9999px',
                 background: '#dbeafe', color: '#1d4ed8',
@@ -332,9 +343,28 @@ const ContinentPage = ({
                 Explore the most incredible destinations across {regionName}.
               </p>
             </div>
+            {/* Search Bar */}
+            <div className="reveal-item" style={{ maxWidth: '600px', margin: '0 auto 32px' }}>
+              <div style={{ position: 'relative' }}>
+                <Search size={20} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#6b7280', zIndex: 1 }} />
+                <input
+                  type="text"
+                  placeholder="Search countries..."
+                  value={countrySearchTerm}
+                  onChange={(e) => setCountrySearchTerm(e.target.value)}
+                  style={{
+                    width: '100%', padding: '14px 16px 14px 48px', borderRadius: '12px',
+                    border: '2px solid #e5e7eb', fontSize: '1rem', fontFamily: FONT,
+                    background: 'white', transition: 'border-color 0.2s', outline: 'none'
+                  }}
+                  onFocus={(e) => e.target.style.borderColor = '#0ea5e9'}
+                  onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
+                />
+              </div>
+            </div>
             <div className="cp-countries-grid">
               {displayCountries.map((country, i) => {
-                const img = country.convexImg ? getImageSrc(country.convexImg) : (country.img || null)
+                const img = country.convexImg ? getImageSrc(country.convexImg) : country.img
                 return (
                   <div key={i} className="reveal-item cp-card-country">
                     <div style={{ height: 'clamp(160px, 25vw, 210px)', overflow: 'hidden', position: 'relative' }}>
@@ -378,7 +408,7 @@ const ContinentPage = ({
       {/* ── TOURS ── */}
       <section id="tours" className="reveal-section cp-section-pad" style={{ background: 'linear-gradient(180deg, #ecfeff 0%, #cffafe 100%)' }}>
         <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
-          <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(28px, 5vw, 48px)' }}>
+          <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(24px, 4vw, 36px)' }}>
             <span style={{
               display: 'inline-block', padding: '5px 16px', borderRadius: '9999px',
               background: '#cffafe', color: '#0369a1',
@@ -390,6 +420,25 @@ const ContinentPage = ({
             <p style={{ fontSize: 'clamp(0.9rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '480px', margin: '0 auto', lineHeight: 1.65 }}>
               Handpicked experiences across {regionName}'s most extraordinary destinations.
             </p>
+          </div>
+          {/* Tour Search Bar */}
+          <div className="reveal-item" style={{ maxWidth: '600px', margin: '0 auto 32px' }}>
+            <div style={{ position: 'relative' }}>
+              <Search size={20} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#6b7280', zIndex: 1 }} />
+              <input
+                type="text"
+                placeholder="Search tours..."
+                value={tourSearchTerm}
+                onChange={(e) => setTourSearchTerm(e.target.value)}
+                style={{
+                  width: '100%', padding: '14px 16px 14px 48px', borderRadius: '12px',
+                  border: '2px solid #e5e7eb', fontSize: '1rem', fontFamily: FONT,
+                  background: 'white', transition: 'border-color 0.2s', outline: 'none'
+                }}
+                onFocus={(e) => e.target.style.borderColor = '#0ea5e9'}
+                onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
+              />
+            </div>
           </div>
 
           {/* Category filter */}

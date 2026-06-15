@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, MapPin, Clock, Users, Globe, ChevronRight, Star } from 'lucide-react'
+import { ArrowRight, MapPin, Clock, Users, Globe, ChevronRight, Star, Search } from 'lucide-react'
 import Footer from '../../../components/Footer'
 import SubdomainNav from '../SubdomainNav'
 import { useRegionBySlug, useCountriesByRegion, useToursByRegion, useToursByDestinationCountries } from '../../../hooks/useConvex'
@@ -28,12 +28,12 @@ const getTourHref = (id) => {
 }
 
 const AFRICA_COUNTRIES = [
-  { name: 'Rwanda',       slug: 'visit-rw', img: '/images/Rwanda.jpg',      desc: 'Land of a thousand hills — gorillas, culture, and breathtaking landscapes.' },
-  { name: 'Kenya',        slug: 'visit-ke', img: '/images/Kenya.jpg',       desc: 'Safari capital of the world — the Maasai Mara, Amboseli, and coastal paradise.' },
-  { name: 'Tanzania',     slug: 'visit-tz', img: '/images/Tanzania.jpg',    desc: 'Serengeti, Kilimanjaro, and Zanzibar — Africa\'s crown jewel.' },
-  { name: 'Ghana',        slug: 'visit-gh', img: '/images/Ghana.jpg',       desc: 'Gateway to West Africa — rich history, vibrant culture, and warm hospitality.' },
-  { name: 'South Africa', slug: 'visit-za', img: '/images/Southafrica.jpg', desc: 'The Rainbow Nation — Cape Town, Kruger, and world-class wine country.' },
-  { name: 'Morocco',      slug: 'visit-ma', img: '/images/Morroco.jpg',     desc: 'Where the Sahara meets the Atlantic — ancient medinas and golden dunes.' },
+  { name: 'Rwanda',       slug: 'discover-rw', img: '/images/Rwanda.jpg',      desc: 'Land of a thousand hills — gorillas, culture, and breathtaking landscapes.' },
+  { name: 'Kenya',        slug: 'discover-ke', img: '/images/Kenya.jpg',       desc: 'Safari capital of the world — the Maasai Mara, Amboseli, and coastal paradise.' },
+  { name: 'Tanzania',     slug: 'discover-tz', img: '/images/Tanzania.jpg',    desc: 'Serengeti, Kilimanjaro, and Zanzibar — Africa\'s crown jewel.' },
+  { name: 'Ghana',        slug: 'discover-gh', img: '/images/Ghana.jpg',       desc: 'Gateway to West Africa — rich history, vibrant culture, and warm hospitality.' },
+  { name: 'South Africa', slug: 'discover-za', img: '/images/Southafrica.jpg', desc: 'The Rainbow Nation — Cape Town, Kruger, and world-class wine country.' },
+  { name: 'Morocco',      slug: 'discover-ma', img: '/images/Morroco.jpg',     desc: 'Where the Sahara meets the Atlantic — ancient medinas and golden dunes.' },
 ]
 
 const getImageSrc = (src) => {
@@ -68,6 +68,8 @@ const TourSkeleton = () => (
 const Africa = () => {
   useReveal()
   const [activeCategory, setActiveCategory] = useState(null)
+  const [countrySearchTerm, setCountrySearchTerm] = useState('')
+  const [tourSearchTerm, setTourSearchTerm] = useState('')
 
   useEffect(() => { document.title = 'Africa Tours | Forever Young Tours' }, [])
 
@@ -81,13 +83,19 @@ const Africa = () => {
   const isLoadingTours = idTours === undefined && nameTours === undefined
   const allTours = rawTours ?? []
 
-  const filteredTours = activeCategory
-    ? allTours.filter(t => t.category === activeCategory)
-    : allTours
+  const filteredTours = allTours.filter(tour => {
+    const matchesCategory = activeCategory ? tour.category === activeCategory : true
+    if (!tourSearchTerm.trim()) return matchesCategory
+    const term = tourSearchTerm.toLowerCase()
+    return matchesCategory && (tour.name?.toLowerCase().includes(term) || tour.description?.toLowerCase().includes(term))
+  })
 
   const displayCountries = AFRICA_COUNTRIES.map(ac => {
     const cx = convexCountries.find(c => c.slug === ac.slug || c.name?.toLowerCase() === ac.name.toLowerCase())
     return { ...ac, convexImg: cx?.imageUrl }
+  }).filter(country => {
+    if (!countrySearchTerm.trim()) return true
+    return country.name.toLowerCase().includes(countrySearchTerm.toLowerCase())
   })
 
   const gradient = 'linear-gradient(135deg, #0c1f32 0%, #0369a1 100%)'
@@ -188,11 +196,11 @@ const Africa = () => {
             Forever Young Tours · Africa
           </span>
           <h1 style={{
-            fontSize: 'clamp(2.4rem, 8vw, 5.5rem)', fontWeight: 900, color: 'white',
+            fontSize: '70px', fontWeight: 900, color: 'white',
             lineHeight: 0.98, letterSpacing: '-0.04em', marginBottom: '20px',
             textShadow: '0 4px 20px rgba(0,0,0,0.4)', fontFamily: FONT,
           }}>
-            Discover Africa
+            <span style={{ fontWeight: 300, letterSpacing: '0.1em' }}>DISCOVER</span> AFRICA
           </h1>
           <p style={{
             fontSize: 'clamp(0.9rem, 2.2vw, 1.18rem)', color: 'rgba(255,255,255,0.86)',
@@ -257,12 +265,31 @@ const Africa = () => {
       {/* ── COUNTRIES ── */}
       <section id="countries" className="reveal-section africa-section-pad" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
         <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
-          <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(32px, 5vw, 60px)' }}>
+          <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(24px, 4vw, 36px)' }}>
             <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#dbeafe', color: '#1d4ed8', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px' }}>Destinations</span>
             <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.035em', marginBottom: '12px', fontFamily: FONT }}>African Destinations</h2>
             <p style={{ fontSize: 'clamp(0.9rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '500px', margin: '0 auto', lineHeight: 1.65 }}>
               Click on any country to explore its curated tours, landscapes, and travel experiences.
             </p>
+          </div>
+          {/* Search Bar */}
+          <div className="reveal-item" style={{ maxWidth: '600px', margin: '0 auto 32px' }}>
+            <div style={{ position: 'relative' }}>
+              <Search size={20} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#6b7280', zIndex: 1 }} />
+              <input
+                type="text"
+                placeholder="Search countries..."
+                value={countrySearchTerm}
+                onChange={(e) => setCountrySearchTerm(e.target.value)}
+                style={{
+                  width: '100%', padding: '14px 16px 14px 48px', borderRadius: '12px',
+                  border: '2px solid #e5e7eb', fontSize: '1rem', fontFamily: FONT,
+                  background: 'white', transition: 'border-color 0.2s', outline: 'none'
+                }}
+                onFocus={(e) => e.target.style.borderColor = '#0ea5e9'}
+                onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
+              />
+            </div>
           </div>
           <div className="africa-countries-grid">
             {displayCountries.map(country => {
@@ -300,12 +327,32 @@ const Africa = () => {
       {/* ── TOURS ── */}
       <section id="tours" className="reveal-section africa-section-pad" style={{ background: 'linear-gradient(180deg, #ecfeff 0%, #cffafe 100%)' }}>
         <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
-          <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(28px, 5vw, 48px)' }}>
+          <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(24px, 4vw, 36px)' }}>
             <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#cffafe', color: '#0369a1', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px' }}>Curated Experiences</span>
             <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.035em', marginBottom: '12px', fontFamily: FONT }}>African Tours</h2>
             <p style={{ fontSize: 'clamp(0.9rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '480px', margin: '0 auto', lineHeight: 1.65 }}>
               Handpicked experiences across the continent's most extraordinary destinations.
             </p>
+          </div>
+
+          {/* Tour Search Bar */}
+          <div className="reveal-item" style={{ maxWidth: '600px', margin: '0 auto 32px' }}>
+            <div style={{ position: 'relative' }}>
+              <Search size={20} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#6b7280', zIndex: 1 }} />
+              <input
+                type="text"
+                placeholder="Search tours..."
+                value={tourSearchTerm}
+                onChange={(e) => setTourSearchTerm(e.target.value)}
+                style={{
+                  width: '100%', padding: '14px 16px 14px 48px', borderRadius: '12px',
+                  border: '2px solid #e5e7eb', fontSize: '1rem', fontFamily: FONT,
+                  background: 'white', transition: 'border-color 0.2s', outline: 'none'
+                }}
+                onFocus={(e) => e.target.style.borderColor = '#0ea5e9'}
+                onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
+              />
+            </div>
           </div>
 
           {/* Category filter */}

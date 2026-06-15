@@ -4,37 +4,37 @@ import { Briefcase, TrendingUp, Building2, ArrowRight, Users } from 'lucide-reac
 
 const CountryOpportunities = ({ countryName, countrySlug }) => {
   const opportunities = {
-    'visit-rw': {
+    'discover-rw': {
       business: 'Rwanda offers investor-friendly policies, strong infrastructure, and growing sectors in tech, tourism, and agribusiness.',
       investment: 'Priority sectors: fintech, renewable energy, real estate, and manufacturing with government incentives.',
       trade: 'Export opportunities in coffee, tea, minerals, and handicrafts. Regional hub for East African Community.',
       manufacturing: 'Special Economic Zones with tax benefits, streamlined processes, and modern infrastructure.'
     },
-    'visit-ke': {
+    'discover-ke': {
       business: 'East Africa\'s economic powerhouse with vibrant tech scene, strong entrepreneurship culture, and regional headquarters.',
       investment: 'Hot sectors: technology, agriculture, real estate, renewable energy, and hospitality.',
       trade: 'Major export hub for flowers, tea, coffee, and manufactured goods to global markets.',
       manufacturing: 'Growing industrial base with access to EAC, COMESA markets, and port infrastructure.'
     },
-    'visit-tz': {
+    'discover-tz': {
       business: 'Large domestic market, natural resource wealth, and strategic location for regional trade.',
       investment: 'Mining, agriculture, tourism, and infrastructure projects with government support.',
       trade: 'Agricultural exports (coffee, cashews, cotton), minerals, and growing manufacturing sector.',
       manufacturing: 'Industrial zones in Dar es Salaam and Mwanza with competitive labor costs.'
     },
-    'visit-gh': {
+    'discover-gh': {
       business: 'Stable democracy, business-friendly climate, and gateway to West African markets.',
       investment: 'Gold, cocoa, oil & gas, real estate, and technology sectors with strong returns.',
       trade: 'Leading cocoa exporter, growing tech services, and regional trade hub.',
       manufacturing: 'Automotive assembly, food processing, and textile opportunities.'
     },
-    'visit-za': {
+    'discover-za': {
       business: 'Africa\'s most developed economy with world-class infrastructure and financial services.',
       investment: 'Diversified economy: mining, manufacturing, finance, renewable energy, and tech.',
       trade: 'Sophisticated export market for wine, automotive parts, minerals, and services.',
       manufacturing: 'Advanced industrial base with automotive, aerospace, and pharmaceutical sectors.'
     },
-    'visit-ma': {
+    'discover-ma': {
       business: 'Strategic gateway between Europe and Africa with strong trade agreements.',
       investment: 'Automotive, aerospace, tourism, renewable energy, and agriculture sectors.',
       trade: 'Export hub for automotive parts, textiles, phosphates, and agricultural products.',

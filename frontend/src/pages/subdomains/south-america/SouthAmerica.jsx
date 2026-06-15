@@ -22,7 +22,7 @@ const SouthAmerica = () => (
     regionSlug="south-america"
     regionName="South America"
     tagline="Breathtaking landscapes where the Amazon breathes life into the world, Machu Picchu pierces the clouds, Iguazu thunders, and tango fills the Buenos Aires nights."
-    heroImage="/images/americas 1.jpg"
+    heroImage="/images/lisanto-D-zjBZPoWGk-unsplash.jpg"
     accentFrom="#14532d"
     accentTo="#16a34a"
     staticCountries={countries}

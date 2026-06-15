@@ -1,5 +1,6 @@
 import React from 'react'
 import { HiGlobeAlt, HiLightningBolt, HiUsers, HiOfficeBuilding, HiArrowCircleUp, HiLockClosed, HiArrowRight } from 'react-icons/hi'
+import OpportunityForm from '../../components/OpportunityForm'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -271,6 +272,9 @@ const Trade = () => {
           </a>
         </div>
       </section>
+
+      {/* CONTACT FORM */}
+      <OpportunityForm type="Trade" title="Become a Trade Partner" />
     </div>
   )
 }

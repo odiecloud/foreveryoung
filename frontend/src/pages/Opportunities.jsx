@@ -75,11 +75,16 @@ const Opportunities = () => {
         paddingRight: '20px',
         background: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 60%, #0ea5e9 100%)',
         position: 'relative',
-        overflow: 'hidden'
+        overflow: 'hidden',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        minHeight: '80vh'
       }}>
-        <div className="absolute inset-0 opacity-20">
-          <img src="/images/Global Curated Experiences.jpg" alt="" className="w-full h-full object-cover" />
+        <div style={{ position: 'absolute', inset: 0, opacity: 0.3 }}>
+          <img src="/images/luca-bravo-O453M2Liufs-unsplash.jpg" alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         </div>
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.4) 0%, rgba(3,105,161,0.3) 60%, rgba(14,165,233,0.2) 100%)' }} />
         <div className="max-w-6xl mx-auto text-center relative z-10">
           <h1 className="text-5xl md:text-6xl font-black text-white mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
             Travel with <span style={{ color: '#7dd3fc' }}>Purpose & Profit</span>

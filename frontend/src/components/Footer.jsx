@@ -64,10 +64,11 @@ const Footer = () => {
           <div className="footer-columns" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '32px' }}>
             <div>
               <ColHeading>Ecosystem</ColHeading>
+              <FooterLink to="/solutions/investment">Investment</FooterLink>
+              <FooterLink to="/solutions/trade">Trade</FooterLink>
               <FooterLink to="/solutions/business-opportunities">Business Opportunities</FooterLink>
-              <FooterLink to="/solutions/trade">Trade & Commerce</FooterLink>
-              <FooterLink to="/solutions/career-opportunities">Career Opportunities</FooterLink>
-              <FooterLink to="/solutions/partnerships">Partnerships</FooterLink>
+              <FooterLink to="/solutions/careers">Careers</FooterLink>
+              <FooterLink to="/solutions/manufacturing">Manufacturing</FooterLink>
             </div>
 
             <div>

@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Clock, Users, MapPin, Star, Globe, Camera, Sun, Heart, Flag, Map } from 'lucide-react'
+import { ArrowRight, Clock, Users, MapPin, Star, Globe, Camera, Sun, Heart, Flag, Map, Search } from 'lucide-react'
 import Footer from '../../../components/Footer'
 import SubdomainNav from '../SubdomainNav'
 import CountryOpportunities from '../../../components/CountryOpportunities'
@@ -23,7 +23,7 @@ const TOUR_CATEGORIES = [
 ]
 
 const COUNTRY_DATA = {
-  'visit-rw': {
+  'discover-rw': {
     name: 'Rwanda', heroImage: '/images/Rwanda.jpg',
     description: 'The Land of a Thousand Hills — where mountain gorillas roam ancient rainforests, rolling green hills stretch to the horizon, and a resilient nation has built one of Africa\'s most inspiring success stories.',
     highlights: [
@@ -35,7 +35,7 @@ const COUNTRY_DATA = {
       { icon: 'heart', title: 'Lake Kivu', desc: 'Stunning freshwater lake on the Congo border — perfect for relaxation, kayaking, and island hopping.' },
     ],
   },
-  'visit-ke': {
+  'discover-ke': {
     name: 'Kenya', heroImage: '/images/Kenya.jpg',
     description: 'The safari capital of the world — where the Great Migration thunders across the Maasai Mara, snow-capped Kilimanjaro frames vast elephant herds, and the Indian Ocean coast offers paradise-level beaches.',
     highlights: [
@@ -47,7 +47,7 @@ const COUNTRY_DATA = {
       { icon: 'flag', title: 'Maasai Culture', desc: 'Engage with the iconic Maasai people — their traditions, beadwork, and warrior culture are unforgettable.' },
     ],
   },
-  'visit-tz': {
+  'discover-tz': {
     name: 'Tanzania', heroImage: '/images/Tanzania.jpg',
     description: 'Africa\'s crown jewel — where the Serengeti hosts the world\'s greatest wildlife spectacle, Kilimanjaro pierces the clouds, and Zanzibar\'s spice-scented beaches await at the end of every adventure.',
     highlights: [
@@ -59,7 +59,7 @@ const COUNTRY_DATA = {
       { icon: 'camera', title: 'Tarangire Park', desc: "Famous for its ancient baobab trees and massive elephant herds — a photographer's dream destination." },
     ],
   },
-  'visit-gh': {
+  'discover-gh': {
     name: 'Ghana', heroImage: '/images/Ghana.jpg',
     description: 'Gateway to West Africa — where ancient empires shaped the continent, vibrant culture pulses through every city, warm hospitality is legendary, and the roots of the African diaspora run deep.',
     highlights: [
@@ -71,7 +71,7 @@ const COUNTRY_DATA = {
       { icon: 'star', title: 'Volta Region', desc: "Breathtaking landscapes, waterfalls, and Lake Volta — the world's largest artificial lake by surface area." },
     ],
   },
-  'visit-za': {
+  'discover-za': {
     name: 'South Africa', heroImage: '/images/Southafrica.jpg',
     description: 'The Rainbow Nation — where Cape Town\'s iconic Table Mountain meets world-class wine estates, the Big Five roam Kruger National Park, and eleven official languages tell a story of extraordinary diversity.',
     highlights: [
@@ -83,7 +83,7 @@ const COUNTRY_DATA = {
       { icon: 'flag', title: 'Robben Island', desc: "UNESCO Heritage Site where Nelson Mandela was imprisoned — a moving and essential piece of history." },
     ],
   },
-  'visit-ma': {
+  'discover-ma': {
     name: 'Morocco', heroImage: '/images/Morroco.jpg',
     description: 'Where the Sahara meets the Atlantic — ancient medinas echo with centuries of trade, the Atlas Mountains shelter Berber villages, and the golden dunes of the Sahara stretch endlessly to the horizon.',
     highlights: [
@@ -95,7 +95,7 @@ const COUNTRY_DATA = {
       { icon: 'camera', title: 'Essaouira', desc: "A windswept Atlantic coastal city with a beautifully preserved Portuguese rampart and vibrant arts scene." },
     ],
   },
-  'visit-ug': {
+  'discover-ug': {
     name: 'Uganda', heroImage: '/images/ajaaibu-91xw4_T51mE-unsplash.jpg',
     description: 'The Pearl of Africa — where mountain gorillas and chimpanzees share ancient forests, the mighty Nile begins its 6,000km journey, and the equator runs through one of the continent\'s most biodiverse nations.',
     highlights: [
@@ -107,7 +107,7 @@ const COUNTRY_DATA = {
       { icon: 'flag', title: 'Lake Victoria', desc: "Africa's largest lake — a vast inland sea spanning three countries with island communities and rich fishing traditions." },
     ],
   },
-  'visit-ng': {
+  'discover-ng': {
     name: 'Nigeria', heroImage: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg',
     description: 'Africa\'s most populous nation and largest economy — a powerhouse of culture, music, film, and entrepreneurship where over 250 ethnic groups create an extraordinary mosaic of traditions and ambitions.',
     highlights: [
@@ -119,7 +119,7 @@ const COUNTRY_DATA = {
       { icon: 'camera', title: 'Lekki Conservation', desc: "Walk Africa's longest canopy walkway through mangrove forests just outside Lagos city." },
     ],
   },
-  'visit-eg': {
+  'discover-eg': {
     name: 'Egypt', heroImage: 'https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1600&q=80',
     description: 'The cradle of civilization — where the Great Pyramids of Giza have stood for 4,500 years, the Nile Valley harbours the world\'s greatest concentration of ancient monuments, and modern Cairo buzzes with 20 million souls.',
     highlights: [
@@ -157,6 +157,7 @@ const TourSkeleton = () => (
 const CountryPage = ({ countrySlug }) => {
   useReveal()
   const [activeCategory, setActiveCategory] = useState(null)
+  const [tourSearchTerm, setTourSearchTerm] = useState('')
 
   const data = COUNTRY_DATA[countrySlug] || {}
   const { name: countryName = countrySlug, heroImage = '', description = '', highlights = [] } = data
@@ -170,7 +171,17 @@ const CountryPage = ({ countrySlug }) => {
   const rawTours = (idTours && idTours.length > 0) ? idTours : nameTours
   const isLoadingTours = idTours === undefined && nameTours === undefined
   const allTours = rawTours ?? []
-  const filteredTours = activeCategory ? allTours.filter(t => t.category === activeCategory) : allTours
+  const filteredTours = useMemo(() => {
+    let tours = activeCategory ? allTours.filter(t => t.category === activeCategory) : allTours
+    if (tourSearchTerm.trim()) {
+      const term = tourSearchTerm.toLowerCase()
+      tours = tours.filter(t => 
+        t.name?.toLowerCase().includes(term) || 
+        t.description?.toLowerCase().includes(term)
+      )
+    }
+    return tours
+  }, [allTours, activeCategory, tourSearchTerm])
 
   const getTourHref = (id) => {
     const isLocalDev = typeof window !== 'undefined' &&
@@ -259,7 +270,7 @@ const CountryPage = ({ countrySlug }) => {
             lineHeight: 0.98, letterSpacing: '-0.04em', marginBottom: '20px',
             textShadow: '0 4px 20px rgba(0,0,0,0.4)', fontFamily: FONT,
           }}>
-            Discover {countryName}
+            <span style={{ fontWeight: 300, letterSpacing: '0.1em' }}>DISCOVER</span> {countryName}
           </h1>
           <p style={{
             fontSize: 'clamp(0.9rem, 2vw, 1.12rem)', color: 'rgba(255,255,255,0.88)',
@@ -369,10 +380,30 @@ const CountryPage = ({ countrySlug }) => {
       {/* ── TOURS ── */}
       <section id="tours" className="reveal-section cp-section-pad" style={{ background: 'linear-gradient(180deg, #ecfeff 0%, #cffafe 100%)' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(28px, 5vw, 48px)' }}>
+          <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(24px, 4vw, 36px)' }}>
             <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#cffafe', color: '#0369a1', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px' }}>Featured Tours</span>
             <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '10px', fontFamily: FONT }}>{countryName} Travel Packages</h2>
             <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '460px', margin: '0 auto', lineHeight: 1.65 }}>Premium curated tours including {countryName} in 7 Days, Signature Circuits, and custom itineraries.</p>
+          </div>
+
+          {/* Tour Search Bar */}
+          <div className="reveal-item" style={{ maxWidth: '600px', margin: '0 auto 32px' }}>
+            <div style={{ position: 'relative' }}>
+              <Search size={20} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#6b7280', zIndex: 1 }} />
+              <input
+                type="text"
+                placeholder="Search tours..."
+                value={tourSearchTerm}
+                onChange={(e) => setTourSearchTerm(e.target.value)}
+                style={{
+                  width: '100%', padding: '14px 16px 14px 48px', borderRadius: '12px',
+                  border: '2px solid #e5e7eb', fontSize: '1rem', fontFamily: FONT,
+                  background: 'white', transition: 'border-color 0.2s', outline: 'none'
+                }}
+                onFocus={(e) => e.target.style.borderColor = '#0ea5e9'}
+                onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
+              />
+            </div>
           </div>
 
           {/* Category filter */}

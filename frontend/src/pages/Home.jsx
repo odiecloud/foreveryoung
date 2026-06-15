@@ -8,21 +8,21 @@ import { CheckCircle, Zap, Globe, Star, ArrowRight, Briefcase, Lightbulb, Users,
 import { useNavigate, Link } from 'react-router-dom'
 
 const SLUG_MAP = {
-  'Rwanda': 'visit-rw', 'Kenya': 'visit-ke', 'Ghana': 'visit-gh',
-  'Morocco': 'visit-ma', 'Tanzania': 'visit-tz', 'South Africa': 'visit-za',
-  'Uganda': 'visit-ug', 'Nigeria': 'visit-ng', 'Egypt': 'visit-eg',
+  'Rwanda': 'discover-rw', 'Kenya': 'discover-ke', 'Ghana': 'discover-gh',
+  'Morocco': 'discover-ma', 'Tanzania': 'discover-tz', 'South Africa': 'discover-za',
+  'Uganda': 'discover-ug', 'Nigeria': 'discover-ng', 'Egypt': 'discover-eg',
   'Africa': 'africa', 'Caribbean': 'caribbean', 'Europe': 'europe',
   'Asia': 'asia', 'North America': 'north-america', 'South America': 'south-america',
   'Oceania': 'oceania',
 }
-const COUNTRY_SLUGS = new Set(['visit-rw','visit-ke','visit-gh','visit-ma','visit-tz','visit-za','visit-ug','visit-ng','visit-eg'])
+const COUNTRY_SLUGS = new Set(['discover-rw','discover-ke','discover-gh','discover-ma','discover-tz','discover-za','discover-ug','discover-ng','discover-eg'])
 
 const getDestinationHref = (name) => {
   const slug = SLUG_MAP[name]
   if (!slug) return `/tours`
   const isLocalDev = typeof window !== 'undefined' &&
     (window.location.hostname === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(window.location.hostname))
-  if (isLocalDev) return COUNTRY_SLUGS.has(slug) ? `/subdomains/country/${slug}` : `/subdomains/${slug}`
+  if (isLocalDev) return COUNTRY_SLUGS.has(slug) ? `/subdomains/country/${slug}` : `/discover/${slug}`
   const parts = window.location.hostname.split('.')
   const base = parts.length >= 2 ? parts.slice(-2).join('.') : 'iforeveryoungtours.com'
   return `https://${slug}.${base}`
@@ -131,7 +131,7 @@ const Home = () => {
           animation: fadeInOut 4s ease-in-out;
         }
         .home-hero-content {
-          padding-top: calc(7rem + 20px);
+          padding-top: calc(7rem - 20px);
           padding-left: 60px;
           padding-right: 60px;
           display: flex;
@@ -312,7 +312,7 @@ const Home = () => {
 
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'nowrap', justifyContent: 'flex-start' }}>
               <a
-                href="/subdomains/africa"
+                href="/discover/africa"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -746,9 +746,6 @@ const Home = () => {
           })()}
         </div>
       </section>
-
-      {/* FEATURED OPPORTUNITIES SECTION */}
-      <FeaturedOpportunities />
 
       {/* FEATURED TOURS SECTION */}
       <section className="py-24 px-6 reveal-section" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>

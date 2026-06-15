@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react'
 import { HiMenu, HiX, HiGlobeAlt, HiMail, HiChevronDown, HiBriefcase, HiOfficeBuilding, HiCurrencyDollar, HiCog, HiUserGroup, HiGlobe, HiMap, HiTag, HiViewBoards, HiUsers, HiSparkles, HiCube, HiPaperAirplane, HiBookOpen, HiShieldCheck, HiHeart, HiQuestionMarkCircle, HiInformationCircle, HiLightningBolt, HiCheckCircle, HiScale, HiUserAdd } from 'react-icons/hi'
 import { Link, useLocation } from 'react-router-dom'
+import { GiSouthAmerica, GiAfrica, GiEarthAfricaEurope, GiEarthAsiaOceania, GiEarthAmerica } from "react-icons/gi"
+import { FaEarthOceania } from "react-icons/fa6"
+import { FaGlobeEurope, FaGlobeAsia } from "react-icons/fa";
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -34,9 +37,9 @@ const Navbar = ({ topbarVisible }) => {
 
   const navItems = [
     {
-      label: 'Discover the World', to: '/subdomains/africa', hasDropdown: true,
+      label: 'Discover the World', to: '/discover/africa', hasDropdown: true,
       dropdownItems: [
-        { label: 'Africa', to: '/subdomains/africa', icon: <HiGlobe size={18} />, hasSubmenu: true,
+        { label: 'Africa', to: '/discover/africa', icon: <GiAfrica size={18} />, hasSubmenu: true,
           submenu: [
             { label: 'West Africa', to: '/subdomains/africa/west-africa' },
             { label: 'East Africa', to: '/subdomains/africa/east-africa' },
@@ -45,8 +48,8 @@ const Navbar = ({ topbarVisible }) => {
             { label: 'Southern Africa', to: '/subdomains/africa/southern-africa' },
           ]
         },
-        { label: 'Europe', to: '/subdomains/europe', icon: <HiGlobe size={18} /> },
-        { label: 'Asia', to: '/subdomains/asia', icon: <HiGlobe size={18} />, hasSubmenu: true,
+        { label: 'Europe', to: '/discover/europe', icon: <GiEarthAfricaEurope size={18} /> },
+        { label: 'Asia', to: '/discover/asia', icon: <GiEarthAsiaOceania size={18} />, hasSubmenu: true,
           submenu: [
             { label: 'South Asia', to: '/subdomains/asia/south-asia' },
             { label: 'Southeast Asia', to: '/subdomains/asia/southeast-asia' },
@@ -54,12 +57,12 @@ const Navbar = ({ topbarVisible }) => {
             { label: 'Central Asia', to: '/subdomains/asia/central-asia' },
           ]
         },
-        { label: 'Middle East', to: '/subdomains/middle-east', icon: <HiGlobe size={18} /> },
-        { label: 'North America', to: '/subdomains/north-america', icon: <HiGlobe size={18} /> },
-        { label: 'South America', to: '/subdomains/south-america', icon: <HiGlobe size={18} /> },
-        { label: 'Central America', to: '/subdomains/central-america', icon: <HiGlobe size={18} /> },
-        { label: 'Caribbean', to: '/subdomains/caribbean', icon: <HiGlobe size={18} /> },
-        { label: 'Asia Pacific', to: '/subdomains/oceania', icon: <HiGlobe size={18} />, hasSubmenu: true,
+        { label: 'Middle East', to: '/discover/middle-east', icon: <FaGlobeEurope size={18} /> },
+        { label: 'North America', to: '/discover/north-america', icon: <GiEarthAmerica size={18} /> },
+        { label: 'South America', to: '/discover/south-america', icon: <GiSouthAmerica size={18} /> },
+        { label: 'Central America', to: '/discover/central-america', icon: <GiEarthAmerica size={18} /> },
+        { label: 'Caribbean', to: '/discover/caribbean', icon: <FaGlobeAsia size={18} /> },
+        { label: 'Asia Pacific', to: '/discover/oceania', icon: <FaEarthOceania size={18} />, hasSubmenu: true,
           submenu: [
             { label: 'Australia', to: '/subdomains/oceania/australia' },
             { label: 'New Zealand', to: '/subdomains/oceania/new-zealand' },
@@ -92,7 +95,7 @@ const Navbar = ({ topbarVisible }) => {
         { label: 'Travel Services', to: '/tours/travel-services', icon: <HiPaperAirplane size={18} /> },
       ]
     },
-    { label: 'Experiences', to: '/experiences', hasDropdown: false },
+    { label: 'Blog', to: '/blog', hasDropdown: false },
     { label: 'Shop', to: 'https://shop.iforeveryoungtours.com/', external: true, hasDropdown: false },
     {
       label: 'Resources', to: '/resources', hasDropdown: true,
@@ -103,7 +106,7 @@ const Navbar = ({ topbarVisible }) => {
         { label: 'Packing Lists', to: '/resources/packing-lists', icon: <HiBriefcase size={18} /> },
         { label: 'FAQs', to: '/resources/faqs', icon: <HiQuestionMarkCircle size={18} /> },
         { label: 'Affiliate Toolkit', to: '/resources/affiliate-toolkit', icon: <HiCog size={18} /> },
-        { label: 'Blog', to: '/blog', icon: <HiBookOpen size={18} /> },
+        { label: 'Experiences', to: '/experiences', icon: <HiSparkles size={18} /> },
         { label: 'Press', to: '/press', icon: <HiInformationCircle size={18} /> },
       ]
     },

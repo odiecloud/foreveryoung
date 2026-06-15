@@ -88,7 +88,7 @@ import Europe from './pages/subdomains/europe/Europe'
 import Asia from './pages/subdomains/asia/Asia'
 import NorthAmerica from './pages/subdomains/north-america/NorthAmerica'
 import SouthAmerica from './pages/subdomains/south-america/SouthAmerica'
-import CentralAmerica from './pages/subdomains/central-america'
+import CentralAmerica from './pages/subdomains/central-america/CentralAmerica'
 import Oceania from './pages/subdomains/oceania/Oceania'
 import MiddleEast from './pages/subdomains/middle-east/MiddleEast'
 import { getSubdomainSlug } from './hooks/useConvex'
@@ -233,6 +233,17 @@ function App() {
               <Route path="/admin/store" element={<Navigate to="/admin/dashboard?tab=store" replace />} />
               <Route path="/admin/system-stats" element={<Navigate to="/admin/dashboard" replace />} />
 
+              {/* ── Discover Routes (Continents as main pages) ── */}
+              <Route path="/discover/africa" element={<Africa />} />
+              <Route path="/discover/caribbean" element={<Caribbean />} />
+              <Route path="/discover/europe" element={<Europe />} />
+              <Route path="/discover/asia" element={<Asia />} />
+              <Route path="/discover/middle-east" element={<MiddleEast />} />
+              <Route path="/discover/north-america" element={<NorthAmerica />} />
+              <Route path="/discover/south-america" element={<SouthAmerica />} />
+              <Route path="/discover/central-america" element={<CentralAmerica />} />
+              <Route path="/discover/oceania" element={<Oceania />} />
+
               {/* ── Subdomain Dev Routes (localhost only) ── */}
               {/* Tour detail within a continent subdomain dev path */}
               <Route path="/subdomains/:slug/tour/:tourId" element={<SubdomainTourDetailDev />} />
@@ -251,15 +262,15 @@ function App() {
               {/* African country pages — path mirrors subdomain slug */}
               <Route path="/subdomains/africa/rwanda" element={<Rwanda />} />
               <Route path="/subdomains/africa/kenya" element={<Kenya />} />
-              <Route path="/subdomains/country/visit-rw" element={<Rwanda />} />
-              <Route path="/subdomains/country/visit-ke" element={<Kenya />} />
-              <Route path="/subdomains/country/visit-tz" element={<Tanzania />} />
-              <Route path="/subdomains/country/visit-gh" element={<Ghana />} />
-              <Route path="/subdomains/country/visit-za" element={<SouthAfrica />} />
-              <Route path="/subdomains/country/visit-ma" element={<Morocco />} />
-              <Route path="/subdomains/country/visit-ug" element={<Uganda />} />
-              <Route path="/subdomains/country/visit-ng" element={<Nigeria />} />
-              <Route path="/subdomains/country/visit-eg" element={<Egypt />} />
+              <Route path="/subdomains/country/discover-rw" element={<Rwanda />} />
+              <Route path="/subdomains/country/discover-ke" element={<Kenya />} />
+              <Route path="/subdomains/country/discover-tz" element={<Tanzania />} />
+              <Route path="/subdomains/country/discover-gh" element={<Ghana />} />
+              <Route path="/subdomains/country/discover-za" element={<SouthAfrica />} />
+              <Route path="/subdomains/country/discover-ma" element={<Morocco />} />
+              <Route path="/subdomains/country/discover-ug" element={<Uganda />} />
+              <Route path="/subdomains/country/discover-ng" element={<Nigeria />} />
+              <Route path="/subdomains/country/discover-eg" element={<Egypt />} />
             </Routes>
           </BrowserRouter>
         </SubscribeProvider>
