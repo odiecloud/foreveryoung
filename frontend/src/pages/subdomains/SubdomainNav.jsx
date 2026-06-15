@@ -99,9 +99,8 @@ const SubdomainNav = ({ label }) => (
         <img
           src="/images/FYT_Logo.png"
           alt="Forever Young Tours"
-          style={{ height: '48px', width: 'auto', objectFit: 'contain', flexShrink: 0 }}
+          style={{ height: '64px', width: 'auto', objectFit: 'contain', flexShrink: 0 }}
         />
-        <span className="sn-brand-text">Forever Young Tours</span>
       </Link>
 
       {/* RIGHT — main site + book CTA */}

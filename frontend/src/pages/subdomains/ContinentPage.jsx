@@ -365,8 +365,22 @@ const ContinentPage = ({
             <div className="cp-countries-grid">
               {displayCountries.map((country, i) => {
                 const img = country.convexImg ? getImageSrc(country.convexImg) : country.img
+                const getCountryHref = (countryName) => {
+                  const slugMap = {
+                    'Rwanda': 'discover-rw', 'Kenya': 'discover-ke', 'Tanzania': 'discover-tz',
+                    'Ghana': 'discover-gh', 'South Africa': 'discover-za', 'Morocco': 'discover-ma',
+                    'Uganda': 'discover-ug', 'Nigeria': 'discover-ng', 'Egypt': 'discover-eg'
+                  }
+                  const slug = slugMap[countryName] || countryName.toLowerCase().replace(/\s+/g, '-')
+                  const isLocalDev = typeof window !== 'undefined' &&
+                    (window.location.hostname === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(window.location.hostname))
+                  if (isLocalDev) return `/subdomains/country/${slug}`
+                  const host = typeof window !== 'undefined' ? window.location.hostname : ''
+                  const domain = host.split('.').slice(-2).join('.') || 'iforeveryoungtours.com'
+                  return `https://${slug}.${domain}`
+                }
                 return (
-                  <div key={i} className="reveal-item cp-card-country">
+                  <Link key={i} to={getCountryHref(country.name)} className="reveal-item cp-card-country" style={{ textDecoration: 'none', display: 'block' }}>
                     <div style={{ height: 'clamp(160px, 25vw, 210px)', overflow: 'hidden', position: 'relative' }}>
                       {img
                         ? <img src={img} alt={country.name} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.6s ease' }}
@@ -397,7 +411,7 @@ const ContinentPage = ({
                         Explore {country.name} <ArrowRight size={13} />
                       </div>
                     </div>
-                  </div>
+                  </Link>
                 )
               })}
             </div>

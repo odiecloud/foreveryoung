@@ -7,6 +7,9 @@ const countries = [
   { name: 'Panama',     img: 'https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=800&q=80', desc: 'The Panama Canal, San Blas Islands paradise, cloud forests, and vibrant Panama City skyline.' },
   { name: 'Guatemala',  img: 'https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&fit=crop&w=800&q=80', desc: 'Mayan temples at Tikal, colonial Antigua, volcanic Lake Atitlán, and vibrant indigenous culture.' },
   { name: 'Belize',     img: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80', desc: 'Great Blue Hole diving, Mayan ruins, barrier reef snorkeling, and Caribbean English charm.' },
+  { name: 'Guatemala', img: 'https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?auto=format&fit=crop&w=800&q=80', desc: 'Ancient Mayan civilizations, colorful colonial cities, volcanic highlands, and Lake Atitlán\'s mystical beauty.' },
+  { name: 'Nicaragua', img: 'https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=800&q=80', desc: 'Colonial Granada, volcanic islands, pristine Pacific surf beaches, and warm hospitality.' },
+  { name: 'Honduras', img: 'https://images.unsplash.com/photo-1535330380-cc7e9cd05c61?auto=format&fit=crop&w=800&q=80', desc: 'Copán Mayan ruins, Bay Islands diving paradise, and untouched Caribbean colony.' },
 ]
 
 const whyItems = [
