@@ -99,7 +99,7 @@ const ContinentPage = ({
   const baseCountries = staticCountries.length > 0
     ? staticCountries.map(sc => {
         const cx = convexCountries.find(c => c.name?.toLowerCase() === sc.name.toLowerCase())
-        return { ...sc, convexImg: cx?.imageUrl }
+        return { ...sc, convexImg: sc.img ? null : cx?.imageUrl }
       })
     : convexCountries.map(c => ({ name: c.name, img: c.imageUrl, desc: c.description || '', convexImg: null }))
 
@@ -374,7 +374,7 @@ const ContinentPage = ({
             </div>
             <div className="cp-countries-grid">
               {displayCountries.map((country, i) => {
-                const img = country.convexImg ? getImageSrc(country.convexImg) : country.img
+                const img = country.img || (country.convexImg ? getImageSrc(country.convexImg) : null)
                 const getCountryHref = (countryName) => {
                   const slugMap = {
                     'Rwanda': 'discover-rw', 'Kenya': 'discover-ke', 'Tanzania': 'discover-tz',
