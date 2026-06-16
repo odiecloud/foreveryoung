@@ -402,3 +402,8 @@ export const useNotifications = (userId) => {
 export const useBackfillTourLinks = () => {
   return useMutation(api.tours.backfillCountryRegionLinks);
 };
+
+// ===== CONTACT MESSAGES HOOKS =====
+export const useCreateContactMessage = () => {
+  return useMutation(api.contactMessages.create);
+};

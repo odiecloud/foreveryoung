@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
-import { Send } from 'lucide-react'
+import { Send, CheckCircle, AlertCircle } from 'lucide-react'
+import { useCreateContactMessage } from '../hooks/useConvex'
 
 const FONT = "'Inter', system-ui, sans-serif"
 
@@ -12,11 +13,36 @@ const OpportunityForm = ({ type, title }) => {
     message: ''
   })
 
-  const handleSubmit = (e) => {
+  const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState(null)
+  const createContactMessage = useCreateContactMessage()
+
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    console.log(`${type} form submitted:`, formData)
-    alert(`Thank you for your interest in ${type}. We'll be in touch soon!`)
-    setFormData({ name: '', email: '', phone: '', company: '', message: '' })
+    setSending(true)
+    setError(null)
+    
+    try {
+      const fullMessage = `Company/Organization: ${formData.company || 'N/A'}\n\n${formData.message}`
+      
+      await createContactMessage({
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        subject: `${type} Inquiry from ${formData.name}`,
+        message: fullMessage
+      })
+      
+      setSubmitted(true)
+      setFormData({ name: '', email: '', phone: '', company: '', message: '' })
+      setTimeout(() => setSubmitted(false), 5000)
+    } catch (err) {
+      setError('Failed to submit your interest. Please try again.')
+      console.error('Error submitting opportunity form:', err)
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -30,6 +56,26 @@ const OpportunityForm = ({ type, title }) => {
             Fill out the form below and our team will get back to you within 24-48 hours.
           </p>
         </div>
+
+        {submitted && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '16px 20px', background: '#f0fdf4', border: '2px solid #86efac', borderRadius: '12px', marginBottom: '24px' }}>
+            <CheckCircle size={22} style={{ color: '#16a34a', flexShrink: 0 }} />
+            <div>
+              <p style={{ fontWeight: 700, color: '#15803d', fontFamily: FONT, margin: 0 }}>Message sent successfully!</p>
+              <p style={{ fontSize: '0.88rem', color: '#166534', fontFamily: FONT, margin: 0 }}>We'll get back to you within 24-48 hours.</p>
+            </div>
+          </div>
+        )}
+
+        {error && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '16px 20px', background: '#fef2f2', border: '2px solid #fecaca', borderRadius: '12px', marginBottom: '24px' }}>
+            <AlertCircle size={22} style={{ color: '#dc2626', flexShrink: 0 }} />
+            <div>
+              <p style={{ fontWeight: 700, color: '#991b1b', fontFamily: FONT, margin: 0 }}>Error</p>
+              <p style={{ fontSize: '0.88rem', color: '#7f1d1d', fontFamily: FONT, margin: 0 }}>{error}</p>
+            </div>
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} style={{
           background: 'white',
@@ -163,6 +209,7 @@ const OpportunityForm = ({ type, title }) => {
 
             <button
               type="submit"
+              disabled={sending}
               style={{
                 width: '100%',
                 padding: '16px',
@@ -173,24 +220,27 @@ const OpportunityForm = ({ type, title }) => {
                 fontSize: '1.05rem',
                 fontWeight: 700,
                 fontFamily: FONT,
-                cursor: 'pointer',
+                cursor: sending ? 'not-allowed' : 'pointer',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '10px',
                 boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)',
-                transition: 'transform 0.2s, box-shadow 0.2s'
+                transition: 'transform 0.2s, box-shadow 0.2s',
+                opacity: sending ? 0.7 : 1
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-2px)'
-                e.currentTarget.style.boxShadow = '0 6px 28px rgba(14, 165, 233, 0.4)'
+                if (!sending) {
+                  e.currentTarget.style.transform = 'translateY(-2px)'
+                  e.currentTarget.style.boxShadow = '0 6px 28px rgba(14, 165, 233, 0.4)'
+                }
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'translateY(0)'
                 e.currentTarget.style.boxShadow = '0 4px 20px rgba(14, 165, 233, 0.3)'
               }}
             >
-              <span>Submit Interest</span>
+              <span>{sending ? 'Submitting...' : 'Submit Interest'}</span>
               <Send size={18} />
             </button>
           </div>

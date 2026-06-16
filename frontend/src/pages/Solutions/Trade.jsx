@@ -249,27 +249,27 @@ const Trade = () => {
         </div>
       </section>
 
-      {/* CTA SECTION */}
-      <section className="py-20 px-6 animate-fade-in-up" style={{
-        background: 'linear-gradient(135deg, rgba(14, 165, 233, 0.08) 0%, rgba(3, 105, 161, 0.06) 100%)'
-      }}>
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-4xl font-black text-gray-900 mb-4" style={{ fontFamily: FONT }}>
-            Ready to Trade?
-          </h2>
-          <p className="text-lg text-gray-700 mb-8 font-semibold" style={{ fontFamily: FONT }}>
-            Join our network of global trade partners and expand your business across Africa.
+      {/* CONTACT INFO SECTION */}
+      <section style={{ padding: '60px 24px', background: '#f8fafc' }}>
+        <div style={{ maxWidth: '700px', margin: '0 auto', textAlign: 'center' }}>
+          <h2 style={{ fontSize: '2rem', fontWeight: 900, color: '#0c1f32', marginBottom: '10px', fontFamily: "'Inter', system-ui, sans-serif" }}>Get in Touch</h2>
+          <p style={{ fontSize: '1rem', color: '#587089', marginBottom: '40px', fontFamily: "'Inter', system-ui, sans-serif" }}>
+            Have questions about trade opportunities? Reach out to us directly.
           </p>
-          <a
-            href="#partnership"
-            className="inline-flex items-center gap-2 py-4 px-8 rounded-full text-white font-black text-lg transition-all hover:shadow-lg hover:-translate-y-0.5"
-            style={{
-              background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
-              boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
-            }}
-          >
-            <HiArrowRight size={22} /> Become a Trade Partner
-          </a>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', marginTop: '32px' }}>
+            <div style={{ padding: '24px', background: 'white', borderRadius: '16px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', border: '1px solid #e5e7eb' }}>
+              <div style={{ marginBottom: '12px', fontSize: '0.9rem', fontWeight: 700, color: '#0369a1', textTransform: 'uppercase', letterSpacing: '0.05em', fontFamily: "'Inter', system-ui, sans-serif" }}>Email</div>
+              <a href="mailto:info@iforeveryoungtours.com" style={{ fontSize: '1rem', fontWeight: 700, color: '#0c1f32', textDecoration: 'none', fontFamily: "'Inter', system-ui, sans-serif" }}>
+                info@iforeveryoungtours.com
+              </a>
+            </div>
+            <div style={{ padding: '24px', background: 'white', borderRadius: '16px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', border: '1px solid #e5e7eb' }}>
+              <div style={{ marginBottom: '12px', fontSize: '0.9rem', fontWeight: 700, color: '#0369a1', textTransform: 'uppercase', letterSpacing: '0.05em', fontFamily: "'Inter', system-ui, sans-serif" }}>Phone</div>
+              <a href="tel:+16787017785" style={{ fontSize: '1rem', fontWeight: 700, color: '#0c1f32', textDecoration: 'none', fontFamily: "'Inter', system-ui, sans-serif" }}>
+                +1 (678) 701-7785
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 

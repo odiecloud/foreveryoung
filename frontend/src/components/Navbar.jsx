@@ -48,7 +48,6 @@ const Navbar = ({ topbarVisible }) => {
             { label: 'Southern Africa', to: '/subdomains/africa/southern-africa' },
           ]
         },
-        { label: 'Europe', to: '/discover/europe', icon: <GiEarthAfricaEurope size={18} /> },
         { label: 'Asia', to: '/discover/asia', icon: <GiEarthAsiaOceania size={18} />, hasSubmenu: true,
           submenu: [
             { label: 'South Asia', to: '/subdomains/asia/south-asia' },
@@ -57,11 +56,6 @@ const Navbar = ({ topbarVisible }) => {
             { label: 'Central Asia', to: '/subdomains/asia/central-asia' },
           ]
         },
-        { label: 'Middle East', to: '/discover/middle-east', icon: <FaGlobeEurope size={18} /> },
-        { label: 'North America', to: '/discover/north-america', icon: <GiEarthAmerica size={18} /> },
-        { label: 'South America', to: '/discover/south-america', icon: <GiSouthAmerica size={18} /> },
-        { label: 'Central America', to: '/discover/central-america', icon: <GiEarthAmerica size={18} /> },
-        { label: 'Caribbean', to: '/discover/caribbean', icon: <FaGlobeAsia size={18} /> },
         { label: 'Asia Pacific', to: '/discover/oceania', icon: <FaEarthOceania size={18} />, hasSubmenu: true,
           submenu: [
             { label: 'Australia', to: '/subdomains/oceania/australia' },
@@ -69,29 +63,37 @@ const Navbar = ({ topbarVisible }) => {
             { label: 'Pacific Islands', to: '/subdomains/oceania/pacific-islands' },
           ]
         },
+        { label: 'Caribbean', to: '/discover/caribbean', icon: <FaGlobeAsia size={18} /> },
+        { label: 'Central America', to: '/discover/central-america', icon: <GiEarthAmerica size={18} /> },
+        { label: 'Europe', to: '/discover/europe', icon: <GiEarthAfricaEurope size={18} /> },
+        
+        { label: 'Middle East', to: '/discover/middle-east', icon: <FaGlobeEurope size={18} /> },
+        { label: 'North America', to: '/discover/north-america', icon: <GiEarthAmerica size={18} /> },
+        { label: 'South America', to: '/discover/south-america', icon: <GiSouthAmerica size={18} /> },
+        
       ]
     },
     {
       label: 'Solutions', to: '/solutions', hasDropdown: true,
       dropdownItems: [
-        { label: 'Trade & Commerce', to: '/solutions/trade', icon: <HiBriefcase size={18} /> },
         { label: 'Business Opportunities', to: '/solutions/business-opportunities', icon: <HiOfficeBuilding size={18} /> },
+        { label: 'Career Opportunities', to: '/solutions/careers', icon: <HiUserGroup size={18} /> },
         { label: 'Investment', to: '/solutions/investment', icon: <HiCurrencyDollar size={18} /> },
         { label: 'Manufacturing', to: '/solutions/manufacturing', icon: <HiCog size={18} /> },
-        { label: 'Career Opportunities', to: '/solutions/careers', icon: <HiUserGroup size={18} /> },
         { label: 'Partnerships', to: '/solutions/partnerships', icon: <HiGlobe size={18} /> },
+        { label: 'Trade & Commerce', to: '/solutions/trade', icon: <HiBriefcase size={18} /> },
       ]
     },
     {
       label: 'Tours & Travel', to: '/tours', hasDropdown: true,
       dropdownItems: [
         { label: 'All Tours', to: '/tours', icon: <HiGlobe size={18} /> },
-        { label: 'Signature Circuits', to: '/tours/signature-circuits', icon: <HiMap size={18} /> },
-        { label: 'By Country', to: '/tours/by-country', icon: <HiTag size={18} /> },
         { label: 'By Category', to: '/tours/by-category', icon: <HiViewBoards size={18} /> },
-        { label: 'Group Travel', to: '/tours/group-travel', icon: <HiUsers size={18} /> },
-        { label: 'Custom Tours', to: '/tours/custom-tours', icon: <HiSparkles size={18} /> },
+        { label: 'By Country', to: '/tours/by-country', icon: <HiTag size={18} /> },
         { label: 'Corporate & MICE', to: '/tours/corporate-mice', icon: <HiCube size={18} /> },
+        { label: 'Custom Tours', to: '/tours/custom-tours', icon: <HiSparkles size={18} /> },
+        { label: 'Group Travel', to: '/tours/group-travel', icon: <HiUsers size={18} /> },
+        { label: 'Signature Circuits', to: '/tours/signature-circuits', icon: <HiMap size={18} /> },
         { label: 'Travel Services', to: '/tours/travel-services', icon: <HiPaperAirplane size={18} /> },
       ]
     },
@@ -100,27 +102,27 @@ const Navbar = ({ topbarVisible }) => {
     {
       label: 'Resources', to: '/resources', hasDropdown: true,
       dropdownItems: [
-        { label: 'Travel Guides', to: '/resources/travel-guides', icon: <HiBookOpen size={18} /> },
-        { label: 'Visa & Entry Requirements', to: '/resources/visa-requirements', icon: <HiShieldCheck size={18} /> },
-        { label: 'Health & Safety', to: '/resources/health-safety', icon: <HiHeart size={18} /> },
-        { label: 'Packing Lists', to: '/resources/packing-lists', icon: <HiBriefcase size={18} /> },
-        { label: 'FAQs', to: '/resources/faqs', icon: <HiQuestionMarkCircle size={18} /> },
         { label: 'Affiliate Toolkit', to: '/resources/affiliate-toolkit', icon: <HiCog size={18} /> },
         { label: 'Experiences', to: '/experiences', icon: <HiSparkles size={18} /> },
+        { label: 'FAQs', to: '/resources/faqs', icon: <HiQuestionMarkCircle size={18} /> },
+        { label: 'Health & Safety', to: '/resources/health-safety', icon: <HiHeart size={18} /> },
+        { label: 'Packing Lists', to: '/resources/packing-lists', icon: <HiBriefcase size={18} /> },
         { label: 'Press', to: '/press', icon: <HiInformationCircle size={18} /> },
+        { label: 'Travel Guides', to: '/resources/travel-guides', icon: <HiBookOpen size={18} /> },
+        { label: 'Visa & Entry Requirements', to: '/resources/visa-requirements', icon: <HiShieldCheck size={18} /> },
       ]
     },
     { label: 'Calendar', to: '/calendar', hasDropdown: false },
     {
       label: 'About', to: '/about', hasDropdown: true,
       dropdownItems: [
-        { label: 'Company Overview', to: '/about/company-overview', icon: <HiInformationCircle size={18} /> },
-        { label: 'Vision & Mission', to: '/about/vision-mission', icon: <HiLightningBolt size={18} /> },
-        { label: 'ODIECLOUD Ecosystem', to: '/about/odie-cloud', icon: <HiGlobe size={18} /> },
-        { label: 'Leadership', to: '/about/leadership', icon: <HiCheckCircle size={18} /> },
-        { label: 'Governance', to: '/about/governance', icon: <HiScale size={18} /> },
         { label: 'Careers', to: '/about/careers', icon: <HiUserAdd size={18} /> },
+        { label: 'Company Overview', to: '/about/company-overview', icon: <HiInformationCircle size={18} /> },
         { label: 'Contact Us', to: '/contact', icon: <HiMail size={18} /> },
+        { label: 'Governance', to: '/about/governance', icon: <HiScale size={18} /> },
+        { label: 'Leadership', to: '/about/leadership', icon: <HiCheckCircle size={18} /> },
+        { label: 'ODIECLOUD Ecosystem', to: '/about/odie-cloud', icon: <HiGlobe size={18} /> },
+        { label: 'Vision & Mission', to: '/about/vision-mission', icon: <HiLightningBolt size={18} /> },
       ]
     },
   ]
@@ -428,7 +430,7 @@ const Navbar = ({ topbarVisible }) => {
               style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '8px', flexShrink: 0 }}
               aria-label="Open menu"
             >
-              <HiMenu style={{ width: '26px', height: '26px', color: '#111827' }} />
+              <HiMenu style={{ width: '26px', height: '26px', color: opaque ? '#111827' : '#ffffff', transition: 'color 0.3s' }} />
             </button>
 
             <Link to="/"

@@ -19,8 +19,18 @@ const TOUR_CATEGORIES = [
 ]
 
 const getImageSrc = (src) => {
-  if (!src) return null
-  if (src.startsWith('data:') || src.startsWith('http')) return src
+  if (!src || typeof src !== 'string') return null
+  if (src.startsWith('data:')) return src
+  if (src.startsWith('http://') || src.startsWith('https://')) return src
+  if (src.startsWith('/')) return src
+  // Raw base64 blob from Convex storage — detect and prefix properly
+  if (src.length > 200) {
+    try {
+      const head = atob(src.slice(0, 16))
+      const mime = head.startsWith('\x89PNG') ? 'image/png' : head.startsWith('GIF8') ? 'image/gif' : 'image/jpeg'
+      return `data:${mime};base64,${src}`
+    } catch { return null }
+  }
   return `/images/${src}`
 }
 
@@ -126,7 +136,7 @@ const ContinentPage = ({
           inset: 0;
           background-size: cover;
           background-position: center;
-          background-attachment: fixed !important;
+          background-attachment: scroll;
         }
         .cp-stats-grid {
           display: grid;
@@ -268,7 +278,7 @@ const ContinentPage = ({
             lineHeight: 0.98, letterSpacing: '-0.04em', marginBottom: '20px',
             textShadow: '0 4px 20px rgba(0,0,0,0.4)', fontFamily: FONT,
           }}>
-            <span style={{ fontWeight: 300, letterSpacing: '0.1em' }}>DISCOVER</span> {regionName.toUpperCase()}
+            <span style={{ fontWeight: 300, letterSpacing: '0.04em', fontFamily: "'Copperplate Light', 'Copperplate Gothic Light', 'Copperplate', sans-serif" }}>Discover</span>{' '}{regionName}
           </h1>
           <p style={{
             fontSize: 'clamp(0.92rem, 2.2vw, 1.15rem)', color: 'rgba(255,255,255,0.86)',

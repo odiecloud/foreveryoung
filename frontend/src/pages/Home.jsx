@@ -78,12 +78,12 @@ const Home = () => {
   ]
 
   const whyChooseUs = [
-    { title: 'Global Curated Experiences', desc: 'Handpicked destinations and journeys designed for maximum impact', img: 'Global Curated Experiences.jpg', icon: Globe },
-    { title: 'Trade', desc: 'Access international markets, connect with global suppliers, and expand your business network across continents', img: 'Group Travel Specialization.jpg', icon: Briefcase },
-    { title: 'Business Opportunities', desc: 'Discover vetted partnerships, enterprise collaborations, and growth strategies through immersive business travel', img: 'Integrated Travel + Business.jpg', icon: Users },
-    { title: 'Investment', desc: 'Evaluate real estate, project funding, and portfolio opportunities while experiencing destinations firsthand', img: 'aidan-tottori-J-38P6-oIeQ-unsplash.jpg', icon: TrendingUp },
-    { title: 'Manufacturing', desc: 'Explore production facilities, meet suppliers, and develop manufacturing partnerships with premium quality assurance', img: 'Premium Travel Planning.jpg', icon: Lightbulb },
-    { title: 'Career', desc: 'Network with global professionals, attend conferences, and unlock international career advancement opportunities', img: 'Reliable Operations.jpg', icon: CheckCircle }
+    { title: 'Trade', desc: 'Access international markets, connect with global suppliers, and expand your business network across continents', img: 'wolfgang-weiser-V7mYpUD1q3o-unsplash.jpg', href: '/solutions/trade' },
+    { title: 'Business Opportunities', desc: 'Discover vetted partnerships, enterprise collaborations, and growth strategies through immersive business travel', img: 'charles-forerunner-3fPXt37X6UQ-unsplash.jpg', href: '/solutions/business-opportunities' },
+    { title: 'Investment', desc: 'Evaluate real estate, project funding, and portfolio opportunities while experiencing destinations firsthand', img: 'aidan-tottori-J-38P6-oIeQ-unsplash.jpg', href: '/solutions/investment' },
+    { title: 'Manufacturing', desc: 'Explore production facilities, meet suppliers, and develop manufacturing partnerships with premium quality assurance', img: 'ant-rozetsky-SLIFI67jv5k-unsplash.jpg', href: '/solutions/manufacturing' },
+    { title: 'Careers', desc: 'Network with global professionals, attend conferences, and unlock international career advancement opportunities', img: 'alex-kotliarskyi-QBpZGqEMsKg-unsplash.jpg', href: '/careers' },
+    { title: 'Partnerships', desc: 'Build strategic alliances with world-class brands, destinations, and service providers to grow together globally', img: 'rock-staar-NzIV4vOBA7s-unsplash.jpg', href: '/partnerships' }
   ]
 
   const testimonials = [
@@ -180,8 +180,23 @@ const Home = () => {
             padding-top: calc(5rem + 8px) !important;
             padding-left: 16px !important;
             padding-right: 16px !important;
+            align-items: center !important;
+            text-align: center !important;
+          }
+          .home-hero-content > div {
+            text-align: center !important;
+            width: 100% !important;
+          }
+          .home-hero-content h1 {
+            text-align: center !important;
+          }
+          .home-hero-content p {
+            text-align: center !important;
           }
           .hero-circle { display: none !important; }
+          .hero-btns {
+            justify-content: center !important;
+          }
         }
         /* Responsive hero height
            border-box is global via Tailwind preflight, so height includes paddingTop.
@@ -272,15 +287,16 @@ const Home = () => {
             <h1
               className="font-black text-white leading-tight mb-6"
               style={{
-                fontSize: 'clamp(2.2rem, 5vw, 4rem)',
-                lineHeight: '1.1',
+                fontSize: 'clamp(2.8rem, 6vw, 5.5rem)',
+                lineHeight: '1.2',
                 letterSpacing: '-0.02em',
                 textShadow: '0 2px 8px rgba(0, 0, 0, 0.3)',
                 fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
-                fontWeight: 900
+                fontWeight: 900,
+                wordSpacing: '0.1em'
               }}
             >
-              Discover the world 
+              <span style={{ fontWeight: 300, letterSpacing: '0.04em', fontFamily: "'Copperplate Light', 'Copperplate Gothic Light', 'Copperplate', sans-serif" }}>Discover</span> The World
             </h1>
             <p
               className="text-white mb-6 leading-relaxed"
@@ -310,7 +326,7 @@ const Home = () => {
             </p>
             
 
-            <div style={{ display: 'flex', gap: '10px', flexWrap: 'nowrap', justifyContent: 'flex-start' }}>
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'nowrap', justifyContent: 'flex-start' }} className="hero-btns">
               <a
                 href="/discover/africa"
                 style={{
@@ -544,52 +560,43 @@ const Home = () => {
             </p>
           </div>
 
-          {/* 2x3 Grid Layout - Mixed Card Sizes */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 reveal-section">
-            {/* Large card - spans 2 rows on desktop with full image, no blue gradient */}
-            <Link key={0} to="/tours" className="md:row-span-2 reveal-item group rounded-3xl overflow-hidden transition-all hover:shadow-2xl hover:-translate-y-2 cursor-pointer block" style={{ position: 'relative', boxShadow: '0 10px 40px rgba(14, 165, 233, 0.15)', textDecoration: 'none', minHeight: '384px' }}>
-              {/* Full image — no blue gradient overlay */}
-              <img
-                src="/images/annie-m-13BJIXmjOO8-unsplash.jpg"
-                alt="Global Curated Experiences"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
-              />
-              {/* Only a bottom gradient for text readability */}
-              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.05) 50%, transparent 100%)' }} />
-              <div className="h-full p-8 flex flex-col justify-end text-white relative z-10" style={{ minHeight: '384px' }}>
-                <div className="p-3 rounded-2xl bg-white bg-opacity-20 w-fit mb-4">
-                  <Globe className="w-8 h-8 text-white" />
+          {/* 3-col card grid — same structure as Featured Tours cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal-section">
+            {whyChooseUs.map((reason, idx) => (
+              <div
+                key={idx}
+                className="reveal-item group"
+                style={{ background: 'white', borderRadius: '20px', overflow: 'hidden', border: '2px solid rgba(14,165,233,0.1)', boxShadow: '0 4px 22px rgba(14,165,233,0.07)', transition: 'all 0.28s ease', cursor: 'pointer' }}
+                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = '0 16px 44px rgba(14,165,233,0.16)' }}
+                onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 22px rgba(14,165,233,0.07)' }}
+              >
+                {/* Image */}
+                <div style={{ height: '185px', position: 'relative', overflow: 'hidden' }}>
+                  <img
+                    src={`/images/${reason.img}`}
+                    alt={reason.title}
+                    className="group-hover:scale-105 transition-transform duration-500"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top,rgba(0,0,0,0.25) 0%,transparent 60%)' }} />
                 </div>
-                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.02em', fontFamily: 'Inter, sans-serif', marginBottom: '10px', textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>Global Curated Experiences</h3>
-                <p style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.92)', fontFamily: 'Inter, sans-serif', lineHeight: 1.6, textShadow: '0 1px 4px rgba(0,0,0,0.4)' }}>
-                  Handpicked destinations across Africa, the Caribbean, Europe, Asia, and beyond—designed for maximum impact.
-                </p>
-              </div>
-            </Link>
-
-            {/* Regular cards with navigation */}
-            {whyChooseUs.slice(1, 5).map((reason, idx) => {
-              const routeMap = {
-                1: '/solutions/trade',
-                2: '/solutions/business-opportunities',
-                3: '/solutions/investment',
-                4: '/solutions/manufacturing'
-              }
-              return (
-                <Link key={idx+1} to={routeMap[idx+1] || '#'} className="reveal-item group rounded-3xl overflow-hidden transition-all hover:shadow-2xl hover:-translate-y-2 cursor-pointer block" style={{ textDecoration: 'none', background: '#ffffff', boxShadow: '0 8px 24px rgba(14, 165, 233, 0.08)' }}>
-                  <div className="p-6">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="p-3 rounded-xl bg-gradient-to-br from-sky-100 to-blue-100">
-                        <reason.icon className="w-6 h-6 text-sky-600" />
-                      </div>
-                    </div>
-                    <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0c1f32', letterSpacing: '-0.01em', fontFamily: 'Inter, sans-serif', marginBottom: '8px' }}>{reason.title}</h3>
-                    <p style={{ fontSize: '0.9rem', color: '#587089', fontFamily: 'Inter, sans-serif', lineHeight: 1.6 }}>{reason.desc}</p>
+                {/* Body */}
+                <div style={{ padding: '20px 22px 22px' }}>
+                  <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#0c1f32', marginBottom: '8px', lineHeight: 1.35, fontFamily: 'Inter, sans-serif' }}>{reason.title}</h3>
+                  <p style={{ fontSize: '0.82rem', color: '#587089', lineHeight: 1.58, marginBottom: '16px', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', fontFamily: 'Inter, sans-serif' }}>
+                    {reason.desc}
+                  </p>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
+                    <Link
+                      to={reason.href}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '8px 18px', borderRadius: '9999px', background: 'linear-gradient(135deg,#0ea5e9,#0369a1)', color: 'white', fontSize: '0.78rem', fontWeight: 700, textDecoration: 'none', boxShadow: '0 4px 12px rgba(14,165,233,0.3)', fontFamily: 'Inter, sans-serif' }}
+                    >
+                      Explore <ArrowRight size={12} />
+                    </Link>
                   </div>
-                </Link>
-              )
-            })}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

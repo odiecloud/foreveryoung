@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { Mail, Phone, MapPin, Send, Facebook, Linkedin, Instagram } from 'lucide-react'
+import { useCreateContactMessage } from '../hooks/useConvex'
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -9,6 +10,9 @@ const Contact = () => {
     message: ''
   })
   const [submitted, setSubmitted] = useState(false)
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+  const createContactMessage = useCreateContactMessage()
 
   const handleChange = (e) => {
     setFormData({
@@ -17,15 +21,30 @@ const Contact = () => {
     })
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    console.log('Form submitted:', formData)
-    setSubmitted(true)
-    // Reset form
-    setTimeout(() => {
+    setError('')
+    setLoading(true)
+    
+    try {
+      await createContactMessage({
+        name: formData.name,
+        email: formData.email,
+        subject: formData.subject,
+        message: formData.message
+      })
+      setSubmitted(true)
+      // Reset form
       setFormData({ name: '', email: '', subject: '', message: '' })
-      setSubmitted(false)
-    }, 3000)
+      setTimeout(() => {
+        setSubmitted(false)
+      }, 5000)
+    } catch (err) {
+      setError('Failed to send message. Please try again.')
+      console.error('Error submitting contact form:', err)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -67,6 +86,13 @@ const Contact = () => {
                   <div className="mb-6 p-4 bg-green-100 border-l-4 border-green-600 text-green-700 rounded">
                     <p className="font-bold">Message sent successfully!</p>
                     <p className="text-sm">We'll get back to you shortly.</p>
+                  </div>
+                )}
+
+                {error && (
+                  <div className="mb-6 p-4 bg-red-100 border-l-4 border-red-600 text-red-700 rounded">
+                    <p className="font-bold">Error</p>
+                    <p className="text-sm">{error}</p>
                   </div>
                 )}
 
@@ -129,14 +155,15 @@ const Contact = () => {
 
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 py-4 px-8 rounded-full text-white font-black text-lg transition-all hover:shadow-lg hover:-translate-y-0.5"
+                    disabled={loading}
+                    className="w-full inline-flex items-center justify-center gap-2 py-4 px-8 rounded-full text-white font-black text-lg transition-all hover:shadow-lg hover:-translate-y-0.5 disabled:opacity-70 disabled:cursor-not-allowed"
                     style={{
                       background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
                       boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)'
                     }}
                   >
                     <Send className="w-5 h-5" />
-                    Send Message
+                    {loading ? 'Sending...' : 'Send Message'}
                   </button>
                 </form>
               </div>
@@ -167,8 +194,8 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 className="font-black text-gray-900 mb-2" style={{ fontFamily: 'Inter, sans-serif' }}>Phone</h4>
-                    <a href="tel:+15551234567" className="text-gray-600 text-sm font-semibold hover:text-sky-600 transition">
-                      +1 (555) 123-4567
+                    <a href="tel:+16787017785" className="text-gray-600 text-sm font-semibold hover:text-sky-600 transition">
+                      +1 (678) 701-7785
                     </a>
                   </div>
                 </div>

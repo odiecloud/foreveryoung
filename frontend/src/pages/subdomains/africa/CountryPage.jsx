@@ -201,7 +201,7 @@ const CountryPage = ({ countrySlug }) => {
         }
         .cp-highlights-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+          grid-template-columns: repeat(3, 1fr);
           gap: 18px;
         }
         .cp-travel-info-grid {
@@ -223,9 +223,6 @@ const CountryPage = ({ countrySlug }) => {
           background-size: cover;
           background-position: center;
           background-attachment: scroll;
-        }
-        @media (min-width: 769px) {
-          .country-hero-bg { background-attachment: fixed; }
         }
         @media (max-width: 768px) {
           .cp-section-pad { padding: 56px 16px; }
@@ -250,10 +247,13 @@ const CountryPage = ({ countrySlug }) => {
 
       {/* ── HERO ── */}
       <section style={{ height: '100vh', minHeight: '580px', position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div
-          className="country-hero-bg"
-          style={{ backgroundImage: `url(${heroImage})` }}
-        />
+        {heroImage && (
+          <img
+            src={heroImage}
+            alt={countryName}
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
+          />
+        )}
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, rgba(12,31,50,0.76) 0%, rgba(3,105,161,0.48) 55%, rgba(14,165,233,0.26) 100%)' }} />
         <div style={{ position: 'relative', zIndex: 10, textAlign: 'center', padding: '0 20px', maxWidth: '780px', margin: '0 auto', width: '100%' }}>
           <div style={{
@@ -270,7 +270,7 @@ const CountryPage = ({ countrySlug }) => {
             lineHeight: 0.98, letterSpacing: '-0.04em', marginBottom: '20px',
             textShadow: '0 4px 20px rgba(0,0,0,0.4)', fontFamily: FONT,
           }}>
-            <span style={{ fontWeight: 300, letterSpacing: '0.1em' }}>DISCOVER</span> {countryName}
+            <span style={{ fontWeight: 300, letterSpacing: '0.04em', fontFamily: "'Copperplate Light', 'Copperplate Gothic Light', 'Copperplate', sans-serif" }}>Discover</span>{' '}{countryName}
           </h1>
           <p style={{
             fontSize: 'clamp(0.9rem, 2vw, 1.12rem)', color: 'rgba(255,255,255,0.88)',
@@ -373,9 +373,6 @@ const CountryPage = ({ countrySlug }) => {
           </div>
         </div>
       </section>
-
-      {/* ── BUSINESS & INVESTMENT OPPORTUNITIES ── */}
-      <CountryOpportunities countryName={countryName} countrySlug={countrySlug} />
 
       {/* ── TOURS ── */}
       <section id="tours" className="reveal-section cp-section-pad" style={{ background: 'linear-gradient(180deg, #ecfeff 0%, #cffafe 100%)' }}>

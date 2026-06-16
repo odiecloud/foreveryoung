@@ -15,7 +15,7 @@ const PAGE_MAP = {
   'asia':           lazy(() => import('./asia/Asia')),
   'north-america':  lazy(() => import('./north-america/NorthAmerica')),
   'south-america':  lazy(() => import('./south-america/SouthAmerica')),
-  'central-america': lazy(() => import('./central-america')),
+  'central-america': lazy(() => import('./central-america/CentralAmerica')),
   'oceania':        lazy(() => import('./oceania/Oceania')),
   'middle-east':    lazy(() => import('./middle-east/MiddleEast')),
 

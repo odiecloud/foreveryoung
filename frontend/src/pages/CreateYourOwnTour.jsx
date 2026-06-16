@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { MapPin, Calendar, Users, DollarSign, Compass, CheckCircle, ArrowRight, Send, Wand2, Clock, Star } from 'lucide-react'
+import { MapPin, Calendar, Users, DollarSign, Compass, CheckCircle, ArrowRight, Send, Wand2, Clock, Star, AlertCircle } from 'lucide-react'
+import { useCreateContactMessage } from '../hooks/useConvex'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
@@ -16,12 +17,47 @@ const STYLES = ['Adventure & Trekking', 'Cultural Immersion', 'Luxury & Comfort'
 const CreateYourOwnTour = () => {
   const [form, setForm] = useState({ name: '', email: '', phone: '', destination: '', dates: '', groupSize: '', style: '', budget: '', notes: '' })
   const [submitted, setSubmitted] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
+  const createContactMessage = useCreateContactMessage()
 
   const set = (k, v) => setForm(p => ({ ...p, [k]: v }))
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setSubmitted(true)
+    setLoading(true)
+    setError(null)
+    
+    try {
+      const message = `
+Tour Request Details:
+- Destination: ${form.destination}
+- Dates: ${form.dates || 'Not specified'}
+- Group Size: ${form.groupSize || 'Not specified'}
+- Travel Style: ${form.style || 'Not specified'}
+- Budget: ${form.budget || 'Not specified'}
+- Phone: ${form.phone || 'Not provided'}
+
+Additional Notes:
+${form.notes || 'None'}
+`
+      
+      await createContactMessage({
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        subject: 'Custom Tour Request',
+        message: message
+      })
+      
+      setSubmitted(true)
+      setForm({ name: '', email: '', phone: '', destination: '', dates: '', groupSize: '', style: '', budget: '', notes: '' })
+    } catch (err) {
+      setError('Failed to submit your tour request. Please try again.')
+      console.error('Error submitting tour request:', err)
+    } finally {
+      setLoading(false)
+    }
   }
 
   const inp = { width: '100%', padding: '11px 14px', border: '1.5px solid #e2e8f0', borderRadius: '10px', fontSize: '0.875rem', fontFamily: FONT, outline: 'none', boxSizing: 'border-box', background: 'white', color: '#0f172a' }
@@ -102,6 +138,15 @@ const CreateYourOwnTour = () => {
             </div>
           ) : (
             <form onSubmit={handleSubmit} style={{ background: 'white', borderRadius: '20px', padding: '36px', border: '1.5px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              {error && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '16px', background: '#fef2f2', border: '1.5px solid #fecaca', borderRadius: '12px' }}>
+                  <AlertCircle size={20} style={{ color: '#dc2626', flexShrink: 0 }} />
+                  <div>
+                    <p style={{ fontWeight: 700, color: '#991b1b', margin: 0 }}>Error</p>
+                    <p style={{ fontSize: '0.9rem', color: '#7f1d1d', margin: 0 }}>{error}</p>
+                  </div>
+                </div>
+              )}
               {/* Contact info row */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                 <div>
@@ -158,8 +203,8 @@ const CreateYourOwnTour = () => {
                 <label style={label}>Additional Notes</label>
                 <textarea value={form.notes} onChange={e => set('notes', e.target.value)} rows={3} placeholder="Any special requirements, accessibility needs, dietary restrictions, interests…" style={{ ...inp, resize: 'vertical' }} />
               </div>
-              <button type="submit" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '14px', background: 'linear-gradient(135deg,#0ea5e9,#0369a1)', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 800, fontSize: '1rem', cursor: 'pointer', fontFamily: FONT }}>
-                <Send size={16} /> Submit My Tour Request
+              <button type="submit" disabled={loading} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '14px', background: 'linear-gradient(135deg,#0ea5e9,#0369a1)', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 800, fontSize: '1rem', cursor: loading ? 'not-allowed' : 'pointer', fontFamily: FONT, opacity: loading ? 0.7 : 1 }}>
+                <Send size={16} /> {loading ? 'Submitting...' : 'Submit My Tour Request'}
               </button>
             </form>
           )}
