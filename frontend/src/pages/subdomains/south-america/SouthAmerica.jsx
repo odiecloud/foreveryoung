@@ -6,8 +6,8 @@ const countries = [
   { name: 'Brazil',    img: 'https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=800&q=80', desc: 'The Amazon rainforest, Rio Carnival, Iguazu Falls, and the world\'s most passionate football culture.' },
   { name: 'Peru',      img: 'https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=800&q=80', desc: 'Machu Picchu\'s lost citadel, the Sacred Valley, Lake Titicaca, and ancient Inca civilisation.' },
   { name: 'Argentina', img: 'https://images.unsplash.com/photo-1589909202802-8f4aadce1849?auto=format&fit=crop&w=800&q=80', desc: 'Patagonian glaciers, Buenos Aires tango, Mendoza wine country, and the dramatic Andes mountains.' },
-  { name: 'Colombia',  img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80', desc: 'Colonial Cartagena, coffee country highlands, emerald Caribbean coast, and vibrant salsa culture.' },
-  { name: 'Chile',     img: 'https://images.unsplash.com/photo-1547532182-a7d3e8c17fd5?auto=format&fit=crop&w=800&q=80', desc: 'Torres del Paine\'s dramatic peaks, Atacama Desert stargazing, Easter Island, and world-class wine.' },
+  { name: 'Colombia',  img: '/images/colombia.jpg', desc: 'Colonial Cartagena, coffee country highlands, emerald Caribbean coast, and vibrant salsa culture.' },
+  { name: 'Chile',     img: '/images/chile.jpg', desc: 'Torres del Paine\'s dramatic peaks, Atacama Desert stargazing, Easter Island, and world-class wine.' },
 ]
 
 const whyItems = [

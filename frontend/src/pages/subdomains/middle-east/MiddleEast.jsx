@@ -3,7 +3,7 @@ import { Globe, Users, Star, MapPin } from 'lucide-react'
 import ContinentPage from '../ContinentPage'
 
 const countries = [
-  { name: 'UAE',        img: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80', desc: 'Dubai\'s futuristic skyline, Abu Dhabi\'s grand mosques, and luxury desert safari experiences.' },
+  { name: 'UAE',        img: '/images/UAE.jpg', desc: 'Dubai\'s futuristic skyline, Abu Dhabi\'s grand mosques, and luxury desert safari experiences.' },
   { name: 'Jordan',     img: 'https://images.unsplash.com/photo-1578895101408-1a36b834405b?auto=format&fit=crop&w=800&q=80', desc: 'Petra\'s rose-red rock temples, Dead Sea float, Wadi Rum desert, and ancient biblical history.' },
   { name: 'Oman',       img: 'https://images.unsplash.com/photo-1547036967-23d11aacaee0?auto=format&fit=crop&w=800&q=80', desc: 'Dramatic desert landscapes, pristine beaches, ancient forts, and authentic Arabian hospitality.' },
   { name: 'Saudi Arabia', img: '/images/middleeast.jpg', desc: 'AlUla\'s ancient tombs, Red Sea diving, modern Riyadh, and the birthplace of Islam opening to tourism.' },

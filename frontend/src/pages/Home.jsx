@@ -647,17 +647,53 @@ const Home = () => {
 
             const staticCountries = {
               Africa: [
-                { name: 'Rwanda',       img: 'Rwanda.jpg',      desc: 'Land of a thousand hills — gorillas, culture, and breathtaking landscapes.' },
-                { name: 'Kenya',        img: 'Kenya.jpg',       desc: 'Safari capital of the world — the Maasai Mara and coastal paradise.' },
-                { name: 'Ghana',        img: 'Ghana.jpg',       desc: 'Gateway to West Africa — rich history, vibrant culture, warm hospitality.' },
-                { name: 'Morocco',      img: 'Morroco.jpg',     desc: 'Where the Sahara meets the Atlantic — ancient medinas and golden dunes.' },
-                { name: 'Tanzania',     img: 'Tanzania.jpg',    desc: 'Serengeti, Kilimanjaro, and Zanzibar — Africa\'s crown jewel.' },
+                { name: 'Rwanda',       img: 'Rwanda.jpg',      desc: 'Land of a thousand hills — gorillas, culture, and breathtaking landscapes.', href: '/subdomains/country/discover-rw' },
+                { name: 'Kenya',        img: 'Kenya.jpg',       desc: 'Safari capital of the world — the Maasai Mara and coastal paradise.', href: '/subdomains/country/discover-ke' },
+                { name: 'Ghana',        img: 'Ghana.jpg',       desc: 'Gateway to West Africa — rich history, vibrant culture, warm hospitality.', href: '/subdomains/country/discover-gh' },
+                { name: 'Morocco',      img: 'Morroco.jpg',     desc: 'Where the Sahara meets the Atlantic — ancient medinas and golden dunes.', href: '/subdomains/country/discover-ma' },
+                { name: 'Tanzania',     img: 'Tanzania.jpg',    desc: 'Serengeti, Kilimanjaro, and Zanzibar — Africa\'s crown jewel.', href: '/subdomains/country/discover-tz' },
               ],
-              Caribbean:   [{ name: 'Caribbean',  img: 'caribbean.jpg',  desc: 'Island paradise — turquoise waters, vibrant culture, and luxury escapes.' }],
-              Europe:      [{ name: 'Europe',      img: 'europe.jpg',     desc: 'Historic cities, timeless beauty, and world-class cuisine.' }],
-              Asia:        [{ name: 'Asia',        img: 'asia.jpg',       desc: 'Ancient traditions meet modern innovation across the world\'s largest continent.' }],
-              'Middle East':[{ name: 'Middle East',img: 'middleEast.jpg', desc: 'Extraordinary experiences, luxury, and millennia of history.' }],
-              Americas:    [{ name: 'Americas',    img: 'americas.jpg',   desc: 'Diverse landscapes and rich heritage from the Arctic to Patagonia.' }],
+              Caribbean: [
+                { name: 'Jamaica',         img: 'jamaica.jpg',         desc: 'Reggae rhythms, Blue Mountains, and white-sand beaches at Negril and Montego Bay.', href: '/discover/caribbean' },
+                { name: 'Barbados',        img: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80', desc: 'Sophisticated island charm — coral-fringed beaches, rum distilleries, and vibrant culture.', href: '/discover/caribbean' },
+                { name: 'The Bahamas',     img: 'https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=800&q=80', desc: '700+ islands of crystal-clear turquoise water, friendly sharks, and world-class diving.', href: '/discover/caribbean' },
+                { name: 'Trinidad & Tobago', img: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80', desc: 'Carnival capital — steelpan birthplace, leatherback turtles, and exotic birdlife.', href: '/discover/caribbean' },
+                { name: 'Cuba',            img: 'https://images.unsplash.com/photo-1500759285222-a95626b934cb?auto=format&fit=crop&w=800&q=80', desc: 'Vintage cars, vibrant salsa, colonial Havana, and unspoiled beaches — unlike anywhere else.', href: '/discover/caribbean' },
+                { name: 'St. Lucia',       img: 'omar-eagle-bG_xVUDGiQw-unsplash.jpg', desc: 'Dramatic Piton peaks, lush rainforest, volcanic beaches, and world-class honeymoon resorts.', href: '/discover/caribbean' },
+              ],
+              Europe: [
+                { name: 'France',      img: '../images/paris.jpg', desc: 'From the Eiffel Tower to Provence lavender fields — romance, cuisine, and timeless elegance.', href: '/discover/europe' },
+                { name: 'Italy',       img: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80', desc: 'The Colosseum, the Amalfi Coast, Venetian canals, and the finest cuisine in the world.', href: '/discover/europe' },
+                { name: 'Spain',       img: 'https://images.unsplash.com/photo-1543785734-4b6e564642f8?auto=format&fit=crop&w=800&q=80', desc: 'Flamenco, Gaudí, tapas culture, and sun-drenched beaches along the Costa del Sol.', href: '/discover/europe' },
+                { name: 'Greece',      img: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80', desc: 'Santorini sunsets, ancient Athens, turquoise Aegean waters, and 6,000 islands to discover.', href: '/discover/europe' },
+                { name: 'Portugal',    img: 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=800&q=80', desc: 'Fado music, azulejo tiles, golden Algarve beaches, and Europe\'s westernmost cliffs.', href: '/discover/europe' },
+                { name: 'Switzerland', img: 'https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=800&q=80', desc: 'Alpine peaks, pristine lakes, chocolate, watches, and the world\'s most breathtaking train journeys.', href: '/discover/europe' },
+              ],
+              Asia: [
+                { name: 'Japan',     img: 'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=800&q=80', desc: 'Cherry blossoms, ancient temples, bullet trains, and the perfect blend of tradition and ultramodernity.', href: '/discover/asia' },
+                { name: 'Thailand',  img: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=800&q=80', desc: 'Golden temples, floating markets, tropical islands, and legendary street food culture.', href: '/discover/asia' },
+                { name: 'India',     img: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80', desc: 'The Taj Mahal, Rajasthani palaces, backwaters of Kerala, and a billion stories waiting to be discovered.', href: '/discover/asia' },
+                { name: 'Vietnam',   img: 'https://images.unsplash.com/photo-1557750255-c76072a7aad1?auto=format&fit=crop&w=800&q=80', desc: 'Ha Long Bay limestone karsts, ancient Hoi An lantern town, and pho so good it changes your life.', href: '/discover/asia' },
+                { name: 'Indonesia', img: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80', desc: 'Bali\'s rice terraces and temples, Komodo dragons, and 17,000 islands of tropical paradise.', href: '/discover/asia' },
+              ],
+              'Middle East': [
+                { name: 'UAE',          img: '../images/UAE.jpg', desc: 'Dubai\'s futuristic skyline, Abu Dhabi\'s grand mosques, and luxury desert safari experiences.', href: '/discover/middle-east' },
+                { name: 'Jordan',       img: 'https://images.unsplash.com/photo-1578895101408-1a36b834405b?auto=format&fit=crop&w=800&q=80', desc: 'Petra\'s rose-red rock temples, Dead Sea float, Wadi Rum desert, and ancient biblical history.', href: '/discover/middle-east' },
+                { name: 'Oman',         img: '../images/oman.jpg', desc: 'Dramatic desert landscapes, pristine beaches, ancient forts, and authentic Arabian hospitality.', href: '/discover/middle-east' },
+                { name: 'Qatar',         img: '../images/qatar.jpg', desc: 'a wealthy, highly developed sovereign Arab state in West Asia, occupying a peninsula on the northeastern coast of the Arabian Peninsula.', href: '/discover/middle-east' },
+                { name: 'Saudi Arabia', img: 'middleeast.jpg', desc: 'AlUla\'s ancient tombs, Red Sea diving, modern Riyadh, and the birthplace of Islam opening to tourism.', href: '/discover/middle-east' },
+              ],
+              Americas: [
+                { name: 'United States', img: 'https://images.unsplash.com/photo-1485738422979-f5c462d49f74?auto=format&fit=crop&w=800&q=80', desc: 'From New York City to the Grand Canyon, Yellowstone to New Orleans — a continent within a country.', href: '/discover/north-america' },
+                { name: 'Canada',        img: 'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=800&q=80', desc: 'Banff\'s turquoise lakes, Niagara Falls, multicultural Toronto, and the Northern Lights in the Yukon.', href: '/discover/north-america' },
+                { name: 'Mexico',        img: 'https://images.unsplash.com/photo-1518638150340-f706e86654de?auto=format&fit=crop&w=800&q=80', desc: 'Ancient Mayan temples, Tulum beaches, vibrant Mexico City culture, and the world\'s best mezcal.', href: '/discover/north-america' },
+                { name: 'Brazil',        img: 'https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=800&q=80', desc: 'The Amazon rainforest, Rio Carnival, Iguazu Falls, and the world\'s most passionate football culture.', href: '/discover/south-america' },
+                { name: 'Peru',          img: 'https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=800&q=80', desc: 'Machu Picchu\'s lost citadel, the Sacred Valley, Lake Titicaca, and ancient Inca civilisation.', href: '/discover/south-america' },
+                { name: 'Argentina',     img: 'https://images.unsplash.com/photo-1589909202802-8f4aadce1849?auto=format&fit=crop&w=800&q=80', desc: 'Patagonian glaciers, Buenos Aires tango, Mendoza wine country, and the dramatic Andes mountains.', href: '/discover/south-america' },
+                { name: 'Colombia',      img: 'colombia.jpg', desc: 'Colonial Cartagena, coffee country highlands, emerald Caribbean coast, and vibrant salsa culture.', href: '/discover/south-america' },
+                { name: 'Costa Rica',    img: 'lisanto-D-zjBZPoWGk-unsplash.jpg', desc: 'Pristine rainforests, incredible biodiversity, active volcanoes, and the world\'s happiest people.', href: '/discover/central-america' },
+                { name: 'Panama',        img: 'https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=800&q=80', desc: 'The Panama Canal, San Blas Islands paradise, cloud forests, and vibrant Panama City skyline.', href: '/discover/central-america' },
+              ],
             }
 
             const countries = staticCountries[selectedRegion] || []
@@ -665,7 +701,7 @@ const Home = () => {
             const CardContent = ({ country, titleSize = '1.25rem', showFullDesc = false }) => (
               <>
                 <img
-                  src={`/images/${country.img}`}
+                  src={country.img?.startsWith('http') ? country.img : `/images/${country.img}`}
                   alt={country.name}
                   style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.7s ease' }}
                   onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'}
@@ -682,7 +718,8 @@ const Home = () => {
                     {country.desc}
                   </p>
                   <a
-                    href={getDestinationHref(country.name)}
+                    href={country.href || getDestinationHref(country.name)}
+                    onClick={e => e.stopPropagation()}
                     style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '7px 16px', borderRadius: '9999px', background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.35)', color: 'white', fontSize: '0.8rem', fontWeight: 700, fontFamily: FONT, textDecoration: 'none', transition: 'background 0.2s' }}
                     onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.32)'}
                     onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.18)'}
@@ -694,61 +731,40 @@ const Home = () => {
               </>
             )
 
-            // AFRICA: Rwanda (left, tall) + 2x2 grid of 4 countries (right)
-            if (selectedRegion === 'Africa' && countries.length === 5) {
-              const [featured, ...rest] = countries
-              return (
-                <>
-                  {/* Mobile: single column stack */}
-                  <style>{`
-                    .africa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-                    .africa-right { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-                    .africa-featured { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 32px rgba(0,0,0,0.14); grid-row: span 2; min-height: 540px; }
-                    .africa-small { position: relative; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.12); height: 260px; }
-                    @media (max-width: 640px) {
-                      .africa-grid { grid-template-columns: 1fr !important; }
-                      .africa-right { grid-template-columns: 1fr !important; }
-                      .africa-featured { min-height: 300px !important; grid-row: span 1 !important; }
-                      .africa-small { height: 220px !important; }
-                    }
-                    @media (max-width: 768px) and (min-width: 641px) {
-                      .africa-right { grid-template-columns: 1fr 1fr !important; }
-                      .africa-featured { min-height: 400px !important; }
-                      .africa-small { height: 200px !important; }
-                    }
-                  `}</style>
-                  <div className="africa-grid">
-                    {/* Rwanda — left column, full height */}
-                    <div className="africa-featured reveal-item group">
-                      <CardContent country={featured} titleSize="2rem" showFullDesc />
-                    </div>
-
-                    {/* Right column: 2x2 grid of 4 countries */}
-                    <div className="africa-right">
-                      {rest.map((country) => (
-                        <div key={country.name} className="africa-small reveal-item group">
-                          <CardContent country={country} titleSize="1.1rem" />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </>
-              )
-            }
-
-            // OTHER REGIONS: single full-width card
+            // ALL REGIONS: featured (left tall) + 2x2 grid (right)
+            const [featured, ...rest] = countries
             return (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
-                {countries.map((country, idx) => (
-                  <div
-                    key={country.name}
-                    className="reveal-item group"
-                    style={{ position: 'relative', borderRadius: '20px', overflow: 'hidden', boxShadow: '0 8px 28px rgba(0,0,0,0.13)', height: '380px' }}
-                  >
-                    <CardContent country={country} titleSize="1.6rem" showFullDesc />
+              <>
+                <style>{`
+                  .region-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+                  .region-right { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+                  .region-featured { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 32px rgba(0,0,0,0.14); grid-row: span 2; min-height: 540px; cursor: pointer; }
+                  .region-small { position: relative; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.12); height: 260px; cursor: pointer; }
+                  @media (max-width: 640px) {
+                    .region-grid { grid-template-columns: 1fr !important; }
+                    .region-right { grid-template-columns: 1fr !important; }
+                    .region-featured { min-height: 300px !important; grid-row: span 1 !important; }
+                    .region-small { height: 220px !important; }
+                  }
+                  @media (max-width: 768px) and (min-width: 641px) {
+                    .region-right { grid-template-columns: 1fr 1fr !important; }
+                    .region-featured { min-height: 400px !important; }
+                    .region-small { height: 200px !important; }
+                  }
+                `}</style>
+                <div className="region-grid">
+                  <div className="region-featured reveal-item group" onClick={() => featured.href && (window.location.href = featured.href)}>
+                    <CardContent country={featured} titleSize="2rem" showFullDesc />
                   </div>
-                ))}
-              </div>
+                  <div className="region-right">
+                    {rest.slice(0, 4).map((country) => (
+                      <div key={country.name} className="region-small reveal-item group" onClick={() => country.href && (window.location.href = country.href)}>
+                        <CardContent country={country} titleSize="1.1rem" />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
             )
           })()}
         </div>
