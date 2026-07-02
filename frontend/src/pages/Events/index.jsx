@@ -17,8 +17,8 @@ const Events = () => (
   <div style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: FONT }}>
     {/* HERO */}
     <section style={{ position: 'relative', height: '65vh', minHeight: '480px', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <img src="/images/Conferences & Expos.jpg" alt="Events" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
-      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, rgba(12,31,50,0.82) 0%, rgba(3,105,161,0.55) 60%, rgba(14,165,233,0.3) 100%)' }} />
+      <img src="/images/Events.jpg" alt="Events" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, rgba(12,31,50,0.82) 0%, rgba(14,165,233,0.3) 100%)' }} />
       <div style={{ position: 'relative', zIndex: 10, textAlign: 'center', padding: '0 20px', maxWidth: '780px' }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 18px', borderRadius: '9999px', background: 'rgba(255,255,255,0.12)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.25)', marginBottom: '20px' }}>
           <Calendar size={12} style={{ color: '#7dd3fc' }} />

@@ -3,11 +3,11 @@ import AfricaRegionPage from '../AfricaRegionPage'
 
 const countries = [
   { name: 'South Africa', to: '/subdomains/country/discover-za', img: '/images/Southafrica.jpg', desc: 'The Rainbow Nation — Cape Town, Kruger, and world-class wine country.' },
-  { name: 'Zimbabwe', to: '/discover/africa', img: '/images/africa.jpg', desc: 'Victoria Falls, Great Zimbabwe ruins, and Hwange\'s elephant herds.' },
-  { name: 'Botswana', to: '/discover/africa', img: '/images/africa.jpg', desc: 'The Okavango Delta — one of the world\'s greatest wildlife sanctuaries.' },
-  { name: 'Zambia', to: '/discover/africa', img: '/images/africa.jpg', desc: 'The real Africa — Victoria Falls, walking safaris, and the Luangwa Valley.' },
-  { name: 'Namibia', to: '/discover/africa', img: '/images/africa.jpg', desc: 'Sossusvlei dunes, Etosha wildlife, and the Skeleton Coast.' },
-  { name: 'Mozambique', to: '/discover/africa', img: '/images/africa.jpg', desc: 'Pristine Indian Ocean beaches, coral reefs, and Portuguese colonial heritage.' },
+  { name: 'Zimbabwe', to: '/discover/africa', img: '/images/zimbabwe.jpg', desc: 'Victoria Falls, Great Zimbabwe ruins, and Hwange\'s elephant herds.' },
+  { name: 'Botswana', to: '/discover/africa', img: '/images/botswana.jpg', desc: 'The Okavango Delta — one of the world\'s greatest wildlife sanctuaries.' },
+  { name: 'Zambia', to: '/discover/africa', img: '/images/zambia.jpg', desc: 'The real Africa — Victoria Falls, walking safaris, and the Luangwa Valley.' },
+  { name: 'Namibia', to: '/discover/africa', img: '/images/namibia.jpg', desc: 'Sossusvlei dunes, Etosha wildlife, and the Skeleton Coast.' },
+  { name: 'Mozambique', to: '/discover/africa', img: '/images/mozambique.jpg', desc: 'Pristine Indian Ocean beaches, coral reefs, and Portuguese colonial heritage.' },
 ]
 
 const highlights = [
@@ -23,7 +23,7 @@ const SouthernAfrica = () => (
   <AfricaRegionPage
     regionName="Southern Africa"
     tagline="Victoria Falls, the Okavango Delta, Cape Town's Table Mountain, and the Namib Desert — Southern Africa delivers the continent's most iconic landscapes and wildlife."
-    heroImage="/images/Southafrica.jpg"
+    heroImage="../images/South frica.jpg"
     countries={countries}
     highlights={highlights}
   />

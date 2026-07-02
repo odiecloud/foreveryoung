@@ -13,7 +13,7 @@ const AfricaRegionPage = ({ regionName, tagline, heroImage, countries, highlight
   return (
     <div style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: FONT }}>
       <style>{`
-        .ar-hero { height: 70vh; min-height: 500px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .ar-hero { height: 100vh; min-height: 680px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
         .ar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
         .ar-card { border-radius: 20px; overflow: hidden; background: white; border: 2px solid rgba(14,165,233,0.1); box-shadow: 0 4px 24px rgba(14,165,233,0.07); transition: all 0.3s ease; text-decoration: none; display: block; }
         .ar-card:hover { transform: translateY(-6px); box-shadow: 0 20px 44px rgba(14,165,233,0.18); }

@@ -4,7 +4,7 @@ const CulturalTourism = () => (
   <ExperiencePage
     title="Cultural Tourism"
     tagline="Engage deeply with local communities, traditions, and heritage across Africa and the world."
-    heroImage="/images/Cultural Exchanges.jpg"
+    heroImage="/images/cultural exchange.jpg"
     description="Cultural tourism goes beyond sightseeing — it's about genuine connection. Meet local artisans, attend traditional ceremonies, learn indigenous languages, and understand the stories that shape each destination."
     activities={['Community Visits', 'Traditional Ceremonies', 'Local Cuisine', 'Heritage Sites', 'Craft Workshops', 'Language Immersion']}
     destinations={['Rwanda', 'Morocco', 'Ghana', 'Ethiopia', 'Kenya', 'South Africa']}

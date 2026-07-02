@@ -4,7 +4,7 @@ const AgroTourism = () => (
   <ExperiencePage
     title="Agro Tourism"
     tagline="Discover agricultural innovation, agribusiness opportunities, and sustainable farming across Africa."
-    heroImage="/images/agro tours.jpg"
+    heroImage="/images/yann-jacobsen-LeUZdLMpGLA-unsplash.jpg"
     description="Agro tourism connects travelers with the land, the people who work it, and the food systems that sustain communities. Explore coffee farms, cocoa plantations, tea estates, and agribusiness hubs."
     activities={['Farm Visits', 'Coffee Tasting', 'Cocoa Harvesting', 'Tea Picking', 'Agribusiness Tours', 'Sustainable Farming']}
     destinations={['Ghana', 'Kenya', 'Uganda', 'Rwanda', 'Ethiopia', 'Ivory Coast']}

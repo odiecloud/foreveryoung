@@ -12,7 +12,11 @@ const MainLayout = () => {
   useReveal() // global scroll-reveal on all pages
 
   const normalizedPath = location.pathname.toLowerCase()
-  const needsHeaderOffset = ['/careers', '/events', '/experiences'].some((prefix) =>
+  const needsHeaderOffset = [
+    '/careers', '/events', '/experiences',
+    '/africa', '/asia', '/europe', '/north-america', '/south-america', '/central-america', '/caribbean', '/middle-east', '/oceania',
+    '/subdomains/africa', '/subdomains/asia', '/subdomains/europe', '/subdomains/north-america', '/subdomains/south-america', '/subdomains/central-america', '/subdomains/caribbean', '/subdomains/middle-east', '/subdomains/oceania'
+  ].some((prefix) =>
     normalizedPath === prefix || normalizedPath.startsWith(`${prefix}/`)
   )
 

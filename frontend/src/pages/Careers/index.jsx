@@ -17,7 +17,7 @@ const Careers = () => (
   <div style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: FONT }}>
     <section style={{ position: 'relative', height: '65vh', minHeight: '480px', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <img src="/images/Career Opportunities.jpg" alt="Careers" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
-      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, rgba(12,31,50,0.82) 0%, rgba(3,105,161,0.55) 60%, rgba(14,165,233,0.3) 100%)' }} />
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, rgba(12,31,50,0.82) 0%,rgba(14,165,233,0.3) 100%)' }} />
       <div style={{ position: 'relative', zIndex: 10, textAlign: 'center', padding: '0 20px', maxWidth: '780px' }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 18px', borderRadius: '9999px', background: 'rgba(255,255,255,0.12)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.25)', marginBottom: '20px' }}>
           <Briefcase size={12} style={{ color: '#7dd3fc' }} />
@@ -33,16 +33,7 @@ const Careers = () => (
       </div>
     </section>
 
-    <div style={{ background: 'linear-gradient(135deg, #0c1f32 0%, #0369a1 100%)', padding: '28px 24px' }}>
-      <div style={{ maxWidth: '900px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', textAlign: 'center' }}>
-        {[{ value: '5,000+', label: 'Team Members' }, { value: '10,000', label: 'Interns Target' }, { value: '50+', label: 'Countries' }, { value: '95%', label: 'Internal Promotion' }].map((s, i) => (
-          <div key={i}>
-            <div style={{ fontSize: 'clamp(1.4rem, 3vw, 2.2rem)', fontWeight: 900, color: 'white', lineHeight: 1.1 }}>{s.value}</div>
-            <div style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.6)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', marginTop: '4px' }}>{s.label}</div>
-          </div>
-        ))}
-      </div>
-    </div>
+    
 
     <section id="paths" style={{ padding: '80px 24px', background: '#ffffff' }}>
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>

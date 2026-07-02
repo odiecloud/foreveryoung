@@ -4,7 +4,7 @@ const CustomTravel = () => (
   <ExperiencePage
     title="Custom Travel"
     tagline="Personalized itineraries designed around your unique interests, schedule, and travel style."
-    heroImage="/images/Premium Travel Planning.jpg"
+    heroImage="/images/justin-lane-fzsJesR92jE-unsplash.jpg"
     description="No two travelers are the same. Our custom travel service creates bespoke itineraries from scratch — whether you want a solo adventure, a family holiday, a honeymoon, or a group expedition. Tell us your dream and we'll build it."
     activities={['Tailored Itineraries', 'Private Tours', 'Flexible Schedules', 'Personal Guides', 'Luxury Add-ons', 'Special Occasions']}
     destinations={['Worldwide', 'Africa', 'Caribbean', 'Europe', 'Asia', 'Middle East']}

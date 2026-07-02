@@ -4,7 +4,7 @@ const Motorcoach = () => (
   <ExperiencePage
     title="Motorcoach Tours"
     tagline="Comfortable, guided group travel through Africa's most spectacular routes and destinations."
-    heroImage="/images/Motorcoach Tours.jpg"
+    heroImage="/images/motorcoach tours (2).jpg"
     description="Our motorcoach tours offer the perfect blend of comfort, community, and discovery. Travel in modern, air-conditioned coaches with expert guides, stopping at key landmarks, local restaurants, and hidden gems along the way."
     activities={['Guided Group Tours', 'Scenic Drives', 'Multi-Day Routes', 'City Circuits', 'Cultural Stops', 'Panoramic Sightseeing']}
     destinations={['South Africa', 'Morocco', 'Kenya', 'Ghana', 'Tanzania', 'Egypt']}

@@ -58,6 +58,7 @@ const ContinentPage = ({
   whyItems = [],
   countryNames = [],
   subRegions = [],
+  showDestinationsSection = true,
 }) => {
   useReveal()
   const [activeCategory, setActiveCategory] = useState(null)
@@ -290,13 +291,13 @@ const ContinentPage = ({
           </p>
           <div className="cp-hero-btns">
             <a
-              href="#destinations"
+              href={showDestinationsSection ? '#destinations' : '#regions'}
               className="cp-hero-btn-primary"
               style={{ color: accentTo }}
               onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-2px)'}
               onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}
             >
-              Explore Destinations <ArrowRight size={15} />
+              {showDestinationsSection ? 'Explore Destinations' : 'Explore Regions'} <ArrowRight size={15} />
             </a>
             <a
               href="#tours"
@@ -338,7 +339,7 @@ const ContinentPage = ({
       </div>
 
       {/* ── DESTINATIONS ── */}
-      {displayCountries.length > 0 && (
+      {showDestinationsSection && displayCountries.length > 0 && (
         <section id="destinations" className="reveal-section cp-section-pad" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
           <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
             <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(24px, 4vw, 36px)' }}>
@@ -432,7 +433,7 @@ const ContinentPage = ({
 
       {/* ── SUB-REGIONS ── */}
       {subRegions.length > 0 && (
-        <section className="reveal-section cp-section-pad" style={{ background: '#ffffff' }}>
+        <section id="regions" className="reveal-section cp-section-pad" style={{ background: '#ffffff' }}>
           <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
             <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(24px, 4vw, 36px)' }}>
               <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#fef3c7', color: '#d97706', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px' }}>Explore by Region</span>

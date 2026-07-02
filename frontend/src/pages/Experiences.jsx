@@ -13,9 +13,9 @@ const Experiences = () => {
     { id: 'conferences', title: 'Conferences & Expos', icon: Users, description: 'Participate in international trade shows, exhibitions, and business summits across continents.', image: 'Conferences & Expos.jpg', destinations: ['Kenya', 'Ghana', 'UAE', 'Europe'], activities: ['Trade Shows', 'Business Summits', 'Networking', 'Professional Development'], link: '/experiences/conferences' },
     { id: 'cruises', title: 'Cruises', icon: Ship, description: 'Luxury and experiential journeys across oceans, rivers, and coastal regions worldwide.', image: 'Cruises.jpg', destinations: ['Mediterranean', 'Caribbean', 'Indian Ocean'], activities: ['Ocean Cruises', 'River Cruises', 'Island Hopping', 'Luxury Travel'], link: '/experiences/cruises' },
     { id: 'rail', title: 'Rail Tours', icon: Briefcase, description: 'Journey through breathtaking landscapes aboard iconic trains — a timeless way to discover the world.', image: 'Rail Tours.jpg', destinations: ['South Africa', 'Morocco', 'Europe'], activities: ['Scenic Rail', 'Luxury Trains', 'Heritage Routes', 'Mountain Railways'], link: '/experiences/rail' },
-    { id: 'motorcoach', title: 'Motorcoach Tours', icon: Briefcase, description: 'Comfortable guided group travel through Africa\'s most spectacular routes and destinations.', image: 'Motorcoach Tours.jpg', destinations: ['South Africa', 'Morocco', 'Kenya'], activities: ['Guided Tours', 'Scenic Drives', 'Multi-Day Routes', 'City Circuits'], link: '/experiences/motorcoach' },
-    { id: 'corporate', title: 'Corporate & MICE', icon: Briefcase, description: 'Meetings, Incentives, Conferences, and Events tailored for corporate groups and teams.', image: 'motorcoach tours (2).jpg', destinations: ['All Major Cities'], activities: ['Team Building', 'Corporate Retreats', 'Incentive Travel', 'Business Meetings'], link: '/experiences/corporate' },
-    { id: 'custom', title: 'Custom Travel', icon: Palette, description: 'Personalized itineraries designed around your unique interests, schedule, and travel style.', image: 'Premium Travel Planning.jpg', destinations: ['Worldwide'], activities: ['Tailored Itineraries', 'Private Tours', 'Flexible Schedules', 'Personal Guides'], link: '/experiences/custom' }
+    { id: 'motorcoach', title: 'Motorcoach Tours', icon: Briefcase, description: 'Comfortable guided group travel through Africa\'s most spectacular routes and destinations.', image: 'motorcoach tours (2).jpg', destinations: ['South Africa', 'Morocco', 'Kenya'], activities: ['Guided Tours', 'Scenic Drives', 'Multi-Day Routes', 'City Circuits'], link: '/experiences/motorcoach' },
+    { id: 'corporate', title: 'Corporate & MICE', icon: Briefcase, description: 'Meetings, Incentives, Conferences, and Events tailored for corporate groups and teams.', image: 'Global Curated Experiences.jpg', destinations: ['All Major Cities'], activities: ['Team Building', 'Corporate Retreats', 'Incentive Travel', 'Business Meetings'], link: '/experiences/corporate' },
+    { id: 'custom', title: 'Custom Travel', icon: Palette, description: 'Personalized itineraries designed around your unique interests, schedule, and travel style.', image: 'justin-lane-fzsJesR92jE-unsplash.jpg', destinations: ['Worldwide'], activities: ['Tailored Itineraries', 'Private Tours', 'Flexible Schedules', 'Personal Guides'], link: '/experiences/custom' }
   ]
 
   const filteredExperiences = selectedCategory === 'all' 
@@ -27,21 +27,48 @@ const Experiences = () => {
       {/* HERO SECTION */}
       <section style={{
         position: 'relative',
+        minHeight: '72vh',
         overflow: 'hidden',
-        background: 'linear-gradient(135deg, rgba(12,74,110,0.95) 0%, rgba(3,105,161,0.9) 100%)',
-        paddingTop: '140px',
-        paddingBottom: '80px'
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '120px 24px 80px'
       }}>
         <div style={{
           position: 'absolute',
           inset: 0,
           backgroundImage: 'url(/images/Adventure Tours.jpg)',
           backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          opacity: 0.2
+          backgroundPosition: 'center'
         }} />
-        
-        <div className="max-w-6xl mx-auto px-6 relative z-10">
+        <div style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'linear-gradient(160deg, rgba(12,31,50,0.82) 0%, rgba(3,105,161,0.55) 60%, rgba(14,165,233,0.3) 100%)'
+        }} />
+
+        <div className="max-w-6xl mx-auto px-6 relative z-10 text-center" style={{ maxWidth: '780px', width: '100%' }}>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            padding: '6px 18px',
+            borderRadius: '9999px',
+            background: 'rgba(255,255,255,0.12)',
+            backdropFilter: 'blur(10px)',
+            border: '1px solid rgba(255,255,255,0.25)',
+            marginBottom: '20px'
+          }}>
+            <span style={{
+              color: 'rgba(255,255,255,0.9)',
+              fontSize: '0.72rem',
+              fontWeight: 700,
+              letterSpacing: '0.16em',
+              textTransform: 'uppercase'
+            }}>
+              Forever Young Tours · Experiences
+            </span>
+          </div>
           <h1 style={{
             fontSize: 'clamp(2.5rem, 5vw, 4rem)',
             fontWeight: 900,
@@ -55,13 +82,14 @@ const Experiences = () => {
             Travel Experiences
           </h1>
           <p style={{
-            fontSize: '1.25rem',
+            fontSize: '1.1rem',
             color: 'rgba(255, 255, 255, 0.95)',
             maxWidth: '700px',
-            lineHeight: 1.6,
+            lineHeight: 1.7,
             fontFamily: 'Inter, sans-serif',
             fontWeight: 500,
-            textShadow: '0 2px 8px rgba(0, 0, 0, 0.2)'
+            textShadow: '0 2px 8px rgba(0, 0, 0, 0.2)',
+            margin: '0 auto'
           }}>
             Discover curated experiences designed to match your travel style, interests, and aspirations across the globe.
           </p>
