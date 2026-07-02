@@ -57,6 +57,7 @@ const ContinentPage = ({
   staticCountries = [],
   whyItems = [],
   countryNames = [],
+  subRegions = [],
 }) => {
   useReveal()
   const [activeCategory, setActiveCategory] = useState(null)
@@ -424,6 +425,45 @@ const ContinentPage = ({
                   </Link>
                 )
               })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── SUB-REGIONS ── */}
+      {subRegions.length > 0 && (
+        <section className="reveal-section cp-section-pad" style={{ background: '#ffffff' }}>
+          <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
+            <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(24px, 4vw, 36px)' }}>
+              <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#fef3c7', color: '#d97706', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px' }}>Explore by Region</span>
+              <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.035em', marginBottom: '12px', fontFamily: FONT }}>
+                {regionName} Regions
+              </h2>
+              <p style={{ fontSize: 'clamp(0.9rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '500px', margin: '0 auto', lineHeight: 1.65 }}>
+                Explore {regionName} by region to discover the unique character of each area.
+              </p>
+            </div>
+            <div className="cp-countries-grid">
+              {subRegions.map((region, i) => (
+                <Link key={i} to={region.to} className="reveal-item cp-card-country" style={{ textDecoration: 'none', display: 'block' }}>
+                  <div style={{ height: 'clamp(140px, 20vw, 180px)', overflow: 'hidden', position: 'relative' }}>
+                    {region.img
+                      ? <img src={region.img} alt={region.name} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.6s ease' }}
+                          onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'}
+                          onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} />
+                      : <div style={{ width: '100%', height: '100%', background: gradient }} />
+                    }
+                    <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 55%)' }} />
+                  </div>
+                  <div style={{ padding: 'clamp(16px, 3vw, 24px)' }}>
+                    <h3 style={{ fontSize: 'clamp(1.05rem, 2.5vw, 1.2rem)', fontWeight: 800, color: '#0c1f32', marginBottom: '8px', fontFamily: FONT }}>{region.name}</h3>
+                    {region.desc && <p style={{ fontSize: 'clamp(0.8rem, 1.8vw, 0.88rem)', color: '#587089', lineHeight: 1.62, marginBottom: '16px' }}>{region.desc}</p>}
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#0369a1', fontWeight: 700, fontSize: '0.82rem', padding: '6px 14px', borderRadius: '9999px', background: '#fef3c7', border: '1.5px solid #fde68a' }}>
+                      Explore {region.name} <ArrowRight size={13} />
+                    </div>
+                  </div>
+                </Link>
+              ))}
             </div>
           </div>
         </section>

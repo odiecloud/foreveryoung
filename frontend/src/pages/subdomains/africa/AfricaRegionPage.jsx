@@ -1,0 +1,128 @@
+import React from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowRight, MapPin } from 'lucide-react'
+import Footer from '../../../components/Footer'
+import SubdomainNav from '../SubdomainNav'
+import useReveal from '../../../hooks/useReveal'
+
+const FONT = "'Inter', system-ui, sans-serif"
+
+const AfricaRegionPage = ({ regionName, tagline, heroImage, countries, highlights }) => {
+  useReveal()
+
+  return (
+    <div style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: FONT }}>
+      <style>{`
+        .ar-hero { height: 70vh; min-height: 500px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .ar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+        .ar-card { border-radius: 20px; overflow: hidden; background: white; border: 2px solid rgba(14,165,233,0.1); box-shadow: 0 4px 24px rgba(14,165,233,0.07); transition: all 0.3s ease; text-decoration: none; display: block; }
+        .ar-card:hover { transform: translateY(-6px); box-shadow: 0 20px 44px rgba(14,165,233,0.18); }
+        .ar-highlights { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+        @media (max-width: 640px) {
+          .ar-grid { grid-template-columns: 1fr; }
+          .ar-highlights { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 420px) { .ar-highlights { grid-template-columns: 1fr; } }
+      `}</style>
+
+      <SubdomainNav label={regionName} />
+
+      {/* HERO */}
+      <section className="ar-hero">
+        <img src={heroImage} alt={regionName} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, rgba(12,31,50,0.78) 0%, rgba(3,105,161,0.5) 60%, rgba(14,165,233,0.28) 100%)' }} />
+        <div style={{ position: 'relative', zIndex: 10, textAlign: 'center', padding: '0 20px', maxWidth: '780px' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 18px', borderRadius: '9999px', background: 'rgba(255,255,255,0.12)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.25)', marginBottom: '20px' }}>
+            <MapPin size={12} style={{ color: '#7dd3fc' }} />
+            <span style={{ color: 'rgba(255,255,255,0.9)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase' }}>Forever Young Tours · Africa</span>
+          </div>
+          <h1 style={{ fontSize: 'clamp(2.4rem, 7vw, 5rem)', fontWeight: 900, color: 'white', lineHeight: 1, letterSpacing: '-0.03em', marginBottom: '20px', textShadow: '0 4px 20px rgba(0,0,0,0.4)' }}>
+            <span style={{ fontWeight: 300, fontFamily: "'Copperplate Light', 'Copperplate Gothic Light', 'Copperplate', sans-serif", letterSpacing: '0.04em' }}>Discover</span>{' '}{regionName}
+          </h1>
+          <p style={{ fontSize: 'clamp(0.9rem, 2vw, 1.1rem)', color: 'rgba(255,255,255,0.88)', lineHeight: 1.68, marginBottom: '32px', maxWidth: '560px', margin: '0 auto 32px' }}>
+            {tagline}
+          </p>
+          <a href="#countries" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 28px', borderRadius: '9999px', background: 'white', color: '#0369a1', fontWeight: 800, fontSize: '0.95rem', textDecoration: 'none', boxShadow: '0 6px 28px rgba(0,0,0,0.28)' }}>
+            Explore Countries <ArrowRight size={15} />
+          </a>
+        </div>
+      </section>
+
+      {/* HIGHLIGHTS */}
+      {highlights?.length > 0 && (
+        <section className="reveal-section" style={{ padding: '80px 24px', background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
+          <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+            <div className="reveal-item" style={{ textAlign: 'center', marginBottom: '48px' }}>
+              <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', marginBottom: '12px' }}>Why Visit {regionName}</h2>
+              <p style={{ color: '#587089', fontSize: '1.05rem', maxWidth: '500px', margin: '0 auto', lineHeight: 1.65 }}>Extraordinary experiences across one of Africa's most diverse regions.</p>
+            </div>
+            <div className="ar-highlights">
+              {highlights.map((h, i) => (
+                <div key={i} className="reveal-item" style={{ background: 'white', borderRadius: '16px', padding: '24px', border: '2px solid rgba(14,165,233,0.1)', boxShadow: '0 4px 16px rgba(14,165,233,0.07)' }}>
+                  <div style={{ fontSize: '2rem', marginBottom: '12px' }}>{h.emoji}</div>
+                  <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#0c1f32', marginBottom: '8px' }}>{h.title}</h3>
+                  <p style={{ fontSize: '0.875rem', color: '#587089', lineHeight: 1.62 }}>{h.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* COUNTRIES */}
+      <section id="countries" className="reveal-section" style={{ padding: '80px 24px', background: '#ffffff' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <div className="reveal-item" style={{ textAlign: 'center', marginBottom: '48px' }}>
+            <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#dbeafe', color: '#1d4ed8', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px' }}>Destinations</span>
+            <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', marginBottom: '12px' }}>{regionName} Countries</h2>
+            <p style={{ color: '#587089', fontSize: '1.05rem', maxWidth: '500px', margin: '0 auto', lineHeight: 1.65 }}>Explore each country's unique culture, landscapes, and opportunities.</p>
+          </div>
+          <div className="ar-grid">
+            {countries.map((country, i) => (
+              <Link key={i} to={country.to} className="reveal-item ar-card">
+                <div style={{ height: '200px', position: 'relative', overflow: 'hidden' }}>
+                  {country.img
+                    ? <img src={country.img} alt={country.name} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.6s ease' }} onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'} onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} />
+                    : <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg, #0c1f32, #0369a1)' }} />
+                  }
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 55%)' }} />
+                  <div style={{ position: 'absolute', top: '12px', left: '12px', display: 'flex', alignItems: 'center', gap: '5px', background: 'rgba(0,0,0,0.38)', backdropFilter: 'blur(8px)', borderRadius: '9999px', padding: '4px 10px' }}>
+                    <MapPin size={10} style={{ color: '#7dd3fc' }} />
+                    <span style={{ color: 'white', fontSize: '0.68rem', fontWeight: 700 }}>{regionName}</span>
+                  </div>
+                </div>
+                <div style={{ padding: '20px 24px' }}>
+                  <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0c1f32', marginBottom: '8px' }}>{country.name}</h3>
+                  {country.desc && <p style={{ fontSize: '0.875rem', color: '#587089', lineHeight: 1.62, marginBottom: '16px' }}>{country.desc}</p>}
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#0369a1', fontWeight: 700, fontSize: '0.82rem', padding: '6px 14px', borderRadius: '9999px', background: '#eff6ff', border: '1.5px solid #bfdbfe' }}>
+                    Explore {country.name} <ArrowRight size={13} />
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section style={{ background: 'linear-gradient(135deg, #0c1f32 0%, #0369a1 100%)', padding: '80px 24px', textAlign: 'center' }}>
+        <div style={{ maxWidth: '600px', margin: '0 auto' }}>
+          <h2 style={{ fontSize: 'clamp(1.6rem, 4vw, 2.8rem)', fontWeight: 900, color: 'white', marginBottom: '14px' }}>Plan Your {regionName} Journey</h2>
+          <p style={{ color: 'rgba(255,255,255,0.78)', fontSize: '1.05rem', marginBottom: '36px', lineHeight: 1.65 }}>Become a member to unlock exclusive pricing and private tours.</p>
+          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Link to="/membership" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '13px 30px', borderRadius: '9999px', background: 'white', color: '#0369a1', fontWeight: 800, fontSize: '0.95rem', textDecoration: 'none', boxShadow: '0 6px 28px rgba(0,0,0,0.28)' }}>
+              Become a Member <ArrowRight size={15} />
+            </Link>
+            <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '13px 30px', borderRadius: '9999px', border: '2px solid rgba(255,255,255,0.38)', color: 'white', fontWeight: 700, fontSize: '0.95rem', textDecoration: 'none' }}>
+              Custom Tour Request
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  )
+}
+
+export default AfricaRegionPage

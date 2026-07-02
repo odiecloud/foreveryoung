@@ -93,6 +93,43 @@ import Oceania from './pages/subdomains/oceania/Oceania'
 import MiddleEast from './pages/subdomains/middle-east/MiddleEast'
 import { getSubdomainSlug } from './hooks/useConvex'
 
+// Africa Regions
+import EastAfrica from './pages/Subdomains/africa/regions/EastAfrica'
+import WestAfrica from './pages/Subdomains/africa/regions/WestAfrica'
+import NorthAfrica from './pages/Subdomains/africa/regions/NorthAfrica'
+import CentralAfrica from './pages/Subdomains/africa/regions/CentralAfrica'
+import SouthernAfrica from './pages/Subdomains/africa/regions/SouthernAfrica'
+
+// Experiences Sub-pages
+import Adventure from './pages/Experiences/Adventure'
+import AgroTourism from './pages/Experiences/AgroTourism'
+import CulturalTourism from './pages/Experiences/CulturalTourism'
+import CityBreaks from './pages/Experiences/CityBreaks'
+import ExperienceConferences from './pages/Experiences/Conferences'
+import ExperienceExpos from './pages/Experiences/Expos'
+import Cruises from './pages/Experiences/Cruises'
+import RailTours from './pages/Experiences/RailTours'
+import Motorcoach from './pages/Experiences/Motorcoach'
+import CorporateTravel from './pages/Experiences/CorporateTravel'
+import CustomTravel from './pages/Experiences/CustomTravel'
+
+// Events
+import Events from './pages/Events/index'
+import EventConferences from './pages/Events/Conferences'
+import EventExpos from './pages/Events/Expos'
+import Festivals from './pages/Events/Festivals'
+import TradeShows from './pages/Events/TradeShows'
+import CulturalEvents from './pages/Events/CulturalEvents'
+import SportingEvents from './pages/Events/SportingEvents'
+
+// Careers
+import Careers from './pages/Careers/index'
+import Employment from './pages/Careers/Employment'
+import Internships from './pages/Careers/Internships'
+import Apprenticeships from './pages/Careers/Apprenticeships'
+import Entrepreneurship from './pages/Careers/Entrepreneurship'
+import DeveloperNetwork from './pages/Careers/DeveloperNetwork'
+
 // Scroll to top component
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -210,6 +247,36 @@ function App() {
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/terms" element={<Terms />} />
                 <Route path="/disclaimers" element={<Disclaimers />} />
+
+                {/* Experiences Sub-pages */}
+                <Route path="/experiences/adventure" element={<Adventure />} />
+                <Route path="/experiences/agro" element={<AgroTourism />} />
+                <Route path="/experiences/culture" element={<CulturalTourism />} />
+                <Route path="/experiences/city-breaks" element={<CityBreaks />} />
+                <Route path="/experiences/conferences" element={<ExperienceConferences />} />
+                <Route path="/experiences/expos" element={<ExperienceExpos />} />
+                <Route path="/experiences/cruises" element={<Cruises />} />
+                <Route path="/experiences/rail" element={<RailTours />} />
+                <Route path="/experiences/motorcoach" element={<Motorcoach />} />
+                <Route path="/experiences/corporate" element={<CorporateTravel />} />
+                <Route path="/experiences/custom" element={<CustomTravel />} />
+
+                {/* Events */}
+                <Route path="/events" element={<Events />} />
+                <Route path="/events/conferences" element={<EventConferences />} />
+                <Route path="/events/expos" element={<EventExpos />} />
+                <Route path="/events/festivals" element={<Festivals />} />
+                <Route path="/events/trade-shows" element={<TradeShows />} />
+                <Route path="/events/cultural-events" element={<CulturalEvents />} />
+                <Route path="/events/sporting-events" element={<SportingEvents />} />
+
+                {/* Careers */}
+                <Route path="/careers" element={<Careers />} />
+                <Route path="/careers/employment" element={<Employment />} />
+                <Route path="/careers/internships" element={<Internships />} />
+                <Route path="/careers/apprenticeships" element={<Apprenticeships />} />
+                <Route path="/careers/entrepreneurship" element={<Entrepreneurship />} />
+                <Route path="/careers/developer-network" element={<DeveloperNetwork />} />
               </Route>
 
               {/* Auth Pages — full-screen, no navbar/footer */}
@@ -271,6 +338,19 @@ function App() {
               <Route path="/subdomains/country/discover-ug" element={<Uganda />} />
               <Route path="/subdomains/country/discover-ng" element={<Nigeria />} />
               <Route path="/subdomains/country/discover-eg" element={<Egypt />} />
+
+              {/* Africa Sub-regions */}
+              <Route path="/subdomains/africa/east-africa" element={<EastAfrica />} />
+              <Route path="/subdomains/africa/west-africa" element={<WestAfrica />} />
+              <Route path="/subdomains/africa/north-africa" element={<NorthAfrica />} />
+              <Route path="/subdomains/africa/central-africa" element={<CentralAfrica />} />
+              <Route path="/subdomains/africa/southern-africa" element={<SouthernAfrica />} />
+              <Route path="/africa/east-africa" element={<EastAfrica />} />
+              <Route path="/africa/west-africa" element={<WestAfrica />} />
+              <Route path="/africa/north-africa" element={<NorthAfrica />} />
+              <Route path="/africa/central-africa" element={<CentralAfrica />} />
+              <Route path="/africa/southern-africa" element={<SouthernAfrica />} />
+
             </Routes>
           </BrowserRouter>
         </SubscribeProvider>

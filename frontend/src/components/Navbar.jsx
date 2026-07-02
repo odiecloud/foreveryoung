@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { HiMenu, HiX, HiGlobeAlt, HiMail, HiChevronDown, HiBriefcase, HiOfficeBuilding, HiCurrencyDollar, HiCog, HiUserGroup, HiGlobe, HiMap, HiTag, HiViewBoards, HiUsers, HiSparkles, HiCube, HiPaperAirplane, HiBookOpen, HiShieldCheck, HiHeart, HiQuestionMarkCircle, HiInformationCircle, HiLightningBolt, HiCheckCircle, HiScale, HiUserAdd } from 'react-icons/hi'
+import { HiMenu, HiX, HiGlobeAlt, HiMail, HiChevronDown, HiAnnotation, HiInboxIn, HiBriefcase, HiOfficeBuilding, HiCurrencyDollar, HiCog, HiUserGroup, HiGlobe, HiMap, HiTag, HiViewBoards, HiUsers, HiSparkles, HiCube, HiPaperAirplane, HiBookOpen, HiShieldCheck, HiHeart, HiQuestionMarkCircle, HiInformationCircle, HiLightningBolt, HiCheckCircle, HiScale, HiUserAdd } from 'react-icons/hi'
 import { Link, useLocation } from 'react-router-dom'
 import { GiSouthAmerica, GiAfrica, GiEarthAfricaEurope, GiEarthAsiaOceania, GiEarthAmerica } from "react-icons/gi"
 import { FaEarthOceania } from "react-icons/fa6"
@@ -110,6 +110,8 @@ const Navbar = ({ topbarVisible }) => {
         { label: 'Press', to: '/press', icon: <HiInformationCircle size={18} /> },
         { label: 'Travel Guides', to: '/resources/travel-guides', icon: <HiBookOpen size={18} /> },
         { label: 'Visa & Entry Requirements', to: '/resources/visa-requirements', icon: <HiShieldCheck size={18} /> },
+        { label: 'Events', to: '/events', icon: <HiAnnotation size={18} /> },
+        { label: 'Careers', to: '/careers', icon: <HiInboxIn size={18} /> },
       ]
     },
     { label: 'Calendar', to: '/calendar', hasDropdown: false },

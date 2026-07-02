@@ -6,86 +6,16 @@ const Experiences = () => {
   const [selectedCategory, setSelectedCategory] = useState('all')
 
   const experiences = [
-    {
-      id: 'adventure',
-      title: 'Adventure Tours',
-      icon: Mountain,
-      description: 'Explore breathtaking landscapes through curated adventure experiences. Trek mountains, safari wildlife, and discover hidden gems.',
-      image: 'Adventure Tours.jpg',
-      destinations: ['Rwanda', 'Kenya', 'Tanzania'],
-      activities: ['Hiking', 'Safari', 'Wildlife', 'Mountain Trekking'],
-      link: '/tours?category=adventure_tours'
-    },
-    {
-      id: 'agro',
-      title: 'Agro Tours',
-      icon: Sprout,
-      description: 'Discover agricultural innovation, agribusiness opportunities, and sustainable farming practices across Africa.',
-      image: 'yann-jacobsen-LeUZdLMpGLA-unsplash.jpg',
-      destinations: ['Ghana', 'Kenya', 'Uganda'],
-      activities: ['Farm Visits', 'Agribusiness', 'Sustainable Practices', 'Export Opportunities'],
-      link: '/tours?category=agro_tours'
-    },
-    {
-      id: 'cultural',
-      title: 'Cultural Exchanges',
-      icon: Globe2,
-      description: 'Engage deeply with local communities, traditions, and heritage. Experience authentic cultural immersion.',
-      image: 'cultural exchange.jpg',
-      destinations: ['Rwanda', 'Morocco', 'Ghana'],
-      activities: ['Community Visits', 'Traditional Ceremonies', 'Local Cuisine', 'Heritage Sites'],
-      link: '/tours?category=cultural_tours'
-    },
-    {
-      id: 'city',
-      title: 'City Breaks',
-      icon: Building2,
-      description: 'Experience the energy of global cities through curated short-stay experiences and urban exploration.',
-      image: 'city breaks.jpg',
-      destinations: ['Dubai', 'Morocco', 'South Africa'],
-      activities: ['City Tours', 'Shopping', 'Nightlife', 'Urban Culture'],
-      link: '/tours?category=city_break_tours'
-    },
-    {
-      id: 'conferences',
-      title: 'Conferences & Expos',
-      icon: Users,
-      description: 'Participate in international trade shows, exhibitions, and business summits across continents.',
-      image: 'Conferences & Expos.jpg',
-      destinations: ['Kenya', 'Ghana', 'UAE', 'Europe'],
-      activities: ['Trade Shows', 'Business Summits', 'Networking', 'Professional Development'],
-      link: '/tours?category=conference_tours'
-    },
-    {
-      id: 'cruises',
-      title: 'Cruises',
-      icon: Ship,
-      description: 'Luxury and experiential journeys across oceans, rivers, and coastal regions worldwide.',
-      image: 'Cruises.jpg',
-      destinations: ['Mediterranean', 'Caribbean', 'Indian Ocean'],
-      activities: ['Ocean Cruises', 'River Cruises', 'Island Hopping', 'Luxury Travel'],
-      link: '/tours?category=cruises_tours'
-    },
-    {
-      id: 'corporate',
-      title: 'Corporate & MICE',
-      icon: Briefcase,
-      description: 'Meetings, Incentives, Conferences, and Events tailored for corporate groups and teams.',
-      image: 'motorcoach tours (2).jpg',
-      destinations: ['All Major Cities'],
-      activities: ['Team Building', 'Corporate Retreats', 'Incentive Travel', 'Business Meetings'],
-      link: '/tours/corporate-mice'
-    },
-    {
-      id: 'custom',
-      title: 'Custom Travel',
-      icon: Palette,
-      description: 'Personalized itineraries designed around your unique interests, schedule, and travel style.',
-      image: 'Premium Travel Planning.jpg',
-      destinations: ['Worldwide'],
-      activities: ['Tailored Itineraries', 'Private Tours', 'Flexible Schedules', 'Personal Guides'],
-      link: '/create-your-own-tour'
-    }
+    { id: 'adventure', title: 'Adventure Tours', icon: Mountain, description: 'Explore breathtaking landscapes through curated adventure experiences. Trek mountains, safari wildlife, and discover hidden gems.', image: 'Adventure Tours.jpg', destinations: ['Rwanda', 'Kenya', 'Tanzania'], activities: ['Hiking', 'Safari', 'Wildlife', 'Mountain Trekking'], link: '/experiences/adventure' },
+    { id: 'agro', title: 'Agro Tours', icon: Sprout, description: 'Discover agricultural innovation, agribusiness opportunities, and sustainable farming practices across Africa.', image: 'yann-jacobsen-LeUZdLMpGLA-unsplash.jpg', destinations: ['Ghana', 'Kenya', 'Uganda'], activities: ['Farm Visits', 'Agribusiness', 'Sustainable Practices', 'Export Opportunities'], link: '/experiences/agro' },
+    { id: 'cultural', title: 'Cultural Exchanges', icon: Globe2, description: 'Engage deeply with local communities, traditions, and heritage. Experience authentic cultural immersion.', image: 'cultural exchange.jpg', destinations: ['Rwanda', 'Morocco', 'Ghana'], activities: ['Community Visits', 'Traditional Ceremonies', 'Local Cuisine', 'Heritage Sites'], link: '/experiences/culture' },
+    { id: 'city', title: 'City Breaks', icon: Building2, description: 'Experience the energy of global cities through curated short-stay experiences and urban exploration.', image: 'city breaks.jpg', destinations: ['Dubai', 'Morocco', 'South Africa'], activities: ['City Tours', 'Shopping', 'Nightlife', 'Urban Culture'], link: '/experiences/city-breaks' },
+    { id: 'conferences', title: 'Conferences & Expos', icon: Users, description: 'Participate in international trade shows, exhibitions, and business summits across continents.', image: 'Conferences & Expos.jpg', destinations: ['Kenya', 'Ghana', 'UAE', 'Europe'], activities: ['Trade Shows', 'Business Summits', 'Networking', 'Professional Development'], link: '/experiences/conferences' },
+    { id: 'cruises', title: 'Cruises', icon: Ship, description: 'Luxury and experiential journeys across oceans, rivers, and coastal regions worldwide.', image: 'Cruises.jpg', destinations: ['Mediterranean', 'Caribbean', 'Indian Ocean'], activities: ['Ocean Cruises', 'River Cruises', 'Island Hopping', 'Luxury Travel'], link: '/experiences/cruises' },
+    { id: 'rail', title: 'Rail Tours', icon: Briefcase, description: 'Journey through breathtaking landscapes aboard iconic trains — a timeless way to discover the world.', image: 'Rail Tours.jpg', destinations: ['South Africa', 'Morocco', 'Europe'], activities: ['Scenic Rail', 'Luxury Trains', 'Heritage Routes', 'Mountain Railways'], link: '/experiences/rail' },
+    { id: 'motorcoach', title: 'Motorcoach Tours', icon: Briefcase, description: 'Comfortable guided group travel through Africa\'s most spectacular routes and destinations.', image: 'Motorcoach Tours.jpg', destinations: ['South Africa', 'Morocco', 'Kenya'], activities: ['Guided Tours', 'Scenic Drives', 'Multi-Day Routes', 'City Circuits'], link: '/experiences/motorcoach' },
+    { id: 'corporate', title: 'Corporate & MICE', icon: Briefcase, description: 'Meetings, Incentives, Conferences, and Events tailored for corporate groups and teams.', image: 'motorcoach tours (2).jpg', destinations: ['All Major Cities'], activities: ['Team Building', 'Corporate Retreats', 'Incentive Travel', 'Business Meetings'], link: '/experiences/corporate' },
+    { id: 'custom', title: 'Custom Travel', icon: Palette, description: 'Personalized itineraries designed around your unique interests, schedule, and travel style.', image: 'Premium Travel Planning.jpg', destinations: ['Worldwide'], activities: ['Tailored Itineraries', 'Private Tours', 'Flexible Schedules', 'Personal Guides'], link: '/experiences/custom' }
   ]
 
   const filteredExperiences = selectedCategory === 'all' 

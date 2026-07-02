@@ -11,6 +11,11 @@ const MainLayout = () => {
   const prevPathname = useRef(null)
   useReveal() // global scroll-reveal on all pages
 
+  const normalizedPath = location.pathname.toLowerCase()
+  const needsHeaderOffset = ['/careers', '/events', '/experiences'].some((prefix) =>
+    normalizedPath === prefix || normalizedPath.startsWith(`${prefix}/`)
+  )
+
   useEffect(() => {
     window.scrollTo(0, 0)
 
@@ -27,7 +32,7 @@ const MainLayout = () => {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <main className="flex-1">
+      <main className="flex-1" style={{ paddingTop: needsHeaderOffset ? '96px' : '0px' }}>
         <Outlet />
       </main>
       <SubscribePopup />

@@ -29,6 +29,13 @@ const Africa = () => (
     staticCountries={countries}
     whyItems={whyItems}
     countryNames={['Rwanda', 'Kenya', 'Tanzania', 'Ghana', 'South Africa', 'Morocco', 'Uganda', 'Nigeria', 'Egypt']}
+    subRegions={[
+      { name: 'East Africa', to: '/africa/east-africa', img: '/images/Kenya.jpg', desc: 'Rwanda, Kenya, Tanzania, Uganda and more — gorillas, safaris, and the Indian Ocean coast.' },
+      { name: 'West Africa', to: '/africa/west-africa', img: '/images/Ghana.jpg', desc: 'Ghana, Nigeria, Senegal and more — ancient kingdoms, Afrobeats, and Atlantic coastlines.' },
+      { name: 'North Africa', to: '/africa/north-africa', img: '/images/Morroco.jpg', desc: 'Morocco, Egypt, Tunisia and more — Sahara dunes, ancient wonders, and Mediterranean shores.' },
+      { name: 'Central Africa', to: '/africa/central-africa', img: '/images/africa.jpg', desc: 'DRC, Cameroon, Gabon and more — Congo rainforest, gorillas, and untouched wilderness.' },
+      { name: 'Southern Africa', to: '/africa/southern-africa', img: '/images/Southafrica.jpg', desc: 'South Africa, Zimbabwe, Botswana and more — Victoria Falls, Kruger, and Table Mountain.' },
+    ]}
   />
 )
 
