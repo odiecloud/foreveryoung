@@ -9,6 +9,21 @@ import { MapPin, Users, DollarSign, CheckCircle, Clock, AlertCircle, Package, St
 
 const FONT = "'Inter', system-ui, sans-serif"
 
+const resolveImage = (imageUrl) => {
+  if (!imageUrl || typeof imageUrl !== 'string') return null
+  if (imageUrl.startsWith('data:')) return imageUrl
+  if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) return imageUrl
+  if (imageUrl.startsWith('/') && /\.(jpe?g|png|gif|webp|svg|avif)(\?.*)?$/i.test(imageUrl)) return imageUrl
+  if (imageUrl.length > 100) {
+    try {
+      const head = atob(imageUrl.slice(0, 16))
+      const mime = head.startsWith('\x89PNG') ? 'image/png' : head.startsWith('GIF8') ? 'image/gif' : 'image/jpeg'
+      return `data:${mime};base64,${imageUrl}`
+    } catch { return null }
+  }
+  return null
+}
+
 const UserDashboard = () => {
   const navigate = useNavigate()
   const { user } = useContext(AuthContext)
@@ -590,9 +605,10 @@ const UserDashboard = () => {
                 {tour.imageUrl && (
                   <div style={{ width: '100%', height: '200px', overflow: 'hidden', background: '#e0f2fe' }}>
                     <img
-                      src={tour.imageUrl}
+                      src={resolveImage(tour.imageUrl)}
                       alt={tour.name}
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      onError={e => { e.currentTarget.style.display = 'none' }}
                     />
                   </div>
                 )}
@@ -724,9 +740,10 @@ const UserDashboard = () => {
                   {selectedTourForDetails.imageUrl && (
                     <div style={{ width: '100%', height: '250px', overflow: 'hidden', borderRadius: '16px', marginBottom: '20px', background: '#e0f2fe' }}>
                       <img
-                        src={selectedTourForDetails.imageUrl}
+                        src={resolveImage(selectedTourForDetails.imageUrl)}
                         alt={selectedTourForDetails.name}
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                        onError={e => { e.currentTarget.style.display = 'none' }}
                       />
                     </div>
                   )}

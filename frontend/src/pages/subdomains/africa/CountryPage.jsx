@@ -134,8 +134,19 @@ const COUNTRY_DATA = {
 }
 
 const getImageSrc = (src) => {
-  if (!src) return null
-  if (src.startsWith('data:') || src.startsWith('http')) return src
+  if (!src || typeof src !== 'string') return null
+  if (src.startsWith('data:')) return src
+  if (src.startsWith('http://') || src.startsWith('https://')) return src
+  if (src.startsWith('/') && /\.(jpe?g|png|gif|webp|svg|avif)(\?.*)?$/i.test(src)) return src
+  if (src.length > 100) {
+    try {
+      const head = atob(src.slice(0, 16))
+      const mime = head.startsWith('\x89PNG') ? 'image/png'
+        : head.startsWith('GIF8') ? 'image/gif'
+        : 'image/jpeg'
+      return `data:${mime};base64,${src}`
+    } catch { return null }
+  }
   return `/images/${src}`
 }
 

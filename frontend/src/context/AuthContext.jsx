@@ -1,6 +1,10 @@
 import React, { createContext, useState, useEffect, useCallback, useRef } from 'react'
+import { ConvexReactClient } from 'convex/react'
+import { api } from '../../../convex/_generated/api'
 
 export const AuthContext = createContext()
+
+const convexClient = new ConvexReactClient(import.meta.env.VITE_CONVEX_URL)
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
@@ -8,21 +12,15 @@ export const AuthProvider = ({ children }) => {
   const [error, setError] = useState(null)
   const initializingRef = useRef(false)
 
-  // Initialize user from localStorage on first mount
   useEffect(() => {
-    // Prevent multiple initialization attempts
     if (initializingRef.current) return
     initializingRef.current = true
-
     const userDataStr = localStorage.getItem('fyt_user')
     const userId = localStorage.getItem('fyt_userId')
-    
     if (userDataStr && userId) {
       try {
         const userData = JSON.parse(userDataStr)
-        // Ensure user data is valid
         if (userData && userData._id) {
-          // Strip large base64 profile images from stored user data to prevent 431 errors
           if (userData.profileImage && userData.profileImage.length > 500 && !userData.profileImage.startsWith('http')) {
             delete userData.profileImage
             localStorage.setItem('fyt_user', JSON.stringify(userData))
@@ -34,7 +32,6 @@ export const AuthProvider = ({ children }) => {
           localStorage.removeItem('fyt_userId')
         }
       } catch (err) {
-        console.error('Error parsing user data:', err)
         localStorage.removeItem('fyt_user')
         localStorage.removeItem('fyt_userId')
       }
@@ -45,7 +42,16 @@ export const AuthProvider = ({ children }) => {
     try {
       setLoading(true)
       setError(null)
-      return true
+      const result = await convexClient.mutation(api.users.login, { email: email.trim(), password })
+      if (!result) throw new Error('Invalid credentials')
+      const safeData = { ...result }
+      if (safeData.profileImage && safeData.profileImage.length > 500 && !safeData.profileImage.startsWith('http')) {
+        delete safeData.profileImage
+      }
+      setUser(safeData)
+      localStorage.setItem('fyt_user', JSON.stringify(safeData))
+      localStorage.setItem('fyt_userId', safeData._id)
+      return safeData
     } catch (err) {
       const errorMessage = err.message || 'Login failed'
       setError(errorMessage)

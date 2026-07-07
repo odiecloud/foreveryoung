@@ -17,6 +17,21 @@ const lbl = {
   textTransform: 'uppercase', letterSpacing: '0.05em'
 }
 
+const resolveAdminImg = (imageUrl) => {
+  if (!imageUrl || typeof imageUrl !== 'string') return null
+  if (imageUrl.startsWith('data:')) return imageUrl
+  if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) return imageUrl
+  if (imageUrl.startsWith('/') && /\.(jpe?g|png|gif|webp|svg|avif)(\?.*)?$/i.test(imageUrl)) return imageUrl
+  // raw base64 — detect mime from magic bytes
+  try {
+    const head = atob(imageUrl.slice(0, 16))
+    const mime = head.startsWith('\x89PNG') ? 'image/png'
+      : head.startsWith('GIF8') ? 'image/gif'
+      : 'image/jpeg'
+    return `data:${mime};base64,${imageUrl}`
+  } catch { return null }
+}
+
 const CATEGORIES = [
   'adventure_tours','cultural_tours','city_break_tours','agro_tours',
   'cruises_tours','sports_tours','conference_tours','motorcoach_tours','rail_tours'
@@ -219,7 +234,7 @@ const TourManagement = memo(() => {
       accommodationPerDay: t.accommodationPerDay||'',
       activitiesPerDay: t.activitiesPerDay||'', videos: t.videos||'',
     })
-    setImgPreview(t.imageUrl ? (t.imageUrl.startsWith('data:') ? t.imageUrl : `data:image/jpeg;base64,${t.imageUrl}`) : null)
+    setImgPreview(t.imageUrl ? resolveAdminImg(t.imageUrl) : null)
     setEditingId(t._id); setActiveTab('overview')
     setInclItems(t.inclusions ? t.inclusions.split('\n').filter(s => s.trim()) : [])
     setExclItems(t.exclusions ? t.exclusions.split('\n').filter(s => s.trim()) : [])
@@ -426,7 +441,7 @@ const TourManagement = memo(() => {
           return (
             <div key={t._id} style={{ background:'white', borderRadius:'14px', border:'1px solid #e2e8f0', padding:'16px 20px', display:'flex', alignItems:'center', gap:'14px', flexWrap:'wrap', boxShadow:'0 1px 4px rgba(0,0,0,0.04)' }}>
               {t.imageUrl ? (
-                <img src={t.imageUrl.startsWith('data:')||t.imageUrl.startsWith('http') ? t.imageUrl : `data:image/jpeg;base64,${t.imageUrl}`} alt={t.name} style={{ width:'60px', height:'46px', borderRadius:'8px', objectFit:'cover', flexShrink:0 }} onError={e=>{e.currentTarget.style.display='none'}} />
+                <img src={resolveAdminImg(t.imageUrl)} alt={t.name} style={{ width:'60px', height:'46px', borderRadius:'8px', objectFit:'cover', flexShrink:0 }} onError={e=>{e.currentTarget.style.display='none'}} />
               ) : (
                 <div style={{ width:'60px', height:'46px', borderRadius:'8px', background:'linear-gradient(135deg,#0c4a6e,#0ea5e9)', flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center' }}><Map size={18} style={{color:'white'}}/></div>
               )}
@@ -776,7 +791,7 @@ const TourManagement = memo(() => {
                         {galleryItems.map((src, idx) => (
                           <div key={idx} style={{ position:'relative', borderRadius:'10px', overflow:'hidden', border:'2px solid #e2e8f0', aspectRatio:'4/3', background:'#f1f5f9' }}>
                             <img
-                              src={src.startsWith('data:')||src.startsWith('http') ? src : `data:image/jpeg;base64,${src}`}
+                              src={resolveAdminImg(src)}
                               alt={`Gallery ${idx+1}`}
                               style={{ width:'100%', height:'100%', objectFit:'cover', display:'block' }}
                               onError={e=>{e.currentTarget.style.display='none'}}

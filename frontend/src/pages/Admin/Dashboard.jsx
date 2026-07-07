@@ -103,12 +103,12 @@ const Dashboard = () => {
   }), [bookingsRaw, toursRaw, usersRaw])
 
   useEffect(() => {
-    if (!user || (user.role !== 'super_admin' && user.role !== 'admin')) {
+    if (!user || user.role !== 'super_admin') {
       navigate('/', { replace: true })
     }
   }, [user, navigate])
 
-  if (!user || (user.role !== 'super_admin' && user.role !== 'admin')) return null
+  if (!user || user.role !== 'super_admin') return null
 
   const handleTabClick = useCallback((id) => {
     setActiveTab(id)
