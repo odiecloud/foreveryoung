@@ -37,7 +37,7 @@ const Navbar = ({ topbarVisible }) => {
 
   const navItems = [
     {
-      label: 'Discover the World', to: '/discover/africa', hasDropdown: true,
+      label: 'Discover', to: '/discover/africa', hasDropdown: true,
       dropdownItems: [
         { label: 'Africa', to: '/discover/africa', icon: <GiAfrica size={18} />, hasSubmenu: true,
           submenu: [
@@ -113,7 +113,7 @@ const Navbar = ({ topbarVisible }) => {
         { label: 'Events', to: '/events', icon: <HiAnnotation size={18} /> },
         { label: 'Careers', to: '/careers', icon: <HiInboxIn size={18} /> },
       ]
-    },
+    }, 
     { label: 'Calendar', to: '/calendar', hasDropdown: false },
     {
       label: 'About', to: '/about', hasDropdown: true,

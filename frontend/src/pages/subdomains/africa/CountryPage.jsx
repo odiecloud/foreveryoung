@@ -555,6 +555,164 @@ const getImageSrc = (src) => {
   return `/images/${src}`
 }
 
+const getContentCardImage = (countrySlug, section, title) => {
+  const heroImage = COUNTRY_DATA[countrySlug]?.heroImage || '/images/africa.jpg'
+  const contentImageMap = {
+    'discover-rw': {
+      culture: {
+        'Intore Dance': '/images/intore.jpg',
+        'Imigongo Art': '/images/dusabimana-aimable-UESQyiAKakY-unsplash.jpg',
+        'Umuganda': '/images/umuganda.jpg',
+        'Umuganura': '/images/umuganura.jpg',
+      },
+      food: {
+        'Isombe': 'https://source.unsplash.com/featured/800x600?Rwanda,vegetables',
+        'Brochettes': 'https://source.unsplash.com/featured/800x600?Rwanda,barbecue',
+        'Matoke': 'https://source.unsplash.com/featured/800x600?Rwanda,plantain',
+        'Rwandan Coffee': 'https://source.unsplash.com/featured/800x600?Rwanda,coffee',
+        'Urwagwa': 'https://source.unsplash.com/featured/800x600?Rwanda,banana beer',
+        'Akabenz': 'https://source.unsplash.com/featured/800x600?Rwanda,snack',
+      },
+    },
+    'discover-ke': {
+      culture: {
+        'Maasai Warriors': 'https://source.unsplash.com/featured/800x600?Kenya,Maasai',
+        'Benga Music': 'https://source.unsplash.com/featured/800x600?Kenya,music',
+        'Swahili Culture': 'https://source.unsplash.com/featured/800x600?Kenya,Swahili',
+        'Lamu Festival': 'https://source.unsplash.com/featured/800x600?Kenya,festival',
+      },
+      food: {
+        'Nyama Choma': 'https://source.unsplash.com/featured/800x600?Kenya,barbecue',
+        'Ugali': 'https://source.unsplash.com/featured/800x600?Kenya,ugali',
+        'Pilau': 'https://source.unsplash.com/featured/800x600?Kenya,rice',
+        'Githeri': 'https://source.unsplash.com/featured/800x600?Kenya,beans',
+        'Tropical Fruits': 'https://source.unsplash.com/featured/800x600?Kenya,fruit',
+        'Chai': 'https://source.unsplash.com/featured/800x600?Kenya,tea',
+      },
+    },
+    'discover-tz': {
+      culture: {
+        'Zanzibar Spice Culture': 'https://source.unsplash.com/featured/800x600?Zanzibar,spices',
+        'Taarab Music': 'https://source.unsplash.com/featured/800x600?Zanzibar,music',
+        'Maasai Heritage': 'https://source.unsplash.com/featured/800x600?Tanzania,Maasai',
+        'Tingatinga Art': 'https://source.unsplash.com/featured/800x600?Tanzania,art',
+      },
+      food: {
+        'Zanzibar Pizza': 'https://source.unsplash.com/featured/800x600?Zanzibar,street food',
+        'Pilau wa Zanzibar': 'https://source.unsplash.com/featured/800x600?Zanzibar,pilau',
+        'Urojo Soup': 'https://source.unsplash.com/featured/800x600?Zanzibar,soup',
+        'Ugali na Samaki': 'https://source.unsplash.com/featured/800x600?Tanzania,fish',
+        'Ndizi Nyama': 'https://source.unsplash.com/featured/800x600?Tanzania,plantain',
+        'Sugarcane Juice': 'https://source.unsplash.com/featured/800x600?Tanzania,juice',
+      },
+    },
+    'discover-gh': {
+      culture: {
+        'Ashanti Kingdom': 'https://source.unsplash.com/featured/800x600?Ghana,royal',
+        'Highlife & Afrobeats': 'https://source.unsplash.com/featured/800x600?Ghana,music',
+        'Kente Weaving': 'https://source.unsplash.com/featured/800x600?Ghana,kente',
+        'Homowo Festival': 'https://source.unsplash.com/featured/800x600?Ghana,festival',
+      },
+      food: {
+        'Jollof Rice': 'https://source.unsplash.com/featured/800x600?Ghana,jollof',
+        'Groundnut Soup': 'https://source.unsplash.com/featured/800x600?Ghana,peanut soup',
+        'Kelewele': 'https://source.unsplash.com/featured/800x600?Ghana,plantain',
+        'Grilled Tilapia': 'https://source.unsplash.com/featured/800x600?Ghana,fish',
+        'Banku & Okro': 'https://source.unsplash.com/featured/800x600?Ghana,banku',
+        'Club Beer': 'https://source.unsplash.com/featured/800x600?Ghana,beer',
+      },
+    },
+    'discover-za': {
+      culture: {
+        'Rainbow Nation': 'https://source.unsplash.com/featured/800x600?South+Africa,diversity',
+        'Zulu Culture': 'https://source.unsplash.com/featured/800x600?South+Africa,Zulu',
+        'Cape Malay Heritage': 'https://source.unsplash.com/featured/800x600?South+Africa,Cape+Malay',
+        'Kwaito & Amapiano': 'https://source.unsplash.com/featured/800x600?South+Africa,music',
+      },
+      food: {
+        'Braai': 'https://source.unsplash.com/featured/800x600?South+Africa,barbecue',
+        'Boerewors': 'https://source.unsplash.com/featured/800x600?South+Africa,sausage',
+        'Bobotie': 'https://source.unsplash.com/featured/800x600?South+Africa,curry',
+        'Biltong': 'https://source.unsplash.com/featured/800x600?South+Africa,meat',
+        'Cape Wines': 'https://source.unsplash.com/featured/800x600?South+Africa,wine',
+        'Malva Pudding': 'https://source.unsplash.com/featured/800x600?South+Africa,dessert',
+      },
+    },
+    'discover-ma': {
+      culture: {
+        'Mint Tea Ceremony': 'https://source.unsplash.com/featured/800x600?Morocco,tea',
+        'Zellige Tilework': 'https://source.unsplash.com/featured/800x600?Morocco,tile',
+        'Gnawa Music': 'https://source.unsplash.com/featured/800x600?Morocco,music',
+        'Berber Heritage': 'https://source.unsplash.com/featured/800x600?Morocco,Berber',
+      },
+      food: {
+        'Tagine': 'https://source.unsplash.com/featured/800x600?Morocco,tagine',
+        'Couscous': 'https://source.unsplash.com/featured/800x600?Morocco,couscous',
+        'Pastilla': 'https://source.unsplash.com/featured/800x600?Morocco,pastilla',
+        'Msemen': 'https://source.unsplash.com/featured/800x600?Morocco,flatbread',
+        'Mint Tea': 'https://source.unsplash.com/featured/800x600?Morocco,mint+tea',
+        'Fresh Orange Juice': 'https://source.unsplash.com/featured/800x600?Morocco,orange+juice',
+      },
+    },
+    'discover-ug': {
+      culture: {
+        'Buganda Kingdom': 'https://source.unsplash.com/featured/800x600?Uganda,royalty',
+        'Kiganda Music': 'https://source.unsplash.com/featured/800x600?Uganda,music',
+        'Imbalu Ceremony': 'https://source.unsplash.com/featured/800x600?Uganda,ceremony',
+        'Barkcloth Making': 'https://source.unsplash.com/featured/800x600?Uganda,textiles',
+      },
+      food: {
+        'Matoke': 'https://source.unsplash.com/featured/800x600?Uganda,plantain',
+        'Groundnut Stew': 'https://source.unsplash.com/featured/800x600?Uganda,peanut+soup',
+        'Nile Perch': 'https://source.unsplash.com/featured/800x600?Uganda,fish',
+        'Rolex': 'https://source.unsplash.com/featured/800x600?Uganda,street+food',
+        'Posho': 'https://source.unsplash.com/featured/800x600?Uganda,maize',
+        'Waragi': 'https://source.unsplash.com/featured/800x600?Uganda,spirits',
+      },
+    },
+    'discover-ng': {
+      culture: {
+        'Nollywood': 'https://source.unsplash.com/featured/800x600?Nigeria,film',
+        'Afrobeats Global': 'https://source.unsplash.com/featured/800x600?Nigeria,music',
+        'Benin Bronzes': 'https://source.unsplash.com/featured/800x600?Nigeria,art',
+        'Eyo Festival': 'https://source.unsplash.com/featured/800x600?Nigeria,festival',
+      },
+      food: {
+        'Jollof Rice': 'https://source.unsplash.com/featured/800x600?Nigeria,jollof',
+        'Egusi Soup': 'https://source.unsplash.com/featured/800x600?Nigeria,egusi',
+        'Suya': 'https://source.unsplash.com/featured/800x600?Nigeria,grilled+meat',
+        'Pounded Yam & Egusi': 'https://source.unsplash.com/featured/800x600?Nigeria,pounded+yam',
+        'Pepper Soup': 'https://source.unsplash.com/featured/800x600?Nigeria,soup',
+        'Chapman': 'https://source.unsplash.com/featured/800x600?Nigeria,cocktail',
+      },
+    },
+    'discover-eg': {
+      culture: {
+        'Pharaonic Legacy': 'https://source.unsplash.com/featured/800x600?Egypt,pyramids',
+        'Islamic Cairo': 'https://source.unsplash.com/featured/800x600?Egypt,mosque',
+        'Om Kalthoum Legacy': 'https://source.unsplash.com/featured/800x600?Egypt,music',
+        'Whirling Dervishes': 'https://source.unsplash.com/featured/800x600?Egypt,dance',
+      },
+      food: {
+        'Ful Medames': 'https://source.unsplash.com/featured/800x600?Egypt,beans',
+        'Koshari': 'https://source.unsplash.com/featured/800x600?Egypt,street+food',
+        'Shawarma': 'https://source.unsplash.com/featured/800x600?Egypt,shawarma',
+        'Moussaka': 'https://source.unsplash.com/featured/800x600?Egypt,casserole',
+        'Karkadeh': 'https://source.unsplash.com/featured/800x600?Egypt,tea',
+        'Om Ali': 'https://source.unsplash.com/featured/800x600?Egypt,dessert',
+      },
+    },
+    travel: {
+      'Visa': 'https://source.unsplash.com/featured/800x600?passport',
+      'Currency': 'https://source.unsplash.com/featured/800x600?currency',
+      'Safety': 'https://source.unsplash.com/featured/800x600?safety',
+      'Language': 'https://source.unsplash.com/featured/800x600?language',
+      'Health': 'https://source.unsplash.com/featured/800x600?health',
+    },
+  }
+  return contentImageMap[countrySlug]?.[section]?.[title] || contentImageMap.travel?.[title] || heroImage
+}
+
 const TourSkeleton = () => (
   <div className="cp-tours-grid">
     {[1,2,3].map(i => (
@@ -631,6 +789,49 @@ const CountryPage = ({ countrySlug }) => {
           grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
           gap: 20px;
         }
+        .cp-content-cards {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 18px;
+        }
+        .cp-content-card {
+          background: white;
+          border-radius: 20px;
+          overflow: hidden;
+          border: 2px solid rgba(14,165,233,0.1);
+          box-shadow: 0 4px 18px rgba(14,165,233,0.08);
+          transition: transform 0.25s, box-shadow 0.25s;
+          display: flex;
+          flex-direction: column;
+        }
+        .cp-content-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 18px 40px rgba(14,165,233,0.14);
+        }
+        .cp-content-card-img {
+          width: 100%;
+          height: 150px;
+          object-fit: cover;
+          object-position: center;
+        }
+        .cp-content-card-body {
+          padding: 18px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .cp-content-card-title {
+          margin: 0;
+          font-size: 1rem;
+          font-weight: 800;
+          color: #0c1f32;
+        }
+        .cp-content-card-text {
+          margin: 0;
+          font-size: 0.92rem;
+          color: #4b5563;
+          line-height: 1.6;
+        }
         .cp-section-pad { padding: 80px 24px; }
         .cp-filter-bar {
           display: flex;
@@ -654,6 +855,7 @@ const CountryPage = ({ countrySlug }) => {
           .cp-tours-grid { grid-template-columns: 1fr; gap: 14px; }
           .cp-highlights-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
           .cp-travel-info-grid { grid-template-columns: 1fr; gap: 12px; }
+          .cp-content-cards { grid-template-columns: 1fr; gap: 14px; }
         }
         @media (max-width: 420px) {
           .cp-section-pad { padding: 40px 14px; }
@@ -774,16 +976,20 @@ const CountryPage = ({ countrySlug }) => {
               <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '16px', fontFamily: FONT }}>{countryName} Culture</h2>
               <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '640px', margin: '0 auto', lineHeight: 1.72 }}>{culture.overview}</p>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '18px' }}>
+            <div className="cp-content-cards">
               {culture.items.map((item, i) => (
-                <div key={i} className="reveal-item"
-                  style={{ background: 'white', borderRadius: '16px', padding: 'clamp(18px, 3vw, 26px)', border: '2px solid rgba(124,58,237,0.1)', boxShadow: '0 4px 16px rgba(124,58,237,0.06)', transition: 'all 0.25s' }}
-                  onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(124,58,237,0.12)' }}
-                  onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(124,58,237,0.06)' }}
-                >
-                  <div style={{ fontSize: '2.2rem', marginBottom: '14px' }}>{item.emoji}</div>
-                  <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#0c1f32', marginBottom: '8px', fontFamily: FONT }}>{item.title}</h3>
-                  <p style={{ fontSize: '0.875rem', color: '#587089', lineHeight: 1.65 }}>{item.desc}</p>
+                <div key={i} className="reveal-item cp-content-card">
+                  <img
+                    src={getContentCardImage(countrySlug, 'culture', item.title)}
+                    alt={item.title}
+                    className="cp-content-card-img"
+                    loading="lazy"
+                  />
+                  <div className="cp-content-card-body">
+                    <div style={{ fontSize: '1.8rem' }}>{item.emoji}</div>
+                    <h3 className="cp-content-card-title" style={{ fontFamily: FONT }}>{item.title}</h3>
+                    <p className="cp-content-card-text" style={{ fontFamily: FONT }}>{item.desc}</p>
+                  </div>
                 </div>
               ))}
             </div>
@@ -800,17 +1006,19 @@ const CountryPage = ({ countrySlug }) => {
               <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '16px', fontFamily: FONT }}>Taste of {countryName}</h2>
               <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '640px', margin: '0 auto', lineHeight: 1.72 }}>{food.overview}</p>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '18px' }}>
+            <div className="cp-content-cards">
               {food.dishes.map((dish, i) => (
-                <div key={i} className="reveal-item"
-                  style={{ background: 'linear-gradient(135deg, #fffbeb, #fef3c7)', borderRadius: '16px', padding: 'clamp(18px, 3vw, 24px)', border: '2px solid rgba(180,83,9,0.1)', boxShadow: '0 4px 16px rgba(180,83,9,0.06)', transition: 'all 0.25s', display: 'flex', gap: '14px', alignItems: 'flex-start' }}
-                  onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(180,83,9,0.12)' }}
-                  onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(180,83,9,0.06)' }}
-                >
-                  <div style={{ fontSize: '2rem', flexShrink: 0, lineHeight: 1 }}>{dish.emoji}</div>
-                  <div>
-                    <h3 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#0c1f32', marginBottom: '6px', fontFamily: FONT }}>{dish.name}</h3>
-                    <p style={{ fontSize: '0.83rem', color: '#78716c', lineHeight: 1.62 }}>{dish.desc}</p>
+                <div key={i} className="reveal-item cp-content-card">
+                  <img
+                    src={getContentCardImage(countrySlug, 'food', dish.name)}
+                    alt={dish.name}
+                    className="cp-content-card-img"
+                    loading="lazy"
+                  />
+                  <div className="cp-content-card-body">
+                    <div style={{ fontSize: '1.8rem' }}>{dish.emoji}</div>
+                    <h3 className="cp-content-card-title" style={{ fontFamily: FONT }}>{dish.name}</h3>
+                    <p className="cp-content-card-text" style={{ fontFamily: FONT }}>{dish.desc}</p>
                   </div>
                 </div>
               ))}
@@ -865,18 +1073,22 @@ const CountryPage = ({ countrySlug }) => {
               <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '10px', fontFamily: FONT }}>Plan Your Journey to {countryName}</h2>
               <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '500px', margin: '0 auto', lineHeight: 1.65 }}>Everything you need to know before visiting {countryName}.</p>
             </div>
-            <div className="cp-travel-info-grid">
+            <div className="cp-content-cards">
               {Object.values(travelInfo).map((item, i) => (
-                <div key={i} className="reveal-item"
-                  style={{ background: 'linear-gradient(135deg, #f8fafc, #f0f9ff)', borderRadius: '16px', padding: 'clamp(20px, 3vw, 28px)', border: '2px solid rgba(14,165,233,0.12)', boxShadow: '0 4px 16px rgba(14,165,233,0.07)', transition: 'all 0.25s' }}
-                  onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(14,165,233,0.14)' }}
-                  onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(14,165,233,0.07)' }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
-                    <span style={{ fontSize: '1.6rem' }}>{item.flag}</span>
-                    <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT }}>{item.title}</h3>
+                <div key={i} className="reveal-item cp-content-card">
+                  <img
+                    src={COUNTRY_DATA[countrySlug]?.heroImage || '/images/africa.jpg'}
+                    alt={item.title}
+                    className="cp-content-card-img"
+                    loading="lazy"
+                  />
+                  <div className="cp-content-card-body">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+                      <span style={{ fontSize: '1.6rem' }}>{item.flag}</span>
+                      <h3 className="cp-content-card-title" style={{ fontFamily: FONT }}>{item.title}</h3>
+                    </div>
+                    <p className="cp-content-card-text" style={{ fontFamily: FONT }}>{item.info}</p>
                   </div>
-                  <p style={{ fontSize: 'clamp(0.82rem, 1.8vw, 0.9rem)', color: '#587089', lineHeight: 1.68 }}>{item.info}</p>
                 </div>
               ))}
             </div>

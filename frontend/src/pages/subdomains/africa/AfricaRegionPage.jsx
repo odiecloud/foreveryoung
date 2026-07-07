@@ -17,6 +17,8 @@ const AfricaRegionPage = ({ regionName, tagline, heroImage, countries, highlight
         .ar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
         .ar-card { border-radius: 20px; overflow: hidden; background: white; border: 2px solid rgba(14,165,233,0.1); box-shadow: 0 4px 24px rgba(14,165,233,0.07); transition: all 0.3s ease; text-decoration: none; display: block; }
         .ar-card:hover { transform: translateY(-6px); box-shadow: 0 20px 44px rgba(14,165,233,0.18); }
+        .ar-card:hover img { transform: scale(1.07); }
+        .ar-card img { transition: transform 0.6s ease; }
         .ar-highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
         @media (max-width: 640px) {
           .ar-grid { grid-template-columns: 1fr; }
