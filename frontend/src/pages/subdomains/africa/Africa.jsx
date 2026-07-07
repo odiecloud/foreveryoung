@@ -24,8 +24,6 @@ const Africa = () => (
     regionName="Africa"
     tagline="The world's most extraordinary continent — ancient kingdoms, wild savannas, vibrant cities, and cultures that have shaped humanity for millennia."
     heroImage="/images/africa.jpg"
-    accentFrom="#0c1f32"
-    accentTo="#0369a1"
     staticCountries={countries}
     whyItems={whyItems}
     countryNames={['Rwanda', 'Kenya', 'Tanzania', 'Ghana', 'South Africa', 'Morocco', 'Uganda', 'Nigeria', 'Egypt']}

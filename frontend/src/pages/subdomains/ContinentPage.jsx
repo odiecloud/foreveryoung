@@ -262,7 +262,7 @@ const ContinentPage = ({
           }}
         />
         {/* Overlay */}
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, rgba(12,31,50,0.76) 0%, rgba(3,105,161,0.48) 55%, rgba(14,165,233,0.26) 100%)' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, rgba(12,31,50,0.76) 0%, rgba(14,165,233,0.26) 100%)' }} />
         {/* Content */}
         <div style={{ position: 'relative', zIndex: 10, textAlign: 'center', padding: '0 20px', maxWidth: '820px', margin: '0 auto', width: '100%' }}>
           <span style={{

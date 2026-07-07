@@ -23,7 +23,7 @@ const SouthernAfrica = () => (
   <AfricaRegionPage
     regionName="Southern Africa"
     tagline="Victoria Falls, the Okavango Delta, Cape Town's Table Mountain, and the Namib Desert — Southern Africa delivers the continent's most iconic landscapes and wildlife."
-    heroImage="../images/South frica.jpg"
+    heroImage="../images/Southafrica.jpg"
     countries={countries}
     highlights={highlights}
   />
