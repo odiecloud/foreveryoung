@@ -11,12 +11,12 @@ const countries = [
 ]
 
 const highlights = [
-  { emoji: '🦍', title: 'Mountain Gorillas', desc: 'Home to the majority of the world\'s remaining mountain gorillas in Rwanda and Uganda.' },
-  { emoji: '🌍', title: 'Great Migration', desc: 'Witness 1.5 million wildebeest cross the Mara River in Kenya and Tanzania.' },
-  { emoji: '🏔️', title: 'Kilimanjaro', desc: 'Africa\'s highest peak rises above the Tanzanian plains — a bucket-list climb.' },
-  { emoji: '🌊', title: 'Indian Ocean Coast', desc: 'Pristine beaches, coral reefs, and Swahili culture along Kenya and Tanzania\'s coast.' },
-  { emoji: '☕', title: 'Coffee Origins', desc: 'Ethiopia and Rwanda produce some of the world\'s finest specialty coffees.' },
-  { emoji: '🦁', title: 'Big Five Safari', desc: 'Unrivalled wildlife viewing across the Serengeti, Maasai Mara, and Akagera.' },
+  { img: '/images/nathalie-lays-746phvt-D9w-unsplash.jpg', title: 'Mountain Gorillas', desc: 'Home to the majority of the world\'s remaining mountain gorillas in Rwanda and Uganda.' },
+  { img: '/images/nad-hemnani-pp-Na2xvPDc-unsplash.jpg', title: 'Great Migration', desc: 'Witness 1.5 million wildebeest cross the Mara River in Kenya and Tanzania.' },
+  { img: '/images/thomas-bennie-1jlJrr4XGkU-unsplash.jpg', title: 'Kilimanjaro', desc: 'Africa\'s highest peak rises above the Tanzanian plains — a bucket-list climb.' },
+  { img: '/images/dan-freeman-wAn4RfmXtxU-unsplash.jpg', title: 'Indian Ocean Coast', desc: 'Pristine beaches, coral reefs, and Swahili culture along Kenya and Tanzania\'s coast.' },
+  { img: '/images/coffee.jpg', title: 'Coffee Origins', desc: 'Ethiopia and Rwanda produce some of the world\'s finest specialty coffees.' },
+  { img: '/images/aj-robsin-BuQ1RZckYW4-unsplash.jpg', title: 'Big Five Safari', desc: 'Unrivalled wildlife viewing across the Serengeti, Maasai Mara, and Akagera.' },
 ]
 
 const EastAfrica = () => (

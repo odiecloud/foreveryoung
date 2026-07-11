@@ -11,12 +11,12 @@ const countries = [
 ]
 
 const highlights = [
-  { emoji: '🏰', title: 'Slave Castles', desc: 'UNESCO World Heritage Sites in Ghana tell the powerful story of the transatlantic slave trade.' },
-  { emoji: '🎵', title: 'Afrobeats Capital', desc: 'Nigeria is the global epicentre of Afrobeats — the world\'s fastest-growing music genre.' },
-  { emoji: '🌴', title: 'Atlantic Coastline', desc: 'Miles of pristine beaches from Senegal to Nigeria along the Gulf of Guinea.' },
-  { emoji: '👑', title: 'Ancient Kingdoms', desc: 'The Ashanti, Dahomey, and Benin kingdoms shaped West African history for centuries.' },
-  { emoji: '🍫', title: 'Cocoa & Coffee', desc: 'Ivory Coast and Ghana produce over 60% of the world\'s cocoa supply.' },
-  { emoji: '🎭', title: 'Cultural Festivals', desc: 'Calabar Festival, Chale Wote, and FESTAC celebrate West Africa\'s rich heritage.' },
+  { img: '/images/slaves.jpg', title: 'Slave Castles', desc: 'UNESCO World Heritage Sites in Ghana tell the powerful story of the transatlantic slave trade.' },
+  { img: '/images/afrobeat.jpg', title: 'Afrobeats Capital', desc: 'Nigeria is the global epicentre of Afrobeats — the world\'s fastest-growing music genre.' },
+  { img: '/images/guinea.jpg', title: 'Atlantic Coastline', desc: 'Miles of pristine beaches from Senegal to Nigeria along the Gulf of Guinea.' },
+  { img: '/images/kingdom.jpg', title: 'Ancient Kingdoms', desc: 'The Ashanti, Dahomey, and Benin kingdoms shaped West African history for centuries.' },
+  { img: '/images/cocoa.jpg', title: 'Cocoa & Coffee', desc: 'Ivory Coast and Ghana produce over 60% of the world\'s cocoa supply.' },
+  { img: '/images/festivals.jpg', title: 'Cultural Festivals', desc: 'Calabar Festival, Chale Wote, and FESTAC celebrate West Africa\'s rich heritage.' },
 ]
 
 const WestAfrica = () => (

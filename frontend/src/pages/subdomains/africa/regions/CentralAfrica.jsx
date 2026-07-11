@@ -11,12 +11,12 @@ const countries = [
 ]
 
 const highlights = [
-  { emoji: '🌿', title: 'Congo Rainforest', desc: 'The world\'s second-largest tropical rainforest — a critical carbon sink and biodiversity hotspot.' },
-  { emoji: '🦍', title: 'Western Lowland Gorillas', desc: 'Central Africa is home to the largest population of western lowland gorillas on Earth.' },
-  { emoji: '🐘', title: 'Forest Elephants', desc: 'Gabon\'s Lopé National Park protects the largest remaining forest elephant population.' },
-  { emoji: '🌊', title: 'Congo River', desc: 'The world\'s deepest river — a lifeline for millions and a gateway to remote wilderness.' },
-  { emoji: '🎭', title: 'Baka Culture', desc: 'The indigenous Baka people of the Congo Basin have lived in harmony with the forest for millennia.' },
-  { emoji: '🏔️', title: 'Mount Cameroon', desc: 'West Africa\'s highest peak at 4,095m — an active volcano with dramatic landscapes.' },
+  { img: '/images/Southafrica.jpg', title: 'Congo Rainforest', desc: 'The world\'s second-largest tropical rainforest — a critical carbon sink and biodiversity hotspot.' },
+  { img: '/images/eden-biggin-Kj0FA4htHNs-unsplash.jpg', title: 'Western Lowland Gorillas', desc: 'Central Africa is home to the largest population of western lowland gorillas on Earth.' },
+  { img: '/images/rohit-varma-fMie92h_Hg0-unsplash.jpg', title: 'Forest Elephants', desc: 'Gabon\'s Lopé National Park protects the largest remaining forest elephant population.' },
+  { img: '/images/emediong-umoh-1he7_WOpRxo-unsplash.jpg', title: 'Congo River', desc: 'The world\'s deepest river — a lifeline for millions and a gateway to remote wilderness.' },
+  { img: '/images/indigenous.jpg', title: 'Baka Culture', desc: 'The indigenous Baka people of the Congo Basin have lived in harmony with the forest for millennia.' },
+  { img: '/images/joss-woodhead-3wFRlwS91yk-unsplash.jpg', title: 'Mount Cameroon', desc: 'West Africa\'s highest peak at 4,095m — an active volcano with dramatic landscapes.' },
 ]
 
 const CentralAfrica = () => (

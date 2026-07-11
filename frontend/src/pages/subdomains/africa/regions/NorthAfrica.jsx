@@ -10,12 +10,12 @@ const countries = [
 ]
 
 const highlights = [
-  { emoji: '🏛️', title: 'Ancient Wonders', desc: 'The Pyramids of Giza, Karnak Temple, and Carthage are among the world\'s greatest monuments.' },
-  { emoji: '🏜️', title: 'Sahara Desert', desc: 'The world\'s largest hot desert stretches across North Africa — camel treks and starlit camps.' },
-  { emoji: '🕌', title: 'Imperial Cities', desc: 'Morocco\'s Fes, Marrakech, Meknes, and Rabat are UNESCO-listed imperial masterpieces.' },
-  { emoji: '🌊', title: 'Mediterranean Coast', desc: 'Turquoise waters, Roman ruins, and resort towns line the North African Mediterranean.' },
-  { emoji: '🫖', title: 'Mint Tea Culture', desc: 'Hospitality is an art form — experience the ritual of Moroccan and Tunisian tea ceremonies.' },
-  { emoji: '🐪', title: 'Berber Heritage', desc: 'The indigenous Berber people have shaped North African culture for over 10,000 years.' },
+  { img: '/images/giza.jpg', title: 'Ancient Wonders', desc: 'The Pyramids of Giza, Karnak Temple, and Carthage are among the world\'s greatest monuments.' },
+  { img: '/images/sahara.jpg', title: 'Sahara Desert', desc: 'The world\'s largest hot desert stretches across North Africa — camel treks and starlit camps.' },
+  { img: '/images/imperial.jpg', title: 'Imperial Cities', desc: 'Morocco\'s Fes, Marrakech, Meknes, and Rabat are UNESCO-listed imperial masterpieces.' },
+  { img: '/images/mediteranean.jpg', title: 'Mediterranean Coast', desc: 'Turquoise waters, Roman ruins, and resort towns line the North African Mediterranean.' },
+  { img: '/images/mint.jpg', title: 'Mint Tea Culture', desc: 'Hospitality is an art form — experience the ritual of Moroccan and Tunisian tea ceremonies.' },
+  { img: '/images/berber.jpg', title: 'Berber Heritage', desc: 'The indigenous Berber people have shaped North African culture for over 10,000 years.' },
 ]
 
 const NorthAfrica = () => (

@@ -11,12 +11,12 @@ const countries = [
 ]
 
 const highlights = [
-  { emoji: '🌊', title: 'Victoria Falls', desc: 'The world\'s largest waterfall — a UNESCO World Heritage Site shared by Zimbabwe and Zambia.' },
-  { emoji: '🦁', title: 'Kruger National Park', desc: 'South Africa\'s premier safari destination with 20,000 sq km of Big Five wilderness.' },
-  { emoji: '🏔️', title: 'Table Mountain', desc: 'Cape Town\'s iconic flat-topped mountain is one of the New Seven Wonders of Nature.' },
-  { emoji: '🐘', title: 'Okavango Delta', desc: 'Botswana\'s inland delta floods annually creating one of Africa\'s most spectacular wildlife events.' },
-  { emoji: '🏜️', title: 'Namib Desert', desc: 'The world\'s oldest desert — Sossusvlei\'s red dunes rise 300m above the desert floor.' },
-  { emoji: '🌺', title: 'Garden Route', desc: 'South Africa\'s most scenic coastal drive through forests, lagoons, and whale-watching bays.' },
+  { img: '/images/victoria falls.jpg', title: 'Victoria Falls', desc: 'The world\'s largest waterfall — a UNESCO World Heritage Site shared by Zimbabwe and Zambia.' },
+  { img: '/images/kruger park.jpg', title: 'Kruger National Park', desc: 'South Africa\'s premier safari destination with 20,000 sq km of Big Five wilderness.' },
+  { img: '/images/table mountain.jpg', title: 'Table Mountain', desc: 'Cape Town\'s iconic flat-topped mountain is one of the New Seven Wonders of Nature.' },
+  { img: '/images/delta.jpg', title: 'Okavango Delta', desc: 'Botswana\'s inland delta floods annually creating one of Africa\'s most spectacular wildlife events.' },
+  { img: '/images/namib desert.jpg', title: 'Namib Desert', desc: 'The world\'s oldest desert — Sossusvlei\'s red dunes rise 300m above the desert floor.' },
+  { img: '/images/route.jpg', title: 'Garden Route', desc: 'South Africa\'s most scenic coastal drive through forests, lagoons, and whale-watching bays.' },
 ]
 
 const SouthernAfrica = () => (

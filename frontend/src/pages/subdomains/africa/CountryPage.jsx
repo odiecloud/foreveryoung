@@ -566,28 +566,28 @@ const getContentCardImage = (countrySlug, section, title) => {
         'Umuganura': '/images/umuganura.jpg',
       },
       food: {
-        'Isombe': 'https://source.unsplash.com/featured/800x600?Rwanda,vegetables',
-        'Brochettes': 'https://source.unsplash.com/featured/800x600?Rwanda,barbecue',
-        'Matoke': 'https://source.unsplash.com/featured/800x600?Rwanda,plantain',
-        'Rwandan Coffee': 'https://source.unsplash.com/featured/800x600?Rwanda,coffee',
-        'Urwagwa': 'https://source.unsplash.com/featured/800x600?Rwanda,banana beer',
-        'Akabenz': 'https://source.unsplash.com/featured/800x600?Rwanda,snack',
+        'Isombe': '/images/isombe.jpg',
+        'Brochettes': '/images/brochettes.jpg',
+        'Matoke': '/images/matoke.jpg',
+        'Rwandan Coffee': '/images/coffee.jpg',
+        'Urwagwa': '/images/urwagwa.jpg',
+        'Akabenz': '/images/pork.jpg',
       },
     },
     'discover-ke': {
       culture: {
-        'Maasai Warriors': 'https://source.unsplash.com/featured/800x600?Kenya,Maasai',
-        'Benga Music': 'https://source.unsplash.com/featured/800x600?Kenya,music',
-        'Swahili Culture': 'https://source.unsplash.com/featured/800x600?Kenya,Swahili',
-        'Lamu Festival': 'https://source.unsplash.com/featured/800x600?Kenya,festival',
+        'Maasai Warriors': '/images/massai.jpg',
+        'Benga Music': '/images/kenya dance.jpg',
+        'Swahili Culture': '/images/swahili culture.jpg',
+        'Lamu Festival': '/images/kenya destival.jpg',
       },
       food: {
-        'Nyama Choma': 'https://source.unsplash.com/featured/800x600?Kenya,barbecue',
-        'Ugali': 'https://source.unsplash.com/featured/800x600?Kenya,ugali',
-        'Pilau': 'https://source.unsplash.com/featured/800x600?Kenya,rice',
-        'Githeri': 'https://source.unsplash.com/featured/800x600?Kenya,beans',
-        'Tropical Fruits': 'https://source.unsplash.com/featured/800x600?Kenya,fruit',
-        'Chai': 'https://source.unsplash.com/featured/800x600?Kenya,tea',
+        'Nyama Choma': '/images/choma.jpg',
+        'Ugali': '/images/ugali.jpg',
+        'Pilau': '/images/pilau.jpg',
+        'Githeri': '/images/ghai.jpg',
+        'Tropical Fruits': '/images/tropicl fruits.jpg',
+        'Chai': '/images/chai.jpg',
       },
     },
     'discover-tz': {
@@ -703,11 +703,11 @@ const getContentCardImage = (countrySlug, section, title) => {
       },
     },
     travel: {
-      'Visa': 'https://source.unsplash.com/featured/800x600?passport',
-      'Currency': 'https://source.unsplash.com/featured/800x600?currency',
-      'Safety': 'https://source.unsplash.com/featured/800x600?safety',
-      'Language': 'https://source.unsplash.com/featured/800x600?language',
-      'Health': 'https://source.unsplash.com/featured/800x600?health',
+      'Visa': '/images/visa.jpg',
+      'Currency': '/images/currency.jpg',
+      'Safety': '/images/police.jpg',
+      'Language': '/images/language.jpg',
+      'Health': '/images/vaccinee.jpg',
     },
   }
   return contentImageMap[countrySlug]?.[section]?.[title] || contentImageMap.travel?.[title] || heroImage
@@ -937,35 +937,7 @@ const CountryPage = ({ countrySlug }) => {
         </div>
       </section>
 
-      {/* ── HIGHLIGHTS ── */}
-      {highlights.length > 0 && (
-        <section id="highlights" className="reveal-section cp-section-pad" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
-          <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-            <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(32px, 5vw, 56px)' }}>
-              <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#dbeafe', color: '#1d4ed8', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px' }}>Featured Experiences</span>
-              <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '10px', fontFamily: FONT }}>Discover {countryName}</h2>
-              <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '460px', margin: '0 auto', lineHeight: 1.65 }}>Experience the best of {countryName} through these handpicked adventures.</p>
-            </div>
-            <div className="cp-highlights-grid">
-              {highlights.map((h, i) => {
-                const IconComp = ICON_MAP[h.icon] || Star
-                return (
-                  <div key={i} className="reveal-item"
-                    style={{ background: 'white', borderRadius: '16px', padding: 'clamp(18px, 3vw, 26px)', border: '2px solid rgba(14,165,233,0.1)', boxShadow: '0 4px 16px rgba(14,165,233,0.07)', transition: 'all 0.25s' }}
-                    onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(14,165,233,0.14)' }}
-                    onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(14,165,233,0.07)' }}>
-                    <div style={{ width: '44px', height: '44px', borderRadius: '13px', background: 'linear-gradient(135deg, #e0f2fe, #bae6fd)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '14px' }}>
-                      <IconComp size={20} style={{ color: '#0369a1' }} />
-                    </div>
-                    <h3 style={{ fontSize: 'clamp(0.88rem, 2vw, 1rem)', fontWeight: 800, color: '#0c1f32', marginBottom: '7px', fontFamily: FONT }}>{h.title}</h3>
-                    <p style={{ fontSize: 'clamp(0.78rem, 1.8vw, 0.875rem)', color: '#587089', lineHeight: 1.62 }}>{h.desc}</p>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-        </section>
-      )}
+
 
       {/* ── CULTURE ── */}
       {culture && (
@@ -986,7 +958,6 @@ const CountryPage = ({ countrySlug }) => {
                     loading="lazy"
                   />
                   <div className="cp-content-card-body">
-                    <div style={{ fontSize: '1.8rem' }}>{item.emoji}</div>
                     <h3 className="cp-content-card-title" style={{ fontFamily: FONT }}>{item.title}</h3>
                     <p className="cp-content-card-text" style={{ fontFamily: FONT }}>{item.desc}</p>
                   </div>
@@ -1016,7 +987,6 @@ const CountryPage = ({ countrySlug }) => {
                     loading="lazy"
                   />
                   <div className="cp-content-card-body">
-                    <div style={{ fontSize: '1.8rem' }}>{dish.emoji}</div>
                     <h3 className="cp-content-card-title" style={{ fontFamily: FONT }}>{dish.name}</h3>
                     <p className="cp-content-card-text" style={{ fontFamily: FONT }}>{dish.desc}</p>
                   </div>
@@ -1074,23 +1044,29 @@ const CountryPage = ({ countrySlug }) => {
               <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '500px', margin: '0 auto', lineHeight: 1.65 }}>Everything you need to know before visiting {countryName}.</p>
             </div>
             <div className="cp-content-cards">
-              {Object.values(travelInfo).map((item, i) => (
+              {Object.values(travelInfo).map((item, i) => {
+                const travelImgs = {
+                  'Visa': '/images/visa.jpg',
+                  'Currency': '/images/currency.jpg',
+                  'Safety': '/images/police.jpg',
+                  'Language': '/images/language.jpg',
+                  'Health': '/images/vaccinee.jpg',
+                }
+                return (
                 <div key={i} className="reveal-item cp-content-card">
                   <img
-                    src={COUNTRY_DATA[countrySlug]?.heroImage || '/images/africa.jpg'}
+                    src={travelImgs[item.title] || COUNTRY_DATA[countrySlug]?.heroImage || '/images/africa.jpg'}
                     alt={item.title}
                     className="cp-content-card-img"
                     loading="lazy"
                   />
                   <div className="cp-content-card-body">
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
-                      <span style={{ fontSize: '1.6rem' }}>{item.flag}</span>
-                      <h3 className="cp-content-card-title" style={{ fontFamily: FONT }}>{item.title}</h3>
-                    </div>
+                    <h3 className="cp-content-card-title" style={{ fontFamily: FONT }}>{item.title}</h3>
                     <p className="cp-content-card-text" style={{ fontFamily: FONT }}>{item.info}</p>
                   </div>
                 </div>
-              ))}
+                )
+              })}
             </div>
           </div>
         </section>

@@ -19,12 +19,11 @@ const AfricaRegionPage = ({ regionName, tagline, heroImage, countries, highlight
         .ar-card:hover { transform: translateY(-6px); box-shadow: 0 20px 44px rgba(14,165,233,0.18); }
         .ar-card:hover img { transform: scale(1.07); }
         .ar-card img { transition: transform 0.6s ease; }
-        .ar-highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .ar-highlights { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
         @media (max-width: 640px) {
           .ar-grid { grid-template-columns: 1fr; }
-          .ar-highlights { grid-template-columns: 1fr 1fr; }
+          .ar-highlights { grid-template-columns: 1fr; }
         }
-        @media (max-width: 420px) { .ar-highlights { grid-template-columns: 1fr; } }
       `}</style>
 
       <SubdomainNav label={regionName} />
@@ -60,10 +59,18 @@ const AfricaRegionPage = ({ regionName, tagline, heroImage, countries, highlight
             </div>
             <div className="ar-highlights">
               {highlights.map((h, i) => (
-                <div key={i} className="reveal-item" style={{ background: 'white', borderRadius: '16px', padding: '24px', border: '2px solid rgba(14,165,233,0.1)', boxShadow: '0 4px 16px rgba(14,165,233,0.07)' }}>
-                  <div style={{ fontSize: '2rem', marginBottom: '12px' }}>{h.emoji}</div>
-                  <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#0c1f32', marginBottom: '8px' }}>{h.title}</h3>
-                  <p style={{ fontSize: '0.875rem', color: '#587089', lineHeight: 1.62 }}>{h.desc}</p>
+                <div key={i} className="reveal-item ar-card">
+                  <div style={{ height: '180px', position: 'relative', overflow: 'hidden' }}>
+                    {h.img
+                      ? <img src={h.img} alt={h.title} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.6s ease' }} />
+                      : <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg, #0c1f32, #0369a1)' }} />
+                    }
+                    <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 55%)' }} />
+                  </div>
+                  <div style={{ padding: '18px 22px' }}>
+                    <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#0c1f32', marginBottom: '8px' }}>{h.title}</h3>
+                    <p style={{ fontSize: '0.875rem', color: '#587089', lineHeight: 1.62 }}>{h.desc}</p>
+                  </div>
                 </div>
               ))}
             </div>
