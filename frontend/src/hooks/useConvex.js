@@ -18,10 +18,15 @@ export const useTours = (status) => {
   return useQuery(api.tours.getAll, status ? { status } : {});
 };
 
+const isValidConvexId = (id) =>
+  typeof id === 'string' &&
+  id.length >= 10 &&
+  /^[a-zA-Z0-9_]+$/.test(id)
+
 export const useTourById = (tourId) => {
   return useQuery(
     api.tours.getById,
-    tourId && tourId !== 'undefined' ? { id: tourId } : 'skip'
+    isValidConvexId(tourId) ? { id: tourId } : 'skip'
   );
 };
 
@@ -378,7 +383,7 @@ export const useGetCurrentUser = (userId) => {
 export const useTourReviews = (tourId, status) => {
   return useQuery(
     api.tourReviews.getByTour,
-    tourId && tourId !== 'undefined' ? { tourId, status } : 'skip'
+    isValidConvexId(tourId) ? { tourId, status } : 'skip'
   ) ?? [];
 };
 

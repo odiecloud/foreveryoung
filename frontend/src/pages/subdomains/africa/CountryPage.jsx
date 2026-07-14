@@ -905,45 +905,20 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
   const isLoadingTours = idTours === undefined && nameTours === undefined
   const allTours = rawTours ?? []
 
-  const canadaSampleTour = {
-    _id: 'sample-discover-ca',
-    name: 'Eastern Canada Discovery: Montreal, Quebec City & Ottawa',
-    description: '10 Days / 9 Nights from $1,399 — premium motorcoach transportation, expert local guides, daily breakfasts, and quality hotels in Quebec and Ottawa.',
-    imageUrl: '/images/eastern-canada-discovery.jpg',
-    durationDays: 10,
-    maxParticipants: 54,
-    featured: true,
-    category: 'city_break_tours',
-    destinationCountry: 'Canada',
-  }
-
   const isTourForCountry = (tour) => {
     if (!tour) return false
     if (country?._id && tour.countryId) return tour.countryId === country._id
-
-    const destinationFields = [
-      tour.destinationCountry,
-      tour.destination,
-      tour.destinationName,
-      tour.destinationCity,
-      tour.destinations,
-    ]
-    const destinationText = destinationFields
-      .filter(Boolean)
-      .join(' ')
-      .toLowerCase()
-    const name = countryName.toLowerCase()
-    return destinationText.includes(name)
+    const destinationText = [
+      tour.destinationCountry, tour.destination,
+      tour.destinationName, tour.destinationCity, tour.destinations,
+    ].filter(Boolean).join(' ').toLowerCase()
+    return destinationText.includes(countryName.toLowerCase())
   }
 
   const filteredTours = useMemo(() => {
-    let tours = allTours
-    if (countrySlug === 'discover-ca') {
+    let tours = allTours.filter(t => t._id && /^[a-zA-Z0-9_]{10,}$/.test(t._id))
+    if (countrySlug === 'discover-ca' || countrySlug === 'discover-us') {
       tours = tours.filter(isTourForCountry)
-      if (tours.length === 0) tours = [canadaSampleTour]
-    }
-    if (allTours.length === 0 && countrySlug !== 'discover-ca') {
-      tours = []
     }
     if (activeCategory) tours = tours.filter(t => t.category === activeCategory)
     if (tourSearchTerm.trim()) {

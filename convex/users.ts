@@ -4,7 +4,7 @@ import { v } from "convex/values";
 export const getAll = query({
   args: { role: v.optional(v.string()), status: v.optional(v.string()) },
   handler: async (ctx, args) => {
-    let users = await ctx.db.query("users").take(100);
+    let users = await ctx.db.query("users").take(500);
     if (args.role) {
       users = users.filter((u) => u.role === args.role);
     }

@@ -74,13 +74,17 @@ const TourManagement = memo(() => {
   const toursRaw = useTours(undefined) ?? []
   const allCountriesRaw = useCountries('active') ?? []
   const allRegionsRaw = useRegions('active') ?? []
-  const usersRaw = useUsers('super_admin') ?? []
+  const usersRaw = useUsers() ?? []
 
   const tours = useMemo(() => toursRaw, [toursRaw])
   const allRegions = useMemo(() => Object.values(allRegionsRaw.reduce((a,r)=>{ if(!a[r.name])a[r.name]=r; return a },{})), [allRegionsRaw])
   const allCountries = useMemo(() => Object.values(allCountriesRaw.reduce((a,c)=>{ if(!a[c.name])a[c.name]=c; return a },{})), [allCountriesRaw])
 
-  const adminUser = useMemo(() => usersRaw.find(u=>u.email==='admin@foreveryoung.com') || usersRaw[0], [usersRaw])
+  const adminUser = useMemo(() =>
+    usersRaw.find(u => u.role === 'super_admin' || u.role === 'admin') ||
+    usersRaw.find(u => u.email === authUser?.email) ||
+    usersRaw[0]
+  , [usersRaw, authUser])
 
   const createTour = useCreateTour()
   const updateTour = useUpdateTour()
@@ -325,7 +329,7 @@ const TourManagement = memo(() => {
 
   const handleSubmit = async e => {
     e.preventDefault()
-    if (!adminUser?._id) { toast.error('Admin user not found'); return }
+    if (!adminUser?._id && !authUser?._id) { toast.error('Admin user not found'); return }
     if (!form.name || !form.slug || !form.destination || !form.durationDays || !form.price) {
       toast.warning('Fill in: name, slug, destination, duration, price'); return
     }
@@ -399,7 +403,7 @@ const TourManagement = memo(() => {
         await updateTour({ id: editingId, ...payload })
         toast.success('Tour updated ✓')
       } else {
-        await createTour({ ...payload, createdBy: adminUser._id })
+        await createTour({ ...payload, createdBy: adminUser?._id || authUser._id })
         toast.success('Tour created ✓')
       }
       closeModal()

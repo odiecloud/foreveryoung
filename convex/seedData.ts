@@ -1199,46 +1199,33 @@ export const seedNorthAmericaCountries = mutation({
   },
 })
 
+export const seedAdmin = mutation({
+  args: {},
   handler: async (ctx) => {
-    // Check if admin already exists
     const existingAdmins = await ctx.db.query("users").collect();
     const adminExists = existingAdmins.some(u => u.email === "admin@foreveryoung.com");
-    
-    if (adminExists) {
-      return {
-        success: false,
-        message: "❌ Admin user already exists",
-      };
-    }
+    if (adminExists) return { success: false, message: "❌ Admin user already exists" };
 
     try {
-      // Create admin user
       const adminId = await ctx.db.insert("users", {
         email: "admin@foreveryoung.com",
         firstName: "Forever",
         lastName: "Young",
-        password: "AdminPass123!", // In production, use proper password hashing
+        password: "AdminPass123!",
         phone: "+1234567890",
         role: "super_admin",
         status: "active",
         createdAt: Date.now(),
         updatedAt: Date.now(),
       });
-
       return {
         success: true,
         message: "✅ Admin user created successfully!",
         adminId,
-        credentials: {
-          email: "admin@foreveryoung.com",
-          password: "AdminPass123!",
-        },
+        credentials: { email: "admin@foreveryoung.com", password: "AdminPass123!" },
       };
     } catch (error) {
-      return {
-        success: false,
-        message: `❌ Failed to create admin: ${error}`,
-      };
+      return { success: false, message: `❌ Failed to create admin: ${error}` };
     }
   },
 });

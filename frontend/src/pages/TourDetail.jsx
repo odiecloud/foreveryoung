@@ -101,8 +101,9 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
     strip.scrollTo({ left: scrollLeft, behavior: 'smooth' })
   }, [activeImg])
 
-  const tour = useTourById(tourId)
-  const reviews = useTourReviews(tourId, 'approved')
+  const isValidId = typeof tourId === 'string' && tourId.length >= 10 && /^[a-zA-Z0-9_]+$/.test(tourId)
+  const tour = useTourById(isValidId ? tourId : null)
+  const reviews = useTourReviews(isValidId ? tourId : null, 'approved')
 
   const difficultyConfig = {
     easy:        { color: '#16a34a', bg: '#dcfce7', label: 'Easy' },
@@ -111,6 +112,18 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
     extreme:     { color: '#7c3aed', bg: '#f5f3ff', label: 'Extreme' },
   }
 
+  if (!isValidId) return (
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f8fafc', paddingTop: '120px' }}>
+      <div style={{ textAlign: 'center', maxWidth: '400px', padding: '24px' }}>
+        <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: '#fee2e2', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
+          <HiExclamationCircle size={32} style={{ color: '#dc2626' }} />
+        </div>
+        <h2 style={{ fontSize: '1.5rem', fontWeight: 900, color: '#0c1f32', marginBottom: '12px', fontFamily: FONT }}>Tour Not Found</h2>
+        <p style={{ color: '#587089', marginBottom: '24px', fontFamily: FONT }}>This tour may have been removed or the link is incorrect.</p>
+        <button onClick={() => onBrowseToursProp ? onBrowseToursProp() : navigate('/tours')} style={{ padding: '12px 28px', background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', color: 'white', border: 'none', borderRadius: '9999px', fontWeight: 700, cursor: 'pointer', fontFamily: FONT, fontSize: '0.95rem' }}>Browse All Tours</button>
+      </div>
+    </div>
+  )
   if (tour === undefined) return <LoadingSpinner size="sm" text="Loading tour details..." fullHeight={true} />
 
   if (!tour) {
