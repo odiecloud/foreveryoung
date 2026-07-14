@@ -19,7 +19,7 @@ const PAGE_MAP = {
   'oceania':        lazy(() => import('./oceania/Oceania')),
   'middle-east':    lazy(() => import('./middle-east/MiddleEast')),
 
-  // ── African country pages (slugs match DB: visit-XX) ─────────────
+  // ── Country pages (slugs: visit-XX) ───────────────────────────
   'visit-rw': lazy(() => import('./africa/rwanda')),
   'visit-ke': lazy(() => import('./africa/kenya')),
   'visit-tz': lazy(() => import('./africa/tanzania')),
@@ -29,8 +29,8 @@ const PAGE_MAP = {
   'visit-ug': lazy(() => import('./africa/uganda')),
   'visit-ng': lazy(() => import('./africa/nigeria')),
   'visit-eg': lazy(() => import('./africa/egypt')),
-  'discover-ca': lazy(() => import('./north-america/canada')),
-  'discover-us': lazy(() => import('./north-america/usa')),
+  'visit-ca': lazy(() => import('./north-america/canada')),
+  'visit-us': lazy(() => import('./north-america/usa')),
 }
 
 const LABEL_MAP = {
@@ -43,17 +43,17 @@ const LABEL_MAP = {
   'central-america': 'Central America',
   oceania:           'Oceania',
   'middle-east':     'The Middle East',
-  'visit-rw':       'Rwanda',
-  'visit-ke':       'Kenya',
-  'visit-tz':       'Tanzania',
-  'visit-gh':       'Ghana',
-  'visit-za':       'South Africa',
-  'visit-ma':       'Morocco',
-  'visit-ug':       'Uganda',
-  'visit-ng':       'Nigeria',
-  'visit-eg':       'Egypt',
-  'discover-ca':    'Canada',
-  'discover-us':    'United States',
+  'visit-rw':    'Rwanda',
+  'visit-ke':    'Kenya',
+  'visit-tz':    'Tanzania',
+  'visit-gh':    'Ghana',
+  'visit-za':    'South Africa',
+  'visit-ma':    'Morocco',
+  'visit-ug':    'Uganda',
+  'visit-ng':    'Nigeria',
+  'visit-eg':    'Egypt',
+  'visit-ca':    'Canada',
+  'visit-us':    'United States',
 }
 
 const Loader = () => (

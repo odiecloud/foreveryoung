@@ -331,17 +331,17 @@ function App() {
               {/* African country pages — path mirrors subdomain slug */}
               <Route path="/subdomains/africa/rwanda" element={<Rwanda />} />
               <Route path="/subdomains/africa/kenya" element={<Kenya />} />
-              <Route path="/subdomains/country/discover-rw" element={<Rwanda />} />
-              <Route path="/subdomains/country/discover-ke" element={<Kenya />} />
-              <Route path="/subdomains/country/discover-tz" element={<Tanzania />} />
-              <Route path="/subdomains/country/discover-gh" element={<Ghana />} />
-              <Route path="/subdomains/country/discover-za" element={<SouthAfrica />} />
-              <Route path="/subdomains/country/discover-ma" element={<Morocco />} />
-              <Route path="/subdomains/country/discover-ug" element={<Uganda />} />
-              <Route path="/subdomains/country/discover-ng" element={<Nigeria />} />
-              <Route path="/subdomains/country/discover-eg" element={<Egypt />} />
-              <Route path="/subdomains/country/discover-ca" element={<Canada />} />
-              <Route path="/subdomains/country/discover-us" element={<UnitedStates />} />
+              <Route path="/subdomains/country/visit-rw" element={<Rwanda />} />
+              <Route path="/subdomains/country/visit-ke" element={<Kenya />} />
+              <Route path="/subdomains/country/visit-tz" element={<Tanzania />} />
+              <Route path="/subdomains/country/visit-gh" element={<Ghana />} />
+              <Route path="/subdomains/country/visit-za" element={<SouthAfrica />} />
+              <Route path="/subdomains/country/visit-ma" element={<Morocco />} />
+              <Route path="/subdomains/country/visit-ug" element={<Uganda />} />
+              <Route path="/subdomains/country/visit-ng" element={<Nigeria />} />
+              <Route path="/subdomains/country/visit-eg" element={<Egypt />} />
+              <Route path="/subdomains/country/visit-ca" element={<Canada />} />
+              <Route path="/subdomains/country/visit-us" element={<UnitedStates />} />
 
               {/* Africa Sub-regions */}
               <Route path="/subdomains/africa/east-africa" element={<EastAfrica />} />

@@ -111,3 +111,31 @@ export const remove = mutation({
     await ctx.db.delete(args.id);
   },
 });
+
+// One-time migration: set visit-XX slugs on country records
+export const migrateSlugsToDIscover = mutation({
+  handler: async (ctx) => {
+    const nameToSlug: Record<string, string> = {
+      'Rwanda':        'visit-rw',
+      'Kenya':         'visit-ke',
+      'Tanzania':      'visit-tz',
+      'Ghana':         'visit-gh',
+      'South Africa':  'visit-za',
+      'Morocco':       'visit-ma',
+      'Uganda':        'visit-ug',
+      'Nigeria':       'visit-ng',
+      'Egypt':         'visit-eg',
+      'Canada':        'visit-ca',
+      'United States': 'visit-us',
+    }
+    const countries = await ctx.db.query('countries').collect()
+    let updated = 0
+    for (const country of countries) {
+      if (country.name && nameToSlug[country.name]) {
+        await ctx.db.patch(country._id, { slug: nameToSlug[country.name], updatedAt: Date.now() })
+        updated++
+      }
+    }
+    return { updated }
+  },
+})
