@@ -29,6 +29,8 @@ const PAGE_MAP = {
   'visit-ug': lazy(() => import('./africa/uganda')),
   'visit-ng': lazy(() => import('./africa/nigeria')),
   'visit-eg': lazy(() => import('./africa/egypt')),
+  'discover-ca': lazy(() => import('./north-america/canada')),
+  'discover-us': lazy(() => import('./north-america/usa')),
 }
 
 const LABEL_MAP = {
@@ -50,6 +52,8 @@ const LABEL_MAP = {
   'visit-ug':       'Uganda',
   'visit-ng':       'Nigeria',
   'visit-eg':       'Egypt',
+  'discover-ca':    'Canada',
+  'discover-us':    'United States',
 }
 
 const Loader = () => (

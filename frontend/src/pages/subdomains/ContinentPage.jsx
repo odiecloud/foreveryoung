@@ -381,7 +381,8 @@ const ContinentPage = ({
                   const slugMap = {
                     'Rwanda': 'discover-rw', 'Kenya': 'discover-ke', 'Tanzania': 'discover-tz',
                     'Ghana': 'discover-gh', 'South Africa': 'discover-za', 'Morocco': 'discover-ma',
-                    'Uganda': 'discover-ug', 'Nigeria': 'discover-ng', 'Egypt': 'discover-eg'
+                    'Uganda': 'discover-ug', 'Nigeria': 'discover-ng', 'Egypt': 'discover-eg',
+                    'Canada': 'discover-ca', 'United States': 'discover-us'
                   }
                   const slug = slugMap[countryName] || countryName.toLowerCase().replace(/\s+/g, '-')
                   const isLocalDev = typeof window !== 'undefined' &&

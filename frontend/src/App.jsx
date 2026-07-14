@@ -87,6 +87,8 @@ import Caribbean from './pages/subdomains/caribbean/Caribbean'
 import Europe from './pages/subdomains/europe/Europe'
 import Asia from './pages/subdomains/asia/Asia'
 import NorthAmerica from './pages/subdomains/north-america/NorthAmerica'
+import Canada from './pages/subdomains/north-america/canada/index'
+import UnitedStates from './pages/subdomains/north-america/usa/index'
 import SouthAmerica from './pages/subdomains/south-america/SouthAmerica'
 import CentralAmerica from './pages/subdomains/central-america/CentralAmerica'
 import Oceania from './pages/subdomains/oceania/Oceania'
@@ -338,6 +340,8 @@ function App() {
               <Route path="/subdomains/country/discover-ug" element={<Uganda />} />
               <Route path="/subdomains/country/discover-ng" element={<Nigeria />} />
               <Route path="/subdomains/country/discover-eg" element={<Egypt />} />
+              <Route path="/subdomains/country/discover-ca" element={<Canada />} />
+              <Route path="/subdomains/country/discover-us" element={<UnitedStates />} />
 
               {/* Africa Sub-regions */}
               <Route path="/subdomains/africa/east-africa" element={<EastAfrica />} />

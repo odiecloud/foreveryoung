@@ -1,6 +1,5 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
 
 const FONT = "'Inter', system-ui, sans-serif"
 
@@ -103,12 +102,8 @@ const SubdomainNav = ({ label }) => (
         />
       </Link>
 
-      {/* RIGHT — main site + book CTA */}
+      {/* RIGHT — book CTA */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0, marginLeft: '10px' }}>
-        <a href={getMainSiteUrl()} className="sn-main-site-btn">
-          <ArrowLeft size={11} />
-          <span className="sn-main-site-label">Main Site</span>
-        </a>
         <a href={getMainSiteUrl('/membership')} className="sn-book-btn">
           Book Now
         </a>

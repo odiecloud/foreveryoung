@@ -146,10 +146,36 @@ const TourManagement = memo(() => {
     })
   }, [])
 
-  const filteredCountries = useMemo(() =>
-    form.regionId ? allCountries.filter(c => c.regionId === form.regionId) : allCountries,
-    [form.regionId, allCountries]
-  )
+  const REGION_COUNTRIES = {
+    'Africa': ['Rwanda','Kenya','Tanzania','Uganda','Ghana','Nigeria','South Africa','Morocco','Egypt','Ethiopia','Senegal','Ivory Coast','Benin','Togo','DRC (Congo)','Cameroon','Gabon','Republic of Congo','Central African Republic','Chad','Zimbabwe','Botswana','Zambia','Namibia','Mozambique','Algeria','Tunisia','Libya','Burundi'],
+    'North America': ['Canada','United States','Mexico'],
+    'South America': ['Brazil','Argentina','Colombia','Peru','Chile','Ecuador','Bolivia','Uruguay','Paraguay','Venezuela'],
+    'Europe': ['France','Italy','Spain','Germany','United Kingdom','Portugal','Netherlands','Greece','Switzerland','Austria','Belgium','Sweden','Norway','Denmark','Poland','Czech Republic','Hungary','Croatia','Romania','Bulgaria'],
+    'Asia': ['Japan','China','India','Thailand','Vietnam','Indonesia','Malaysia','Singapore','South Korea','Philippines','Nepal','Sri Lanka','Cambodia','Myanmar','Laos','Bangladesh','Pakistan'],
+    'Australia & Oceania': ['Australia','New Zealand','Fiji','Papua New Guinea','Samoa','Tonga','Vanuatu'],
+    'Caribbean': ['Jamaica','Barbados','Trinidad and Tobago','Bahamas','Cuba','Dominican Republic','Haiti','Saint Lucia','Grenada','Antigua and Barbuda'],
+    'Middle East': ['UAE','Saudi Arabia','Qatar','Jordan','Israel','Lebanon','Oman','Kuwait','Bahrain','Turkey','Iran','Iraq'],
+    'Central America': ['Guatemala','Belize','Honduras','El Salvador','Nicaragua','Costa Rica','Panama'],
+  }
+
+  const filteredCountries = useMemo(() => {
+    if (!form.regionId) return allCountries
+    const selectedRegionName = allRegions.find(r => r._id === form.regionId)?.name || ''
+    const nameList = REGION_COUNTRIES[selectedRegionName] || []
+    const byRegionId = allCountries.filter(c => c.regionId === form.regionId)
+    const byName = allCountries.filter(c => nameList.includes(c.name))
+    const seen = {}
+    const dbCountries = [...byRegionId, ...byName].filter(c => {
+      if (seen[c._id]) return false
+      seen[c._id] = true
+      return true
+    })
+    const dbNames = dbCountries.reduce((acc, c) => { acc[c.name] = true; return acc }, {})
+    const staticExtras = nameList
+      .filter(name => !dbNames[name])
+      .map(name => ({ _id: `static-${name}`, name, slug: '', countryCode: '', static: true }))
+    return [...dbCountries, ...staticExtras]
+  }, [form.regionId, allRegions, allCountries])
 
   const addInclusionItem  = useCallback(() => setInclItems(p => [...p, '']), [])
   const removeInclusionItem = useCallback((idx) => setInclItems(p => p.filter((_, i) => i !== idx)), [])
@@ -232,41 +258,54 @@ const TourManagement = memo(() => {
     setShowModal(true)
   }
 
-  const compressImage = (file) => new Promise(resolve => {
+  const compressImage = (file, maxDim = 800, targetKb = 120) => new Promise((resolve, reject) => {
+    if (file.size > 5 * 1024 * 1024) { reject(new Error(`"${file.name}" is too large (max 5MB raw)`)); return }
     const reader = new FileReader()
     reader.onloadend = () => {
       const img = new Image()
       img.onload = () => {
-        const MAX = 1200; let w = img.width, h = img.height
-        if (w > MAX || h > MAX) { const r = Math.min(MAX/w, MAX/h); w = Math.round(w*r); h = Math.round(h*r) }
+        let w = img.width, h = img.height
+        if (w > maxDim || h > maxDim) { const r = Math.min(maxDim/w, maxDim/h); w = Math.round(w*r); h = Math.round(h*r) }
         const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h
         canvas.getContext('2d').drawImage(img, 0, 0, w, h)
-        let q = 0.88, dataUrl = canvas.toDataURL('image/jpeg', q), b64 = dataUrl.split(',')[1]
-        while (b64.length > 800*1024 && q > 0.25) { q = Math.round((q-0.03)*100)/100; dataUrl = canvas.toDataURL('image/jpeg',q); b64 = dataUrl.split(',')[1] }
-        resolve({ dataUrl, b64, kb: Math.round(b64.length*0.75/1024) })
+        let q = 0.7, dataUrl = canvas.toDataURL('image/jpeg', q), b64 = dataUrl.split(',')[1]
+        while (b64.length > targetKb * 1024 && q > 0.1) { q = Math.round((q - 0.05) * 100) / 100; dataUrl = canvas.toDataURL('image/jpeg', q); b64 = dataUrl.split(',')[1] }
+        resolve({ dataUrl, b64, kb: Math.round(b64.length * 0.75 / 1024) })
       }
+      img.onerror = () => reject(new Error(`Failed to load "${file.name}"`))
       img.src = reader.result
     }
+    reader.onerror = () => reject(new Error(`Failed to read "${file.name}"`))
     reader.readAsDataURL(file)
   })
 
   const handleImage = async e => {
     const file = e.target.files[0]; if (!file) return
     try {
-      const { dataUrl, b64, kb } = await compressImage(file)
+      const { dataUrl, b64, kb } = await compressImage(file, 1400, 500)
       setImgPreview(dataUrl); set('imageUrl', b64)
       if (fileRef.current) fileRef.current.value = ''
-      toast.success(`Image compressed to ~${kb}KB ✓`)
-    } catch { toast.error('Failed to process image') }
+      toast.success(`Hero image compressed to ~${kb}KB ✓`)
+    } catch(err) { toast.error(err.message || 'Failed to process image') }
   }
 
   const handleGalleryUpload = async e => {
     const files = Array.from(e.target.files || []); if (!files.length) return
-    try {
-      const results = await Promise.all(files.map(compressImage))
+    const MAX_GALLERY = 8
+    if (galleryItems.length + files.length > MAX_GALLERY) {
+      toast.error(`Max ${MAX_GALLERY} gallery images allowed`); return
+    }
+    const errors = []
+    const results = []
+    for (const f of files) {
+      try { results.push(await compressImage(f, 400, 50)) }
+      catch(err) { errors.push(err.message) }
+    }
+    if (errors.length) toast.error(errors.join(' | '))
+    if (results.length) {
       setGalleryItems(p => [...p, ...results.map(r => r.b64)])
-      toast.success(`${files.length} image${files.length !== 1 ? 's' : ''} added to gallery ✓`)
-    } catch { toast.error('Failed to process gallery images') }
+      toast.success(`${results.length} image${results.length !== 1 ? 's' : ''} added ✓`)
+    }
     if (galleryFileRef.current) galleryFileRef.current.value = ''
   }
 
@@ -292,6 +331,14 @@ const TourManagement = memo(() => {
     }
     setLoading(true)
     try {
+      // Guard: estimate total document size before submitting
+      const heroSize = form.imageUrl?.length || 0
+      const gallerySize = galleryItems.reduce((a, s) => a + s.length, 0)
+      const totalKb = Math.round((heroSize + gallerySize) * 0.75 / 1024)
+      if (heroSize + gallerySize > 800 * 1024) {
+        toast.error(`Images too large (~${totalKb}KB combined). Remove some gallery images and try again.`)
+        setLoading(false); return
+      }
       const country = allCountries.find(c => c._id === form.countryId)
       const payload = {
         name: form.name, slug: form.slug, tourCode: form.tourCode||undefined,
@@ -499,9 +546,26 @@ const TourManagement = memo(() => {
                     </select>
                   </Field>
                   <Field label="Country">
-                    <select value={form.countryId} onChange={e=>{set('countryId',e.target.value); const c=allCountries.find(x=>x._id===e.target.value); if(c) set('destination',c.name)}} style={inp}>
-                      <option value="">{form.regionId?'Select country':'Select region first'}</option>
-                      {filteredCountries.map(c=><option key={c._id} value={c._id}>{c.name}</option>)}
+                    <select
+                      value={form.countryId || (form.destination ? `static-${form.destination}` : '')}
+                      onChange={e => {
+                        const val = e.target.value
+                        if (val.startsWith('static-')) {
+                          const name = val.replace('static-', '')
+                          set('countryId', '')
+                          set('destination', name)
+                        } else {
+                          set('countryId', val)
+                          const c = filteredCountries.find(x => x._id === val)
+                          if (c) set('destination', c.name)
+                        }
+                      }}
+                      style={inp}
+                    >
+                      <option value="">{form.regionId ? 'Select country' : 'Select region first'}</option>
+                      {filteredCountries.map(c => (
+                        <option key={c._id} value={c._id}>{c.name}</option>
+                      ))}
                     </select>
                   </Field>
                   <Field label="Specific Destination *"><input required value={form.destination} onChange={e=>set('destination',e.target.value)} style={inp} placeholder="Volcanoes National Park" /></Field>

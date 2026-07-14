@@ -66,6 +66,29 @@ const Tours = () => {
   const tours = toursRaw ?? []
   const isLoading = toursRaw === undefined
 
+  const canadaSampleTour = {
+    _id: 'sample-discover-ca',
+    name: 'Eastern Canada Discovery: Montreal, Quebec City & Ottawa',
+    description: '10 Days / 9 Nights from $1,399 — premium motorcoach transportation, expert local guides, daily breakfasts, and quality hotels in Quebec and Ottawa.',
+    imageUrl: '/images/eastern-canada-discovery.jpg',
+    durationDays: 10,
+    maxParticipants: 54,
+    featured: true,
+    category: 'city_break_tours',
+    destinationCountry: 'Canada',
+    destination: 'Canada',
+  }
+
+  const allToursWithCanadaSample = React.useMemo(() => {
+    if (tours.some(t => t._id === canadaSampleTour._id)) return tours
+    const hasCanada = tours.some(t =>
+      (t.destinationCountry || t.destination || '').toLowerCase().includes('canada') ||
+      (t.name || '').toLowerCase().includes('canada')
+    )
+    if (hasCanada) return tours
+    return [...tours, canadaSampleTour]
+  }, [tours])
+
   const recommendedTourId = useQuery(api.systemSettings.getRecommendedTourId, {})
 
   const [searchParams, setSearchParams] = useSearchParams()
@@ -77,7 +100,7 @@ const Tours = () => {
     if (cat) setSelectedCategory(cat)
   }, [searchParams])
 
-  const filteredTours = (tours || []).filter(tour => {
+  const filteredTours = (allToursWithCanadaSample || []).filter(tour => {
     const matchesSearch =
       (tour.name || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
       (tour.description || '').toLowerCase().includes(searchTerm.toLowerCase()) ||

@@ -66,6 +66,20 @@ const COUNTRY_REGIONS = {
     { name: 'Chefchaouen',   img: '/images/Morroco.jpg', desc: 'The legendary Blue City — a dreamlike medina painted in shades of blue in the Rif Mountains.' },
     { name: 'Essaouira',     img: '/images/Morroco.jpg', desc: 'Windswept Atlantic coastal city — Portuguese ramparts, vibrant arts scene, and fresh seafood.' },
   ],
+  'discover-ca': [
+    { name: 'Montreal', img: '/images/Montreal.jpg', desc: 'Canada\'s vibrant French-speaking metropolis — historic Old Montreal, world-class dining, and festivals year-round.' },
+    { name: 'Quebec City', img: '/images/Quebec City.jpg', desc: 'A UNESCO-listed walled city — cobblestone streets, chateau-style hotels, and heritage charm straight out of Europe.' },
+    { name: 'Ottawa', img: '/images/Ottawa.jpg', desc: 'Canada\'s capital — Parliament Hill, Rideau Canal, museums, and the perfect introduction to national culture.' },
+    { name: 'Laurentians', img: '/images/Laurentians.jpg', desc: 'A short bus drive from the city — lakes, mountain views, and outdoor adventure in every season.' },
+    { name: 'Eastern Townships', img: '/images/Eastern Townships.jpg', desc: 'Scenic villages, vineyards and foodie towns — ideal for relaxed road trips and fall colour tours.' },
+  ],
+  'discover-us': [
+    { name: 'New York City', img: 'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=800&q=80', desc: 'The city that never sleeps — Times Square, Broadway, iconic skyline views, and neighbourhoods that define American culture.' },
+    { name: 'Grand Canyon', img: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80', desc: 'One of the world\'s greatest natural wonders — dramatic canyons, sunrise viewpoints, and unforgettable road-trip scenery.' },
+    { name: 'Yellowstone', img: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=800&q=80', desc: 'America\'s first national park — geysers, hot springs, wildlife, and vast high-country landscapes.' },
+    { name: 'New Orleans', img: 'https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=800&q=80', desc: 'Music, Mardi Gras, Creole cuisine, and a soulful atmosphere you can feel on every street corner.' },
+    { name: 'San Francisco', img: 'https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=800&q=80', desc: 'Golden Gate views, historic trams, vibrant neighborhoods, and Pacific coast road trip departures.' },
+  ],
   'discover-ug': [
     { name: 'Bwindi',        img: '/images/ajaaibu-91xw4_T51mE-unsplash.jpg', desc: 'Impenetrable Forest — home to almost half the world\'s remaining mountain gorillas.' },
     { name: 'Jinja',         img: '/images/ajaaibu-91xw4_T51mE-unsplash.jpg', desc: 'Source of the Nile — world-class white-water rafting, kayaking, and bungee jumping.' },
@@ -143,6 +157,24 @@ const COUNTRY_CULTURE = {
       { emoji: '🏺', title: 'Zellige Tilework', desc: 'Intricate hand-cut mosaic tiles found in every mosque, palace, and riad — a 1,000-year-old Moroccan art form.' },
       { emoji: '🎵', title: 'Gnawa Music', desc: 'Ancient spiritual music of sub-Saharan origin — hypnotic rhythms used in healing ceremonies and now celebrated at the Essaouira Festival.' },
       { emoji: '🐪', title: 'Berber Heritage', desc: 'The indigenous Amazigh (Berber) people have shaped North African culture for over 10,000 years — their language and traditions are experiencing a proud revival.' },
+    ],
+  },
+  'discover-ca': {
+    overview: 'Quebec\'s culture is a rich blend of French heritage, Indigenous traditions, and modern Canadian cosmopolitanism — centred on food, festivals, and warm hospitality.',
+    items: [
+      { title: 'Francophone Flair', desc: 'French is everywhere in Quebec — from café conversations to street signs and the joie de vivre of local culture.' },
+      { title: 'Festival City', desc: 'Montreal hosts major festivals year-round — jazz, comedy, film, and Nuit Blanche light installations in summer.' },
+      { title: 'Heritage Architecture', desc: 'Quebec City\'s Old Town is North America\'s only fortified city, with narrow streets, stone churches and European charm.' },
+      { title: 'Sugar Shack Season', desc: 'Spring means cabane à sucre feasts — maple syrup taffy, pea soup, and traditional Québécois hospitality.' },
+    ],
+  },
+  'discover-us': {
+    overview: 'The United States is a cultural mosaic of music, food, festivals, and neighbourhoods — every region offers a different American story.',
+    items: [
+      { title: 'Music Capitals', desc: 'From Nashville country and New Orleans jazz to New York hip-hop, American music scenes are world-famous and endlessly creative.' },
+      { title: 'Iconic Cities', desc: 'Each city feels like its own world — New York, Los Angeles, Chicago, and New Orleans all offer unique culinary and cultural experiences.' },
+      { title: 'Regional Traditions', desc: 'Southern hospitality, New England seafood, Pacific Coast cool, and Midwestern festivals showcase America’s regional identity.' },
+      { title: 'Festivals & Holidays', desc: 'Mardi Gras, Fourth of July fireworks, state fairs, and film festivals celebrate community, creativity, and American spirit.' },
     ],
   },
   'discover-ug': {
@@ -242,6 +274,28 @@ const COUNTRY_FOOD = {
       { emoji: '🍊', name: 'Fresh Orange Juice', desc: 'Freshly squeezed Moroccan oranges — sold for pennies at every market stall and the best juice you\'ll ever taste.' },
     ],
   },
+  'discover-ca': {
+    overview: 'Québec cuisine is a delicious mix of French-inspired classics and comforting Canadian comfort food — ideal for food-focused tours and winter flavours.',
+    dishes: [
+      { name: 'Poutine', desc: 'Fries topped with cheese curds and gravy — the iconic Quebec dish that\'s both hearty and addictive.' },
+      { name: 'Montreal Smoked Meat', desc: 'Tender, peppery smoked brisket sliced thin and served on rye bread with mustard.' },
+      { name: 'Tourtière', desc: 'A savory meat pie traditionally served at holiday tables — rich, spiced, and deeply comforting.' },
+      { name: 'Maple Desserts', desc: 'Maple taffy, butter tarts, and syrup-glazed treats — the sweetest taste of Quebec.' },
+      { name: 'Cheese & Charcuterie', desc: 'Local farmhouse cheeses paired with cured meats, artisanal breads, and ice cider from the Eastern Townships.' },
+      { name: 'Coffee Culture', desc: 'Cafés in Montreal and Quebec City serve strong espresso, latte art, and people-watching on cobbled streets.' },
+    ],
+  },
+  'discover-us': {
+    overview: 'American cuisine is a bold mash-up of regional classics — from Southern barbecue and Tex-Mex to New England seafood and West Coast fusion.' ,
+    dishes: [
+      { emoji: '🍔', name: 'Classic Burger', desc: 'Juicy burgers with hand-cut fries — America\'s universally loved comfort food served in diners and fine restaurants alike.' },
+      { emoji: '🥓', name: 'Barbecue', desc: 'Slow-smoked ribs, brisket, and pulled pork from Texas, Carolina, and Kansas City — each region has its own legendary style.' },
+      { emoji: '🍕', name: 'New York Pizza', desc: 'Thin-crust slices folded in half and eaten on the go — a quintessential New York street food experience.' },
+      { emoji: '🦞', name: 'Lobster Roll', desc: 'Fresh Atlantic lobster in buttered roll — the signature seafood dish of New England.' },
+      { emoji: '🌮', name: 'Tex-Mex', desc: 'A festive blend of Mexican and American flavours — fajitas, enchiladas, and loaded nachos are essential road-trip fuel.' },
+      { emoji: '🥧', name: 'Apple Pie', desc: 'A slice of Americana — warm, cinnamon-spiced, and often served with vanilla ice cream.' },
+    ],
+  },
   'discover-ug': {
     overview: 'Ugandan food is wholesome, filling, and deeply tied to the land. The fertile soil of the Pearl of Africa produces an abundance of matoke, groundnuts, and fresh fish from Lake Victoria and the Nile.',
     dishes: [
@@ -339,6 +393,26 @@ const COUNTRY_CLIMATE = {
     ],
     tip: 'The Sahara can reach 50°C in summer — visit between October and April. Always carry a scarf for dusty desert winds and cool evenings.',
   },
+  'discover-ca': {
+    overview: 'Southern Quebec has four distinct seasons — spring blossoms, warm summers, vibrant fall colours, and cold snow-filled winters perfect for festivals and skating.',
+    seasons: [
+      { name: 'Spring', months: 'Apr – Jun', emoji: '🌷', desc: 'Maple season and blooming parks. Cool mornings warm into pleasant afternoons — ideal for city walking tours and sugar shacks.' },
+      { name: 'Summer', months: 'Jul – Aug', emoji: '☀️', desc: 'Warm and sunny with long days. Perfect for river cruises, festivals, and city patios in Montreal and Quebec City.' },
+      { name: 'Fall', months: 'Sep – Oct', emoji: '🍁', desc: 'Canada\'s famous fall foliage peaks across hardwood forests — a highlight for bus tours and scenic drives.' },
+      { name: 'Winter', months: 'Nov – Mar', emoji: '❄️', desc: 'Snowfall transforms the region into a winter wonderland — quaint holiday markets, skating on the Rideau Canal, and cosy inspired dining.' },
+    ],
+    tip: 'Pack layers year-round — Quebec weather can change quickly. Winter visitors should bring warm boots, a parka, and waterproof gloves for outdoor walking tours.',
+  },
+  'discover-us': {
+    overview: 'The United States covers every climate from snowy Alaska to sunny Florida, but the best travel windows are spring and fall for cross-country exploration.' ,
+    seasons: [
+      { name: 'Spring', months: 'Apr – Jun', emoji: '🌸', desc: 'Blossoms, comfortable temperatures, and ideal conditions for city sightseeing and national parks from California to the Northeast.' },
+      { name: 'Summer', months: 'Jul – Aug', emoji: '☀️', desc: 'Peak travel season with warm beaches, busy cities, and perfect national park weather in the northern states.' },
+      { name: 'Fall', months: 'Sep – Oct', emoji: '🍂', desc: 'Fall foliage in the Northeast, mild desert temperatures in the Southwest, and excellent road-trip driving conditions.' },
+      { name: 'Winter', months: 'Nov – Mar', emoji: '❄️', desc: 'Ski season in the Rockies and Northeast, mild coastal weather in the South, and lower crowds in many cities.' },
+    ],
+    tip: 'Plan travel by region — the U.S. spans six time zones and dramatically different weather zones. Pack layers and check local forecasts before departure.',
+  },
   'discover-ug': {
     overview: 'Uganda has a relatively stable tropical climate year-round, moderated by its high altitude. Two dry seasons offer the best conditions for gorilla trekking and wildlife viewing.',
     seasons: [
@@ -414,6 +488,20 @@ const COUNTRY_TRAVEL_INFO = {
     safety:   { flag: '🛡️', title: 'Safety', info: 'Morocco is generally safe for tourists. Medinas can be overwhelming — use a licensed guide for first visits. Beware of unofficial guides and commission-based touts. Solo female travellers should dress modestly. Sahara tours are very safe.' },
     language: { flag: '🗣️', title: 'Language', info: 'Arabic (Darija dialect) and Tamazight (Berber) are official languages. French is widely spoken in business and tourism. Spanish is common in the north. English is increasingly spoken in tourist areas. Learning "Shukran" (thank you) goes a long way.' },
     health:   { flag: '🏥', title: 'Health', info: 'No mandatory vaccinations for most travellers. Hepatitis A and typhoid recommended. Drink bottled water — tap water is not recommended for tourists. Food hygiene in medinas varies — eat at busy, reputable stalls. Travel insurance recommended.' },
+  },
+  'discover-ca': {
+    visa:     { flag: '🛂', title: 'Visa', info: 'Visa-free or eTA entry for many nationalities including the US, EU, UK, Australia and Japan. Check Canada.ca for the latest entry requirements and eTA rules.' },
+    currency: { flag: '💵', title: 'Currency', info: 'Canadian Dollar (CAD). Credit cards accepted widely. Cash is useful for small markets, local snacks, and tips.' },
+    safety:   { flag: '🛡️', title: 'Safety', info: 'Quebec is safe and visitor-friendly. Standard city precautions apply, especially in busy tourist areas. Public transit and pedestrian streets are generally secure.' },
+    language: { flag: '🗣️', title: 'Language', info: 'French is the primary language in Quebec, with English commonly spoken in Montreal. Basic French phrases are appreciated and enhance the experience.' },
+    health:   { flag: '🏥', title: 'Health', info: 'No special vaccinations required for most travellers. Carry travel insurance for medical coverage. Tap water is safe and widely available.' },
+  },
+  'discover-us': {
+    visa:     { flag: '🛂', title: 'Visa', info: 'The U.S. requires most international visitors to apply for a visa or an ESTA travel authorization. Check travel.state.gov for the latest entry rules.' },
+    currency: { flag: '💵', title: 'Currency', info: 'U.S. Dollar (USD). Credit cards are accepted almost everywhere. Cash is useful for tips, markets, and smaller vendors.' },
+    safety:   { flag: '🛡️', title: 'Safety', info: 'Safety varies by city and region. Use normal travel precautions in major cities, keep belongings secure, and be aware of weather hazards like hurricanes or wildfires during season.' },
+    language: { flag: '🗣️', title: 'Language', info: 'English is the primary language. Spanish is widely spoken in many cities and states. Local signage and service are available in multiple languages in tourist areas.' },
+    health:   { flag: '🏥', title: 'Health', info: 'Travel insurance is strongly recommended due to high medical costs. Most states have safe drinking water. Check regional weather alerts and bring sun protection for outdoor activities.' },
   },
   'discover-ug': {
     visa:     { flag: '🛂', title: 'Visa', info: 'East Africa Tourist Visa covers Uganda, Kenya, and Rwanda — excellent value for multi-country trips. Single-entry Uganda visa available on arrival or online at visas.immigration.go.ug. Gorilla permits must be booked well in advance.' },
@@ -511,6 +599,28 @@ const COUNTRY_DATA = {
       { icon: 'camera', title: 'Essaouira', desc: "A windswept Atlantic coastal city with a beautifully preserved Portuguese rampart and vibrant arts scene." },
     ],
   },
+  'discover-ca': {
+    name: 'Canada', heroImage: '/images/canada.jpg',
+    highlights: [
+      { icon: 'globe', title: 'Montreal Bus Tours', desc: 'Guided city circuits taking you through Old Montreal, Plateau Mont-Royal, and world-class culinary neighbourhoods.' },
+      { icon: 'location', title: 'Québec City Heritage', desc: 'Historic streets, 17th-century fortifications, and the Château Frontenac create a romantic bus tour backdrop.' },
+      { icon: 'heart', title: 'Capital Discoveries', desc: 'Ottawa\'s Rideau Canal, Parliament Hill, and national museums are easy to explore with expert guides.' },
+      { icon: 'star', title: 'Scenic Drives', desc: 'Fall colour and mountain views along the St. Lawrence, Laurentians and Eastern Townships are perfect for coaches.' },
+      { icon: 'sun', title: 'Maple & Food Culture', desc: 'Seasonal sugar shacks, poutine tasting, and local cheese roads make every tour delicious.' },
+      { icon: 'flag', title: 'French-Canadian Experience', desc: 'Feel the unique blend of North American openness and European heritage that defines Quebec.' },
+    ],
+  },
+  'discover-us': {
+    name: 'United States', heroImage: '/images/united states.jpg',
+    highlights: [
+      { icon: 'globe', title: 'Iconic Cities', desc: 'New York, Los Angeles, Chicago, and Miami each offer unforgettable culture, dining, and entertainment.' },
+      { icon: 'location', title: 'National Parks', desc: 'America\'s national park system includes Yellowstone, Grand Canyon, Yosemite, and many more bucket-list landscapes.' },
+      { icon: 'heart', title: 'Road Trip Routes', desc: 'Classic drives like Route 66 and the Pacific Coast Highway define the American travel experience.' },
+      { icon: 'star', title: 'Cultural Variety', desc: 'Every region has a distinct personality — Southern hospitality, Pacific Coast cool, and Midwestern warmth all in one country.' },
+      { icon: 'sun', title: 'Year-round Adventure', desc: 'Winter skiing, summer beaches, desert hikes, and fall foliage are all accessible on different itineraries.' },
+      { icon: 'flag', title: 'Food & Festivals', desc: 'From jazz in New Orleans to the Rose Parade in Pasadena, American celebrations are as varied as the landscape.' },
+    ],
+  },
   'discover-ug': {
     name: 'Uganda', heroImage: '/images/uganda.jpg',
     description: 'The Pearl of Africa — where mountain gorillas and chimpanzees share ancient forests, the mighty Nile begins its 6,000km journey, and the equator runs through one of the continent\'s most biodiverse nations.',
@@ -549,10 +659,37 @@ const COUNTRY_DATA = {
   },
 }
 
+const detectBase64Mime = (b64) => {
+  try {
+    const head = atob(b64.slice(0, 16))
+    if (head.startsWith('\x89PNG')) return 'image/png'
+    if (head.startsWith('GIF8')) return 'image/gif'
+    if (head.charCodeAt(0) === 0xFF && head.charCodeAt(1) === 0xD8) return 'image/jpeg'
+  } catch { /* ignore */ }
+  return 'image/jpeg'
+}
+
 const getImageSrc = (src) => {
-  if (!src) return null
-  if (src.startsWith('data:') || src.startsWith('http')) return src
-  return `/images/${src}`
+  if (!src || typeof src !== 'string') return null
+  if (src.startsWith('data:')) return src
+  if (src.startsWith('http://') || src.startsWith('https://')) return src
+  if (src.startsWith('/') && /\.(jpe?g|png|gif|webp|svg|avif)(\?.*)?$/i.test(src)) return src
+  if (src.length > 100) {
+    const clean = src.replace(/^data:[^,]+,/, '')
+    const mime = detectBase64Mime(clean)
+    return `data:${mime};base64,${clean}`
+  }
+  return null
+}
+
+const resolveTourImage = (tour) => {
+  const src = getImageSrc(tour.imageUrl) || getImageSrc(tour.coverimagae)
+  if (src) return src
+  try {
+    const imgs = JSON.parse(tour.tourImagesJson || '[]')
+    if (Array.isArray(imgs) && imgs.length > 0) return getImageSrc(imgs[0]?.url || imgs[0]) || null
+  } catch { /* ignore */ }
+  return null
 }
 
 const getContentCardImage = (countrySlug, section, title) => {
@@ -654,23 +791,39 @@ const getContentCardImage = (countrySlug, section, title) => {
         'Fresh Orange Juice': '/images/orange juice.jpg',
       },
     },
-    'discover-ug': {
+    'discover-ca': {
       culture: {
-        'Buganda Kingdom': '/images/buganda.jpg',
-        'Kiganda Music': '/images/kiganda music.jpg',
-        'Imbalu Ceremony': '/images/imbalu.jpg',
-        'Barkcloth Making': '/images/barkcloth.jpg',
+        'Francophone Flair': '/images/francophone fair.jpg',
+        'Festival City': '/images/festival city.jpg',
+        'Heritage Architecture': '/images/heritage.jpg',
+        'Sugar Shack Season': '/images/sugar shack.jpg',
       },
       food: {
-        'Matoke': '/images/matoke.jpg',
-        'Groundnut Stew': '/images/ground soup.jpg',
-        'Nile Perch': '/images/perch.jpg',
-        'Rolex': '/images/rolex.jpg',
-        'Posho': '/images/ugali.jpg',
-        'Waragi': '/images/waragi.jpg',
+        'Poutine': '/images/poutine.jpg',
+        'Montreal Smoked Meat': '/images/smoked meat.jpg',
+        'Tourtière': '/images/tourtiere.jpg',
+        'Maple Desserts': '/images/maple desserts.jpg',
+        'Cheese & Charcuterie': '/images/cheese.jpg',
+        'Coffee Culture': '/images/cafe.jpg',
       },
     },
-    'discover-ng': {
+    'discover-us': {
+      culture: {
+        'Music Capitals': '/images/music center.jpg',
+        'Iconic Cities': '/images/las vegas.jpg',
+        'Regional Traditions': '/images/pacific coast.jpg',
+        'Festivals & Holidays': '/images/4th.jpg',
+      },
+      food: {
+        'Classic Burger': '/images/burger.jpg',
+        'Barbecue': '/images/barbecue.jpg',
+        'New York Pizza': '/images/pizza.jpg',
+        'Lobster Roll': '/images/lobster.jpg',
+        'Tex-Mex': '/images/tex-mex.jpg',
+        'Apple Pie': '/images/apple pie.jpg',
+      },
+    },
+    'discover-ug': {
       culture: {
         'Nollywood': '/images/nollywood.jpg',
         'Afrobeats Global': '/images/afrobeat.jpg',
@@ -728,7 +881,12 @@ const TourSkeleton = () => (
   </div>
 )
 
-const CountryPage = ({ countrySlug }) => {
+const COUNTRY_DB_SLUG_MAP = {
+  'discover-ca': 'visit-ca',
+  'discover-us': 'visit-us',
+};
+
+const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
   useReveal()
   const [activeCategory, setActiveCategory] = useState(null)
   const [tourSearchTerm, setTourSearchTerm] = useState('')
@@ -738,24 +896,65 @@ const CountryPage = ({ countrySlug }) => {
 
   useEffect(() => { document.title = `${countryName} Tours | Forever Young Tours` }, [countryName])
 
-  const country = useCountryBySlug(countrySlug)
+  const queryCountrySlug = COUNTRY_DB_SLUG_MAP[countrySlug] || countrySlug
+  const country = useCountryBySlug(queryCountrySlug)
   const idTours = useToursByCountry(country?._id)
   const nameTours = useToursByDestinationCountry(countryName)
 
   const rawTours = (idTours && idTours.length > 0) ? idTours : nameTours
   const isLoadingTours = idTours === undefined && nameTours === undefined
   const allTours = rawTours ?? []
+
+  const canadaSampleTour = {
+    _id: 'sample-discover-ca',
+    name: 'Eastern Canada Discovery: Montreal, Quebec City & Ottawa',
+    description: '10 Days / 9 Nights from $1,399 — premium motorcoach transportation, expert local guides, daily breakfasts, and quality hotels in Quebec and Ottawa.',
+    imageUrl: '/images/eastern-canada-discovery.jpg',
+    durationDays: 10,
+    maxParticipants: 54,
+    featured: true,
+    category: 'city_break_tours',
+    destinationCountry: 'Canada',
+  }
+
+  const isTourForCountry = (tour) => {
+    if (!tour) return false
+    if (country?._id && tour.countryId) return tour.countryId === country._id
+
+    const destinationFields = [
+      tour.destinationCountry,
+      tour.destination,
+      tour.destinationName,
+      tour.destinationCity,
+      tour.destinations,
+    ]
+    const destinationText = destinationFields
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase()
+    const name = countryName.toLowerCase()
+    return destinationText.includes(name)
+  }
+
   const filteredTours = useMemo(() => {
-    let tours = activeCategory ? allTours.filter(t => t.category === activeCategory) : allTours
+    let tours = allTours
+    if (countrySlug === 'discover-ca') {
+      tours = tours.filter(isTourForCountry)
+      if (tours.length === 0) tours = [canadaSampleTour]
+    }
+    if (allTours.length === 0 && countrySlug !== 'discover-ca') {
+      tours = []
+    }
+    if (activeCategory) tours = tours.filter(t => t.category === activeCategory)
     if (tourSearchTerm.trim()) {
       const term = tourSearchTerm.toLowerCase()
-      tours = tours.filter(t => 
-        t.name?.toLowerCase().includes(term) || 
+      tours = tours.filter(t =>
+        t.name?.toLowerCase().includes(term) ||
         t.description?.toLowerCase().includes(term)
       )
     }
     return tours
-  }, [allTours, activeCategory, tourSearchTerm])
+  }, [allTours, activeCategory, tourSearchTerm, countrySlug, country?._id, countryName])
 
   const getTourHref = (id) => {
     const isLocalDev = typeof window !== 'undefined' &&
@@ -887,7 +1086,7 @@ const CountryPage = ({ countrySlug }) => {
             border: '1px solid rgba(255,255,255,0.25)', marginBottom: '22px',
           }}>
             <MapPin size={12} style={{ color: '#7dd3fc' }} />
-            <span style={{ color: 'rgba(255,255,255,0.9)', fontSize: 'clamp(0.6rem, 1.5vw, 0.72rem)', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', fontFamily: FONT }}>Forever Young Tours · Africa</span>
+            <span style={{ color: 'rgba(255,255,255,0.9)', fontSize: 'clamp(0.6rem, 1.5vw, 0.72rem)', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', fontFamily: FONT }}>Forever Young Tours · {regionName}</span>
           </div>
           <h1 style={{
             fontSize: 'clamp(2.4rem, 8vw, 5.5rem)', fontWeight: 900, color: 'white',
@@ -1132,7 +1331,12 @@ const CountryPage = ({ countrySlug }) => {
                   onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-5px)'; e.currentTarget.style.boxShadow = '0 16px 40px rgba(14,165,233,0.15)' }}
                   onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 20px rgba(14,165,233,0.07)' }}>
                   <div style={{ height: '175px', background: gradient, position: 'relative', overflow: 'hidden' }}>
-                    {tour.imageUrl && <img src={getImageSrc(tour.imageUrl)} alt={tour.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => e.currentTarget.style.display = 'none'} />}
+                    <img
+                      src={resolveTourImage(tour) || heroImage}
+                      alt={tour.name}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      onError={e => { e.currentTarget.src = heroImage }}
+                    />
                     <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.35) 0%, transparent 60%)' }} />
                     {tour.category && (
                       <div style={{ position: 'absolute', top: '10px', left: '10px', background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)', padding: '3px 9px', borderRadius: '9999px', border: '1px solid rgba(255,255,255,0.3)' }}>

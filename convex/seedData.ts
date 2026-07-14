@@ -190,6 +190,17 @@ const countriesData = [
     featured: false,
     status: "active",
   },
+  {
+    name: "United States",
+    slug: "visit-us",
+    countryCode: "US",
+    description: "From coast to coast — iconic cities, national parks, and endless diversity.",
+    imageUrl:
+      "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=800&q=80",
+    bestTimeToVisit: "Anytime",
+    featured: false,
+    status: "active",
+  },
 ];
 
 // Store Categories seed data
@@ -513,9 +524,12 @@ export const seedCountries = mutation({
 
     let count = 0;
     for (const country of countriesData) {
+      // Link Canada to North America, everything else to Africa
+      const regionSlug = country.countryCode === 'CA' ? 'north-america' : 'africa'
+      const region = regions.find((r) => r.slug === regionSlug) || africaRegion
       await ctx.db.insert("countries", {
         ...country,
-        regionId: africaRegion._id,
+        regionId: region._id,
         status: country.status as "active" | "inactive",
         createdAt: Date.now(),
         updatedAt: Date.now(),
@@ -647,9 +661,11 @@ export const seedAll = mutation({
       if (africaRegion) {
         count = 0;
         for (const country of countriesData) {
+          const regionSlug = country.countryCode === 'CA' ? 'north-america' : 'africa'
+          const region = regions.find((r) => r.slug === regionSlug) || africaRegion
           await ctx.db.insert("countries", {
             ...country,
-            regionId: africaRegion._id,
+            regionId: region._id,
             status: country.status as "active" | "inactive",
             createdAt: Date.now(),
             updatedAt: Date.now(),
@@ -980,6 +996,43 @@ const toursData = [
     tourCode: "FYT-MA-001",
   },
   {
+    name: "Eastern Canada Discovery: Montreal, Quebec City & Ottawa",
+    slug: "eastern-canada-discovery-montreal-quebec-ottawa",
+    description: "Explore French Canada’s heritage cities, iconic national landmarks, and stunning fall colours on this premium 10-day discovery journey.",
+    longDescription: "Discover the best of Eastern Canada with guided stays in Montreal, Quebec City, and Ottawa. Enjoy culinary tours, historic architecture, local culture, and scenic drives through the Laurentians. Premium hotels, expert guides, and curated experiences make this a perfect introduction to Canada.",
+    destination: "Montreal, Quebec City & Ottawa",
+    destinationCountry: "Canada",
+    countrySlug: "visit-ca",
+    category: "city_break_tours",
+    price: 1399,
+    basePrice: 1399,
+    currency: "USD",
+    depositPercent: 20,
+    duration: "10 Days / 9 Nights",
+    durationDays: 10,
+    maxParticipants: 24,
+    minParticipants: 8,
+    minAge: 12,
+    imageUrl: "https://images.unsplash.com/photo-1503424886303-4d998f77d4ee?auto=format&fit=crop&w=1200&q=80",
+    inclusions: "9 nights 4★ hotels, breakfast daily, local guided tours, airport transfers, private coach transportation, city walking tours, museum admission fees.",
+    exclusions: "International flights, visa fees, travel insurance, lunches and dinners not listed, gratuities, personal expenses.",
+    itinerary: "Day 1: Arrive Montreal; city welcome dinner. Day 2: Old Montreal walking tour; Notre-Dame Basilica. Day 3: Montreal culinary market visit & museum. Day 4: Drive to Quebec City; evening at leisure. Day 5: Quebec City Old Town tour & Château Frontenac. Day 6: Montmorency Falls and Île d'Orléans. Day 7: Drive to Ottawa; Parliament Hill tour. Day 8: Byward Market & Rideau Canal cruise. Day 9: Canadian Museum of History and free time. Day 10: Departure.",
+    highlights: "Montreal Old Port|Quebec City UNESCO Old Town|Parliament Hill Ottawa|Maple syrup tasting|Scenic Laurentians drive",
+    difficultyLevel: "easy",
+    tourType: "group",
+    featured: true,
+    status: "active",
+    advisorCommissionRate: 10,
+    mcaCommissionRate: 5,
+    bookingCount: 18,
+    averageRating: 4.9,
+    reviewCount: 12,
+    popularityScore: 89,
+    bookingDeadline: 30,
+    bestTimeToVisit: "June to September, fall colours",
+    tourCode: "FYT-CA-001",
+  },
+  {
     name: "Uganda Gorilla & Chimpanzee Trek",
     slug: "uganda-gorilla-chimpanzee-trek",
     description: "The Pearl of Africa in 5 days — track mountain gorillas in Bwindi Impenetrable Forest and chimpanzees in Kibale, two of Africa's most exclusive wildlife encounters.",
@@ -1111,7 +1164,41 @@ export const seedTours = mutation({
   },
 });
 
-export const seedAdmin = mutation({
+export const seedNorthAmericaCountries = mutation({
+  args: {},
+  handler: async (ctx) => {
+    const regions = await ctx.db.query("regions").collect()
+    const northAmerica = regions.find(r => r.slug === 'north-america')
+    if (!northAmerica) return { success: false, message: 'North America region not found. Run seedRegions first.' }
+
+    const toAdd = [
+      { name: 'United States', slug: 'visit-us', countryCode: 'US', description: 'From coast to coast — iconic cities, national parks, and endless diversity.' },
+      { name: 'Mexico', slug: 'visit-mx', countryCode: 'MX', description: 'Ancient civilizations, vibrant culture, stunning beaches, and world-class cuisine.' },
+    ]
+
+    const existing = await ctx.db.query('countries').collect()
+    const existingSlugs = new Set(existing.map((c: any) => c.slug))
+
+    let count = 0
+    for (const c of toAdd) {
+      if (existingSlugs.has(c.slug)) continue
+      await ctx.db.insert('countries', {
+        regionId: northAmerica._id,
+        name: c.name,
+        slug: c.slug,
+        countryCode: c.countryCode,
+        description: c.description,
+        featured: false,
+        status: 'active' as const,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+      })
+      count++
+    }
+    return { success: true, message: `Added ${count} countries to North America` }
+  },
+})
+
   handler: async (ctx) => {
     // Check if admin already exists
     const existingAdmins = await ctx.db.query("users").collect();

@@ -160,7 +160,7 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
   }
   const highlights = [
     tour.durationDays && { icon: HiClock, label: `${tour.durationDays} Days`, sub: 'Duration' },
-    (tour.minParticipants || tour.maxParticipants) && { icon: HiUsers, label: `${tour.minParticipants || 1}–${tour.maxParticipants || 20} Pax`, sub: 'Group Size' },
+    (tour.minParticipants || tour.maxParticipants) && { icon: HiUsers, label: `Max ${tour.maxParticipants || tour.minParticipants}`, sub: 'Group Size' },
     tour.meals && { icon: HiCake, label: 'Meals Included', sub: tour.meals.split(/[,.\n]/)[0].trim() },
     tour.transport && { icon: HiTruck, label: 'Transport', sub: tour.transport.split(/[,.\n]/)[0].trim() },
     tour.difficultyLevel && { icon: HiChartBar, label: diff.label, sub: 'Difficulty' },
@@ -201,7 +201,7 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
   )
 
   return (
-    <div style={{ background: '#f8fafc', minHeight: '100vh', paddingTop: '80px', paddingBottom: isMobile ? '80px' : '0' }}>
+    <div style={{ background: '#f8fafc', minHeight: '100vh', paddingBottom: isMobile ? '80px' : '0' }}>
 
       {/* PAGE HEADER */}
       <div style={{ position: 'relative', background: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%)', minHeight: isMobile ? '320px' : '420px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', overflow: 'hidden' }}>
@@ -229,8 +229,8 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
             {tour.destination && <span style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'rgba(255,255,255,0.9)', fontSize: '0.85rem', fontFamily: FONT }}><HiLocationMarker size={14} style={{ color: '#7dd3fc' }} />{tour.destination}</span>}
             {tour.destination && tour.durationDays && <span style={{ color: 'rgba(255,255,255,0.3)' }}>·</span>}
             {tour.durationDays && <span style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'rgba(255,255,255,0.9)', fontSize: '0.85rem', fontFamily: FONT }}><HiClock size={14} style={{ color: '#7dd3fc' }} />{tour.durationDays} days</span>}
-            {tour.durationDays && (tour.minParticipants || tour.maxParticipants) && <span style={{ color: 'rgba(255,255,255,0.3)' }}>·</span>}
-            {(tour.minParticipants || tour.maxParticipants) && <span style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'rgba(255,255,255,0.9)', fontSize: '0.85rem', fontFamily: FONT }}><HiUsers size={14} style={{ color: '#7dd3fc' }} />{tour.minParticipants || 1}–{tour.maxParticipants || 20} pax</span>}
+            {(tour.minParticipants || tour.maxParticipants) && <span style={{ color: 'rgba(255,255,255,0.3)' }}>·</span>}
+            {(tour.minParticipants || tour.maxParticipants) && <span style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'rgba(255,255,255,0.9)', fontSize: '0.85rem', fontFamily: FONT }}><HiUsers size={14} style={{ color: '#7dd3fc' }} />Max {tour.maxParticipants || tour.minParticipants}</span>}
             {tour.tourType && <span style={{ color: 'rgba(255,255,255,0.3)' }}>·</span>}
             {tour.tourType && <span style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'rgba(255,255,255,0.9)', fontSize: '0.85rem', fontFamily: FONT }}><HiTag size={14} style={{ color: '#7dd3fc' }} />{tour.tourType.charAt(0).toUpperCase() + tour.tourType.slice(1)}</span>}
             {tour.destinationCountry && <span style={{ color: 'rgba(255,255,255,0.3)' }}>·</span>}

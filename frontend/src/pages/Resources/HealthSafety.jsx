@@ -34,7 +34,7 @@ const HealthSafety = () => {
       <section className="py-16 px-4 animate-fade-in-up" style={{ background: '#f8fafc' }}>
         <div className="max-w-5xl mx-auto">
           <h2 style={{ fontSize: '2rem', fontWeight: 'bold', textAlign: 'center', marginBottom: '40px', color: '#0c1f32' }}>Health Precautions</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px' }}>
             <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-lg transition-all">
               <HiSparkles size={32} style={{ color: '#000000', marginBottom: '16px' }} />
               <h3 style={{ fontSize: '1.3rem', fontWeight: 'bold', marginBottom: '16px', color: '#0c1f32' }}>Vaccinations</h3>
@@ -55,6 +55,17 @@ const HealthSafety = () => {
                 <li style={{ display: 'flex', gap: '8px' }}><HiCheckCircle size={18} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Avoid street food initially</span></li>
                 <li style={{ display: 'flex', gap: '8px' }}><HiCheckCircle size={18} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Carry a first-aid kit</span></li>
                 <li style={{ display: 'flex', gap: '8px' }}><HiCheckCircle size={18} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Get travel insurance</span></li>
+              </ul>
+            </div>
+            <div className="card p-8 bg-white rounded-2xl shadow-md hover:shadow-lg transition-all">
+              <HiShieldCheck size={32} style={{ color: '#000000', marginBottom: '16px' }} />
+              <h3 style={{ fontSize: '1.3rem', fontWeight: 'bold', marginBottom: '16px', color: '#0c1f32' }}>Emergency Contacts</h3>
+              <ul style={{ color: '#555', lineHeight: '2.2', listStyle: 'none', padding: 0 }}>
+                <li style={{ display: 'flex', gap: '8px' }}><HiCheckCircle size={18} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Save local emergency numbers</span></li>
+                <li style={{ display: 'flex', gap: '8px' }}><HiCheckCircle size={18} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Know nearest hospital location</span></li>
+                <li style={{ display: 'flex', gap: '8px' }}><HiCheckCircle size={18} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Register with your embassy</span></li>
+                <li style={{ display: 'flex', gap: '8px' }}><HiCheckCircle size={18} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Share itinerary with family</span></li>
+                <li style={{ display: 'flex', gap: '8px' }}><HiCheckCircle size={18} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} /> <span>Keep insurer's hotline handy</span></li>
               </ul>
             </div>
           </div>

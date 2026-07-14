@@ -1,6 +1,11 @@
 import { useQuery, useMutation } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 
+const COUNTRY_SLUG_ALIASES = {
+  'discover-ca': 'visit-ca',
+  'discover-us': 'visit-us',
+};
+
 // ===== TOURS HOOKS =====
 // Return undefined during loading (Convex query in progress)
 // Return empty array [] when loaded but no results
@@ -109,8 +114,9 @@ export const getSubdomainSlug = () => {
 // Otherwise => fetch all tours.
 export const useScopedTours = (status = 'active') => {
   const slug = getSubdomainSlug();
-  const country = useCountryBySlug(slug);
-  const region = useRegionBySlug(slug);
+  const normalizedSlug = slug && COUNTRY_SLUG_ALIASES[slug] ? COUNTRY_SLUG_ALIASES[slug] : slug;
+  const country = useCountryBySlug(normalizedSlug);
+  const region = useRegionBySlug(normalizedSlug);
 
   const toursByCountry = useToursByCountry(country?._id);
   const toursByRegion = useToursByRegion(region?._id);
@@ -133,8 +139,9 @@ export const useScopedTours = (status = 'active') => {
 // Otherwise => fetch all countries.
 export const useScopedCountries = (status = 'active') => {
   const slug = getSubdomainSlug();
-  const country = useCountryBySlug(slug);
-  const region = useRegionBySlug(slug);
+  const normalizedSlug = slug && COUNTRY_SLUG_ALIASES[slug] ? COUNTRY_SLUG_ALIASES[slug] : slug;
+  const country = useCountryBySlug(normalizedSlug);
+  const region = useRegionBySlug(normalizedSlug);
 
   const countriesByRegion = useCountriesByRegion(region?._id);
   const allCountries = useCountries(status);

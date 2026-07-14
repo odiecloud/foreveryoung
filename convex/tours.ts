@@ -71,7 +71,7 @@ export const getByDestinationCountry = query({
     const all = await ctx.db.query("tours").take(500)
     return all.filter(
       (t) => t.status === "active" &&
-        t.destinationCountry?.toLowerCase().includes(name)
+        t.destinationCountry?.toLowerCase() === name
     )
   },
 })
