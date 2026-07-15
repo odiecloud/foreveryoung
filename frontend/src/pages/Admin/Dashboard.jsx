@@ -333,7 +333,7 @@ const Dashboard = () => {
           {/* TOP BAR */}
           <header className="fyt-topbar">
             <button onClick={() => setSidebarOpen(s => !s)} className="fyt-mobile-menu-btn"
-              style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b', padding: '6px', borderRadius: '6px', display: 'none', alignItems: 'center' }}>
+              style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b', padding: '6px', borderRadius: '6px', alignItems: 'center' }}>
               <Menu size={22} />
             </button>
 

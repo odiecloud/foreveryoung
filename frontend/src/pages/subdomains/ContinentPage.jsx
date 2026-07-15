@@ -79,9 +79,8 @@ const ContinentPage = ({
 }) => {
   useReveal()
   const [activeCategory, setActiveCategory] = useState(null)
-  const [countrySearchTerm, setCountrySearchTerm] = useState('')
+  const [searchTerm, setSearchTerm] = useState('')
   const backfill = useBackfillTourLinks()
-  const [tourSearchTerm, setTourSearchTerm] = useState('')
 
   useEffect(() => { document.title = `${regionName} Tours | Forever Young Tours` }, [regionName])
 
@@ -104,15 +103,15 @@ const ContinentPage = ({
   const allTours = rawTours ?? []
   const filteredTours = useMemo(() => {
     let tours = activeCategory ? allTours.filter(t => t.category === activeCategory) : allTours
-    if (tourSearchTerm.trim()) {
-      const term = tourSearchTerm.toLowerCase()
+    if (searchTerm.trim()) {
+      const term = searchTerm.toLowerCase()
       tours = tours.filter(t => 
         t.name?.toLowerCase().includes(term) || 
         t.description?.toLowerCase().includes(term)
       )
     }
     return tours
-  }, [allTours, activeCategory, tourSearchTerm])
+  }, [allTours, activeCategory, searchTerm])
 
   // Merge static fallback with live Convex countries
   const baseCountries = staticCountries.length > 0
@@ -123,10 +122,10 @@ const ContinentPage = ({
     : convexCountries.map(c => ({ name: c.name, img: c.imageUrl, desc: c.description || '', convexImg: null }))
 
   const displayCountries = useMemo(() => {
-    if (!countrySearchTerm.trim()) return baseCountries
-    const term = countrySearchTerm.toLowerCase()
+    if (!searchTerm.trim()) return baseCountries
+    const term = searchTerm.toLowerCase()
     return baseCountries.filter(c => c.name.toLowerCase().includes(term))
-  }, [baseCountries, countrySearchTerm])
+  }, [baseCountries, searchTerm])
 
   const getTourHref = (id) => {
     const isLocalDev = typeof window !== 'undefined' &&
@@ -325,6 +324,25 @@ const ContinentPage = ({
               Browse Tours <ChevronRight size={15} />
             </a>
           </div>
+          <div style={{ maxWidth: '620px', margin: '28px auto 0', width: '100%' }}>
+            <div style={{ position: 'relative' }}>
+              <Search size={18} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#64748b', zIndex: 1 }} />
+              <input
+                type="text"
+                placeholder="Search countries or tours"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                style={{
+                  width: '100%', padding: '14px 16px 14px 48px', borderRadius: '9999px',
+                  border: '2px solid rgba(255,255,255,0.35)', fontSize: '0.96rem', fontFamily: FONT,
+                  background: 'rgba(255,255,255,0.94)', color: '#0f172a', outline: 'none',
+                  boxShadow: '0 8px 30px rgba(15, 23, 42, 0.16)',
+                }}
+                onFocus={(e) => e.target.style.borderColor = '#7dd3fc'}
+                onBlur={(e) => e.target.style.borderColor = 'rgba(255,255,255,0.35)'}
+              />
+            </div>
+          </div>
         </div>
         {/* Scroll indicator */}
         <div style={{
@@ -335,25 +353,6 @@ const ContinentPage = ({
           <div style={{ width: '1px', height: '36px', background: 'linear-gradient(to bottom, white, transparent)' }} />
         </div>
       </section>
-
-      {/* ── STATS BAR ── */}
-      <div style={{ background: gradient, padding: 'clamp(20px, 4vw, 32px) 24px' }}>
-        <div style={{ maxWidth: '900px', margin: '0 auto' }}>
-          <div className="cp-stats-grid">
-            {[
-              { val: displayCountries.length > 0 ? `${displayCountries.length}+` : '10+', lbl: 'Countries' },
-              { val: allTours.length > 0 ? `${allTours.length}+` : 'Coming', lbl: 'Tours' },
-              { val: '5★', lbl: 'Rated' },
-              { val: '24/7', lbl: 'Support' },
-            ].map(({ val, lbl }) => (
-              <div key={lbl}>
-                <div style={{ fontSize: 'clamp(1.3rem, 3vw, 2.1rem)', fontWeight: 900, color: 'white', lineHeight: 1.1, fontFamily: FONT }}>{val}</div>
-                <div style={{ fontSize: 'clamp(0.62rem, 1.5vw, 0.72rem)', color: 'rgba(255,255,255,0.6)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', marginTop: '4px', fontFamily: FONT }}>{lbl}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
 
       {/* ── DESTINATIONS ── */}
       {showDestinationsSection && displayCountries.length > 0 && (
@@ -379,8 +378,8 @@ const ContinentPage = ({
                 <input
                   type="text"
                   placeholder="Search countries..."
-                  value={countrySearchTerm}
-                  onChange={(e) => setCountrySearchTerm(e.target.value)}
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
                   style={{
                     width: '100%', padding: '14px 16px 14px 48px', borderRadius: '12px',
                     border: '2px solid #e5e7eb', fontSize: '1rem', fontFamily: FONT,
@@ -451,6 +450,7 @@ const ContinentPage = ({
       )}
 
       {/* ── SUB-REGIONS ── */}
+      {subRegions.length > 0 && (
         <section id="regions" className="reveal-section cp-section-pad" style={{ background: '#ffffff' }}>
           <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
             <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(24px, 4vw, 36px)' }}>
@@ -466,12 +466,13 @@ const ContinentPage = ({
               {subRegions.map((region, i) => (
                 <Link key={i} to={region.to} className="reveal-item cp-card-country" style={{ textDecoration: 'none', display: 'block' }}>
                   <div style={{ height: 'clamp(140px, 20vw, 180px)', overflow: 'hidden', position: 'relative' }}>
-                    {region.img
-                      ? <img src={region.img} alt={region.name} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.6s ease' }}
-                          onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'}
-                          onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} />
-                      : <div style={{ width: '100%', height: '100%', background: gradient }} />
-                    }
+                    {region.img ? (
+                      <img src={region.img} alt={region.name} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.6s ease' }}
+                        onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'}
+                        onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} />
+                    ) : (
+                      <div style={{ width: '100%', height: '100%', background: gradient }} />
+                    )}
                     <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 55%)' }} />
                   </div>
                   <div style={{ padding: 'clamp(16px, 3vw, 24px)' }}>
@@ -511,8 +512,8 @@ const ContinentPage = ({
               <input
                 type="text"
                 placeholder="Search tours..."
-                value={tourSearchTerm}
-                onChange={(e) => setTourSearchTerm(e.target.value)}
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
                 style={{
                   width: '100%', padding: '14px 16px 14px 48px', borderRadius: '12px',
                   border: '2px solid #e5e7eb', fontSize: '1rem', fontFamily: FONT,
@@ -567,7 +568,7 @@ const ContinentPage = ({
                   onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-5px)'; e.currentTarget.style.boxShadow = '0 16px 40px rgba(14,165,233,0.15)' }}
                   onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 22px rgba(14,165,233,0.07)' }}>
                   <div style={{ height: '175px', background: gradient, position: 'relative', overflow: 'hidden' }}>
-                    {(() => { const imgSrc = resolveTourImage(tour); return imgSrc ? <img src={imgSrc} alt={tour.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => e.currentTarget.style.display = 'none'} /> : null })()
+                    {(() => { const imgSrc = resolveTourImage(tour); return imgSrc ? <img src={imgSrc} alt={tour.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => e.currentTarget.style.display = 'none'} /> : null })()}
                     <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.35) 0%, transparent 60%)' }} />
                     {tour.category && (
                       <div style={{ position: 'absolute', top: '10px', left: '10px', background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)', padding: '3px 9px', borderRadius: '9999px', border: '1px solid rgba(255,255,255,0.3)' }}>

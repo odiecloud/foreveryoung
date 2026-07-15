@@ -1041,7 +1041,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
         }
       `}</style>
 
-      <SubdomainNav label={countryName} />
+      <SubdomainNav label={countryName} showBackButton />
 
       {/* ── HERO ── */}
       <section style={{ height: '100vh', minHeight: '580px', position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -1080,9 +1080,9 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <a href="#tours" style={{
               display: 'inline-flex', alignItems: 'center', gap: '8px',
-              padding: 'clamp(10px, 2vw, 13px) clamp(20px, 4vw, 30px)',
+              padding: 'clamp(11px, 2vw, 14px) clamp(22px, 4vw, 32px)',
               borderRadius: '9999px', background: 'white', color: '#0369a1',
-              fontWeight: 800, fontSize: 'clamp(0.82rem, 2vw, 0.95rem)',
+              fontWeight: 800, fontSize: 'clamp(0.84rem, 2vw, 0.96rem)',
               textDecoration: 'none', boxShadow: '0 6px 28px rgba(0,0,0,0.28)',
               transition: 'transform 0.2s',
             }}
@@ -1092,17 +1092,36 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
             </a>
             <a href="#highlights" style={{
               display: 'inline-flex', alignItems: 'center', gap: '8px',
-              padding: 'clamp(10px, 2vw, 13px) clamp(20px, 4vw, 30px)',
+              padding: 'clamp(11px, 2vw, 14px) clamp(22px, 4vw, 32px)',
               borderRadius: '9999px', background: 'rgba(255,255,255,0.12)',
               backdropFilter: 'blur(10px)', border: '2px solid rgba(255,255,255,0.38)',
               color: 'white', fontWeight: 700,
-              fontSize: 'clamp(0.82rem, 2vw, 0.95rem)', textDecoration: 'none',
+              fontSize: 'clamp(0.84rem, 2vw, 0.96rem)', textDecoration: 'none',
               transition: 'transform 0.2s',
             }}
               onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-2px)'}
               onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}>
               View Experiences
             </a>
+          </div>
+          <div style={{ maxWidth: '620px', margin: '28px auto 0', width: '100%' }}>
+            <div style={{ position: 'relative' }}>
+              <Search size={18} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#64748b', zIndex: 1 }} />
+              <input
+                type="text"
+                placeholder={`Search tours in ${countryName}`}
+                value={tourSearchTerm}
+                onChange={(e) => setTourSearchTerm(e.target.value)}
+                style={{
+                  width: '100%', padding: '14px 16px 14px 48px', borderRadius: '9999px',
+                  border: '2px solid rgba(255,255,255,0.35)', fontSize: '0.96rem', fontFamily: FONT,
+                  background: 'rgba(255,255,255,0.94)', color: '#0f172a', outline: 'none',
+                  boxShadow: '0 8px 30px rgba(15, 23, 42, 0.16)',
+                }}
+                onFocus={(e) => e.target.style.borderColor = '#7dd3fc'}
+                onBlur={(e) => e.target.style.borderColor = 'rgba(255,255,255,0.35)'}
+              />
+            </div>
           </div>
         </div>
         <div style={{ position: 'absolute', bottom: '28px', left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', opacity: 0.55 }}>
