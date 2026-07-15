@@ -18,20 +18,37 @@ const TOUR_CATEGORIES = [
   { label: 'Cruises', value: 'cruises_tours' },
 ]
 
+const detectBase64Mime = (b64) => {
+  try {
+    const head = atob(b64.slice(0, 16))
+    if (head.startsWith('\x89PNG')) return 'image/png'
+    if (head.startsWith('GIF8')) return 'image/gif'
+    if (head.charCodeAt(0) === 0xFF && head.charCodeAt(1) === 0xD8) return 'image/jpeg'
+  } catch { /* ignore */ }
+  return 'image/jpeg'
+}
+
 const getImageSrc = (src) => {
   if (!src || typeof src !== 'string') return null
   if (src.startsWith('data:')) return src
   if (src.startsWith('http://') || src.startsWith('https://')) return src
-  if (src.startsWith('/')) return src
-  // Raw base64 blob from Convex storage — detect and prefix properly
-  if (src.length > 200) {
-    try {
-      const head = atob(src.slice(0, 16))
-      const mime = head.startsWith('\x89PNG') ? 'image/png' : head.startsWith('GIF8') ? 'image/gif' : 'image/jpeg'
-      return `data:${mime};base64,${src}`
-    } catch { return null }
+  if (src.startsWith('/') && /\.(jpe?g|png|gif|webp|svg|avif)(\?.*)?$/i.test(src)) return src
+  if (src.length > 100) {
+    const clean = src.replace(/^data:[^,]+,/, '')
+    const mime = detectBase64Mime(clean)
+    return `data:${mime};base64,${clean}`
   }
-  return `/images/${src}`
+  return null
+}
+
+const resolveTourImage = (tour) => {
+  const src = getImageSrc(tour.imageUrl) || getImageSrc(tour.coverimagae)
+  if (src) return src
+  try {
+    const imgs = JSON.parse(tour.tourImagesJson || '[]')
+    if (Array.isArray(imgs) && imgs.length > 0) return getImageSrc(imgs[0]?.url || imgs[0]) || null
+  } catch { /* ignore */ }
+  return null
 }
 
 /**
@@ -550,7 +567,7 @@ const ContinentPage = ({
                   onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-5px)'; e.currentTarget.style.boxShadow = '0 16px 40px rgba(14,165,233,0.15)' }}
                   onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 22px rgba(14,165,233,0.07)' }}>
                   <div style={{ height: '175px', background: gradient, position: 'relative', overflow: 'hidden' }}>
-                    {tour.imageUrl && <img src={getImageSrc(tour.imageUrl)} alt={tour.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => e.currentTarget.style.display = 'none'} />}
+                    {(() => { const imgSrc = resolveTourImage(tour); return imgSrc ? <img src={imgSrc} alt={tour.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => e.currentTarget.style.display = 'none'} /> : null })()
                     <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.35) 0%, transparent 60%)' }} />
                     {tour.category && (
                       <div style={{ position: 'absolute', top: '10px', left: '10px', background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)', padding: '3px 9px', borderRadius: '9999px', border: '1px solid rgba(255,255,255,0.3)' }}>

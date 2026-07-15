@@ -1,5 +1,4 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
 
 const FONT = "'Inter', system-ui, sans-serif"
 
@@ -94,13 +93,13 @@ const SubdomainNav = ({ label }) => (
       WebkitBackdropFilter: 'blur(4px)',
     }}>
       {/* LEFT — logo + brand name */}
-      <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none', minWidth: 0, flexShrink: 1 }}>
+      <a href={getMainSiteUrl('/')} style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none', minWidth: 0, flexShrink: 1 }}>
         <img
           src="/images/FYT_Logo.png"
           alt="Forever Young Tours"
           style={{ height: '64px', width: 'auto', objectFit: 'contain', flexShrink: 0 }}
         />
-      </Link>
+      </a>
 
       {/* RIGHT — book CTA */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0, marginLeft: '10px' }}>
