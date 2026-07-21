@@ -279,7 +279,7 @@ const Navbar = ({ topbarVisible }) => {
       <div className={`fyt-drawer ${mobileMenuOpen ? 'open' : ''}`}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px 20px 16px', borderBottom: '1px solid rgba(14,165,233,0.15)' }}>
           <Link to="/" onClick={() => setMobileMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
-            <img src="/images/FYT_Logo.png" alt="FYT" style={{ width: '56px', height: '56px' }} />
+            <img src="/images/FYT_Logo.png" alt="FYT" style={{ width: '76px', height: '76px' }} />
             <div>
               <div style={{ fontFamily: FONT, fontSize: '14px', fontWeight: 900, color: '#0c1f32', lineHeight: 1.2 }}>Forever Young Tours</div>
               <div style={{ fontFamily: FONT, fontSize: '10px', fontWeight: 500, color: '#587089' }}>Live Bold. Stay Forever Young.</div>
