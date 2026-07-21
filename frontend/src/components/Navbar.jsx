@@ -279,7 +279,7 @@ const Navbar = ({ topbarVisible }) => {
       <div className={`fyt-drawer ${mobileMenuOpen ? 'open' : ''}`}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px 20px 16px', borderBottom: '1px solid rgba(14,165,233,0.15)' }}>
           <Link to="/" onClick={() => setMobileMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
-            <img src="/images/FYT_Logo.png" alt="FYT" style={{ width: '40px', height: '40px' }} />
+            <img src="/images/FYT_Logo.png" alt="FYT" style={{ width: '56px', height: '56px' }} />
             <div>
               <div style={{ fontFamily: FONT, fontSize: '14px', fontWeight: 900, color: '#0c1f32', lineHeight: 1.2 }}>Forever Young Tours</div>
               <div style={{ fontFamily: FONT, fontSize: '10px', fontWeight: 500, color: '#587089' }}>Live Bold. Stay Forever Young.</div>
@@ -363,7 +363,7 @@ const Navbar = ({ topbarVisible }) => {
           {/* DESKTOP */}
           <div className="fyt-desktop-row">
             <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none', flexShrink: 0 }}>
-              <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width: '48px', height: '48px' }} />
+              <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width: '64px', height: '64px' }} />
               <div>
                 <div style={{ fontFamily: FONT, fontSize: '15px', fontWeight: 900, color: textColor, lineHeight: 1.2, transition: 'color 0.3s', whiteSpace: 'nowrap' }}>Forever Young Tours</div>
                 <div style={{ fontFamily: FONT, fontSize: '10.5px', fontWeight: 500, color: opaque ? '#6b7280' : '#bae6fd', transition: 'color 0.3s', whiteSpace: 'nowrap' }}>Live Bold. Stay Forever Young.</div>
@@ -438,14 +438,14 @@ const Navbar = ({ topbarVisible }) => {
             <Link to="/"
               style={{ position: 'absolute', left: '50%', transform: 'translateX(-50%)', display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}
             >
-              <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width: '38px', height: '38px' }} />
+              <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width: '56px', height: '56px' }} />
               <div>
                 <div style={{ fontFamily: FONT, fontSize: '13px', fontWeight: 900, color: textColor, lineHeight: 1.2, whiteSpace: 'nowrap', transition: 'color 0.3s' }}>Forever Young Tours</div>
                 <div style={{ fontFamily: FONT, fontSize: '9.5px', fontWeight: 500, color: opaque ? '#6b7280' : '#bae6fd', whiteSpace: 'nowrap', transition: 'color 0.3s' }}>Live Bold. Stay Forever Young.</div>
               </div>
             </Link>
 
-            <div style={{ width: '38px', flexShrink: 0, marginLeft: 'auto' }} />
+            <div style={{ width: '56px', flexShrink: 0, marginLeft: 'auto' }} />
           </div>
 
         </div>

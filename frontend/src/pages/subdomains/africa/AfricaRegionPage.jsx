@@ -37,8 +37,9 @@ const AfricaRegionPage = ({ regionName, tagline, heroImage, countries, highlight
             <MapPin size={12} style={{ color: '#7dd3fc' }} />
             <span style={{ color: 'rgba(255,255,255,0.9)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase' }}>Forever Young Tours · Africa</span>
           </div>
-          <h1 style={{ fontSize: 'clamp(2.4rem, 7vw, 5rem)', fontWeight: 900, color: 'white', lineHeight: 1, letterSpacing: '-0.03em', marginBottom: '20px', textShadow: '0 4px 20px rgba(0,0,0,0.4)' }}>
-            <span style={{ fontWeight: 300, fontFamily: "'Copperplate Light', 'Copperplate Gothic Light', 'Copperplate', sans-serif", letterSpacing: '0.04em' }}>Discover</span>{' '}{regionName}
+          <h1 style={{ fontSize: 'clamp(3rem, 7vw, 5.5rem)', fontWeight: 900, color: 'white', lineHeight: 1, letterSpacing: '-0.03em', marginBottom: '20px', textShadow: '0 4px 20px rgba(0,0,0,0.4)' }}>
+            <span style={{ fontWeight: 300, fontFamily: "'Copperplate Light', 'Copperplate Gothic Light', 'Copperplate', sans-serif", letterSpacing: '0.04em' }}>Discover</span>{' '}
+            <span style={{ whiteSpace: 'nowrap' }}>{regionName}</span>
           </h1>
           <p style={{ fontSize: 'clamp(0.9rem, 2vw, 1.1rem)', color: 'rgba(255,255,255,0.88)', lineHeight: 1.68, marginBottom: '32px', maxWidth: '560px', margin: '0 auto 32px' }}>
             {tagline}

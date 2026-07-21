@@ -1068,7 +1068,8 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
             lineHeight: 0.98, letterSpacing: '-0.04em', marginBottom: '20px',
             textShadow: '0 4px 20px rgba(0,0,0,0.4)', fontFamily: FONT,
           }}>
-            <span style={{ fontWeight: 300, letterSpacing: '0.04em', fontFamily: "'Copperplate Light', 'Copperplate Gothic Light', 'Copperplate', sans-serif" }}>Discover</span>{' '}{countryName}
+            <span style={{ fontWeight: 300, letterSpacing: '0.04em', fontFamily: "'Copperplate Light', 'Copperplate Gothic Light', 'Copperplate', sans-serif" }}>Discover</span>{' '}
+            <span style={{ whiteSpace: 'nowrap' }}>{countryName}</span>
           </h1>
           <p style={{
             fontSize: 'clamp(0.9rem, 2vw, 1.12rem)', color: 'rgba(255,255,255,0.88)',
@@ -1104,25 +1105,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
               View Experiences
             </a>
           </div>
-          <div style={{ maxWidth: '620px', margin: '28px auto 0', width: '100%' }}>
-            <div style={{ position: 'relative' }}>
-              <Search size={18} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#64748b', zIndex: 1 }} />
-              <input
-                type="text"
-                placeholder={`Search tours in ${countryName}`}
-                value={tourSearchTerm}
-                onChange={(e) => setTourSearchTerm(e.target.value)}
-                style={{
-                  width: '100%', padding: '14px 16px 14px 48px', borderRadius: '9999px',
-                  border: '2px solid rgba(255,255,255,0.35)', fontSize: '0.96rem', fontFamily: FONT,
-                  background: 'rgba(255,255,255,0.94)', color: '#0f172a', outline: 'none',
-                  boxShadow: '0 8px 30px rgba(15, 23, 42, 0.16)',
-                }}
-                onFocus={(e) => e.target.style.borderColor = '#7dd3fc'}
-                onBlur={(e) => e.target.style.borderColor = 'rgba(255,255,255,0.35)'}
-              />
-            </div>
-          </div>
+          {/* hero search removed per design request */}
         </div>
         <div style={{ position: 'absolute', bottom: '28px', left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', opacity: 0.55 }}>
           <span style={{ color: 'white', fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' }}>Scroll</span>
