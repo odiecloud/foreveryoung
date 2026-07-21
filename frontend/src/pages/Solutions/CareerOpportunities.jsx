@@ -1,257 +1,154 @@
 import React from 'react'
-import { HiBriefcase, HiUsers, HiBookOpen, HiDocumentText as HiDocument, HiAcademicCap, HiArrowRight } from 'react-icons/hi'
-import { HiStar, HiCheckCircle, HiTrendingUp, HiLightBulb, HiGlobeAlt } from 'react-icons/hi'
+import { Link } from 'react-router-dom'
+import { HiArrowRight } from 'react-icons/hi'
+import { HiBriefcase, HiBookOpen, HiAcademicCap, HiStar, HiArrowTrendingUp, HiGlobeAlt, HiCheckCircle, HiLightBulb, HiUsers } from 'react-icons/hi2'
 import OpportunityForm from '../../components/OpportunityForm'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
-const CareerOpportunities = () => {
-  const opportunities = [
-    { icon: HiBriefcase, title: 'Full-Time Positions', desc: 'Explore current opportunities and apply directly through our careers portal.' },
-    { icon: HiBookOpen, title: 'Internship Program', desc: 'Join our growing internship program as part of our 10,000 interns vision.' },
-    { icon: HiAcademicCap, title: 'Channel Partner', desc: 'Ready to become a partner? Learn about our onboarding process and requirements.' }
-  ]
-
-  const benefits = [
-    { icon: HiStar, title: 'Competitive Salary', desc: 'Industry-leading compensation packages' },
-    { icon: HiTrendingUp, title: 'Growth Opportunities', desc: 'Clear career advancement and skill development paths' },
-    { icon: HiGlobeAlt, title: 'Global Exposure', desc: 'Work across Africa and international markets' },
-    { icon: HiCheckCircle, title: 'Comprehensive Benefits', desc: 'Health, wellness, and professional development support' },
-    { icon: HiLightBulb, title: 'Innovation Culture', desc: 'Collaborate on cutting-edge solutions and initiatives' },
-    { icon: HiUsers, title: 'Diverse Team', desc: 'Work with talented professionals from across the continent' }
-  ]
-
-  const departments = [
-    { name: 'Tourism & Experiences', openings: '15+' },
-    { name: 'Technology & Digital', openings: '22+' },
-    { name: 'Operations', openings: '8+' },
-    { name: 'Marketing & Communications', openings: '12+' },
-    { name: 'Finance & Business', openings: '10+' },
-    { name: 'HR & Talent', openings: '6+' }
-  ]
-
-  return (
-    <div style={{ minHeight: '100vh', background: '#ffffff', fontFamily: FONT }}>
-      {/* HERO SECTION */}
-      <section
-        className="text-white text-center animate-fade-in"
-        style={{
-          paddingTop: 'calc(7rem + 48px)',
-          paddingBottom: '80px',
-          paddingLeft: '24px',
-          paddingRight: '24px',
-          backgroundImage: 'url(/images/Career%20Opportunities.jpg)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          position: 'relative',
-          overflow: 'hidden',
-        }}
-      >
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(12, 74, 110, 0.4), rgba(12, 74, 110, 0.7))' }}></div>
-        <div className="max-w-4xl mx-auto px-6 relative z-10">
-          <h1 className="text-5xl font-black mb-6" style={{ fontFamily: FONT }}>Career Opportunities</h1>
-          <p className="text-xl max-w-2xl mx-auto font-semibold text-sky-100" style={{ fontFamily: FONT }}>
-            Build your career with Forever Young Tours and the ODIECLOUD ecosystem
-          </p>
-          <button
-            style={{
-              marginTop: '32px',
-              padding: '14px 32px',
-              background: 'white',
-              color: '#0369a1',
-              border: 'none',
-              borderRadius: '9999px',
-              fontSize: '1rem',
-              fontWeight: 700,
-              cursor: 'pointer',
-              boxShadow: '0 4px 20px rgba(0,0,0,0.15)',
-              transition: 'transform 0.2s, box-shadow 0.2s',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px'
-            }}
-            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 6px 28px rgba(0,0,0,0.2)' }}
-            onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)' }}
-          >
-            <span>Explore Careers</span>
-            <HiArrowRight style={{ width: '20px', height: '20px', color: '#0369a1' }} />
-          </button>
-        </div>
-      </section>
-
-      {/* OPPORTUNITY TYPES SECTION */}
-      <section className="py-20 px-4 animate-fade-in-up" style={{ background: '#f8fafc' }}>
-        <div className="max-w-5xl mx-auto">
-          <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-            <h2 style={{ fontSize: '2.5rem', fontWeight: 900, color: '#0c1f32', marginBottom: '16px' }}>
-              Career Paths
-            </h2>
-            <p style={{ fontSize: '1.1rem', color: '#587089', maxWidth: '600px', margin: '0 auto', lineHeight: 1.7 }}>
-              Multiple ways to join our team and grow with Forever Young Tours
-            </p>
-          </div>
-
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '28px'
-          }}>
-            {opportunities.map((opp, idx) => {
-              const Icon = opp.icon
-              return (
-                <div key={idx} style={{
-                  background: 'white',
-                  padding: '32px',
-                  borderRadius: '12px',
-                  border: '1px solid rgba(14,165,233,0.15)',
-                  boxShadow: '0 2px 12px rgba(14,165,233,0.08)',
-                  transition: 'transform 0.3s, box-shadow 0.3s'
-                }}
-                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = '0 12px 24px rgba(14,165,233,0.15)' }}
-                onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 12px rgba(14,165,233,0.08)' }}
-                >
-                  <Icon style={{ width: '44px', height: '44px', color: '#0ea5e9', marginBottom: '20px' }} />
-                  <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: '#0c1f32', marginBottom: '12px' }}>
-                    {opp.title}
-                  </h3>
-                  <p style={{ color: '#587089', lineHeight: 1.6, fontSize: '0.95rem' }}>
-                    {opp.desc}
-                  </p>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* BENEFITS SECTION */}
-      <section className="py-20 px-4 animate-fade-in-up" style={{ background: '#ffffff' }}>
-        <div className="max-w-5xl mx-auto">
-          <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-            <h2 style={{ fontSize: '2.5rem', fontWeight: 900, color: '#0c1f32', marginBottom: '16px' }}>
-              Why Join Forever Young Tours
-            </h2>
-            <p style={{ fontSize: '1.1rem', color: '#587089', maxWidth: '600px', margin: '0 auto', lineHeight: 1.7 }}>
-              Comprehensive benefits and growth opportunities for all team members
-            </p>
-          </div>
-
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '24px'
-          }}>
-            {benefits.map((benefit, idx) => {
-              const Icon = benefit.icon
-              return (
-                <div key={idx} style={{
-                  background: 'linear-gradient(135deg, rgba(14,165,233,0.08) 0%, rgba(3,105,161,0.04) 100%)',
-                  padding: '28px',
-                  borderRadius: '12px',
-                  border: '1px solid rgba(14,165,233,0.2)',
-                  textAlign: 'center',
-                  transition: 'transform 0.3s'
-                }}
-                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)' }}
-                onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)' }}
-                >
-                  <Icon style={{ width: '40px', height: '40px', color: '#0369a1', marginBottom: '16px', margin: '0 auto 16px' }} />
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0c1f32', marginBottom: '10px' }}>
-                    {benefit.title}
-                  </h3>
-                  <p style={{ color: '#587089', lineHeight: 1.6, fontSize: '0.9rem' }}>
-                    {benefit.desc}
-                  </p>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* OPEN DEPARTMENTS SECTION */}
-      <section className="py-20 px-4 animate-fade-in-up" style={{ background: 'linear-gradient(135deg, rgba(14,165,233,0.08) 0%, rgba(3,105,161,0.05) 100%)' }}>
-        <div className="max-w-5xl mx-auto">
-          <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-            <h2 style={{ fontSize: '2.5rem', fontWeight: 900, color: '#0c1f32', marginBottom: '16px' }}>
-              Departments Hiring Now
-            </h2>
-            <p style={{ fontSize: '1.1rem', color: '#587089', maxWidth: '600px', margin: '0 auto', lineHeight: 1.7 }}>
-              Browse open positions across our growing organization
-            </p>
-          </div>
-
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: '20px'
-          }}>
-            {departments.map((dept, idx) => (
-              <div key={idx} style={{
-                background: 'white',
-                padding: '24px',
-                borderRadius: '12px',
-                border: '2px solid rgba(14,165,233,0.2)',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                transition: 'all 0.3s'
-              }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = '#0ea5e9'; e.currentTarget.style.boxShadow = '0 8px 16px rgba(14,165,233,0.15)'; }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(14,165,233,0.2)'; e.currentTarget.style.boxShadow = 'none'; }}
-              >
-                <div>
-                  <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0c1f32', marginBottom: '4px' }}>
-                    {dept.name}
-                  </div>
-                  <div style={{ fontSize: '0.85rem', color: '#587089' }}>Multiple positions</div>
-                </div>
-                <div style={{
-                  fontSize: '1.5rem',
-                  fontWeight: 900,
-                  color: '#0ea5e9',
-                  background: 'linear-gradient(135deg, rgba(14,165,233,0.1) 0%, rgba(3,105,161,0.08) 100%)',
-                  padding: '12px 16px',
-                  borderRadius: '8px',
-                  minWidth: '50px',
-                  textAlign: 'center'
-                }}>
-                  {dept.openings}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CONTACT INFO SECTION */}
-      <section style={{ padding: '60px 24px', background: '#f8fafc' }}>
-        <div style={{ maxWidth: '700px', margin: '0 auto', textAlign: 'center' }}>
-          <h2 style={{ fontSize: '2rem', fontWeight: 900, color: '#0c1f32', marginBottom: '10px', fontFamily: "'Inter', system-ui, sans-serif" }}>Get in Touch</h2>
-          <p style={{ fontSize: '1rem', color: '#587089', marginBottom: '40px', fontFamily: "'Inter', system-ui, sans-serif" }}>
-            Have questions about career opportunities? Reach out to us directly.
-          </p>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', marginTop: '32px' }}>
-            <div style={{ padding: '24px', background: 'white', borderRadius: '16px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', border: '1px solid #e5e7eb' }}>
-              <div style={{ marginBottom: '12px', fontSize: '0.9rem', fontWeight: 700, color: '#0369a1', textTransform: 'uppercase', letterSpacing: '0.05em', fontFamily: "'Inter', system-ui, sans-serif" }}>Email</div>
-              <a href="mailto:info@iforeveryoungtours.com" style={{ fontSize: '1rem', fontWeight: 700, color: '#0c1f32', textDecoration: 'none', fontFamily: "'Inter', system-ui, sans-serif" }}>
-                info@iforeveryoungtours.com
-              </a>
-            </div>
-            <div style={{ padding: '24px', background: 'white', borderRadius: '16px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', border: '1px solid #e5e7eb' }}>
-              <div style={{ marginBottom: '12px', fontSize: '0.9rem', fontWeight: 700, color: '#0369a1', textTransform: 'uppercase', letterSpacing: '0.05em', fontFamily: "'Inter', system-ui, sans-serif" }}>Phone</div>
-              <a href="tel:+16787017785" style={{ fontSize: '1rem', fontWeight: 700, color: '#0c1f32', textDecoration: 'none', fontFamily: "'Inter', system-ui, sans-serif" }}>
-                +1 (678) 701-7785
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CONTACT FORM */}
-      <OpportunityForm type="Career" title="Apply For A Career With Us" />
-    </div>
-  )
+const CARD = {
+  background: 'white', borderRadius: '24px', padding: '28px',
+  border: '2px solid rgba(14,165,233,0.12)', boxShadow: '0 4px 20px rgba(14,165,233,0.07)',
+  display: 'flex', gap: '16px', alignItems: 'flex-start', transition: 'all 0.25s',
 }
+const ICON_BOX = {
+  width: '48px', height: '48px', borderRadius: '14px',
+  background: 'linear-gradient(135deg,#e0f2fe,#bae6fd)',
+  display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+}
+const hover = {
+  enter: e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 16px 40px rgba(14,165,233,0.14)' },
+  leave: e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 20px rgba(14,165,233,0.07)' },
+}
+
+const opportunities = [
+  { icon: HiBriefcase,   title: 'Full-Time Positions', desc: 'Explore current opportunities and apply directly through our careers portal.' },
+  { icon: HiBookOpen,    title: 'Internship Program',  desc: 'Join our growing internship program as part of our 10,000 interns vision.' },
+  { icon: HiAcademicCap, title: 'Channel Partner',     desc: 'Ready to become a partner? Learn about our onboarding process and requirements.' },
+]
+
+const benefits = [
+  { icon: HiStar,          title: 'Competitive Salary',      desc: 'Industry-leading compensation packages.' },
+  { icon: HiArrowTrendingUp,title: 'Growth Opportunities',   desc: 'Clear career advancement and skill development paths.' },
+  { icon: HiGlobeAlt,      title: 'Global Exposure',         desc: 'Work across Africa and international markets.' },
+  { icon: HiCheckCircle,   title: 'Comprehensive Benefits',  desc: 'Health, wellness, and professional development support.' },
+  { icon: HiLightBulb,     title: 'Innovation Culture',      desc: 'Collaborate on cutting-edge solutions and initiatives.' },
+  { icon: HiUsers,         title: 'Diverse Team',            desc: 'Work with talented professionals from across the continent.' },
+]
+
+const departments = [
+  { name: 'Tourism & Experiences',       openings: '15+' },
+  { name: 'Technology & Digital',        openings: '22+' },
+  { name: 'Operations',                  openings: '8+' },
+  { name: 'Marketing & Communications',  openings: '12+' },
+  { name: 'Finance & Business',          openings: '10+' },
+  { name: 'HR & Talent',                 openings: '6+' },
+]
+
+const CareerOpportunities = () => (
+  <div style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: FONT }}>
+
+    {/* HERO */}
+    <section style={{ paddingTop: 'calc(7rem + 48px)', paddingBottom: '80px', paddingLeft: '24px', paddingRight: '24px', backgroundImage: 'url(/images/Career%20Opportunities.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', position: 'relative', overflow: 'hidden' }}>
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom,rgba(12,74,110,0.4),rgba(12,74,110,0.72))' }} />
+      <div className="max-w-4xl mx-auto px-6 relative z-10 text-center text-white">
+        <span style={{ display: 'inline-block', padding: '5px 18px', borderRadius: '9999px', background: 'rgba(255,255,255,0.14)', border: '1px solid rgba(255,255,255,0.28)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '18px' }}>Forever Young Tours</span>
+        <h1 style={{ fontSize: 'clamp(2rem,5vw,3.5rem)', fontWeight: 900, marginBottom: '18px', lineHeight: 1.05 }}>Career Opportunities</h1>
+        <p style={{ fontSize: '1.1rem', color: 'rgba(255,255,255,0.88)', maxWidth: '560px', margin: '0 auto 32px', lineHeight: 1.65 }}>Build your career with Forever Young Tours and the ODIECLOUD ecosystem.</p>
+        <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '13px 30px', borderRadius: '9999px', background: 'white', color: '#0369a1', fontWeight: 800, fontSize: '0.95rem', textDecoration: 'none', boxShadow: '0 6px 28px rgba(0,0,0,0.28)' }}>
+          Explore Careers <HiArrowRight size={16} />
+        </Link>
+      </div>
+    </section>
+
+    {/* CAREER PATHS */}
+    <section style={{ padding: '80px 24px', background: 'linear-gradient(180deg,#f0f9ff 0%,#e0f2fe 100%)' }}>
+      <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+        <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#dbeafe', color: '#1d4ed8', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px' }}>Join Us</span>
+          <h2 style={{ fontSize: 'clamp(1.8rem,4vw,2.8rem)', fontWeight: 900, color: '#0c1f32', marginBottom: '12px' }}>Career Paths</h2>
+          <p style={{ color: '#587089', fontSize: '1.05rem', maxWidth: '600px', margin: '0 auto', lineHeight: 1.65 }}>Multiple ways to join our team and grow with Forever Young Tours.</p>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(300px,1fr))', gap: '24px' }}>
+          {opportunities.map((o, i) => { const Icon = o.icon; return (
+            <div key={i} style={CARD} onMouseEnter={hover.enter} onMouseLeave={hover.leave}>
+              <div style={ICON_BOX}><Icon size={22} style={{ color: '#0369a1' }} /></div>
+              <div>
+                <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#0c1f32', marginBottom: '6px', fontFamily: FONT }}>{o.title}</h3>
+                <p style={{ fontSize: '0.875rem', color: '#587089', lineHeight: 1.62 }}>{o.desc}</p>
+              </div>
+            </div>
+          )})}
+        </div>
+      </div>
+    </section>
+
+    {/* BENEFITS */}
+    <section style={{ padding: '80px 24px', background: '#ffffff' }}>
+      <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+        <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#fef3c7', color: '#d97706', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px' }}>Perks</span>
+          <h2 style={{ fontSize: 'clamp(1.8rem,4vw,2.8rem)', fontWeight: 900, color: '#0c1f32', marginBottom: '12px' }}>Why Join Forever Young Tours</h2>
+          <p style={{ color: '#587089', fontSize: '1.05rem', maxWidth: '600px', margin: '0 auto', lineHeight: 1.65 }}>Comprehensive benefits and growth opportunities for all team members.</p>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(280px,1fr))', gap: '24px' }}>
+          {benefits.map((b, i) => { const Icon = b.icon; return (
+            <div key={i} style={CARD} onMouseEnter={hover.enter} onMouseLeave={hover.leave}>
+              <div style={ICON_BOX}><Icon size={22} style={{ color: '#0369a1' }} /></div>
+              <div>
+                <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#0c1f32', marginBottom: '6px', fontFamily: FONT }}>{b.title}</h3>
+                <p style={{ fontSize: '0.875rem', color: '#587089', lineHeight: 1.62 }}>{b.desc}</p>
+              </div>
+            </div>
+          )})}
+        </div>
+      </div>
+    </section>
+
+    {/* DEPARTMENTS */}
+    <section style={{ padding: '80px 24px', background: 'linear-gradient(180deg,#f0f9ff 0%,#e0f2fe 100%)' }}>
+      <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+        <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#f3e8ff', color: '#7c3aed', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px' }}>Open Roles</span>
+          <h2 style={{ fontSize: 'clamp(1.8rem,4vw,2.8rem)', fontWeight: 900, color: '#0c1f32', marginBottom: '12px' }}>Departments Hiring Now</h2>
+          <p style={{ color: '#587089', fontSize: '1.05rem', maxWidth: '600px', margin: '0 auto', lineHeight: 1.65 }}>Browse open positions across our growing organization.</p>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(280px,1fr))', gap: '20px' }}>
+          {departments.map((d, i) => (
+            <div key={i} style={{ background: 'white', borderRadius: '24px', padding: '24px 28px', border: '2px solid rgba(14,165,233,0.12)', boxShadow: '0 4px 20px rgba(14,165,233,0.07)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', transition: 'all 0.25s' }}
+              onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 16px 40px rgba(14,165,233,0.14)' }}
+              onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 20px rgba(14,165,233,0.07)' }}>
+              <div>
+                <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0c1f32', marginBottom: '3px', fontFamily: FONT }}>{d.name}</div>
+                <div style={{ fontSize: '0.78rem', color: '#587089' }}>Multiple positions</div>
+              </div>
+              <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#0ea5e9', background: 'linear-gradient(135deg,rgba(14,165,233,0.1),rgba(3,105,161,0.08))', padding: '10px 14px', borderRadius: '12px', minWidth: '48px', textAlign: 'center' }}>
+                {d.openings}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* CTA */}
+    <section style={{ padding: '80px 24px', background: 'linear-gradient(135deg,#0ea5e9 0%,#0369a1 100%)', textAlign: 'center' }}>
+      <div style={{ maxWidth: '600px', margin: '0 auto' }}>
+        <h2 style={{ fontSize: 'clamp(1.6rem,4vw,2.6rem)', fontWeight: 900, color: 'white', marginBottom: '14px' }}>Ready to Build Your Career?</h2>
+        <p style={{ color: 'rgba(255,255,255,0.78)', fontSize: '1.05rem', marginBottom: '36px', lineHeight: 1.65 }}>Join a team that's shaping the future of African travel and the global diaspora economy.</p>
+        <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '13px 30px', borderRadius: '9999px', background: 'white', color: '#0369a1', fontWeight: 800, fontSize: '0.95rem', textDecoration: 'none', boxShadow: '0 6px 28px rgba(0,0,0,0.28)' }}>
+            Apply Now <HiArrowRight size={15} />
+          </Link>
+          <Link to="/membership" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '13px 30px', borderRadius: '9999px', border: '2px solid rgba(255,255,255,0.38)', color: 'white', fontWeight: 700, fontSize: '0.95rem', textDecoration: 'none' }}>
+            Become a Member
+          </Link>
+        </div>
+      </div>
+    </section>
+
+    <OpportunityForm type="Career" title="Apply For A Career With Us" />
+  </div>
+)
 
 export default CareerOpportunities
