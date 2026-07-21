@@ -27,7 +27,7 @@ const AfricaRegionPage = ({ regionName, tagline, heroImage, countries, highlight
         }
       `}</style>
 
-      <SubdomainNav label={regionName} />
+      <SubdomainNav label={regionName} showBackButton={true} />
 
       {/* HERO */}
       <section className="ar-hero">
