@@ -3,7 +3,7 @@ import { Globe, Users, Star, MapPin } from 'lucide-react'
 import ContinentPage from '../ContinentPage'
 
 const countries = [
-  { name: 'United States', img: 'https://images.unsplash.com/photo-1485738422979-f5c462d49f74?auto=format&fit=crop&w=800&q=80', desc: 'From New York City to the Grand Canyon, Yellowstone to New Orleans — a continent within a country.' },
+  { name: 'United States', img: '/images/united states.jpg', desc: 'From New York City to the Grand Canyon, Yellowstone to New Orleans — a continent within a country.' },
   { name: 'Canada',        img: 'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=800&q=80', desc: 'Banff\'s turquoise lakes, Niagara Falls, multicultural Toronto, and the Northern Lights in the Yukon.' },
   { name: 'Mexico',        img: 'https://images.unsplash.com/photo-1518638150340-f706e86654de?auto=format&fit=crop&w=800&q=80', desc: 'Ancient Mayan temples, Tulum beaches, vibrant Mexico City culture, and the world\'s best mezcal.' },
 ]

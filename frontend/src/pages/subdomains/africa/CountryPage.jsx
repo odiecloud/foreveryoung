@@ -1048,7 +1048,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
         {heroImage && (
           <div
             className="country-hero-bg"
-            style={{ backgroundImage: `url(${heroImage})` }}
+            style={{ backgroundImage: `url("${encodeURI(heroImage)}")` }}
           />
         )}
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, rgba(12,31,50,0.76) 0%, rgba(14,165,233,0.26) 100%)' }} />
