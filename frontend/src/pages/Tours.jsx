@@ -85,6 +85,40 @@ const Tours = () => {
     [countries]
   )
 
+  const uniqueCountries = useMemo(() => {
+    const seen = new Set()
+    const activeCountryIds = new Set(tours.map(t => t.countryId).filter(Boolean))
+    const africanRegionIds = new Set(regions.filter(r => /africa/i.test(r.name || '')).map(r => r._id))
+
+    return countries
+      .filter(country => {
+        const name = (country.name || '').trim()
+        if (!name) return false
+        const lower = name.toLowerCase()
+        if (activeCountryIds.has(country._id)) return true
+        if (africanRegionIds.has(country.regionId)) return true
+        return ['united states', 'canada', 'mexico'].includes(lower)
+      })
+      .map(country => ({ ...country, normalizedName: country.name.trim() }))
+      .filter(country => {
+        const key = country.normalizedName.toLowerCase()
+        if (seen.has(key)) return false
+        seen.add(key)
+        return true
+      })
+      .sort((a, b) => {
+        const priority = ['United States', 'Canada', 'Mexico']
+        const aIdx = priority.findIndex(p => p.toLowerCase() === a.normalizedName.toLowerCase())
+        const bIdx = priority.findIndex(p => p.toLowerCase() === b.normalizedName.toLowerCase())
+        if (aIdx !== -1 || bIdx !== -1) {
+          if (aIdx === -1) return 1
+          if (bIdx === -1) return -1
+          return aIdx - bIdx
+        }
+        return a.normalizedName.localeCompare(b.normalizedName, undefined, { sensitivity: 'base' })
+      })
+  }, [countries, tours, regions])
+
   useEffect(() => {
     setSearchTerm(searchParams.get('q') || '')
     setSelectedCategory(searchParams.get('category') || '')
@@ -217,8 +251,8 @@ const Tours = () => {
             </p>
           </div>
 
-          <form onSubmit={handleFilterSubmit} style={{ marginTop: '2rem', background: 'rgba(255,255,255,0.94)', borderRadius: '28px', padding: '28px', boxShadow: '0 30px 80px rgba(15,23,42,0.18)', border: '1px solid rgba(226,232,240,0.88)' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
+          <form onSubmit={handleFilterSubmit} style={{ marginTop: '1.5rem', background: 'rgba(255,255,255,0.72)', backdropFilter: 'blur(18px)', WebkitBackdropFilter: 'blur(18px)', borderRadius: '22px', padding: '20px', boxShadow: '0 18px 50px rgba(15,23,42,0.12)', border: '1px solid rgba(226,232,240,0.72)' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px' }}>
               <div style={{ position: 'relative', gridColumn: 'span 2', minWidth: 0 }}>
                 <Search size={18} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
                 <input
@@ -226,7 +260,7 @@ const Tours = () => {
                   placeholder="What are you looking for?"
                   value={searchTerm}
                   onChange={e => setSearchTerm(e.target.value)}
-                  style={{ width: '100%', padding: '16px 18px 16px 48px', borderRadius: '16px', border: '1px solid #d1d5db', fontSize: '1rem', fontFamily: FONT, outline: 'none', boxShadow: '0 10px 24px rgba(15, 23, 42, 0.08)' }}
+                  style={{ width: '100%', padding: '14px 16px 14px 44px', borderRadius: '14px', border: '1px solid #d1d5db', fontSize: '0.95rem', fontFamily: FONT, outline: 'none', boxShadow: '0 8px 22px rgba(15, 23, 42, 0.08)' }}
                 />
               </div>
 
@@ -263,11 +297,11 @@ const Tours = () => {
                 <select
                   value={selectedCountry}
                   onChange={e => setSelectedCountry(e.target.value)}
-                  style={{ width: '100%', padding: '16px 18px 16px 48px', borderRadius: '16px', border: '1px solid #d1d5db', fontSize: '1rem', fontFamily: FONT, outline: 'none', background: 'white' }}
+                  style={{ width: '100%', padding: '14px 16px 14px 44px', borderRadius: '14px', border: '1px solid #d1d5db', fontSize: '0.95rem', fontFamily: FONT, outline: 'none', background: 'white' }}
                 >
                   <option value="">All Countries</option>
-                  {countries.map(country => (
-                    <option key={country._id} value={country._id}>{country.name}</option>
+                  {uniqueCountries.map(country => (
+                    <option key={country._id} value={country._id}>{country.normalizedName}</option>
                   ))}
                 </select>
               </div>
@@ -278,14 +312,14 @@ const Tours = () => {
                   type="date"
                   value={selectedDate}
                   onChange={e => setSelectedDate(e.target.value)}
-                  style={{ width: '100%', padding: '16px 18px 16px 48px', borderRadius: '16px', border: '1px solid #d1d5db', fontSize: '1rem', fontFamily: FONT, outline: 'none', background: 'white' }}
+                  style={{ width: '100%', padding: '14px 16px 14px 44px', borderRadius: '14px', border: '1px solid #d1d5db', fontSize: '0.95rem', fontFamily: FONT, outline: 'none', background: 'white' }}
                 />
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', minWidth: 0 }}>
                 <button
                   type="submit"
-                  style={{ width: '100%', padding: '16px', borderRadius: '16px', background: 'linear-gradient(135deg, #0ea5e9, #0369a1)', color: 'white', fontSize: '1rem', fontWeight: 700, fontFamily: FONT, border: 'none', cursor: 'pointer', boxShadow: '0 16px 30px rgba(14, 165, 233, 0.22)', transition: 'transform 0.2s ease' }}
+                  style={{ width: '100%', padding: '14px', borderRadius: '14px', background: 'linear-gradient(135deg, #0ea5e9, #0369a1)', color: 'white', fontSize: '0.95rem', fontWeight: 700, fontFamily: FONT, border: 'none', cursor: 'pointer', boxShadow: '0 12px 24px rgba(14, 165, 233, 0.2)', transition: 'transform 0.2s ease' }}
                   onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-1px)'}
                   onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}
                 >
