@@ -251,9 +251,60 @@ const Tours = () => {
             </p>
           </div>
 
-          <form onSubmit={handleFilterSubmit} style={{ marginTop: '1.5rem', background: 'rgba(255,255,255,0.72)', backdropFilter: 'blur(18px)', WebkitBackdropFilter: 'blur(18px)', borderRadius: '22px', padding: '20px', boxShadow: '0 18px 50px rgba(15,23,42,0.12)', border: '1px solid rgba(226,232,240,0.72)' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px' }}>
-              <div style={{ position: 'relative', gridColumn: 'span 2', minWidth: 0 }}>
+          <style>{`
+            .tour-filter-form {
+              margin-top: 1.5rem;
+              background: rgba(255,255,255,0.72);
+              backdrop-filter: blur(18px);
+              -webkit-backdrop-filter: blur(18px);
+              border-radius: 22px;
+              padding: 20px;
+              box-shadow: 0 18px 50px rgba(15,23,42,0.12);
+              border: 1px solid rgba(226,232,240,0.72);
+            }
+            .tour-filter-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+              gap: 12px;
+              align-items: end;
+            }
+            .tour-filter-search {
+              position: relative;
+              grid-column: span 2;
+              min-width: 0;
+            }
+            .tour-filter-actions {
+              display: flex;
+              align-items: center;
+              justify-content: flex-end;
+              min-width: 0;
+            }
+            .tour-filter-actions button {
+              width: 100%;
+            }
+            @media (max-width: 900px) {
+              .tour-filter-search {
+                grid-column: 1 / -1;
+              }
+            }
+            @media (max-width: 640px) {
+              .tour-filter-grid {
+                grid-template-columns: 1fr;
+              }
+              .tour-filter-actions {
+                justify-content: stretch;
+              }
+              .tour-filter-form .clear-filters {
+                justify-content: center;
+              }
+              .tour-filter-form .clear-filters button {
+                width: 100%;
+              }
+            }
+          `}</style>
+          <form onSubmit={handleFilterSubmit} className="tour-filter-form">
+            <div className="tour-filter-grid">
+              <div className="tour-filter-search">
                 <Search size={18} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
                 <input
                   type="text"
@@ -316,7 +367,7 @@ const Tours = () => {
                 />
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', minWidth: 0 }}>
+              <div className="tour-filter-actions">
                 <button
                   type="submit"
                   style={{ width: '100%', padding: '14px', borderRadius: '14px', background: 'linear-gradient(135deg, #0ea5e9, #0369a1)', color: 'white', fontSize: '0.95rem', fontWeight: 700, fontFamily: FONT, border: 'none', cursor: 'pointer', boxShadow: '0 12px 24px rgba(14, 165, 233, 0.2)', transition: 'transform 0.2s ease' }}
@@ -329,7 +380,7 @@ const Tours = () => {
             </div>
 
             {activeFiltersCount > 0 && (
-              <div style={{ marginTop: '18px', display: 'flex', justifyContent: 'flex-end' }}>
+              <div className="clear-filters" style={{ marginTop: '18px', display: 'flex', justifyContent: 'flex-end' }}>
                 <button
                   type="button"
                   onClick={clearFilters}

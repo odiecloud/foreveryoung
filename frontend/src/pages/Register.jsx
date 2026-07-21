@@ -87,38 +87,57 @@ const Register = () => {
   }
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', fontFamily: FONT }}>
+    <div className="auth-page auth-register-page" style={{ minHeight: '100vh', display: 'flex', fontFamily: FONT }}>
+      <style>{`
+        .auth-page { min-height: 100vh; display: flex; flex-wrap: wrap; }
+        .auth-brand-panel { flex: 0 0 42%; min-height: 100vh; transition: padding 0.2s ease, flex-basis 0.2s ease; overflow: hidden; }
+        .auth-brand-content { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; width: 100%; text-align: center; margin: auto 0; }
+        .auth-brand-content h1 { font-size: clamp(2.8rem, 3vw, 4rem); }
+        .auth-brand-content p { font-size: clamp(1.05rem, 1.4vw, 1.3rem); }
+        .auth-form-panel { flex: 1; transition: padding 0.2s ease; }
+        .auth-form-container { width: 100%; max-width: 440px; }
+        .auth-name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 1024px) {
+          .auth-page { flex-direction: column; }
+          .auth-brand-panel { width: 100%; flex: none; min-height: auto; padding: 32px 24px; }
+          .auth-form-panel { width: 100%; flex: none; min-height: auto; padding: 32px 20px; }
+          .auth-form-container { max-width: 100%; }
+        }
+        @media (max-width: 640px) {
+          .auth-brand-panel { padding: 24px 18px; }
+          .auth-form-panel { padding: 24px 16px; }
+          .auth-name-row { grid-template-columns: 1fr; }
+          .auth-form-container { padding-bottom: 12px; }
+        }
+      `}</style>
 
       {/* ── LEFT BRAND PANEL ── */}
-      <div style={{
+      <div className="auth-brand-panel" style={{
         flex: '0 0 42%', minHeight: '100vh',
         background: 'linear-gradient(160deg, #0f172a 0%, #1e3a5f 50%, #0ea5e9 100%)',
-        display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
+        display: 'flex', flexDirection: 'column', justifyContent: 'flex-start',
         padding: '48px 52px', position: 'relative', overflow: 'hidden'
       }}>
         {/* decorative circles */}
         <div style={{ position:'absolute', top:'-60px', right:'-60px', width:'280px', height:'280px', borderRadius:'50%', background:'rgba(255,255,255,0.04)' }} />
         <div style={{ position:'absolute', bottom:'-80px', left:'-40px', width:'320px', height:'320px', borderRadius:'50%', background:'rgba(14,165,233,0.08)' }} />
 
-        {/* Logo */}
-        <div style={{ position:'relative', zIndex:1 }}>
-          <div style={{ display:'flex', alignItems:'center', gap:'12px' }}>
-            <div style={{ width:'40px', height:'40px', borderRadius:'10px', background:'linear-gradient(135deg,#0ea5e9,#0369a1)', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 8px 20px rgba(14,165,233,0.4)' }}>
-              <Globe size={20} style={{ color:'white' }} />
-            </div>
-            <span style={{ fontSize:'1.15rem', fontWeight:900, color:'white', letterSpacing:'-0.01em' }}>Forever Young Travels</span>
+        {/* Logo + Hero */}
+        <div className="auth-brand-content" style={{ position:'relative', zIndex:1, padding: '48px 0' }}>
+          <div style={{ display:'flex', alignItems:'center', gap:'14px', marginBottom:'22px' }}>
+            <img src="/images/FYT_Logo.png" alt="Forever Young Travels" style={{ width:'60px', height:'60px', objectFit:'contain' }} />
+            <span style={{ fontSize:'1.3rem', fontWeight:900, color:'white', letterSpacing:'-0.01em' }}>Forever Young Travels</span>
+          </div>
+          <div style={{ width:'100%', maxWidth:'520px' }}>
+            <h1 style={{ fontSize:'clamp(2.8rem,3vw,4rem)', fontWeight:900, color:'white', lineHeight:1.05, letterSpacing:'-0.03em', marginBottom:'20px' }}>
+              Start Your Journey<br />
+              <span style={{ color:'#7dd3fc' }}>Today for Free</span>
+            </h1>
+            <p style={{ color:'rgba(255,255,255,0.8)', fontSize:'clamp(1.05rem,1.4vw,1.3rem)', lineHeight:1.75, marginBottom:'36px' }}>
+              Join thousands of travellers who have discovered the world through our curated experiences.
+            </p>
           </div>
         </div>
-
-        {/* Hero copy */}
-        <div style={{ position:'relative', zIndex:1 }}>
-          <h1 style={{ fontSize:'clamp(1.8rem,3.5vw,2.6rem)', fontWeight:900, color:'white', lineHeight:1.15, letterSpacing:'-0.03em', marginBottom:'16px' }}>
-            Start Your Journey<br />
-            <span style={{ color:'#7dd3fc' }}>Today for Free</span>
-          </h1>
-          <p style={{ color:'rgba(255,255,255,0.6)', fontSize:'0.95rem', lineHeight:1.7, marginBottom:'36px', maxWidth:'320px' }}>
-            Join thousands of travellers who have discovered the world through our curated experiences.
-          </p>
 
           {/* Benefit list */}
           <div style={{ display:'flex', flexDirection:'column', gap:'16px' }}>
@@ -136,7 +155,6 @@ const Register = () => {
               </div>
             ))}
           </div>
-        </div>
 
         {/* Footer */}
         <div style={{ position:'relative', zIndex:1, borderTop:'1px solid rgba(255,255,255,0.1)', paddingTop:'24px' }}>
@@ -147,11 +165,11 @@ const Register = () => {
       </div>
 
       {/* ── RIGHT FORM PANEL ── */}
-      <div style={{
+      <div className="auth-form-panel" style={{
         flex:1, display:'flex', alignItems:'center', justifyContent:'center',
         background:'#f8fafc', padding:'40px 24px', overflowY:'auto'
       }}>
-        <div style={{ width:'100%', maxWidth:'440px' }}>
+        <div className="auth-form-container" style={{ width:'100%', maxWidth:'440px' }}>
 
           {/* Header */}
           <div style={{ marginBottom:'28px' }}>
@@ -166,7 +184,7 @@ const Register = () => {
           <form onSubmit={handleSubmit} style={{ display:'flex', flexDirection:'column', gap:'15px' }}>
 
             {/* Name row */}
-            <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'12px' }}>
+            <div className="auth-name-row" style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'12px' }}>
               {[
                 { name:'firstName', placeholder:'John',  label:'First Name' },
                 { name:'lastName',  placeholder:'Doe',   label:'Last Name' },

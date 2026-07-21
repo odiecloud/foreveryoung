@@ -49,13 +49,35 @@ const Login = () => {
   }
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', fontFamily: FONT }}>
+    <div className="auth-page auth-login-page" style={{ minHeight: '100vh', display: 'flex', fontFamily: FONT }}>
+      <style>{`
+        .auth-page { min-height: 100vh; display: flex; flex-wrap: wrap; }
+        .auth-brand-panel { flex: 0 0 45%; min-height: 100vh; transition: padding 0.2s ease, flex-basis 0.2s ease; overflow: hidden; }
+        .auth-brand-content { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; width: 100%; text-align: center; margin: auto 0; }
+        .auth-brand-content h1 { font-size: clamp(3rem, 3vw, 4.2rem); }
+        .auth-brand-content p { font-size: clamp(1.05rem, 1.4vw, 1.35rem); }
+        .auth-form-panel { flex: 1; transition: padding 0.2s ease; }
+        .auth-form-container { width: 100%; max-width: 420px; }
+        .auth-name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 1024px) {
+          .auth-page { flex-direction: column; }
+          .auth-brand-panel { width: 100%; flex: none; min-height: auto; padding: 32px 24px; }
+          .auth-form-panel { width: 100%; flex: none; min-height: auto; padding: 32px 20px; }
+          .auth-form-container { max-width: 100%; }
+        }
+        @media (max-width: 640px) {
+          .auth-brand-panel { padding: 24px 18px; }
+          .auth-form-panel { padding: 24px 16px; }
+          .auth-name-row { grid-template-columns: 1fr; }
+          .auth-form-container { padding-bottom: 12px; }
+        }
+      `}</style>
 
       {/* ── LEFT BRAND PANEL ── */}
-      <div style={{
+      <div className="auth-brand-panel" style={{
         flex: '0 0 45%', minHeight: '100vh',
         background: 'linear-gradient(160deg, #0f172a 0%, #1e3a5f 50%, #0ea5e9 100%)',
-        display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
+        display: 'flex', flexDirection: 'column', justifyContent: 'flex-start',
         padding: '48px 52px', position: 'relative', overflow: 'hidden'
       }}>
         {/* decorative circles */}
@@ -63,26 +85,23 @@ const Login = () => {
         <div style={{ position:'absolute', bottom:'-80px', left:'-40px', width:'320px', height:'320px', borderRadius:'50%', background:'rgba(14,165,233,0.08)' }} />
 
         {/* Logo */}
-        <div style={{ position:'relative', zIndex:1 }}>
-          <div style={{ display:'flex', alignItems:'center', gap:'12px', marginBottom:'4px' }}>
-            <div style={{ width:'40px', height:'40px', borderRadius:'10px', background:'linear-gradient(135deg,#0ea5e9,#0369a1)', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 8px 20px rgba(14,165,233,0.4)' }}>
-              <Globe size={20} style={{ color:'white' }} />
-            </div>
-            <span style={{ fontSize:'1.15rem', fontWeight:900, color:'white', letterSpacing:'-0.01em' }}>Forever Young Travels</span>
+        <div className="auth-brand-content" style={{ position:'relative', zIndex:1, padding: '48px 0' }}>
+          <div style={{ display:'flex', alignItems:'center', gap:'14px', marginBottom:'20px' }}>
+            <img src="/images/FYT_Logo.png" alt="Forever Young Travels" style={{ width:'56px', height:'56px', objectFit:'contain' }} />
+            <span style={{ fontSize:'1.25rem', fontWeight:900, color:'white', letterSpacing:'-0.01em' }}>Forever Young Travels</span>
+          </div>
+          <div style={{ width:'100%', maxWidth:'520px' }}>
+            <h1 style={{ fontSize:'clamp(2.8rem,3vw,4.2rem)', fontWeight:900, color:'white', lineHeight:1.05, letterSpacing:'-0.03em', marginBottom:'20px' }}>
+              Discover the World<br />
+              <span style={{ color:'#7dd3fc' }}>On Your Terms</span>
+            </h1>
+            <p style={{ color:'rgba(255,255,255,0.8)', fontSize:'clamp(1.05rem,1.4vw,1.35rem)', lineHeight:1.75, marginBottom:'40px' }}>
+              Award-winning tours across Africa and beyond. Curated experiences, expert guides, and memories that last a lifetime.
+            </p>
           </div>
         </div>
 
-        {/* Hero copy */}
-        <div style={{ position:'relative', zIndex:1 }}>
-          <h1 style={{ fontSize:'clamp(2rem,4vw,2.8rem)', fontWeight:900, color:'white', lineHeight:1.15, letterSpacing:'-0.03em', marginBottom:'20px' }}>
-            Discover the World<br />
-            <span style={{ color:'#7dd3fc' }}>On Your Terms</span>
-          </h1>
-          <p style={{ color:'rgba(255,255,255,0.6)', fontSize:'1rem', lineHeight:1.7, marginBottom:'40px', maxWidth:'340px' }}>
-            Award-winning tours across Africa and beyond. Curated experiences, expert guides, and memories that last a lifetime.
-          </p>
-
-          {/* Feature pills */}
+        {/* Feature pills */}
           <div style={{ display:'flex', flexDirection:'column', gap:'14px' }}>
             {[
               { icon: MapPin, label: '50+ Destinations across Africa & beyond' },
@@ -97,7 +116,6 @@ const Login = () => {
               </div>
             ))}
           </div>
-        </div>
 
         {/* Bottom quote */}
         <div style={{ position:'relative', zIndex:1, borderTop:'1px solid rgba(255,255,255,0.1)', paddingTop:'24px' }}>
@@ -108,11 +126,11 @@ const Login = () => {
       </div>
 
       {/* ── RIGHT FORM PANEL ── */}
-      <div style={{
+      <div className="auth-form-panel" style={{
         flex: 1, display:'flex', alignItems:'center', justifyContent:'center',
         background:'#f8fafc', padding:'40px 24px', minHeight:'100vh'
       }}>
-        <div style={{ width:'100%', maxWidth:'420px' }}>
+        <div className="auth-form-container" style={{ width:'100%', maxWidth:'420px' }}>
 
           {/* Form header */}
           <div style={{ marginBottom:'36px' }}>
