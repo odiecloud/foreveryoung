@@ -1019,7 +1019,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
           inset: 0;
           background-size: cover;
           background-position: center;
-          background-attachment: scroll;
+          background-attachment: fixed;
         }
         @media (max-width: 768px) {
           .cp-section-pad { padding: 56px 16px; }
@@ -1044,12 +1044,11 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
       <SubdomainNav label={countryName} showBackButton />
 
       {/* ── HERO ── */}
-      <section style={{ height: '100vh', minHeight: '580px', position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <section style={{ height: '100vh', minHeight: '580px', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         {heroImage && (
-          <img
-            src={heroImage}
-            alt={countryName}
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
+          <div
+            className="country-hero-bg"
+            style={{ backgroundImage: `url(${heroImage})` }}
           />
         )}
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, rgba(12,31,50,0.76) 0%, rgba(14,165,233,0.26) 100%)' }} />

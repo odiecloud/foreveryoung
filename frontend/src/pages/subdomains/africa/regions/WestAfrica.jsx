@@ -2,8 +2,8 @@ import React from 'react'
 import AfricaRegionPage from '../AfricaRegionPage'
 
 const countries = [
-  { name: 'Ghana', to: '/subdomains/country/discover-gh', img: '/images/Ghana.jpg', desc: 'Gateway to West Africa — rich history, vibrant culture, and warm hospitality.' },
-  { name: 'Nigeria', to: '/subdomains/country/discover-ng', img: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg', desc: 'Africa\'s largest economy — Afrobeats, Lagos energy, and extraordinary diversity.' },
+  { name: 'Ghana', to: '/subdomains/country/visit-gh', img: '/images/Ghana.jpg', desc: 'Gateway to West Africa — rich history, vibrant culture, and warm hospitality.' },
+  { name: 'Nigeria', to: '/subdomains/country/visit-ng', img: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg', desc: 'Africa\'s largest economy — Afrobeats, Lagos energy, and extraordinary diversity.' },
   { name: 'Senegal', to: '/discover/africa', img: '/images/senegal.jpg', desc: 'The Gateway to Africa — Dakar\'s culture, Goree Island, and the Sahel.' },
   { name: 'Ivory Coast', to: '/discover/africa', img: '/images/ivory coast.jpg', desc: 'Economic powerhouse of West Africa with vibrant cities and cocoa country.' },
   { name: 'Benin', to: '/discover/africa', img: '/images/benin.jpg', desc: 'Birthplace of Voodoo — ancient kingdoms, royal palaces, and Atlantic coast.' },
@@ -23,7 +23,7 @@ const WestAfrica = () => (
   <AfricaRegionPage
     regionName="West Africa"
     tagline="Ancient kingdoms, vibrant cities, Afrobeats culture, and the roots of the African diaspora — West Africa pulses with energy, history, and opportunity."
-    heroImage="../images/west africa.jpg"
+    heroImage="/images/west%20africa.jpg"
     countries={countries}
     highlights={highlights}
   />

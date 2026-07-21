@@ -236,7 +236,7 @@ const Tours = () => {
   return (
     <div>
       {/* HERO */}
-      <section style={{ minHeight: '760px', background: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 55%, #0ea5e9 100%)', position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', marginTop: '-64px', paddingTop: '64px' }}>
+      <section style={{ minHeight: '760px', background: 'linear-gradient(135deg, #0c4a6e 0%)', position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', marginTop: '-64px', paddingTop: '64px' }}>
         <div className="absolute inset-0">
           <img src="/images/rohit-varma-fMie92h_Hg0-unsplash.jpg" alt="" className="w-full h-full object-cover" style={{ opacity: 0.78 }} />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.45) 0%, rgba(3,105,161,0.35) 60%, rgba(14,165,233,0.3) 100%)' }} />
@@ -271,7 +271,7 @@ const Tours = () => {
                   onChange={e => setSelectedCategory(e.target.value)}
                   style={{ width: '100%', padding: '16px 18px 16px 48px', borderRadius: '16px', border: '1px solid #d1d5db', fontSize: '1rem', fontFamily: FONT, outline: 'none', background: 'white' }}
                 >
-                  <option value="">Destination Type</option>
+                  <option value="">Destination</option>
                   {CATEGORIES.map(category => (
                     <option key={category.value} value={category.value}>{category.label}</option>
                   ))}

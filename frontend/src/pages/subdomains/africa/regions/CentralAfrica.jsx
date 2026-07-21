@@ -23,7 +23,7 @@ const CentralAfrica = () => (
   <AfricaRegionPage
     regionName="Central Africa"
     tagline="The heart of the continent — ancient rainforests, mighty rivers, extraordinary wildlife, and cultures that have thrived for thousands of years."
-    heroImage="../images/central africa.jpg"
+    heroImage="/images/central%20africa.jpg"
     countries={countries}
     highlights={highlights}
   />

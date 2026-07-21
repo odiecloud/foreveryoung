@@ -144,7 +144,6 @@ const ContinentPage = ({
           height: 100vh;
           min-height: 600px;
           position: relative;
-          overflow: hidden;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -154,7 +153,7 @@ const ContinentPage = ({
           inset: 0;
           background-size: cover;
           background-position: center;
-          background-attachment: scroll;
+          background-attachment: fixed;
         }
         .cp-stats-grid {
           display: grid;
@@ -433,6 +432,7 @@ const ContinentPage = ({
       )}
 
       {/* ── SUB-REGIONS ── */}
+      {!showDestinationsSection && subRegions.length > 0 && (
         <section id="regions" className="reveal-section cp-section-pad" style={{ background: '#ffffff' }}>
           <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
             <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(24px, 4vw, 36px)' }}>

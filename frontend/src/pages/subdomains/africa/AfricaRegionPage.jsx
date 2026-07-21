@@ -13,7 +13,8 @@ const AfricaRegionPage = ({ regionName, tagline, heroImage, countries, highlight
   return (
     <div style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: FONT }}>
       <style>{`
-        .ar-hero { height: 100vh; min-height: 680px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .ar-hero { height: 100vh; min-height: 680px; position: relative; display: flex; align-items: center; justify-content: center; }
+        .ar-hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; background-attachment: fixed; }
         .ar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
         .ar-card { border-radius: 20px; overflow: hidden; background: white; border: 2px solid rgba(14,165,233,0.1); box-shadow: 0 4px 24px rgba(14,165,233,0.07); transition: all 0.3s ease; text-decoration: none; display: block; }
         .ar-card:hover { transform: translateY(-6px); box-shadow: 0 20px 44px rgba(14,165,233,0.18); }
@@ -30,7 +31,7 @@ const AfricaRegionPage = ({ regionName, tagline, heroImage, countries, highlight
 
       {/* HERO */}
       <section className="ar-hero">
-        <img src={heroImage} alt={regionName} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+        <div className="ar-hero-bg" style={{ backgroundImage: `url(${heroImage})` }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, rgba(12,31,50,0.78) 0%, rgba(14,165,233,0.28) 100%)' }} />
         <div style={{ position: 'relative', zIndex: 10, textAlign: 'center', padding: '0 20px', maxWidth: '780px' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 18px', borderRadius: '9999px', background: 'rgba(255,255,255,0.12)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.25)', marginBottom: '20px' }}>

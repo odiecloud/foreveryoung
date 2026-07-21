@@ -2,7 +2,7 @@ import React from 'react'
 import AfricaRegionPage from '../AfricaRegionPage'
 
 const countries = [
-  { name: 'South Africa', to: '/subdomains/country/discover-za', img: '/images/Southafrica.jpg', desc: 'The Rainbow Nation — Cape Town, Kruger, and world-class wine country.' },
+  { name: 'South Africa', to: '/subdomains/country/visit-za', img: '/images/Southafrica.jpg', desc: 'The Rainbow Nation — Cape Town, Kruger, and world-class wine country.' },
   { name: 'Zimbabwe', to: '/discover/africa', img: '/images/zimbabwe.jpg', desc: 'Victoria Falls, Great Zimbabwe ruins, and Hwange\'s elephant herds.' },
   { name: 'Botswana', to: '/discover/africa', img: '/images/botswana.jpg', desc: 'The Okavango Delta — one of the world\'s greatest wildlife sanctuaries.' },
   { name: 'Zambia', to: '/discover/africa', img: '/images/zambia.jpg', desc: 'The real Africa — Victoria Falls, walking safaris, and the Luangwa Valley.' },
@@ -23,7 +23,7 @@ const SouthernAfrica = () => (
   <AfricaRegionPage
     regionName="Southern Africa"
     tagline="Victoria Falls, the Okavango Delta, Cape Town's Table Mountain, and the Namib Desert — Southern Africa delivers the continent's most iconic landscapes and wildlife."
-    heroImage="../images/Southafrica.jpg"
+    heroImage="/images/Southafrica.jpg"
     countries={countries}
     highlights={highlights}
   />

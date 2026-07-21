@@ -2,8 +2,8 @@ import React from 'react'
 import AfricaRegionPage from '../AfricaRegionPage'
 
 const countries = [
-  { name: 'Morocco', to: '/subdomains/country/discover-ma', img: '/images/Morroco.jpg', desc: 'Where the Sahara meets the Atlantic — ancient medinas, golden dunes, and mountain villages.' },
-  { name: 'Egypt', to: '/subdomains/country/discover-eg', img: '/images/egypt.jpg', desc: 'The cradle of civilization — pyramids, the Nile, and 5,000 years of history.' },
+  { name: 'Morocco', to: '/subdomains/country/visit-ma', img: '/images/Morroco.jpg', desc: 'Where the Sahara meets the Atlantic — ancient medinas, golden dunes, and mountain villages.' },
+  { name: 'Egypt', to: '/subdomains/country/visit-eg', img: '/images/egypt.jpg', desc: 'The cradle of civilization — pyramids, the Nile, and 5,000 years of history.' },
   { name: 'Tunisia', to: '/discover/africa', img: '/images/tunisia.jpg', desc: 'Mediterranean charm meets Saharan adventure — Carthage, Djerba, and the salt flats.' },
   { name: 'Algeria', to: '/discover/africa', img: '/images/algeria.jpg', desc: 'Africa\'s largest country — Saharan landscapes, Roman ruins, and Berber culture.' },
   { name: 'Libya', to: '/discover/africa', img: '/images/libya.jpg', desc: 'Ancient Roman cities of Leptis Magna and Sabratha on the Mediterranean coast.' },
@@ -22,7 +22,7 @@ const NorthAfrica = () => (
   <AfricaRegionPage
     regionName="North Africa"
     tagline="Where ancient civilizations built wonders that still stand, the Sahara stretches endlessly, and the Mediterranean coast offers timeless beauty."
-    heroImage="../images/north africa.jpg"
+    heroImage="/images/north%20africa.jpg"
     countries={countries}
     highlights={highlights}
   />

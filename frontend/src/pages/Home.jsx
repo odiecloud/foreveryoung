@@ -259,7 +259,6 @@ const Home = () => {
       {/* HERO SECTION - FULL BLEED WITH CAROUSEL */}
       <section className="home-hero-section" style={{
         position: 'relative',
-        overflow: 'hidden',
         display: 'flex',
         alignItems: 'center',
         marginTop: '-64px',
@@ -275,6 +274,7 @@ const Home = () => {
               backgroundImage: `url(/images/${img})`,
               backgroundSize: 'cover',
               backgroundPosition: 'center',
+              backgroundAttachment: 'fixed',
               opacity: heroImageIndex === idx ? 1 : 0,
               transition: 'opacity 1.5s ease-in-out'
             }}
