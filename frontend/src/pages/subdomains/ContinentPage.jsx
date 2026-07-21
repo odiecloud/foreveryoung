@@ -450,7 +450,6 @@ const ContinentPage = ({
       )}
 
       {/* ── SUB-REGIONS ── */}
-      {subRegions.length > 0 && (
         <section id="regions" className="reveal-section cp-section-pad" style={{ background: '#ffffff' }}>
           <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
             <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(24px, 4vw, 36px)' }}>
@@ -466,13 +465,12 @@ const ContinentPage = ({
               {subRegions.map((region, i) => (
                 <Link key={i} to={region.to} className="reveal-item cp-card-country" style={{ textDecoration: 'none', display: 'block' }}>
                   <div style={{ height: 'clamp(140px, 20vw, 180px)', overflow: 'hidden', position: 'relative' }}>
-                    {region.img ? (
-                      <img src={region.img} alt={region.name} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.6s ease' }}
-                        onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'}
-                        onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} />
-                    ) : (
-                      <div style={{ width: '100%', height: '100%', background: gradient }} />
-                    )}
+                    {region.img
+                      ? <img src={region.img} alt={region.name} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.6s ease' }}
+                          onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'}
+                          onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} />
+                      : <div style={{ width: '100%', height: '100%', background: gradient }} />
+                    }
                     <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 55%)' }} />
                   </div>
                   <div style={{ padding: 'clamp(16px, 3vw, 24px)' }}>
