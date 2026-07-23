@@ -53,17 +53,26 @@ const Login = () => {
       <style>{`
         .auth-page { min-height: 100vh; display: flex; flex-wrap: wrap; }
         .auth-brand-panel { flex: 0 0 45%; min-height: 100vh; transition: padding 0.2s ease, flex-basis 0.2s ease; overflow: hidden; }
-        .auth-brand-content { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; width: 100%; text-align: center; margin: auto 0; }
+        .auth-brand-content { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; flex: 1; width: 100%; text-align: left; margin: 0; }
         .auth-brand-content h1 { font-size: clamp(3rem, 3vw, 4.2rem); }
         .auth-brand-content p { font-size: clamp(1.05rem, 1.4vw, 1.35rem); }
         .auth-form-panel { flex: 1; transition: padding 0.2s ease; }
         .auth-form-container { width: 100%; max-width: 420px; }
+        .auth-mobile-brand { display: none; }
         .auth-name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         @media (max-width: 1024px) {
           .auth-page { flex-direction: column; }
           .auth-brand-panel { width: 100%; flex: none; min-height: auto; padding: 32px 24px; }
           .auth-form-panel { width: 100%; flex: none; min-height: auto; padding: 32px 20px; }
           .auth-form-container { max-width: 100%; }
+        }
+        @media (max-width: 767px) {
+          .auth-page { display: flex; flex-direction: column; }
+          .auth-brand-panel { display: none !important; }
+          .auth-form-panel { width: 100%; flex: none; min-height: 100vh; padding: 24px 16px; }
+          .auth-form-container { max-width: 100%; }
+          .auth-mobile-brand { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; margin-bottom: 24px; }
+          .auth-name-row { grid-template-columns: 1fr; }
         }
         @media (max-width: 640px) {
           .auth-brand-panel { padding: 24px 18px; }
@@ -88,7 +97,7 @@ const Login = () => {
         <div className="auth-brand-content" style={{ position:'relative', zIndex:1, padding: '48px 0' }}>
           <div style={{ display:'flex', alignItems:'center', gap:'14px', marginBottom:'20px' }}>
             <img src="/images/FYT_Logo.png" alt="Forever Young Travels" style={{ width:'56px', height:'56px', objectFit:'contain' }} />
-            <span style={{ fontSize:'1.25rem', fontWeight:900, color:'white', letterSpacing:'-0.01em' }}>Forever Young Travels</span>
+            <span style={{ fontSize:'1.25rem', fontWeight:900, color:'white', letterSpacing:'-0.01em' }}>Forever Young Tours</span>
           </div>
           <div style={{ width:'100%', maxWidth:'520px' }}>
             <h1 style={{ fontSize:'clamp(2.8rem,3vw,4.2rem)', fontWeight:900, color:'white', lineHeight:1.05, letterSpacing:'-0.03em', marginBottom:'20px' }}>
@@ -131,6 +140,13 @@ const Login = () => {
         background:'#f8fafc', padding:'40px 24px', minHeight:'100vh'
       }}>
         <div className="auth-form-container" style={{ width:'100%', maxWidth:'420px' }}>
+
+          {/* Mobile-only brand header */}
+          <div className="auth-mobile-brand">
+            <Link to="/" aria-label="Go to home page" style={{ display:'inline-flex' }}>
+              <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width:'68px', height:'68px', objectFit:'contain' }} />
+            </Link>
+          </div>
 
           {/* Form header */}
           <div style={{ marginBottom:'36px' }}>

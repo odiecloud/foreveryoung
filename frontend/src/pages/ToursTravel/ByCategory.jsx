@@ -6,14 +6,14 @@ import { GiFarmer } from "react-icons/gi";
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 const categories = [
-  { icon: HiSparkles,    title: 'Adventure',    desc: 'Mountain climbing, hiking, wildlife safari and adrenaline-fuelled experiences.',  count: '24 tours',  link: '/tours?category=adventure_tours' },
-  { icon: HiCamera,      title: 'Cultural',     desc: 'Heritage sites, local communities, traditions and immersive cultural encounters.', count: '18 tours',  link: '/tours?category=cultural_tours' },
-  { icon: HiGlobeAlt,    title: 'City Breaks',  desc: 'Urban escapes to Africa\'s most vibrant and dynamic capital cities.',              count: '15 tours',  link: '/tours?category=city_break_tours' },
-  { icon: GiFarmer,        title: 'Agro-Tourism', desc: 'Farms, gardens, coffee plantations and authentic agricultural experiences.',       count: '12 tours',  link: '/tours?category=agro_tours' },
-  { icon: HiMusicalNote, title: 'Cruises',      desc: 'Lake and ocean cruise experiences with stunning scenery and onboard luxury.',      count: '8 tours',   link: '/tours?category=cruises_tours' },
-  { icon: HiTruck,       title: 'Rail Tours',   desc: 'Scenic train journeys through breathtaking landscapes across the continent.',      count: '6 tours',   link: '/tours?category=rail_tours' },
-  { icon: HiStar,        title: 'Conferences',  desc: 'Professional conference travel with world-class venues and expert coordination.',  count: '10 tours',  link: '/tours?category=conference_tours' },
-  { icon: HiSparkles,    title: 'Motorcoach',   desc: 'Comfortable group coach tours with expert guides and curated itineraries.',        count: '20 tours',  link: '/tours?category=motorcoach_tours' },
+  { icon: HiSparkles,    title: 'Adventure',    desc: 'Mountain climbing, hiking, wildlife safari and adrenaline-fuelled experiences.',  link: '/tours?category=adventure_tours' },
+  { icon: HiCamera,      title: 'Cultural',     desc: 'Heritage sites, local communities, traditions and immersive cultural encounters.', link: '/tours?category=cultural_tours' },
+  { icon: HiGlobeAlt,    title: 'City Breaks',  desc: 'Urban escapes to Africa\'s most vibrant and dynamic capital cities.',              link: '/tours?category=city_break_tours' },
+  { icon: GiFarmer,      title: 'Agro-Tourism', desc: 'Farms, gardens, coffee plantations and authentic agricultural experiences.',       link: '/tours?category=agro_tours' },
+  { icon: HiMusicalNote, title: 'Cruises',      desc: 'Lake and ocean cruise experiences with stunning scenery and onboard luxury.',      link: '/tours?category=cruises_tours' },
+  { icon: HiTruck,       title: 'Rail Tours',   desc: 'Scenic train journeys through breathtaking landscapes across the continent.',      link: '/tours?category=rail_tours' },
+  { icon: HiStar,        title: 'Conferences',  desc: 'Professional conference travel with world-class venues and expert coordination.',  link: '/tours?category=conference_tours' },
+  { icon: HiSparkles,    title: 'Motorcoach',   desc: 'Comfortable group coach tours with expert guides and curated itineraries.',        link: '/tours?category=motorcoach_tours' },
 ]
 
 const ByCategory = () => (
@@ -58,8 +58,7 @@ const ByCategory = () => (
                   <Icon size={24} style={{ color: '#0369a1' }} />
                 </div>
                 <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0c1f32', marginBottom: '8px', fontFamily: FONT }}>{cat.title}</h3>
-                <p style={{ fontSize: '0.875rem', color: '#587089', lineHeight: 1.62, marginBottom: '12px', flex: 1 }}>{cat.desc}</p>
-                <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0ea5e9', marginBottom: '16px' }}>{cat.count}</span>
+                <p style={{ fontSize: '0.875rem', color: '#587089', lineHeight: 1.62, marginBottom: '16px', flex: 1 }}>{cat.desc}</p>
                 <Link to={cat.link} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '10px 20px', borderRadius: '9999px', background: 'linear-gradient(135deg,#0ea5e9,#0369a1)', color: 'white', fontSize: '0.82rem', fontWeight: 700, textDecoration: 'none', boxShadow: '0 4px 12px rgba(14,165,233,0.3)' }}>
                   Explore <HiArrowRight size={13} />
                 </Link>

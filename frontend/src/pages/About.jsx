@@ -22,10 +22,10 @@ const About = () => {
       >
         <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(12, 74, 110, 0.4), rgba(12, 74, 110, 0.7))' }}></div>
         <div className="max-w-6xl mx-auto px-6 text-center">
-          <h1 className="text-5xl md:text-6xl font-black mb-6 relative z-10" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <h1 className="font-black mb-6 relative z-10" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(2.2rem, 6vw, 4.5rem)', lineHeight: 1.05 }}>
             About Forever Young Tours
           </h1>
-          <p className="text-xl max-w-3xl mx-auto font-semibold text-sky-100 relative z-10" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <p className="max-w-3xl mx-auto font-semibold text-sky-100 relative z-10" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(1rem, 2.4vw, 1.35rem)', lineHeight: 1.7 }}>
             We're a global community dedicated to creating unforgettable travel experiences that connect people, cultures, and opportunities across continents.
           </p>
         </div>
@@ -36,13 +36,13 @@ const About = () => {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-5xl font-black text-gray-900 mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
+              <h2 className="font-black text-gray-900 mb-6" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(2rem, 5vw, 3.5rem)', lineHeight: 1.1 }}>
                 Our Mission
               </h2>
-              <p className="text-xl text-gray-700 mb-6 leading-relaxed font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
+              <p className="text-gray-700 mb-6 leading-relaxed font-semibold" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(1rem, 2.4vw, 1.25rem)' }}>
                 Forever Young Tours is dedicated to creating premium travel experiences that transform how people explore the world.
               </p>
-              <p className="text-lg text-gray-600 mb-8 leading-relaxed font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
+              <p className="text-gray-600 mb-8 leading-relaxed font-medium" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(0.95rem, 2.2vw, 1.1rem)' }}>
                 We believe travel is more than just visiting destinations—it's about meaningful connections, cultural exchange, and opening doors to new opportunities. With a focus on curated destinations, expert planning, and comprehensive support, we transform travel from a simple vacation into a transformative journey of discovery.
               </p>
               <div className="space-y-4">
@@ -77,10 +77,10 @@ const About = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left: Combined Text Content */}
             <div>
-              <h2 className="text-5xl font-black text-gray-900 mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
+              <h2 className="font-black text-gray-900 mb-6" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(2rem, 5vw, 3.5rem)', lineHeight: 1.1 }}>
                 Our Core Values & Vision
               </h2>
-              <p className="text-lg text-gray-700 mb-6 leading-relaxed font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
+              <p className="text-gray-700 mb-6 leading-relaxed font-semibold" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(0.95rem, 2.2vw, 1.1rem)' }}>
                 Forever Young Tours operates on six foundational values that guide every decision we make.
               </p>
               
@@ -125,10 +125,10 @@ const About = () => {
       {/* CALL TO ACTION */}
       <section className="py-20 px-6">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-5xl font-black text-gray-900 mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <h2 className="font-black text-gray-900 mb-6" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(2rem, 5vw, 3.5rem)', lineHeight: 1.1 }}>
             Ready to Join Us?
           </h2>
-          <p className="text-xl text-gray-700 mb-12 font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <p className="text-gray-700 mb-12 font-semibold" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(1rem, 2.4vw, 1.25rem)', lineHeight: 1.7 }}>
             Start your journey with Forever Young Tours today. Explore our opportunities and become part of a global community of explorers.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
