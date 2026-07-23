@@ -133,6 +133,8 @@ const Manufacturing = () => (
       </div>
     </section>
 
+    <OpportunityForm type="Manufacturing" title="Partner With Us in Manufacturing" />
+
     {/* CTA */}
     <section style={{ padding: '80px 24px', background: 'linear-gradient(135deg,#0ea5e9 0%,#0369a1 100%)', textAlign: 'center' }}>
       <div style={{ maxWidth: '600px', margin: '0 auto' }}>
@@ -148,8 +150,6 @@ const Manufacturing = () => (
         </div>
       </div>
     </section>
-
-    <OpportunityForm type="Manufacturing" title="Partner With Us in Manufacturing" />
   </div>
 )
 

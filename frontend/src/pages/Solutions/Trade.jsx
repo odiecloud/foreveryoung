@@ -97,6 +97,8 @@ const Trade = () => (
       </div>
     </section>
 
+    <OpportunityForm type="Trade" title="Become a Trade Partner" />
+
     {/* CTA */}
     <section style={{ padding: '80px 24px', background: 'linear-gradient(135deg,#0ea5e9 0%,#0369a1 100%)', textAlign: 'center' }}>
       <div style={{ maxWidth: '600px', margin: '0 auto' }}>
@@ -112,8 +114,6 @@ const Trade = () => (
         </div>
       </div>
     </section>
-
-    <OpportunityForm type="Trade" title="Become a Trade Partner" />
   </div>
 )
 

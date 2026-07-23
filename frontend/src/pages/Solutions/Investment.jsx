@@ -60,12 +60,27 @@ const Investment = () => (
 
     {/* KEY METRICS */}
     <section style={{ padding: '60px 24px', background: 'linear-gradient(135deg,rgba(14,165,233,0.06),rgba(3,105,161,0.04))' }}>
-      <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(200px,1fr))', gap: '20px' }}>
+      <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: '20px' }}>
         {keyMetrics.map((m, i) => (
-          <div key={i} style={{ textAlign: 'center', padding: '28px', background: 'white', borderRadius: '24px', border: '2px solid rgba(14,165,233,0.12)', boxShadow: '0 4px 20px rgba(14,165,233,0.07)' }}>
-            <div style={{ fontSize: '2.2rem', fontWeight: 900, color: '#0369a1', marginBottom: '8px' }}>{m.value}</div>
-            <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0c1f32', marginBottom: '4px' }}>{m.label}</div>
-            <div style={{ fontSize: '0.78rem', color: '#587089' }}>{m.subtitle}</div>
+          <div key={i} style={{
+            textAlign: 'center',
+            padding: '28px 22px',
+            background: 'linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(240,249,255,0.96) 100%)',
+            borderRadius: '24px',
+            border: '2px solid rgba(14,165,233,0.12)',
+            boxShadow: '0 8px 24px rgba(14,165,233,0.08)',
+            minHeight: '190px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}>
+            <div style={{ width: '56px', height: '56px', borderRadius: '18px', background: 'linear-gradient(135deg,#e0f2fe,#bae6fd)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '14px' }}>
+              <span style={{ fontSize: '1.1rem', fontWeight: 900, color: '#0369a1' }}>{i + 1}</span>
+            </div>
+            <div style={{ fontSize: '2rem', fontWeight: 900, color: '#0369a1', marginBottom: '8px', lineHeight: 1.05 }}>{m.value}</div>
+            <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#0c1f32', marginBottom: '6px', letterSpacing: '0.01em' }}>{m.label}</div>
+            <div style={{ fontSize: '0.78rem', color: '#587089', lineHeight: 1.5, maxWidth: '180px' }}>{m.subtitle}</div>
           </div>
         ))}
       </div>
@@ -147,6 +162,8 @@ const Investment = () => (
       </div>
     </section>
 
+    <OpportunityForm type="Investment" title="Connect With Our Investment Team" />
+
     {/* CTA */}
     <section style={{ padding: '80px 24px', background: 'linear-gradient(135deg,#0ea5e9 0%,#0369a1 100%)', textAlign: 'center' }}>
       <div style={{ maxWidth: '600px', margin: '0 auto' }}>
@@ -162,8 +179,6 @@ const Investment = () => (
         </div>
       </div>
     </section>
-
-    <OpportunityForm type="Investment" title="Connect With Our Investment Team" />
   </div>
 )
 
