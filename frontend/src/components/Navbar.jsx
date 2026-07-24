@@ -427,25 +427,22 @@ const Navbar = ({ topbarVisible }) => {
           </div>
 
           {/* MOBILE ROW */}
-          <div className="fyt-mobile-row">
+          <div className="fyt-mobile-row" style={{ justifyContent: 'space-between', padding: '0 12px' }}>
+            <Link to="/"
+              style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}
+            >
+              <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width: '48px', height: '48px' }} />
+              <div>
+                <div style={{ fontFamily: FONT, fontSize: '13px', fontWeight: 900, color: textColor, lineHeight: 1.2, whiteSpace: 'nowrap', transition: 'color 0.3s' }}>Forever Young Tours</div>
+              </div>
+            </Link>
+
             <button onClick={() => setMobileMenuOpen(true)}
               style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '8px', flexShrink: 0 }}
               aria-label="Open menu"
             >
               <HiMenu style={{ width: '26px', height: '26px', color: opaque ? '#111827' : '#ffffff', transition: 'color 0.3s' }} />
             </button>
-
-            <Link to="/"
-              style={{ position: 'absolute', left: '50%', transform: 'translateX(-50%)', display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}
-            >
-              <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width: '56px', height: '56px' }} />
-              <div>
-                <div style={{ fontFamily: FONT, fontSize: '13px', fontWeight: 900, color: textColor, lineHeight: 1.2, whiteSpace: 'nowrap', transition: 'color 0.3s' }}>Forever Young Tours</div>
-                <div style={{ fontFamily: FONT, fontSize: '9.5px', fontWeight: 500, color: opaque ? '#6b7280' : '#bae6fd', whiteSpace: 'nowrap', transition: 'color 0.3s' }}>Live Bold. Stay Forever Young.</div>
-              </div>
-            </Link>
-
-            <div style={{ width: '56px', flexShrink: 0, marginLeft: 'auto' }} />
           </div>
 
         </div>

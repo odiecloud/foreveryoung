@@ -63,6 +63,15 @@ const Home = () => {
     return () => clearInterval(interval)
   }, [])
 
+  const featuredTabs = [
+    { label: 'North', value: 'Africa' },
+    { label: 'Central', value: 'Caribbean' },
+    { label: 'South', value: 'Americas' },
+    { label: 'East', value: 'Asia' },
+    { label: 'North East', value: 'Europe' },
+    { label: 'West', value: 'Middle East' },
+  ]
+
   const regions = ['Africa', 'Caribbean', 'Europe', 'Asia', 'Middle East', 'Americas']
 
   const tourCategories = [
@@ -509,7 +518,7 @@ const Home = () => {
                   className="rounded-2xl overflow-hidden mb-6 transition-all duration-500 cursor-pointer"
                   style={{
                     boxShadow: '0 8px 24px rgba(14, 165, 233, 0.08)',
-                    height: '280px'
+                    height: '240px'
                   }}
                 >
                   <img
@@ -522,13 +531,13 @@ const Home = () => {
                 {/* TEXT CONTENT - BELOW IMAGE */}
                 <div>
                   <h3 style={{
-                    fontSize: '1.25rem',
+                    fontSize: '1.1rem',
                     fontWeight: 800,
                     color: '#0c1f32',
                     letterSpacing: '-0.01em',
                     fontFamily: 'Inter, sans-serif',
                     marginBottom: '8px',
-                    lineHeight: 1.2
+                    lineHeight: 1.25
                   }}>
                     {category.title}
                   </h3>
@@ -613,12 +622,12 @@ const Home = () => {
 
           {/* Region Tabs — all same style, active = blue bg + white text */}
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px', marginBottom: '48px' }} className="reveal-item">
-            {['Africa', 'Caribbean', 'Europe', 'Asia', 'Middle East', 'Americas'].map(region => {
-              const isActive = selectedRegion === region
+            {featuredTabs.map(tab => {
+              const isActive = selectedRegion === tab.value
               return (
                 <button
-                  key={region}
-                  onClick={() => setSelectedRegion(region)}
+                  key={tab.value}
+                  onClick={() => setSelectedRegion(tab.value)}
                   style={{
                     padding: 'clamp(7px, 1.5vw, 9px) clamp(14px, 3vw, 24px)',
                     borderRadius: '9999px',
@@ -635,7 +644,7 @@ const Home = () => {
                     whiteSpace: 'nowrap'
                   }}
                 >
-                  {region}
+                  {tab.label}
                 </button>
               )
             })}
