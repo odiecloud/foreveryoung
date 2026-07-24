@@ -1,9 +1,7 @@
 import React, { useState } from 'react'
 import { useSubscribe } from '../context/SubscribeContext'
 import { X, MapPin, Clock, DollarSign, Star } from 'lucide-react'
-import { useScopedTours } from '../hooks/useConvex'
-import { useMutation, useQuery } from 'convex/react'
-import { api } from '../../../convex/_generated/api'
+import { useScopedTours, useRecommendedTourId, useCreateSubscriptionLead } from '../hooks/useConvex'
 
 const FONT = "'Inter', system-ui, sans-serif"
 
@@ -74,9 +72,10 @@ const COUNTRIES = [
 
 const SubscribePopup = () => {
   const { subscription, saveSubscription, showPopup, closePopup } = useSubscribe()
-  const tours = useScopedTours('active') ?? []
-  const recommendedTourId = useQuery(api.systemSettings.getRecommendedTourId, {})
-  const createLead = useMutation(api.subscriptionLeads.create)
+  const toursRaw = useScopedTours('active')
+  const tours = Array.isArray(toursRaw) ? toursRaw : []
+  const recommendedTourId = useRecommendedTourId()
+  const createLead = useCreateSubscriptionLead()
 
   const [formData, setFormData] = useState({ email: '', name: '', country: '', whatsapp: '' })
   const [errors, setErrors] = useState({})
@@ -120,7 +119,7 @@ const SubscribePopup = () => {
     setIsLoading(true)
     try {
       const host = typeof window !== 'undefined' ? window.location.hostname : undefined
-      const tourId = recommendedTourId && recommendedTourId !== 'null' ? recommendedTourId : undefined
+      const tourId = recommendedTourId || undefined
       await createLead({ name: formData.name, email: formData.email, country: formData.country, whatsapp: formData.whatsapp, host, tourId })
       saveSubscription(formData)
     } catch (err) {

@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react'
 import { Globe, Search, Plus, Edit2, Trash2, X, Flag, CheckCircle, XCircle } from 'lucide-react'
-import { useMutation, useQuery } from 'convex/react'
-import { api } from '../../../../convex/_generated/api'
+import { useCountries, useRegions, useCreateCountry, useUpdateCountry, useDeleteCountry } from '../../hooks/useConvex'
 import { toast } from 'react-toastify'
 
 const FONT = "'Inter', system-ui, sans-serif"
@@ -9,7 +8,7 @@ const FONT = "'Inter', system-ui, sans-serif"
 const EMPTY_FORM = { name: '', countryCode: '', regionId: '', description: '', status: 'active', imageUrl: '' }
 
 const Countries = () => {
-  const countriesRaw = useQuery(api.countries.getAll, {}) ?? []
+  const countriesRaw = useCountries() ?? []
   const allCountries  = useMemo(() => countriesRaw, [countriesRaw])
 
   const [search, setSearch]         = useState('')
@@ -19,10 +18,10 @@ const Countries = () => {
   const [confirmDel, setConfirmDel] = useState(null)
   const [saving, setSaving]         = useState(false)
 
-  const createCountry = useMutation(api.countries.create)
-  const updateCountry = useMutation(api.countries.update)
-  const deleteCountry = useMutation(api.countries.remove)
-  const regionsData   = useQuery(api.regions.getAll, { status: 'active' }) ?? []
+  const createCountry = useCreateCountry()
+  const updateCountry = useUpdateCountry()
+  const deleteCountry = useDeleteCountry()
+  const regionsData   = useRegions('active') ?? []
 
   const filtered = useMemo(() =>
     allCountries.filter(c =>

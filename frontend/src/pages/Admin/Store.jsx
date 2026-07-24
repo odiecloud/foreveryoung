@@ -1,6 +1,5 @@
 import React, { useState, useMemo } from 'react'
-import { useQuery, useMutation } from 'convex/react'
-import { api } from '../../../../convex/_generated/api'
+import { useStoreProducts, useCreateStoreProduct, useUpdateStoreProduct, useDeleteStoreProduct } from '../../hooks/useConvex'
 import { ShoppingBag, Search, Plus, Edit2, Trash2, X, Tag, Star, Package, DollarSign, Check } from 'lucide-react'
 import { toast } from 'react-toastify'
 
@@ -12,10 +11,10 @@ const EMPTY_FORM = {
 }
 
 const Store = () => {
-  const allProducts  = useQuery(api.storeProducts.getAll, {}) ?? []
-  const createProduct = useMutation(api.storeProducts.create)
-  const updateProduct = useMutation(api.storeProducts.update)
-  const deleteProduct = useMutation(api.storeProducts.remove)
+  const allProducts  = useStoreProducts() ?? []
+  const createProduct = useCreateStoreProduct()
+  const updateProduct = useUpdateStoreProduct()
+  const deleteProduct = useDeleteStoreProduct()
 
   const [search, setSearch]         = useState('')
   const [filterCat, setFilterCat]   = useState('all')

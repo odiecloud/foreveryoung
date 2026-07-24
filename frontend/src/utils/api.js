@@ -22,7 +22,7 @@ api.interceptors.request.use((config) => {
 export const toursAPI = {
   getAll: async (status = 'active') => {
     const { data } = await api.get('/api/tours', { params: { status } });
-    return data;
+    return data?.items ?? data;
   },
   getFeatured: async () => {
     const { data } = await api.get('/api/tours/featured');
@@ -100,6 +100,10 @@ export const authAPI = {
 
 // Bookings API
 export const bookingsAPI = {
+  getAll: async () => {
+    const { data } = await api.get('/api/bookings');
+    return data;
+  },
   create: async (bookingData) => {
     const { data } = await api.post('/api/bookings', bookingData);
     return data;

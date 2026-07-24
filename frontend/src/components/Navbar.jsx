@@ -173,15 +173,15 @@ const Navbar = ({ topbarVisible }) => {
 
         /* Drawer */
         .fyt-drawer {
-          position: fixed; top: 0; left: 0; bottom: 0;
+          position: fixed; top: 0; right: 0; bottom: 0; left: auto;
           width: min(320px, 85vw); z-index: 1300;
           display: flex; flex-direction: column;
           background: rgba(224,242,254,0.92);
           backdrop-filter: blur(24px) saturate(180%);
           -webkit-backdrop-filter: blur(24px) saturate(180%);
-          border-right: 1px solid rgba(14,165,233,0.18);
-          box-shadow: 4px 0 40px rgba(14,165,233,0.18);
-          transform: translateX(-100%);
+          border-left: 1px solid rgba(14,165,233,0.18);
+          box-shadow: -4px 0 40px rgba(14,165,233,0.18);
+          transform: translateX(100%);
           transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
           overflow-y: auto;
         }
@@ -427,7 +427,7 @@ const Navbar = ({ topbarVisible }) => {
           </div>
 
           {/* MOBILE ROW */}
-          <div className="fyt-mobile-row" style={{ justifyContent: 'space-between', padding: '0 12px' }}>
+          <div className="fyt-mobile-row" style={{ justifyContent: 'space-between', padding: '0' }}>
             <Link to="/"
               style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}
             >

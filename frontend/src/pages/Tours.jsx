@@ -1,11 +1,9 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { useScopedTours, useCountries, useRegions } from '../hooks/useConvex'
+import { useScopedTours, useCountries, useRegions, useRecommendedTourId } from '../hooks/useConvex'
 import TourCard from '../components/TourCard'
 import LoadingSpinner from '../components/LoadingSpinner'
 import { Search, Mountain, Users, Ship, Building2, Leaf, Trophy, Mic2, Bus, Train, ArrowRight, Sparkles, MapPin, Clock, DollarSign, Globe, Compass } from 'lucide-react'
-import { useQuery } from 'convex/react'
-import { api } from '../../../convex/_generated/api'
 import { useRequireSubscription } from '../hooks/useRequireSubscription'
 
 // Detect MIME type from raw base64 magic bytes
@@ -63,12 +61,12 @@ const Tours = () => {
   const navigate = useNavigate()
   const { requireSubscription } = useRequireSubscription()
   const toursRaw = useScopedTours('active')          // undefined = still loading
-  const tours = toursRaw ?? []
+  const tours = Array.isArray(toursRaw) ? toursRaw : []
   const isLoading = toursRaw === undefined
 
   const allToursWithCanadaSample = tours
 
-  const recommendedTourId = useQuery(api.systemSettings.getRecommendedTourId, {})
+  const recommendedTourId = useRecommendedTourId()
 
   const [searchParams, setSearchParams] = useSearchParams()
   const [searchTerm, setSearchTerm] = useState(searchParams.get('q') || '')
@@ -335,8 +333,8 @@ const Tours = () => {
                     <label>Continent</label>
                     <select value={selectedRegion} onChange={e => setSelectedRegion(e.target.value)}>
                       <option value="">All Continents</option>
-                      {regions.map(region => (
-                        <option key={region._id} value={region._id}>{region.name}</option>
+                      {regions.map((region, idx) => (
+                        <option key={`${region._id || region.name}-${idx}`} value={region._id}>{region.name}</option>
                       ))}
                     </select>
                   </div>
@@ -345,8 +343,8 @@ const Tours = () => {
                     <label>Country</label>
                     <select value={selectedCountry} onChange={e => setSelectedCountry(e.target.value)}>
                       <option value="">All Countries</option>
-                      {uniqueCountries.map(country => (
-                        <option key={country._id} value={country._id}>{country.normalizedName}</option>
+                      {uniqueCountries.map((country, idx) => (
+                        <option key={`${country._id || country.normalizedName}-${idx}`} value={country._id}>{country.normalizedName}</option>
                       ))}
                     </select>
                   </div>

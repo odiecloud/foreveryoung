@@ -1,416 +1,291 @@
-import { useQuery, useMutation } from "convex/react";
-import { api } from "../../../convex/_generated/api";
+import { useState, useEffect } from 'react'
+import api, { toursAPI, countriesAPI, regionsAPI, authAPI, bookingsAPI } from '../utils/api'
 
-// No slug aliases needed — all country subdomains use discover-XX format
+// Generic hook to call an async function and provide loading/empty semantics
+const useApi = (fnGetter, deps = [], opts = { isArray: true, skip: false }) => {
+  const [data, setData] = useState(opts.skip ? (opts.isArray ? [] : null) : undefined)
+
+  useEffect(() => {
+    let mounted = true
+    if (opts.skip) {
+      setData(opts.isArray ? [] : null)
+      return () => { mounted = false }
+    }
+    setData(undefined)
+    ;(async () => {
+      try {
+        const fn = typeof fnGetter === 'function' ? fnGetter : () => fnGetter
+        const res = await fn()
+      if (!mounted) return
+      const normalized = opts.isArray
+        ? (Array.isArray(res) ? res : Array.isArray(res?.items) ? res.items : [])
+        : res ?? null
+      setData(normalized)
+    } catch (e) {
+      console.error(e)
+      if (!mounted) return
+      setData(opts.isArray ? [] : null)
+    }
+    })()
+    return () => { mounted = false }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps)
+
+  return data
+}
+
+const isValidId = (id) => typeof id === 'string' && id.length > 5
 
 // ===== TOURS HOOKS =====
-// Return undefined during loading (Convex query in progress)
-// Return empty array [] when loaded but no results
-// This lets components properly detect loading vs loaded-but-empty states
 export const useFeaturedTours = () => {
-  return useQuery(api.tours.getFeatured);
-};
+  return useApi(() => toursAPI.getFeatured(), [], { isArray: true })
+}
 
 export const useTours = (status) => {
-  return useQuery(api.tours.getAll, status ? { status } : {});
-};
+  return useApi(() => toursAPI.getAll(status), [status], { isArray: true })
+}
 
-const isValidConvexId = (id) =>
-  typeof id === 'string' &&
-  id.length >= 10 &&
-  /^[a-zA-Z0-9_]+$/.test(id)
+// Backwards-compatible alias expected by some components
+export const useScopedTours = (scope) => {
+  return useTours(scope)
+}
 
 export const useTourById = (tourId) => {
-  return useQuery(
-    api.tours.getById,
-    isValidConvexId(tourId) ? { id: tourId } : 'skip'
-  );
-};
+  return useApi(() => toursAPI.getById(tourId), [tourId], { isArray: false, skip: !isValidId(tourId) })
+}
 
 export const useTourBySlug = (slug) => {
-  return useQuery(api.tours.getBySlug, { slug });
-};
+  return useApi(() => api.get(`/api/tours/slug/${encodeURIComponent(slug)}`).then(r => r.data), [slug], { isArray: false, skip: !slug })
+}
 
 export const useCountryBySlug = (slug) => {
-  return useQuery(
-    api.countries.getBySlug,
-    slug && slug !== 'undefined' ? { slug } : 'skip'
-  );
-};
+  return useApi(() => api.get(`/api/countries/slug/${encodeURIComponent(slug)}`).then(r => r.data), [slug], { isArray: false, skip: !slug || slug === 'undefined' })
+}
 
 export const useRegionBySlug = (slug) => {
-  return useQuery(
-    api.regions.getBySlug,
-    slug && slug !== 'undefined' ? { slug } : 'skip'
-  );
-};
+  return useApi(() => api.get(`/api/regions/slug/${encodeURIComponent(slug)}`).then(r => r.data), [slug], { isArray: false, skip: !slug || slug === 'undefined' })
+}
 
 export const useToursByCountry = (countryId) => {
-  return useQuery(
-    api.tours.getByCountry,
-    countryId && countryId !== 'undefined' ? { countryId } : 'skip'
-  );
-};
+  return useApi(() => api.get(`/api/tours/country/${encodeURIComponent(countryId)}`).then(r => r.data), [countryId], { isArray: true, skip: !countryId || countryId === 'undefined' })
+}
 
 export const useToursByRegion = (regionId) => {
-  return useQuery(
-    api.tours.getByRegion,
-    regionId && regionId !== 'undefined' ? { regionId } : 'skip'
-  );
-};
+  return useApi(() => api.get(`/api/tours/region/${encodeURIComponent(regionId)}`).then(r => r.data), [regionId], { isArray: true, skip: !regionId || regionId === 'undefined' })
+}
 
 export const useToursByDestinationCountry = (countryName) => {
-  return useQuery(
-    api.tours.getByDestinationCountry,
-    countryName ? { countryName } : 'skip'
-  );
-};
+  return useApi(() => api.get(`/api/tours/destination/${encodeURIComponent(countryName)}`).then(r => r.data), [countryName], { isArray: true, skip: !countryName })
+}
 
 export const useToursByDestinationCountries = (countryNames) => {
-  return useQuery(
-    api.tours.getByDestinationCountries,
-    countryNames && countryNames.length > 0 ? { countryNames } : 'skip'
-  );
-};
+  return useApi(() => api.post(`/api/tours/destinations`, { countryNames }).then(r => r.data), [JSON.stringify(countryNames)], { isArray: true, skip: !countryNames || countryNames.length === 0 })
+}
 
-// Returns region tours when regionId is available, falls back to country-name-based lookup
-// when the region index returns nothing (tours not yet backfilled with regionId)
 export const useToursByRegionWithFallback = (regionId, countryNames) => {
-  const byRegion = useQuery(
-    api.tours.getByRegion,
-    regionId && regionId !== 'undefined' ? { regionId } : 'skip'
-  );
-  // Always run country fallback so it's ready if byRegion is empty
-  const byCountries = useQuery(
-    api.tours.getByDestinationCountries,
-    countryNames && countryNames.length > 0 ? { countryNames } : 'skip'
-  );
-  // If region query is still loading, propagate undefined
-  if (regionId && byRegion === undefined) return undefined;
-  // If region returned results, use them
-  if (byRegion && byRegion.length > 0) return byRegion;
-  // Fall back to country-name search
-  return byCountries;
-};
+  const byRegion = useToursByRegion(regionId)
+  const byCountries = useToursByDestinationCountries(countryNames)
+  if (regionId && byRegion === undefined) return undefined
+  if (byRegion && byRegion.length > 0) return byRegion
+  return byCountries
+}
 
 export const getSubdomainSlug = () => {
-  if (typeof window === 'undefined') return null;
-
-  const host = window.location.hostname;
-  if (!host) return null;
-
-  // localhost / IPs: treat as no subdomain
-  if (host === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(host)) return null;
-
-  const parts = host.split('.').filter(Boolean);
-  // needs at least subdomain + domain + tld
-  if (parts.length < 3) return null;
-
-  const sub = parts[0];
-  if (!sub || sub === 'www') return null;
-  return sub;
-};
-
-// If you are on `rwanda.example.com` => fetch Rwanda tours.
-// If you are on `africa.example.com` => fetch Africa-region tours.
-// Otherwise => fetch all tours.
-export const useScopedTours = (status = 'active') => {
-  const slug = getSubdomainSlug();
-  const country = useCountryBySlug(slug);
-  const region = useRegionBySlug(slug);
-
-  const toursByCountry = useToursByCountry(country?._id);
-  const toursByRegion = useToursByRegion(region?._id);
-  const allTours = useTours(status);
-
-  if (slug) {
-    if (country) return toursByCountry;
-    if (region) return toursByRegion;
-
-    // Still resolving (or unknown slug): keep loading state until we know.
-    if (country === undefined || region === undefined) return undefined;
-    return [];
-  }
-
-  return allTours;
-};
-
-// If you are on `africa.example.com` => fetch Africa countries.
-// If you are on `rwanda.example.com` => returns [Rwanda] once resolved.
-// Otherwise => fetch all countries.
-export const useScopedCountries = (status = 'active') => {
-  const slug = getSubdomainSlug();
-  const country = useCountryBySlug(slug);
-  const region = useRegionBySlug(slug);
-
-  const countriesByRegion = useCountriesByRegion(region?._id);
-  const allCountries = useCountries(status);
-
-  if (slug) {
-    if (country) return [country];
-    if (region) return countriesByRegion;
-
-    if (country === undefined || region === undefined) return undefined;
-    return [];
-  }
-
-  return allCountries;
-};
+  if (typeof window === 'undefined') return null
+  const host = window.location.hostname
+  if (!host) return null
+  if (host === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(host)) return null
+  const parts = host.split('.').filter(Boolean)
+  if (parts.length < 3) return null
+  const sub = parts[0]
+  if (!sub || sub === 'www') return null
+  return sub
+}
 
 export const useCreateTour = () => {
-  return useMutation(api.tours.create);
-};
+  return async (tourData) => toursAPI.create(tourData)
+}
 
 export const useUpdateTour = () => {
-  return useMutation(api.tours.update);
-};
+  return async (id, tourData) => toursAPI.update(id, tourData)
+}
 
 export const useDeleteTour = () => {
-  return useMutation(api.tours.remove);
-};
+  return async (id) => toursAPI.delete(id)
+}
 
 // ===== COUNTRIES HOOKS =====
 export const useFeaturedCountries = () => {
-  return useQuery(api.countries.getFeatured);
-};
+  return useApi(() => countriesAPI.getFeatured(), [], { isArray: true })
+}
 
-export const useCountries = (status = "active") => {
-  return useQuery(api.countries.getAll, { status });
-};
+export const useCountries = (status = 'active') => {
+  return useApi(() => countriesAPI.getAll(), [status], { isArray: true })
+}
 
 export const useCountryById = (countryId) => {
-  return useQuery(api.countries.getById, { id: countryId });
-};
+  return useApi(() => countriesAPI.getById(countryId), [countryId], { isArray: false, skip: !countryId })
+}
 
 export const useCountriesByRegion = (regionId) => {
-  return useQuery(
-    api.countries.getByRegion,
-    regionId && regionId !== 'undefined' ? { regionId } : 'skip'
-  );
-};
+  return useApi(() => api.get(`/api/countries/region/${encodeURIComponent(regionId)}`).then(r => r.data), [regionId], { isArray: true, skip: !regionId || regionId === 'undefined' })
+}
 
 // ===== REGIONS HOOKS =====
 export const useFeaturedRegions = () => {
-  return useQuery(api.regions.getFeatured);
-};
+  return useApi(() => regionsAPI.getFeatured(), [], { isArray: true })
+}
 
-export const useRegions = (status = "active") => {
-  return useQuery(api.regions.getAll, { status });
-};
+export const useRegions = (status = 'active') => {
+  return useApi(() => regionsAPI.getAll(), [status], { isArray: true })
+}
 
 export const useRegionById = (regionId) => {
-  return useQuery(api.regions.getById, { id: regionId });
-};
+  return useApi(() => regionsAPI.getById(regionId), [regionId], { isArray: false, skip: !regionId })
+}
 
-export const useRegionsWithCountries = (status = "active") => {
-  return useQuery(api.regions.getAllWithCountries, { status });
-};
+export const useRegionsWithCountries = (status = 'active') => {
+  return useApi(() => api.get(`/api/regions/with-countries`).then(r => r.data), [], { isArray: true })
+}
+
+// Countries CRUD
+export const useCreateCountry = () => {
+  return async (data) => api.post('/api/countries', data).then(r => r.data)
+}
+
+export const useUpdateCountry = () => {
+  return async (id, data) => api.put(`/api/countries/${encodeURIComponent(id)}`, data).then(r => r.data)
+}
+
+export const useDeleteCountry = () => {
+  return async (id) => api.delete(`/api/countries/${encodeURIComponent(id)}`).then(r => r.data)
+}
+
+// Regions CRUD
+export const useCreateRegion = () => {
+  return async (data) => api.post('/api/regions', data).then(r => r.data)
+}
+
+export const useUpdateRegion = () => {
+  return async (id, data) => api.put(`/api/regions/${encodeURIComponent(id)}`, data).then(r => r.data)
+}
+
+export const useDeleteRegion = () => {
+  return async (id) => api.delete(`/api/regions/${encodeURIComponent(id)}`).then(r => r.data)
+}
+
+// System settings / subscription leads
+export const useRecommendedTourId = () => {
+  return useApi(() => api.get('/api/system-settings/recommended-tour').then(r => r.data), [], { isArray: false })
+}
+
+export const useCreateSubscriptionLead = () => {
+  return async (data) => api.post('/api/subscription-leads', data).then(r => r.data)
+}
+
+export const useSubscriptionLeads = () => {
+  return useApi(() => api.get('/api/subscription-leads').then(r => r.data), [], { isArray: true })
+}
+
+export const useSetRecommendedTour = () => {
+  return async (tourId) => api.post('/api/system-settings/recommended-tour', { tourId }).then(r => r.data)
+}
 
 // ===== BOOKINGS HOOKS =====
 export const useBookings = (status) => {
-  // If no status provided, get all bookings
-  return useQuery(api.bookings.getAll, status ? { status } : {});
-};
+  return useApi(() => bookingsAPI.getAll(status), [status], { isArray: true })
+}
 
 export const useBookingById = (bookingId) => {
-  return useQuery(api.bookings.getById, { id: bookingId });
-};
+  return useApi(() => bookingsAPI.getById(bookingId), [bookingId], { isArray: false, skip: !bookingId })
+}
 
 export const useUserBookings = (userId) => {
-  // Use Convex "skip" sentinel to safely skip the query when userId is not available
-  // This avoids calling hooks conditionally which violates React rules
-  return useQuery(
-    api.bookings.getByUser,
-    userId && userId !== 'undefined' && userId !== 'null' ? { userId } : 'skip'
-  ) ?? []
-};
+  if (!userId || userId === 'undefined' || userId === 'null') return []
+  return useApi(() => api.get(`/api/bookings/user/${encodeURIComponent(userId)}`).then(r => r.data), [userId], { isArray: true }) ?? []
+}
 
 export const useAdvisorBookings = (advisorId) => {
-  return useQuery(
-    api.bookings.getByAdvisor,
-    advisorId && advisorId !== 'undefined' ? { advisorId } : 'skip'
-  ) ?? []
-};
+  if (!advisorId || advisorId === 'undefined') return []
+  return useApi(() => api.get(`/api/bookings/advisor/${encodeURIComponent(advisorId)}`).then(r => r.data), [advisorId], { isArray: true }) ?? []
+}
 
 export const useCreateBooking = () => {
-  return useMutation(api.bookings.create);
-};
+  return async (bookingData) => bookingsAPI.create(bookingData)
+}
 
 export const useUpdateBooking = () => {
-  return useMutation(api.bookings.update);
-};
+  return async (id, updates) => api.put(`/api/bookings/${encodeURIComponent(id)}`, updates).then(r => r.data)
+}
 
 export const useCancelBooking = () => {
-  return useMutation(api.bookings.cancel);
-};
+  return async (id, body) => api.post(`/api/bookings/${encodeURIComponent(id)}/cancel`, body).then(r => r.data)
+}
 
-export const useAdvisorBookingStats = (advisorId) => {
-  return useQuery(
-    api.bookings.getStatsForAdvisor,
-    advisorId && advisorId !== 'undefined' ? { advisorId } : 'skip'
-  )
-};
+// ===== BLOG HOOKS (placeholders) =====
+export const useFeaturedBlogPosts = () => { return [] }
+export const useRecentBlogPosts = (limit = 10) => { return [] }
+export const useBlogPostById = (postId) => { return null }
+export const useBlogPostBySlug = (slug) => { return null }
+export const useBlogPostsByCategory = (categoryId, limit = 20) => { return [] }
+export const useCreateBlogPost = () => { return async () => { throw new Error('Not implemented') } }
+export const useUpdateBlogPost = () => { return async () => { throw new Error('Not implemented') } }
+export const useIncrementBlogViews = () => { return async () => {} }
+export const useIncrementBlogLikes = () => { return async () => {} }
 
-// ===== BLOG HOOKS =====
-export const useFeaturedBlogPosts = () => {
-  return useQuery(api.blogPosts.getFeatured) ?? [];
-};
+// ===== STORE HOOKS (placeholders) =====
+export const useFeaturedStoreProducts = () => { return [] }
+export const useStoreProductsOnSale = () => { return [] }
+export const useStoreProductById = (productId) => { return null }
+export const useStoreProductBySlug = (slug) => { return null }
+export const useStoreProductsByCategory = (categoryId, limit = 20) => { return [] }
+export const useStoreProducts = () => {
+  return useApi(() => api.get('/api/store/products').then(r => r.data), [], { isArray: true })
+}
 
-export const useRecentBlogPosts = (limit = 10) => {
-  return useQuery(api.blogPosts.getRecent, { limit }) ?? [];
-};
-
-export const useBlogPostById = (postId) => {
-  return useQuery(api.blogPosts.getById, { id: postId });
-};
-
-export const useBlogPostBySlug = (slug) => {
-  return useQuery(api.blogPosts.getBySlug, { slug });
-};
-
-export const useBlogPostsByCategory = (categoryId, limit = 20) => {
-  return useQuery(api.blogPosts.getByCategory, { categoryId, limit }) ?? [];
-};
-
-export const useCreateBlogPost = () => {
-  return useMutation(api.blogPosts.create);
-};
-
-export const useUpdateBlogPost = () => {
-  return useMutation(api.blogPosts.update);
-};
-
-export const useIncrementBlogViews = () => {
-  return useMutation(api.blogPosts.incrementViews);
-};
-
-export const useIncrementBlogLikes = () => {
-  return useMutation(api.blogPosts.incrementLikes);
-};
-
-// ===== STORE PRODUCTS HOOKS =====
-export const useFeaturedStoreProducts = () => {
-  return useQuery(api.storeProducts.getFeatured) ?? [];
-};
-
-export const useStoreProductsOnSale = () => {
-  return useQuery(api.storeProducts.getOnSale) ?? [];
-};
-
-export const useStoreProductById = (productId) => {
-  return useQuery(api.storeProducts.getById, { id: productId });
-};
-
-export const useStoreProductBySlug = (slug) => {
-  return useQuery(api.storeProducts.getBySlug, { slug });
-};
-
-export const useStoreProductsByCategory = (categoryId, limit = 20) => {
-  return useQuery(api.storeProducts.getByCategory, { categoryId, limit }) ?? [];
-};
-
-export const useCreateStoreProduct = () => {
-  return useMutation(api.storeProducts.create);
-};
-
-export const useUpdateStoreProduct = () => {
-  return useMutation(api.storeProducts.update);
-};
+export const useCreateStoreProduct = () => { return async (data) => api.post('/api/store/products', data).then(r => r.data) }
+export const useUpdateStoreProduct = () => { return async (id, data) => api.put(`/api/store/products/${encodeURIComponent(id)}`, data).then(r => r.data) }
+export const useDeleteStoreProduct = () => { return async (id) => api.delete(`/api/store/products/${encodeURIComponent(id)}`).then(r => r.data) }
 
 // ===== USERS HOOKS =====
 export const useUserByEmail = (email) => {
-  return useQuery(api.users.getByEmail, { email });
-};
+  return useApi(() => api.get(`/api/users/email/${encodeURIComponent(email)}`).then(r => r.data), [email], { isArray: false, skip: !email })
+}
 
 export const useUserById = (userId) => {
-  return useQuery(api.users.getById, { id: userId });
-};
+  return useApi(() => api.get(`/api/users/${encodeURIComponent(userId)}`).then(r => r.data), [userId], { isArray: false, skip: !userId })
+}
 
 export const useUsers = (role = undefined, status = undefined) => {
-  return useQuery(api.users.getAll, { role, status }) ?? [];
-};
+  return useApi(() => api.get('/api/users', { params: { role, status } }).then(r => r.data), [role, status], { isArray: true }) ?? []
+}
 
-export const useAdvisors = () => {
-  return useQuery(api.users.getAdvisors) ?? [];
-};
+export const useAdvisors = () => { return useUsers('advisor') }
 
-export const useCreateUser = () => {
-  return useMutation(api.users.create);
-};
+export const useCreateUser = () => { return async (data) => api.post('/api/users', data).then(r=>r.data) }
+export const useUpdateUser = () => { return async (id, data) => api.put(`/api/users/${encodeURIComponent(id)}`, data).then(r=>r.data) }
+export const useDeleteUser = () => { return async (id) => api.delete(`/api/users/${encodeURIComponent(id)}`).then(r=>r.data) }
 
-export const useUpdateUser = () => {
-  return useMutation(api.users.update);
-};
+export const useChangePassword = () => { return async () => { throw new Error('Not implemented') } }
+export const useRehashPasswords = () => { return async () => { throw new Error('Not implemented') } }
 
-export const useDeleteUser = () => {
-  return useMutation(api.users.remove);
-};
+export const useRegister = () => { return async (data) => authAPI.register(data) }
+export const useLogin = () => { return async (creds) => authAPI.login(creds) }
+export const useLoginMutation = () => { return async (creds) => authAPI.login(creds) }
+export const useGetCurrentUser = (userId) => { return useUserById(userId) }
 
-export const useChangePassword = () => {
-  return useMutation(api.users.changePassword);
-};
+// ===== REVIEWS / NOTIFICATIONS / CONTACT =====
+export const useTourReviews = (tourId, status) => { return [] }
+export const useAllReviews = (status) => { return [] }
+export const useCreateReview = () => { return async () => { throw new Error('Not implemented') } }
+export const useUpdateReviewStatus = () => { return async () => { throw new Error('Not implemented') } }
+export const useDeleteReview = () => { return async () => { throw new Error('Not implemented') } }
 
-export const useRehashPasswords = () => {
-  return useMutation(api.users.rehashPlainPasswords);
-};
-
-// ===== AUTHENTICATION HOOKS =====
-export const useRegister = () => {
-  return useMutation(api.users.register);
-};
-
-export const useLogin = () => {
-  return useMutation(api.users.login);
-};
-
-export const useLoginMutation = () => {
-  return useMutation(api.users.login);
-};
-
-export const useGetCurrentUser = (userId) => {
-  return useQuery(
-    api.users.getCurrentUser,
-    userId && userId !== 'undefined' && userId !== 'null' ? { userId } : 'skip'
-  );
-};
-
-// ===== TOUR REVIEWS HOOKS =====
-export const useTourReviews = (tourId, status) => {
-  return useQuery(
-    api.tourReviews.getByTour,
-    isValidConvexId(tourId) ? { tourId, status } : 'skip'
-  ) ?? [];
-};
-
-export const useAllReviews = (status) => {
-  return useQuery(api.tourReviews.getAll, status ? { status } : {}) ?? [];
-};
-
-export const useCreateReview = () => {
-  return useMutation(api.tourReviews.create);
-};
-
-export const useUpdateReviewStatus = () => {
-  return useMutation(api.tourReviews.updateStatus);
-};
-
-export const useDeleteReview = () => {
-  return useMutation(api.tourReviews.remove);
-};
-
-// ===== NOTIFICATIONS HOOKS =====
 export const useNotifications = (userId) => {
-  return useQuery(
-    api.notifications.getByUser,
-    userId && userId !== 'undefined' ? { userId } : 'skip'
-  ) ?? []
-};
+  if (!userId || userId === 'undefined') return []
+  return useApi(() => api.get(`/api/notifications/user/${encodeURIComponent(userId)}`).then(r => r.data), [userId], { isArray: true }) ?? []
+}
 
-export const useBackfillTourLinks = () => {
-  return useMutation(api.tours.backfillCountryRegionLinks);
-};
+export const useBackfillTourLinks = () => { return async () => { throw new Error('Not implemented') } }
 
-// ===== CONTACT MESSAGES HOOKS =====
-export const useCreateContactMessage = () => {
-  return useMutation(api.contactMessages.create);
-};
+export const useCreateContactMessage = () => { return async (data) => api.post('/api/contact-messages', data).then(r=>r.data) }

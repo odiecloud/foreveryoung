@@ -1,14 +1,13 @@
 import React, { useState, useMemo } from 'react'
 import { MapPin, Search, Plus, Edit2, Trash2, X, Globe2, CheckCircle, XCircle } from 'lucide-react'
-import { useMutation, useQuery } from 'convex/react'
-import { api } from '../../../../convex/_generated/api'
+import { useRegions, useCreateRegion, useUpdateRegion, useDeleteRegion } from '../../hooks/useConvex'
 import { toast } from 'react-toastify'
 
 const FONT = "'Inter', system-ui, sans-serif"
 const EMPTY_FORM = { name: '', code: '', description: '', status: 'active', imageUrl: '' }
 
 const Regions = () => {
-  const regionsRaw = useQuery(api.regions.getAll, {}) ?? []
+  const regionsRaw = useRegions() ?? []
   const allRegions  = useMemo(() => regionsRaw, [regionsRaw])
 
   const [search, setSearch]         = useState('')
@@ -18,9 +17,9 @@ const Regions = () => {
   const [confirmDel, setConfirmDel] = useState(null)
   const [saving, setSaving]         = useState(false)
 
-  const createRegion = useMutation(api.regions.create)
-  const updateRegion = useMutation(api.regions.update)
-  const deleteRegion = useMutation(api.regions.remove)
+  const createRegion = useCreateRegion()
+  const updateRegion = useUpdateRegion()
+  const deleteRegion = useDeleteRegion()
 
   const filtered = useMemo(() =>
     allRegions.filter(r => !search || `${r.name} ${r.code || ''}`.toLowerCase().includes(search.toLowerCase())),

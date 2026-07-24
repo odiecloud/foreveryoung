@@ -1,12 +1,10 @@
 import { useState } from "react";
 import { useParams, useNavigate } from 'react-router-dom'
-import { useConvex } from "convex/react";
-import { api } from "../../../convex/_generated/api";
+import { useCreateBooking } from '../hooks/useConvex'
 import { useRequireSubscription } from '../hooks/useRequireSubscription'
 import { useTourById } from '../hooks/useConvex'
 
 const BookingForm = ({ tourId: tourIdProp, tourName: tourNameProp, tourPrice: tourPriceProp }) => {
-  const convex = useConvex();
   const navigate = useNavigate()
   const params = useParams()
   const { requireSubscription, subscription } = useRequireSubscription()
@@ -206,35 +204,31 @@ const BookingForm = ({ tourId: tourIdProp, tourName: tourNameProp, tourPrice: to
     setError("");
 
     try {
-      // Create main booking
-      const bookingResult = await convex.mutation(api.bookingManagement.createBooking, {
+      // Create booking including all participants in a single POST
+      const createBooking = useCreateBooking()
+      const bookingResult = await createBooking({
         tourId,
         customerName: formData.customerName,
         customerEmail: formData.customerEmail,
         customerPhone: formData.customerPhone,
-        preferredDate: new Date(formData.preferredDate).getTime(),
+        preferredDate: formData.preferredDate ? new Date(formData.preferredDate).getTime() : undefined,
         numberOfTravelers: formData.numberOfTravelers,
         totalAmount: (tourPrice || 0) * formData.numberOfTravelers,
         depositPercentage: 25,
         paymentMethod: formData.paymentMethod,
         specialRequests: formData.specialRequests,
         dietaryNeeds: formData.dietaryNeeds,
-      });
+        participants: formData.participants.map(p => ({
+          fullName: p.fullName,
+          dateOfBirth: p.dateOfBirth ? new Date(p.dateOfBirth).getTime() : undefined,
+          nationality: p.nationality,
+          passportNumber: p.passportNumber,
+          dietaryRequirements: p.dietaryRequirements,
+          roomPreference: p.roomPreference,
+        }))
+      })
 
-      const { bookingId, bookingReference } = bookingResult;
-
-      // Add participants
-      for (const participant of formData.participants) {
-        await convex.mutation(api.bookingManagement.addBookingParticipant, {
-          bookingId,
-          fullName: participant.fullName,
-          dateOfBirth: participant.dateOfBirth ? new Date(participant.dateOfBirth).getTime() : undefined,
-          nationality: participant.nationality,
-          passportNumber: participant.passportNumber,
-          dietaryRequirements: participant.dietaryRequirements,
-          roomPreference: participant.roomPreference,
-        });
-      }
+      const { bookingId, bookingReference } = bookingResult || {}
 
       setSuccessMessage(
         `Booking created successfully! Reference: ${bookingReference}. A confirmation email has been sent to ${formData.customerEmail}.`

@@ -1,0 +1,20 @@
+import { Router } from "express";
+import {
+  getCountries,
+  getCountryById,
+  getCountryBySlug,
+  getCountryByCode,
+  getFeaturedCountries,
+  getCountriesByRegion,
+} from "../controllers/countries";
+
+const router = Router();
+
+router.get("/", getCountries);
+router.get("/featured", getFeaturedCountries);
+router.get("/region/:regionId", getCountriesByRegion);
+router.get("/slug/:slug", getCountryBySlug);
+router.get("/code/:countryCode", getCountryByCode);
+router.get("/:id", getCountryById);
+
+export default router;

@@ -7,8 +7,7 @@
  *   seedDatabase.seedAll()
  */
 
-import { useMutation } from "convex/react";
-import { api } from "@convex/_generated/api";
+// Seed utilities now call backend seed endpoints directly
 
 export const SeedDatabaseUtil = {
   /**
@@ -195,46 +194,38 @@ export const SeedDatabaseUtil = {
  * Hook for React components to trigger seeding
  */
 export function useSeedDatabase() {
-  const seedAll = useMutation(api.seedData.seedAll);
-  const seedRegions = useMutation(api.seedData.seedRegions);
-  const seedStoreCategories = useMutation(api.seedData.seedStoreCategories);
-  const seedCountries = useMutation(api.seedData.seedCountries);
-  const seedStoreProducts = useMutation(api.seedData.seedStoreProducts);
-  const seedDestinations = useMutation(api.seedData.seedDestinations);
-
   return {
     seedAll: async () => {
-      console.log("🌱 Seeding all data...");
-      try {
-        const result = await seedAll();
-        console.log("✅ Seed complete:", result);
-        return result;
-      } catch (error) {
-        console.error("❌ Seed failed:", error);
-        throw error;
-      }
+      console.log('🌱 Seeding all data...')
+      const res = await fetch('/api/seed/all', { method: 'POST' })
+      return res.json()
     },
     seedRegions: async () => {
-      console.log("📍 Seeding regions...");
-      return await seedRegions();
+      console.log('📍 Seeding regions...')
+      const res = await fetch('/api/seed/regions', { method: 'POST' })
+      return res.json()
     },
     seedStoreCategories: async () => {
-      console.log("🛒 Seeding store categories...");
-      return await seedStoreCategories();
+      console.log('🛒 Seeding store categories...')
+      const res = await fetch('/api/seed/categories', { method: 'POST' })
+      return res.json()
     },
     seedCountries: async () => {
-      console.log("🌍 Seeding countries...");
-      return await seedCountries();
+      console.log('🌍 Seeding countries...')
+      const res = await fetch('/api/seed/countries', { method: 'POST' })
+      return res.json()
     },
     seedStoreProducts: async () => {
-      console.log("📦 Seeding store products...");
-      return await seedStoreProducts();
+      console.log('📦 Seeding store products...')
+      const res = await fetch('/api/seed/products', { method: 'POST' })
+      return res.json()
     },
     seedDestinations: async () => {
-      console.log("🏜️ Seeding destinations...");
-      return await seedDestinations();
+      console.log('🏜️ Seeding destinations...')
+      const res = await fetch('/api/seed/destinations', { method: 'POST' })
+      return res.json()
     },
-  };
+  }
 }
 
 // Make available in browser console when imported

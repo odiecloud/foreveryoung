@@ -1,0 +1,835 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String   @id @default(uuid())
+  email             String   @unique
+  password          String?
+  firstName         String?
+  lastName          String?
+  phone             String?
+  country           String?
+  role              String?   @default("user")
+  status            String?   @default("active")
+  profileImage      String?
+  bio               String?
+  city              String?
+  isEmailVerified   Boolean?  @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @default(now())
+  bookings          Booking[]
+  sharedLinks       SharedLink[]
+  notifications     Notification[]
+  travelCompanions  TravelCompanion[]
+  tourWishlists     TourWishlist[]
+  userRewards       UserReward[]
+  rewardTransactions RewardTransaction[]
+  ownedUserDocuments UserDocument[] @relation("UserDocumentOwner")
+  verifiedUserDocuments UserDocument[] @relation("UserDocumentVerifier")
+  createdTours      Tour[]      @relation("UserCreatedTours")
+  advisorBookings   Booking[]   @relation("AdvisorBooking")
+  referredBookings  Booking[]   @relation("ReferredBooking")
+  opportunityInterests OpportunityInterest[]
+  commissions       Commission[]
+  shoppingCarts     ShoppingCart[]
+  referredUserRefs  UserReferral[] @relation("ReferredUser")
+  referrerUserRefs  UserReferral[] @relation("ReferrerUser")
+  userMessages      UserMessage[]
+  messageReplies    MessageReply[] @relation("Sender")
+  mlmHierarchies    MlmHierarchy[]
+  mlmChildren       MlmHierarchy[] @relation("MlmParent")
+  advisorTeams      AdvisorTeam[] @relation("Advisor")
+  teamMemberOf      AdvisorTeam[] @relation("TeamMember")
+  mcaAssignments    McaAssignment[]
+  userAchievements  UserAchievement[]
+  userTravelStats   UserTravelStat[]
+}
+
+model Region {
+  id               String   @id @default(uuid())
+  name             String
+  slug             String   @unique
+  code             String?
+  aboutText        String?
+  bestTimeToVisit  String?
+  currency         String?
+  description      String?
+  featured         Boolean?  @default(false)
+  languagesSpoken  String?
+  popularActivities String?
+  tourismHighlights String?
+  imageUrl         String?
+  status           String?   @default("active")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @default(now())
+  countries        Country[]
+  tours            Tour[]
+}
+
+model Country {
+  id               String   @id @default(uuid())
+  name             String
+  slug             String   @unique
+  countryCode      String?
+  capital          String?
+  currency         String?
+  description      String?
+  featured         Boolean?  @default(false)
+  languagesSpoken  String?
+  tourismHighlights String?
+  imageUrl         String?
+  status           String?   @default("active")
+  regionId         String?
+  region           Region?  @relation(fields: [regionId], references: [id])
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @default(now())
+  tours            Tour[]
+  mcaAssignments   McaAssignment[]
+}
+
+model Tour {
+  id                    String              @id @default(uuid())
+  name                  String
+  slug                  String              @unique
+  description           String?
+  shortDescription      String?
+  longDescription       String?
+  heroEyebrow           String?
+  heroTitle             String?
+  heroDescription       String?
+  itinerarySubtitle     String?
+  destination           String
+  destinationCountry    String
+  travelStyle           String?
+  bestFor               String?
+  inclusionsSummary     String?
+  supportLevel          String?
+  bookingType           String?
+  countryId             String?
+  country               Country?            @relation(fields: [countryId], references: [id])
+  regionId              String?
+  region                Region?             @relation(fields: [regionId], references: [id])
+  category              String?
+  price                 Float?
+  basePrice             Float?
+  currency              String?
+  depositPercent        Float?
+  duration              String?
+  durationDays          Int?
+  durationNights        Int?
+  startDay              String?
+  endDay                String?
+  maxParticipants       Int?
+  minAge                Int?
+  minParticipants       Int?
+  imageUrl              String?
+  coverimagae           String?
+  gallery               String?
+  videos                String?
+  itinerary             String?
+  includedServices      String?
+  excludedServices      String?
+  meetingPoint          String?
+  departureTime         String?
+  returnTime            String?
+  inclusions            String?
+  exclusions            String?
+  transport             String?
+  meals                 String?
+  permits               String?
+  experiences           String?
+  flights               String?
+  insurance             String?
+  personalExpenses      String?
+  requirements          String?
+  availableDates        String?
+  status                String?             @default("active")
+  featured              Boolean?            @default(false)
+  createdById           String?
+  createdBy             User?               @relation("UserCreatedTours", fields: [createdById], references: [id])
+  detailedDescription   String?
+  highlights            String?
+  difficultyLevel       String?
+  bestTimeToVisit       String?
+  whatToBring           String?
+  cancellationPolicy    String?
+  tourType              String?
+  languages             String?
+  ageRestriction        String?
+  physicalRequirements  String?
+  accommodationType     String?
+  accommodationPerDay   String?
+  activitiesPerDay      String?
+  mealPlan              String?
+  transportationDetails String?
+  bookingDeadline       Int?
+  refundPolicy          String?
+  emergencyContact      String?
+  tourGuideInfo         String?
+  tourManager           String?
+  riskLevel             String?
+  specialOffers         String?
+  seasonalPricing       String?
+  groupDiscounts        String?
+  addonServices         String?
+  safetyMeasures        String?
+  insuranceInfo         String?
+  culturalNotes         String?
+  weatherInfo           String?
+  localCustoms          String?
+  photographyPolicy     String?
+  sustainabilityInfo    String?
+  accessibilityInfo     String?
+  tourTags              String?
+  metaTitle             String?
+  metaDescription       String?
+  keywords              String?
+  shareUrl              String?
+  advisorCommissionRate Float?
+  mcaCommissionRate     Float?
+  bookingCount          Int?
+  averageRating         Float?
+  reviewCount           Int?
+  lastBookedDate        DateTime?
+  popularityScore       Float?
+  videoUrl              String?
+  virtualTourUrl        String?
+  brochureUrl           String?
+  termsConditions       String?
+  startDate             String?
+  endDate               String?
+  seatsRemaining        Int?
+  paymentPlan           String?
+  commissionStructure   String?
+  discounts             String?
+  tourCode              String?
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @default(now())
+  tourFeaturesJson      String?
+  tourHighlightsJson    String?
+  itineraryDaysJson     String?
+  pricingTiersJson      String?
+  requirementsJson      String?
+  benefitsJson          String?
+  tourImagesJson        String?
+  reviewsJson           String?
+  bookings              Booking[]
+  tourReviews           TourReview[]
+  sharedLinks           SharedLink[]
+  subscriptionLeads     SubscriptionLead[]
+  tourItineraries       TourItinerary[]
+  tourAccommodations    TourAccommodation[]
+  tourPricingDetails    TourPricingDetail[]
+  tourWishlists         TourWishlist[]
+  tourAvailability      TourAvailability[]
+}
+
+model TourAvailability {
+  id             String   @id @default(uuid())
+  tourId         String   
+  tour           Tour     @relation(fields: [tourId], references: [id])
+  availableDate  DateTime
+  availableSpots Int
+  priceOverride  Float?
+  status         String
+  notes          String?
+  createdAt      DateTime @default(now())
+}
+
+model Booking {
+  id                  String   @id @default(uuid())
+  bookingReference    String   @unique
+  userId              String?
+  user                User?    @relation(fields: [userId], references: [id])
+  tourId              String?  
+  tour                Tour?    @relation(fields: [tourId], references: [id])
+  advisorId           String?
+  advisor             User?    @relation("AdvisorBooking", fields: [advisorId], references: [id])
+  customerName        String
+  customerEmail       String
+  customerPhone       String?
+  travelDate          DateTime
+  participants        Int
+  totalAmount         Float
+  commissionAmount    Float
+  status              String
+  paymentStatus       String
+  paymentMethod       String?
+  notes               String?
+  bookingDate         DateTime
+  confirmedDate       DateTime?
+  cancelledDate       DateTime?
+  totalPrice          Float
+  advisorReference    String?
+  sharedLink          SharedLink? @relation("BookingSharedLink")
+  bookingSource       String
+  commissionPaid      Boolean
+  customerRating      Float?
+  customerReview      String?
+  followUpSent        Boolean
+  referredById        String?
+  referredBy          User?    @relation("ReferredBooking", fields: [referredById], references: [id])
+  commissionLevel     Int
+  emergencyContact    String?
+  accommodationType   String?
+  transportType       String?
+  specialRequests     String?
+  paymentIntentId     String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @default(now())
+  bookingDetails      BookingDetail[]
+  bookingParticipants BookingParticipant[]
+  commissions         Commission[]
+  userDocuments       UserDocument[]
+  travelCompanions    TravelCompanion[]
+  userMessages        UserMessage[]
+  userReferrals       UserReferral[]
+  rewardTransactions  RewardTransaction[]
+  tourReviews         TourReview[]
+}
+
+model BookingDetail {
+  id                    String   @id @default(uuid())
+  bookingId             String   
+  booking               Booking  @relation(fields: [bookingId], references: [id])
+  passportNumber        String?
+  passportExpiry        DateTime?
+  dietaryRequirements   String?
+  mobilityAssistance    Boolean?
+  emergencyContactName  String?
+  emergencyContactPhone String?
+  emergencyContactRelation String?
+  medicalConditions     String?
+  preferredRoom         String?
+  travelInsurance       Boolean?
+  insuranceProvider     String?
+  specialRequests       String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @default(now())
+}
+
+model BookingParticipant {
+  id                String   @id @default(uuid())
+  bookingId         String   
+  booking           Booking  @relation(fields: [bookingId], references: [id])
+  fullName          String
+  email             String?
+  phone             String?
+  dateOfBirth       DateTime?
+  nationality       String?
+  passportNumber    String?
+  roomPreference    String?
+  dietaryRequirements String?
+  createdAt         DateTime @default(now())
+}
+
+model TourReview {
+  id              String   @id @default(uuid())
+  tourId          String?  
+  tour            Tour?    @relation(fields: [tourId], references: [id])
+  bookingId       String?  
+  booking         Booking? @relation(fields: [bookingId], references: [id])
+  customerName    String
+  customerEmail   String?
+  rating          Float
+  reviewTitle     String?
+  reviewText      String?
+  travelDate      DateTime?
+  verifiedBooking Boolean?
+  status          String?
+  helpfulVotes    Int?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @default(now())
+}
+
+model SharedLink {
+  id          String   @id @default(uuid())
+  tourId      String?  
+  tour        Tour?    @relation(fields: [tourId], references: [id])
+  userId      String?  
+  user        User?    @relation(fields: [userId], references: [id])
+  bookingId   String? @unique
+  booking     Booking? @relation("BookingSharedLink", fields: [bookingId], references: [id])
+  linkCode    String   @unique
+  fullUrl     String
+  clicks      Int      @default(0)
+  conversions Int      @default(0)
+  isActive    Boolean  @default(true)
+  expiresAt   DateTime?
+  createdAt   DateTime @default(now())
+  lastClickedAt DateTime?
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String?  
+  user      User?    @relation(fields: [userId], references: [id])
+  title     String
+  message   String
+  type      String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model SystemSetting {
+  id          String   @id @default(uuid())
+  settingKey  String   @unique
+  settingValue String?
+  settingType String
+  updatedAt   DateTime @default(now())
+}
+
+model SubscriptionLead {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  whatsapp  String?
+  country   String
+  host      String?
+  tourId    String?
+  tour      Tour?    @relation(fields: [tourId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model TourItinerary {
+  id          String   @id @default(uuid())
+  tourId      String   
+  tour        Tour     @relation(fields: [tourId], references: [id])
+  dayNumber   Int
+  title       String
+  description String
+  activities  String?
+  locations   String?
+  mealPlan    String?
+  accommodation String?
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now())
+}
+
+model TourAccommodation {
+  id            String   @id @default(uuid())
+  tourId        String   
+  tour          Tour     @relation(fields: [tourId], references: [id])
+  dayNumber     Int
+  hotelName     String
+  city          String
+  roomType      String?
+  mealPlan      String?
+  checkInDate   DateTime?
+  checkOutDate  DateTime?
+  notes         String?
+  createdAt     DateTime @default(now())
+}
+
+model TourPricingDetail {
+  id                  String   @id @default(uuid())
+  tourId              String   
+  tour                Tour     @relation(fields: [tourId], references: [id])
+  currency            String
+  basePrice           Float
+  childPrice          Float?
+  singleSupplement    Float?
+  depositPercentage   Float
+  depositAmount       Float
+  installmentPlan     String?
+  discountStructure   String?
+  commissionAdvisor   Float
+  commissionSenior    Float
+  commissionExecutive Float
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @default(now())
+}
+
+model UserDocument {
+  id            String   @id @default(uuid())
+  userId        String?  
+  user          User?    @relation("UserDocumentOwner", fields: [userId], references: [id])
+  bookingId     String?  
+  booking       Booking? @relation(fields: [bookingId], references: [id])
+  documentType  String
+  documentName  String
+  documentUrl   String?
+  fileSize      Int?
+  mimeType      String?
+  expiryDate    DateTime?
+  issuedDate    DateTime?
+  notes         String?
+  uploadedBy    String?
+  status        String
+  fileType      String?
+  fileUrl       String?
+  title         String?
+  type          String?
+  verifiedAt    DateTime?
+  verifiedById  String?
+  verifiedBy    User?    @relation("UserDocumentVerifier", fields: [verifiedById], references: [id])
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @default(now())
+}
+
+model TravelCompanion {
+  id                 String   @id @default(uuid())
+  bookingId          String   
+  booking            Booking  @relation(fields: [bookingId], references: [id])
+  userId             String?  
+  user               User?    @relation(fields: [userId], references: [id])
+  companionName      String
+  companionEmail     String
+  companionPhone     String?
+  relationship       String?
+  dateOfBirth        DateTime?
+  nationality        String?
+  passportNumber     String?
+  dietaryRequirements String?
+  roomingPreference  String?
+  invitationStatus   String
+  invitedAt          DateTime
+  respondedAt        DateTime?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @default(now())
+}
+
+model TourWishlist {
+  id               String   @id @default(uuid())
+  userId           String   
+  user             User     @relation(fields: [userId], references: [id])
+  tourId           String   
+  tour             Tour     @relation(fields: [tourId], references: [id])
+  notes            String?
+  priceAlertEnabled Boolean @default(false)
+  lastPriceChecked DateTime?
+  targetPrice      Float?
+  createdAt        DateTime @default(now())
+}
+
+model UserReward {
+  id               String   @id @default(uuid())
+  userId           String   
+  user             User     @relation(fields: [userId], references: [id])
+  pointsBalance    Int
+  lifetimePoints   Int
+  currentTier      String
+  tierExpiresAt    DateTime?
+  referralCount    Int
+  bookingCount     Int
+  reviewCount      Int
+  lastActivityAt   DateTime
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @default(now())
+}
+
+model RewardTransaction {
+  id          String   @id @default(uuid())
+  userId      String   
+  user        User     @relation(fields: [userId], references: [id])
+  transactionType String
+  points      Int
+  bookingId   String?  
+  booking     Booking? @relation(fields: [bookingId], references: [id])
+  description String
+  expiresAt   DateTime?
+  createdAt   DateTime @default(now())
+}
+
+model UserReferral {
+  id              String   @id @default(uuid())
+  referrerId      String   
+  referredUserId  String?  
+  referrer        User     @relation("ReferrerUser", fields: [referrerId], references: [id])
+  referredUser    User?    @relation("ReferredUser", fields: [referredUserId], references: [id])
+  referredEmail   String
+  referralCode    String
+  status          String
+  bonusPoints     Int
+  bonusPaid       Boolean
+  firstBookingId  String?  
+  firstBooking    Booking? @relation(fields: [firstBookingId], references: [id])
+  createdAt       DateTime @default(now())
+  completedAt     DateTime?
+}
+
+model UserTravelStat {
+  id                   String   @id @default(uuid())
+  userId               String   
+  user                 User     @relation(fields: [userId], references: [id])
+  totalToursCompleted  Int
+  totalCountriesVisited Int
+  totalDaysTraveled     Int
+  totalDistanceKm       Int
+  continentsVisited     String
+  countriesVisited      String
+  favoriteTourCategory  String?
+  totalSpent            Float
+  carbonOffset          Float
+  lastTripDate          DateTime?
+  updatedAt             DateTime
+}
+
+model UserAchievement {
+  id                     String   @id @default(uuid())
+  userId                 String   
+  user                   User     @relation(fields: [userId], references: [id])
+  achievementType        String
+  achievementName        String
+  achievementDescription String
+  iconUrl                String?
+  unlockedAt             DateTime
+}
+
+model UserMessage {
+  id          String   @id @default(uuid())
+  userId      String   
+  user        User     @relation(fields: [userId], references: [id])
+  bookingId   String?  
+  booking     Booking? @relation(fields: [bookingId], references: [id])
+  subject     String
+  message     String
+  messageType String
+  status      String
+  priority    String
+  assignedTo  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now())
+  replies     MessageReply[]
+}
+
+model MessageReply {
+  id          String   @id @default(uuid())
+  messageId   String   
+  message     UserMessage @relation(fields: [messageId], references: [id])
+  senderId    String   
+  sender      User     @relation("Sender", fields: [senderId], references: [id])
+  senderType  String
+  replyText   String
+  attachmentUrl String?
+  createdAt   DateTime @default(now())
+}
+
+model BusinessOpportunity {
+  id          String   @id @default(uuid())
+  title       String
+  opportunityType String
+  description String
+  country     String
+  industry    String?
+  minInvestment Float?
+  expectedROI String?
+  documentUrl String?
+  imageUrl    String?
+  contactEmail String?
+  status      String
+  requiredTier String
+  viewCount   Int
+  createdAt   DateTime @default(now())
+  expiresAt   DateTime?
+  interests   OpportunityInterest[]
+}
+
+model OpportunityInterest {
+  id             String   @id @default(uuid())
+  userId         String   
+  user           User     @relation(fields: [userId], references: [id])
+  opportunityId  String   
+  opportunity    BusinessOpportunity @relation(fields: [opportunityId], references: [id])
+  message        String?
+  contactRequested Boolean
+  status         String
+  createdAt      DateTime @default(now())
+}
+
+model Commission {
+  id               String   @id @default(uuid())
+  bookingId        String   
+  booking          Booking  @relation(fields: [bookingId], references: [id])
+  userId           String   
+  user             User     @relation(fields: [userId], references: [id])
+  commissionType   String
+  commissionRate   Float
+  commissionAmount Float
+  status           String
+  paidDate         DateTime?
+  createdAt        DateTime @default(now())
+}
+
+model CommissionSetting {
+  id            String   @id @default(uuid())
+  rank          String   @unique
+  directRate    Float
+  level2Rate    Float
+  level3Rate    Float
+  mcaOverrideRate Float
+  updatedAt     DateTime
+}
+
+model MlmHierarchy {
+  id        String   @id @default(uuid())
+  userId    String   
+  user      User     @relation(fields: [userId], references: [id])
+  parentId  String?
+  parent    User?    @relation("MlmParent", fields: [parentId], references: [id])
+  level     Int
+  path      String?
+  leftNode  Int?
+  rightNode Int?
+  createdAt DateTime @default(now())
+}
+
+model AdvisorTeam {
+  id            String   @id @default(uuid())
+  advisorId     String   
+  advisor       User     @relation("Advisor", fields: [advisorId], references: [id])
+  teamMemberId  String   
+  teamMember    User     @relation("TeamMember", fields: [teamMemberId], references: [id])
+  level         Int
+  joinedAt      DateTime
+  status        String
+}
+
+model McaAssignment {
+  id          String   @id @default(uuid())
+  mcaId       String   
+  mca         User     @relation(fields: [mcaId], references: [id])
+  countryId   String   
+  country     Country  @relation(fields: [countryId], references: [id])
+  assignedAt  DateTime
+  status      String
+}
+
+model MembershipTier {
+  id                 String   @id @default(uuid())
+  name               String
+  slug               String   @unique
+  price              Float
+  durationMonths     Int
+  benefits           String?
+  discountPercentage Float
+  priorityBooking    Boolean
+  freeCancellations  Int
+  status             String
+  createdAt          DateTime @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String
+  isRead    Boolean?
+  readAt    DateTime?
+  readBy    String?
+  status    String?
+  createdAt DateTime @default(now())
+}
+
+model StoreProduct {
+  id            String   @id @default(uuid())
+  name          String
+  sku           String?
+  description   String?
+  price         Float
+  status        String?
+  createdAt     DateTime @default(now())
+  storeOrderItems StoreOrderItem[]
+  storeReviews  StoreReview[]
+  shoppingCarts ShoppingCart[]
+  storeWishlists StoreWishlist[]
+}
+
+model StoreOrder {
+  id           String   @id @default(uuid())
+  orderNumber  String   @unique
+  customerEmail String
+  shippingAddress String?
+  billingAddress String?
+  subtotal     Float
+  tax          Float
+  shippingCost Float
+  total        Float
+  paymentMethod String?
+  paymentStatus String?
+  orderStatus  String?
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @default(now())
+  items        StoreOrderItem[]
+}
+
+model StoreOrderItem {
+  id         String   @id @default(uuid())
+  orderId    String   
+  order      StoreOrder @relation(fields: [orderId], references: [id])
+  productId  String   
+  product    StoreProduct @relation(fields: [productId], references: [id])
+  productName String
+  productSku String?
+  quantity   Int
+  price      Float
+  subtotal   Float
+  createdAt  DateTime @default(now())
+}
+
+model StoreWishlist {
+  id          String   @id @default(uuid())
+  customerEmail String
+  productId   String   
+  product     StoreProduct @relation(fields: [productId], references: [id])
+  createdAt   DateTime @default(now())
+}
+
+model StoreReview {
+  id          String   @id @default(uuid())
+  productId   String   
+  product     StoreProduct @relation(fields: [productId], references: [id])
+  customerName String
+  customerEmail String
+  rating      Float
+  title       String?
+  comment     String?
+  status      String?
+  helpfulCount Int
+  createdAt   DateTime @default(now())
+}
+
+model ShoppingCart {
+  id        String   @id @default(uuid())
+  userId    String   
+  user      User     @relation(fields: [userId], references: [id])
+  productId String   
+  product   StoreProduct @relation(fields: [productId], references: [id])
+  quantity  Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
+}
+
+model DiscountCoupon {
+  id          String   @id @default(uuid())
+  code        String   @unique
+  description String?
+  discountType String
+  discountValue Float
+  minPurchase Float
+  maxDiscount Float?
+  usageLimit  Int?
+  usedCount   Int
+  validFrom   DateTime
+  validUntil  DateTime?
+  isActive    Boolean
+  createdAt   DateTime @default(now())
+}
+
+model StoreSetting {
+  id          String   @id @default(uuid())
+  settingKey  String   @unique
+  settingValue String?
+  settingType String?
+  updatedAt   DateTime @default(now())
+}

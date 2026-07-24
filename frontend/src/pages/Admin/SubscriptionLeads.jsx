@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { useMutation, useQuery } from 'convex/react'
-import { api } from '../../../../convex/_generated/api'
+import { useScopedTours, useSubscriptionLeads, useRecommendedTourId, useSetRecommendedTour } from '../../hooks/useConvex'
 import { toast } from 'react-toastify'
 import { Search, Phone, Mail, Globe2, Calendar, Star, Save } from 'lucide-react'
 
@@ -16,12 +15,12 @@ const fmtDateTime = (ts) => {
 }
 
 const SubscriptionLeads = () => {
-  const tours = useQuery(api.tours.getAll, { status: 'active' }) ?? []
-  const leadsRaw = useQuery(api.subscriptionLeads.getAll, { limit: 500 }) ?? []
+  const tours = useScopedTours('active') ?? []
+  const leadsRaw = useSubscriptionLeads() ?? []
   const leads = useMemo(() => leadsRaw, [leadsRaw])
 
-  const recommendedTourId = useQuery(api.systemSettings.getRecommendedTourId, {})
-  const setRecommendedTourId = useMutation(api.systemSettings.setRecommendedTourId)
+  const recommendedTourId = useRecommendedTourId()
+  const setRecommendedTourId = useSetRecommendedTour()
 
   const [search, setSearch] = useState('')
   const [selectedTourId, setSelectedTourId] = useState(recommendedTourId || '')

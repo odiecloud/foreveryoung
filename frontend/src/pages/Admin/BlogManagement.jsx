@@ -1,7 +1,5 @@
 import React, { useState, useRef, useMemo, memo } from 'react'
-import { useQuery } from 'convex/react'
-import { api } from '../../../../convex/_generated/api'
-import { useCreateBlogPost, useUpdateBlogPost } from '../../hooks/useConvex'
+import { useRecentBlogPosts, useCreateBlogPost, useUpdateBlogPost } from '../../hooks/useConvex'
 import { toast } from 'react-toastify'
 import { Plus, Edit2, Trash2, Upload, X, BookOpen, Eye, Star, FileText, Search, LayoutGrid } from 'lucide-react'
 
@@ -44,8 +42,8 @@ const BlogManagement = memo(() => {
   const [filter, setFilter] = useState('all')
   const fileInputRef = useRef(null)
 
-  // Query ALL blog posts regardless of status for admin view
-  const allBlogsRaw = useQuery(api.blogPosts.getAll, { status: 'all' }) ?? []
+  // Query ALL blog posts regardless of status for admin view (placeholder)
+  const allBlogsRaw = useRecentBlogPosts(200) ?? []
   const allBlogs = useMemo(() => allBlogsRaw, [allBlogsRaw])
   
   // Filter by status
