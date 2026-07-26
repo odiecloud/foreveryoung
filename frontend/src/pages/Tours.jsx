@@ -74,7 +74,6 @@ const Tours = () => {
   const [selectedRegion, setSelectedRegion] = useState(searchParams.get('region') || '')
   const [selectedCountry, setSelectedCountry] = useState(searchParams.get('country') || '')
   const [selectedDate, setSelectedDate] = useState(searchParams.get('date') || '')
-  const [activeSearchTab, setActiveSearchTab] = useState('destinations')
   const toursSectionRef = useRef(null)
 
   const countries = useCountries('active') ?? []
@@ -240,18 +239,17 @@ const Tours = () => {
     requireSubscription(() => navigate(`/tour/${featuredTour._id}`))
   }
 
-  const isExperienceTab = activeSearchTab === 'experiences'
-  const searchPlaceholder = isExperienceTab ? 'Search experiences, tours...' : 'Search destinations, cities...'
+  const searchPlaceholder = 'Search destinations, cities...'
 
   return (
-    <div>
+    <>
       {/* HERO */}
-      <section style={{ minHeight: '760px', position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', marginTop: '-64px', paddingTop: '64px' }}>
+      <section style={{ minHeight: '760px', position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center' }}>
         <div className="absolute inset-0">
           <img src="/images/rohit-varma-fMie92h_Hg0-unsplash.jpg" alt="Travel destinations" className="w-full h-full object-cover" style={{ minHeight: '760px' }} />
         </div>
         <div style={{ position: 'absolute', inset: 0, background: 'rgba(255,255,255,0.04)' }} />
-        <div className="max-w-6xl mx-auto w-full relative z-10" style={{ padding: 'clamp(4rem, 10vw, 7rem) 24px 4rem' }}>
+        <div className="max-w-6xl mx-auto w-full relative z-10" style={{ padding: 'clamp(6rem, 12vw, 8rem) 24px 4rem' }}>
           <div style={{ maxWidth: '760px', margin: '0 auto', textAlign: 'center' }}>
             <h1 className="font-black text-white mb-6" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(1.8rem, 3.5vw, 2.7rem)', lineHeight: 1.05, letterSpacing: '-0.02em', textShadow: '0 16px 36px rgba(15, 23, 42, 0.28)' }}>
               Discover 10,000+ <span style={{ color: '#7dd3fc' }}>Destinations</span> Across All Continents
@@ -265,9 +263,6 @@ const Tours = () => {
             <style>{`
               .tours-hero-search { max-width: 1120px; margin: 0 auto; }
               .tours-search-card { background: rgba(255,255,255,0.96); border-radius: 28px; padding: 28px 30px; box-shadow: 0 28px 90px rgba(15,23,42,0.12); border: 1px solid rgba(15,23,42,0.08); }
-              .tours-search-tabs { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
-              .tours-search-tab { border-radius: 9999px; padding: 12px 20px; border: 1px solid transparent; font-weight: 700; color: #334155; background: #f8fafc; cursor: pointer; transition: all .2s ease; }
-              .tours-search-tab.active { background: #0ea5e9; color: white; border-color: rgba(14,165,233,0.3); box-shadow: 0 12px 30px rgba(14,165,233,0.16); }
               .tours-search-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; align-items: flex-end; }
               .tours-search-field { min-width: 0; }
               .tours-search-field label { display: block; margin-bottom: 8px; font-size: 0.78rem; font-weight: 700; color: #334155; text-transform: uppercase; letter-spacing: 0.04em; font-family: Inter, sans-serif; }
@@ -291,23 +286,7 @@ const Tours = () => {
             `}</style>
 
             <div className="tours-search-card">
-              <div className="tours-search-tabs">
-                {[
-                  { id: 'destinations', label: 'Search Destinations' },
-                  { id: 'experiences', label: 'Top Experiences' },
-                ].map(tab => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveSearchTab(tab.id)}
-                    className={`tours-search-tab${activeSearchTab === tab.id ? ' active' : ''}`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
-
-              <form onSubmit={handleFilterSubmit}>
+                <form onSubmit={handleFilterSubmit}>
                 <div className="tours-search-grid">
                   <div className="tours-search-field">
                     <label>Search</label>
@@ -320,7 +299,7 @@ const Tours = () => {
                   </div>
 
                   <div className="tours-search-field">
-                    <label>{isExperienceTab ? 'Experience Type' : 'Destination Type'}</label>
+                    <label>Category</label>
                     <select value={selectedCategory} onChange={e => setSelectedCategory(e.target.value)}>
                       <option value="">All Types</option>
                       {CATEGORIES.map(category => (
@@ -349,12 +328,7 @@ const Tours = () => {
                     </select>
                   </div>
 
-                  <div className="tours-search-field">
-                    <label>Anytime</label>
-                    <input type="text" value="Anytime" disabled style={{ background: '#f8fafc', color: '#64748b' }} />
-                  </div>
-
-                  <div className="tours-search-actions">
+                  <div className="tours-search-actions" style={{ alignSelf: 'stretch' }}>
                     <button type="submit">Search</button>
                   </div>
                 </div>
@@ -530,7 +504,7 @@ const Tours = () => {
           </div>
         </div>
       </section>
-    </div>
+    </>
   )
 }
 

@@ -136,6 +136,9 @@ const Navbar = ({ topbarVisible }) => {
   // Icons always black when opaque, white on dark hero
   const iconColor = opaque ? '#111827' : '#ffffff'
 
+  const drawerTop = topbarVisible ? 96 : 64
+  const drawerHeight = `calc(100vh - ${drawerTop}px)`
+
   return (
     <>
       <style>{`
@@ -162,37 +165,41 @@ const Navbar = ({ topbarVisible }) => {
         .fyt-desktop-row {
           display: flex; align-items: center; height: 64px; gap: 12px;
         }
-        .fyt-mobile-row { display: none; }
+        .fyt-mobile-row {
+          display: none; align-items: center; justify-content: space-between; gap: 10px; height: 64px; padding: 0 16px;
+        }
 
         @media (max-width: 1024px) {
-          .fyt-desktop-row { display: none !important; }
-          .fyt-mobile-row {
-            display: flex !important; align-items: center; height: 64px; position: relative;
-          }
+          .fyt-header-inner { padding: 0 12px; }
+          .fyt-desktop-row { display: none; }
+          .fyt-mobile-row { display: flex; }
         }
 
         /* Drawer */
         .fyt-drawer {
-          position: fixed; top: 0; right: 0; bottom: 0; left: auto;
-          width: min(320px, 85vw); z-index: 1300;
+          position: fixed; left: 0; right: 0;
+          width: 100vw; z-index: 999;
           display: flex; flex-direction: column;
-          background: rgba(224,242,254,0.92);
+          background: rgba(255,255,255,0.98);
           backdrop-filter: blur(24px) saturate(180%);
           -webkit-backdrop-filter: blur(24px) saturate(180%);
-          border-left: 1px solid rgba(14,165,233,0.18);
-          box-shadow: -4px 0 40px rgba(14,165,233,0.18);
-          transform: translateX(100%);
-          transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
+          border-top: none;
+          border-bottom: 1px solid rgba(14,165,233,0.18);
+          box-shadow: 0 12px 40px rgba(15,23,42,0.14);
+          transform: translateY(-100%);
+          transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+          opacity: 0;
           overflow-y: auto;
+          padding: 20px 0 24px;
         }
-        .fyt-drawer.open { transform: translateX(0); }
+        .fyt-drawer.open { transform: translateY(0); opacity: 1; }
 
         .fyt-overlay {
-          position: fixed; inset: 0; z-index: 1299;
-          background: rgba(12,31,50,0.45);
-          backdrop-filter: blur(2px);
+          position: fixed; inset: 0; z-index: 998;
+          background: rgba(10, 18, 33, 0.20);
+          backdrop-filter: blur(4px);
           opacity: 0; pointer-events: none;
-          transition: opacity 0.3s ease;
+          transition: opacity 0.25s ease;
         }
         .fyt-overlay.open { opacity: 1; pointer-events: all; }
 
@@ -267,6 +274,7 @@ const Navbar = ({ topbarVisible }) => {
           .hero-sub { font-size: 0.88rem !important; }
           .hero-btns { flex-direction: column !important; align-items: stretch !important; }
           .hero-btns a { text-align: center !important; justify-content: center !important; }
+          .fyt-mobile-brand { font-size: 1rem !important; }
         }
         @media (max-width: 360px) {
           .hero-tagline { font-size: 1.35rem !important; }
@@ -276,21 +284,8 @@ const Navbar = ({ topbarVisible }) => {
       <div className={`fyt-overlay ${mobileMenuOpen ? 'open' : ''}`} onClick={() => setMobileMenuOpen(false)} />
 
       {/* MOBILE DRAWER */}
-      <div className={`fyt-drawer ${mobileMenuOpen ? 'open' : ''}`}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px 20px 16px', borderBottom: '1px solid rgba(14,165,233,0.15)' }}>
-          <Link to="/" onClick={() => setMobileMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
-            <img src="/images/FYT_Logo.png" alt="FYT" style={{ width: '76px', height: '76px' }} />
-            <div>
-              <div style={{ fontFamily: FONT, fontSize: '14px', fontWeight: 900, color: '#0c1f32', lineHeight: 1.2 }}>Forever Young Tours</div>
-              <div style={{ fontFamily: FONT, fontSize: '10px', fontWeight: 500, color: '#587089' }}>Live Bold. Stay Forever Young.</div>
-            </div>
-          </Link>
-          <button onClick={() => setMobileMenuOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '6px', borderRadius: '8px', color: '#111827', display: 'flex' }}>
-            <HiX style={{ width: '22px', height: '22px' }} />
-          </button>
-        </div>
-
-        <nav style={{ padding: '16px 12px', flex: 1 }}>
+      <div className={`fyt-drawer ${mobileMenuOpen ? 'open' : ''}`} style={{ top: `${drawerTop}px`, maxHeight: `calc(100vh - ${drawerTop}px)` }}>
+        <nav style={{ padding: '16px 14px', flex: 1 }}>
           {navItems.map(item => (
             <div key={item.label} style={{ marginBottom: '2px' }}>
               {item.external ? (
@@ -358,7 +353,7 @@ const Navbar = ({ topbarVisible }) => {
 
       {/* HEADER */}
       <header className={`fyt-header ${opaque ? 'scrolled' : 'top'}`} style={{ paddingTop: topbarVisible ? '32px' : '0px' }}>
-        <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 20px' }}>
+        <div className="fyt-header-inner" style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 20px' }}>
 
           {/* DESKTOP */}
           <div className="fyt-desktop-row">
@@ -427,21 +422,25 @@ const Navbar = ({ topbarVisible }) => {
           </div>
 
           {/* MOBILE ROW */}
-          <div className="fyt-mobile-row" style={{ justifyContent: 'space-between', padding: '0' }}>
+          <div className="fyt-mobile-row" style={{ justifyContent: 'space-between', padding: '0 18px' }}>
             <Link to="/"
-              style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}
+              style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none', marginLeft: '-8px' }}
             >
-              <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width: '48px', height: '48px' }} />
+              <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width: '40px', height: '40px' }} />
               <div>
-                <div style={{ fontFamily: FONT, fontSize: '13px', fontWeight: 900, color: textColor, lineHeight: 1.2, whiteSpace: 'nowrap', transition: 'color 0.3s' }}>Forever Young Tours</div>
+                <div className="fyt-mobile-brand" style={{ fontFamily: FONT, fontWeight: 900, color: textColor, lineHeight: 1.15, whiteSpace: 'nowrap', transition: 'color 0.3s', fontSize: '1.05rem' }}>Forever Young Tours</div>
               </div>
             </Link>
 
-            <button onClick={() => setMobileMenuOpen(true)}
-              style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '8px', flexShrink: 0 }}
-              aria-label="Open menu"
+            <button onClick={() => setMobileMenuOpen(prev => !prev)}
+              style={{ background: 'rgba(255,255,255,0.12)', border: 'none', cursor: 'pointer', padding: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '14px', flexShrink: 0, transition: 'transform 0.2s ease, background 0.2s ease' }}
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             >
-              <HiMenu style={{ width: '26px', height: '26px', color: opaque ? '#111827' : '#ffffff', transition: 'color 0.3s' }} />
+              {mobileMenuOpen ? (
+                <HiX style={{ width: '26px', height: '26px', color: opaque ? '#111827' : '#ffffff', transition: 'transform 0.2s ease' }} />
+              ) : (
+                <HiMenu style={{ width: '26px', height: '26px', color: opaque ? '#111827' : '#ffffff', transition: 'transform 0.2s ease, color 0.3s' }} />
+              )}
             </button>
           </div>
 
