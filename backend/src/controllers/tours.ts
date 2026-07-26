@@ -3,6 +3,43 @@ import { prisma } from "../lib/prisma";
 
 const normalizeString = (value: string | undefined) => value?.toLowerCase() ?? "";
 
+const allowedTourFields = new Set([
+  'name', 'slug', 'description', 'shortDescription', 'longDescription', 'heroEyebrow',
+  'heroTitle', 'heroDescription', 'itinerarySubtitle', 'destination', 'destinationCountry',
+  'travelStyle', 'bestFor', 'inclusionsSummary', 'supportLevel', 'bookingType',
+  'countryId', 'regionId', 'category', 'price', 'basePrice', 'currency', 'depositPercent',
+  'duration', 'durationDays', 'durationNights', 'startDay', 'endDay', 'maxParticipants',
+  'minAge', 'minParticipants', 'imageUrl', 'coverimagae', 'gallery', 'videos', 'itinerary',
+  'includedServices', 'excludedServices', 'meetingPoint', 'departureTime', 'returnTime',
+  'inclusions', 'exclusions', 'transport', 'meals', 'permits', 'experiences', 'flights',
+  'insurance', 'personalExpenses', 'requirements', 'availableDates', 'status', 'featured',
+  'createdById', 'detailedDescription', 'highlights', 'difficultyLevel', 'bestTimeToVisit',
+  'whatToBring', 'cancellationPolicy', 'tourType', 'languages', 'ageRestriction',
+  'physicalRequirements', 'accommodationType', 'accommodationPerDay', 'activitiesPerDay',
+  'mealPlan', 'transportationDetails', 'bookingDeadline', 'refundPolicy', 'emergencyContact',
+  'tourGuideInfo', 'tourManager', 'riskLevel', 'specialOffers', 'seasonalPricing',
+  'groupDiscounts', 'addonServices', 'safetyMeasures', 'insuranceInfo', 'culturalNotes',
+  'weatherInfo', 'localCustoms', 'photographyPolicy', 'sustainabilityInfo', 'accessibilityInfo',
+  'tourTags', 'metaTitle', 'metaDescription', 'keywords', 'shareUrl', 'advisorCommissionRate',
+  'mcaCommissionRate', 'bookingCount', 'averageRating', 'reviewCount', 'lastBookedDate',
+  'popularityScore', 'videoUrl', 'virtualTourUrl', 'brochureUrl', 'termsConditions',
+  'startDate', 'endDate', 'seatsRemaining', 'paymentPlan', 'commissionStructure', 'discounts',
+  'tourCode', 'tourFeaturesJson', 'tourHighlightsJson', 'itineraryDaysJson', 'pricingTiersJson',
+  'requirementsJson', 'benefitsJson', 'tourImagesJson', 'reviewsJson',
+]);
+
+const sanitizeTourPayload = (payload: any) => {
+  if (!payload || typeof payload !== 'object') return {};
+  const sanitized: any = {};
+  const createdById = payload.createdBy || payload.createdById;
+  if (createdById) sanitized.createdById = createdById;
+  for (const key of Object.keys(payload)) {
+    if (key === 'createdBy') continue;
+    if (allowedTourFields.has(key)) sanitized[key] = payload[key];
+  }
+  return sanitized;
+};
+
 export const getTours = async (req: Request, res: Response) => {
   const status = req.query.status as string | undefined;
   const limit = Number(req.query.limit ?? 100);
@@ -69,28 +106,40 @@ export const getToursByRegion = async (req: Request, res: Response) => {
 
 export const getToursByDestinationCountry = async (req: Request, res: Response) => {
   const countryName = normalizeString(req.params.countryName);
-  const allTours = await prisma.tour.findMany({
-    where: { status: "active" },
+  const tours = await prisma.tour.findMany({
+    where: {
+      status: "active",
+      OR: [
+        { destinationCountry: { contains: countryName, mode: 'insensitive' } },
+        { destination: { contains: countryName, mode: 'insensitive' } },
+      ],
+    },
     take: 500,
   });
-  const filtered = allTours.filter(
-    (tour) => normalizeString(tour.destinationCountry) === countryName
-  );
-  const mapped = filtered.map(t => ({ ...t, _id: t.id }));
+  const mapped = tours.map(t => ({ ...t, _id: t.id }));
   res.json(mapped);
 };
 
 export const getToursByDestinationCountries = async (req: Request, res: Response) => {
   const names = req.body.countryNames as string[] | undefined;
-  const lowerNames = names?.map(normalizeString) ?? [];
-  const allTours = await prisma.tour.findMany({
-    where: { status: "active" },
+  const lowerNames = names?.map(normalizeString).filter(Boolean) ?? [];
+
+  if (lowerNames.length === 0) {
+    return res.json([]);
+  }
+
+  const tours = await prisma.tour.findMany({
+    where: {
+      status: "active",
+      OR: lowerNames.flatMap((name) => [
+        { destinationCountry: { contains: name, mode: 'insensitive' } },
+        { destination: { contains: name, mode: 'insensitive' } },
+      ]),
+    },
     take: 500,
   });
-  const filtered = allTours.filter((tour) =>
-    lowerNames.some((name) => normalizeString(tour.destinationCountry).includes(name))
-  );
-  const mapped = filtered.map(t => ({ ...t, _id: t.id }));
+
+  const mapped = tours.map(t => ({ ...t, _id: t.id }));
   res.json(mapped);
 };
 
@@ -137,14 +186,14 @@ export const searchTours = async (req: Request, res: Response) => {
 };
 
 export const createTour = async (req: Request, res: Response) => {
-  const payload = req.body;
+  const payload = sanitizeTourPayload(req.body);
   const created = await prisma.tour.create({ data: { ...payload, createdAt: new Date(), updatedAt: new Date() } as any });
   res.json(created);
 };
 
 export const updateTour = async (req: Request, res: Response) => {
   const id = req.params.id;
-  const payload = req.body;
+  const payload = sanitizeTourPayload(req.body);
   const updated = await prisma.tour.update({ where: { id }, data: { ...payload, updatedAt: new Date() } as any });
   res.json(updated);
 };

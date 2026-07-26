@@ -15,7 +15,6 @@ const app = express();
 const port = process.env.PORT || 4000;
 
 app.use(morgan("dev"));
-app.use(express.json());
 
 // Simple CORS middleware for development
 app.use((req, res, next) => {
@@ -26,6 +25,9 @@ app.use((req, res, next) => {
   if (req.method === 'OPTIONS') return res.sendStatus(200);
   next();
 });
+
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 app.use("/api/tours", toursRouter);
 app.use("/api/countries", countriesRouter);

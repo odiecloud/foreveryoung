@@ -16,7 +16,8 @@ export const getRegions = async (req: Request, res: Response) => {
     },
   });
 
-  res.json(regions);
+  const mapped = regions.map((region) => ({ ...region, _id: region.id }));
+  res.json(mapped);
 };
 
 export const getRegionById = async (req: Request, res: Response) => {
@@ -24,14 +25,14 @@ export const getRegionById = async (req: Request, res: Response) => {
     where: { id: req.params.id },
   });
   if (!region) return res.status(404).json({ error: "Region not found" });
-  res.json(region);
+  res.json({ ...region, _id: region.id });
 };
 
 export const getRegionBySlug = async (req: Request, res: Response) => {
   const region = await prisma.region.findUnique({
     where: { slug: req.params.slug },
   });
-  res.json(region || null);
+  res.json(region ? { ...region, _id: region.id } : null);
 };
 
 export const getFeaturedRegions = async (req: Request, res: Response) => {
@@ -45,7 +46,8 @@ export const getFeaturedRegions = async (req: Request, res: Response) => {
       name: "asc",
     },
   });
-  res.json(regions);
+  const mapped = regions.map((region) => ({ ...region, _id: region.id }));
+  res.json(mapped);
 };
 
 export const getRegionWithCountries = async (req: Request, res: Response) => {
@@ -64,7 +66,8 @@ export const getRegionWithCountries = async (req: Request, res: Response) => {
     },
   });
 
-  res.json({ ...region, countries });
+  const mappedCountries = countries.map((country) => ({ ...country, _id: country.id }));
+  res.json({ ...region, _id: region.id, countries: mappedCountries });
 };
 
 export const getRegionsWithCountries = async (req: Request, res: Response) => {
@@ -87,9 +90,11 @@ export const getRegionsWithCountries = async (req: Request, res: Response) => {
 
   const payload = regions.map((region) => ({
     ...region,
+    _id: region.id,
     countries: countries
       .filter((country) => country.regionId === region.id)
-      .slice(0, 10),
+      .slice(0, 10)
+      .map((country) => ({ ...country, _id: country.id })),
   }));
 
   res.json(payload);
