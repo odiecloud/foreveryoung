@@ -36,21 +36,37 @@ const Home = () => {
   const [selectedRegion, setSelectedRegion] = useState('Africa')
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const [heroImageIndex, setHeroImageIndex] = useState(0)
+  const [heroVideoReady, setHeroVideoReady] = useState(false)
   const heroVideoRef = useRef(null)
+  const heroFallbackImage = '/images/nathalie-lays-746phvt-D9w-unsplash.jpg'
 
   useEffect(() => {
     const vid = heroVideoRef.current
     if (!vid) return
-    const tryPlay = () => {
-      vid.currentTime = 65
-      vid.play().catch(() => {})
+
+    const finishReady = () => setHeroVideoReady(true)
+    const tryPlay = async () => {
+      try {
+        vid.currentTime = 65
+        await vid.play()
+      } catch (err) {
+        // Autoplay may fail in some environments; proceed to show the ready state anyway.
+      } finally {
+        finishReady()
+      }
     }
+
     if (vid.readyState >= 2) {
       tryPlay()
     } else {
-      vid.addEventListener('canplay', tryPlay, { once: true })
+      vid.addEventListener('loadeddata', tryPlay, { once: true })
+      vid.addEventListener('canplay', finishReady, { once: true })
     }
-    return () => vid.removeEventListener('canplay', tryPlay)
+
+    return () => {
+      vid.removeEventListener('loadeddata', tryPlay)
+      vid.removeEventListener('canplay', finishReady)
+    }
   }, [])
 
   const carouselImages = [
@@ -79,7 +95,7 @@ const Home = () => {
 
   const tourCategories = [
     { title: 'Adventure Tours', value: 'adventure_tours', desc: 'Explore the world\'s most breathtaking landscapes through curated adventure experiences.', img: 'Adventure Tours.jpg' },
-    { title: 'Agro Tours', value: 'agro_tours', desc: 'Discover agricultural innovation, agribusiness opportunities, and sustainable practices.', img: 'yann-jacobsen-LeUZdLMpGLA-unsplash.jpg' },
+    { title: 'Agro Tours', value: 'agro_tours', desc: 'Discover agricultural innovation, agribusiness opportunities, and sustainable practices.', img: 'agro.jpg' },
     { title: 'City Breaks', value: 'city_break_tours', desc: 'Experience the energy of global cities through curated short-stay experiences.', img: 'city breaks.jpg' },
     { title: 'Cultural Exchanges', value: 'cultural_tours', desc: 'Engage deeply with local communities, traditions, and heritage.', img: 'cultural exchange.jpg' },
     { title: 'Sports Tourism', value: 'sports_tours', desc: 'Travel around global sporting events, training camps, and competitions.', img: 'sagar-kulkarni-2Pi3Tj8o7II-unsplash.jpg' },
@@ -276,6 +292,21 @@ const Home = () => {
         marginTop: '-64px',
         paddingTop: '64px'
       }}>
+        {/* HERO IMAGE FALLBACK */}
+        <img
+          src={heroFallbackImage}
+          alt="Travel destination preview"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            zIndex: 0,
+            opacity: heroVideoReady ? 0 : 1,
+            transition: 'opacity 0.35s ease-in'
+          }}
+        />
         {/* HERO VIDEO BACKGROUND */}
         <video
           key="hero-video"
@@ -295,12 +326,14 @@ const Home = () => {
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            zIndex: 0
+            zIndex: 1,
+            opacity: heroVideoReady ? 1 : 0,
+            transition: 'opacity 0.35s ease-in'
           }}
         >
           <source src="/video/Beauty is Africa.mp4" type="video/mp4" />
         </video>
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.25) 0%, rgba(3,105,161,0.2) 60%, rgba(14,165,233,0.15) 100%)', zIndex: 1 }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.25) 0%, rgba(3,105,161,0.2) 60%, rgba(14,165,233,0.15) 100%)', zIndex: 2, opacity: heroVideoReady ? 1 : 0, transition: 'opacity 0.35s ease-in' }} />
 
         <div className="home-hero-content relative z-10" style={{ position: 'relative', zIndex: 2 }}>
           <div style={{ flex: '1', minWidth: 0, textAlign: 'left' }}>

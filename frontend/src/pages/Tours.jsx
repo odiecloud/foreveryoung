@@ -288,7 +288,7 @@ const Tours = () => {
         <div className="absolute inset-0">
           <img src="/images/rohit-varma-fMie92h_Hg0-unsplash.jpg" alt="Travel destinations" className="w-full h-full object-cover" style={{ minHeight: '760px' }} />
         </div>
-        <div style={{ position: 'absolute', inset: 0, background: 'rgba(255,255,255,0.04)' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.52)' }} />
         <div className="max-w-6xl mx-auto w-full relative z-10" style={{ padding: 'clamp(6rem, 12vw, 8rem) 24px 4rem' }}>
           <div style={{ maxWidth: '760px', margin: '0 auto', textAlign: 'center' }}>
             <h1 className="font-black text-white mb-6" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(1.8rem, 3.5vw, 2.7rem)', lineHeight: 1.05, letterSpacing: '-0.02em', textShadow: '0 16px 36px rgba(15, 23, 42, 0.28)' }}>
