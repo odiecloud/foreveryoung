@@ -120,7 +120,7 @@ export const useFeaturedCountries = () => {
 }
 
 export const useCountries = (status = 'active') => {
-  return useApi(() => countriesAPI.getAll(), [status], { isArray: true })
+  return useApi(() => countriesAPI.getAll(status), [status], { isArray: true })
 }
 
 export const useCountryById = (countryId) => {

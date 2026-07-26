@@ -22,6 +22,30 @@ const CATEGORIES = [
   'cruises_tours','sports_tours','conference_tours','motorcoach_tours','rail_tours'
 ]
 
+const DISCOVER_REGION_OPTIONS = [
+  { slug: 'africa', label: 'Africa' },
+  { slug: 'caribbean', label: 'Caribbean' },
+  { slug: 'europe', label: 'Europe' },
+  { slug: 'asia', label: 'Asia' },
+  { slug: 'north-america', label: 'North America' },
+  { slug: 'south-america', label: 'South America' },
+  { slug: 'central-america', label: 'Central America' },
+  { slug: 'oceania', label: 'Oceania' },
+  { slug: 'middle-east', label: 'Middle East' },
+]
+
+const REGION_GROUP_SLUGS = {
+  africa: ['africa', 'east-africa', 'west-africa', 'north-africa', 'central-africa', 'southern-africa'],
+  europe: ['europe', 'western-europe', 'southern-europe', 'northern-europe', 'eastern-europe'],
+  asia: ['asia', 'south-asia', 'southeast-asia', 'east-asia'],
+  'north-america': ['north-america'],
+  'central-america': ['central-america'],
+  'caribbean': ['caribbean'],
+  'south-america': ['south-america'],
+  'middle-east': ['middle-east'],
+  oceania: ['oceania'],
+}
+
 const TOUR_STATUS = {
   active:   { bg:'#dcfce7', color:'#16a34a' },
   draft:    { bg:'#fef3c7', color:'#d97706' },
@@ -77,15 +101,37 @@ const TourManagement = memo(() => {
   const usersRaw = useUsers() ?? []
 
   const tours = useMemo(() => toursRaw, [toursRaw])
-  const allRegions = useMemo(() => Object.values(allRegionsRaw.reduce((a,r)=>{ if(!a[r.name])a[r.name]=r; return a },{})), [allRegionsRaw])
-  const allCountries = useMemo(() => Object.values(allCountriesRaw.reduce((a,c)=>{ if(!a[c.name])a[c.name]=c; return a },{})), [allCountriesRaw])
+  const allRegions = useMemo(() => Object.values(allRegionsRaw.reduce((a,r)=>{ if(!a[r._id]) a[r._id]=r; return a },{})), [allRegionsRaw])
+  const allCountries = useMemo(() => Object.values(allCountriesRaw.reduce((a,c)=>{ if(!a[c._id]) a[c._id]=c; return a },{})), [allCountriesRaw])
+  const [form, setForm] = useState(EMPTY)
+
+  const discoverRegions = useMemo(() => {
+    const getRepresentativeRegion = (slug, label) => {
+      const direct = allRegions.find(r => r.slug === slug || r.name.toLowerCase() === label.toLowerCase())
+      if (direct) return { ...direct, name: label, __discoverSlug: slug }
+      const group = REGION_GROUP_SLUGS[slug] || []
+      const candidate = allRegions.find(r => group.includes(r.slug))
+      return candidate ? { ...candidate, name: label, __discoverSlug: slug } : null
+    }
+
+    const major = DISCOVER_REGION_OPTIONS
+      .map(option => getRepresentativeRegion(option.slug, option.label))
+      .filter(Boolean)
+
+    if (form.regionId && !major.some(r => r._id === form.regionId)) {
+      const current = allRegions.find(r => r._id === form.regionId || r.slug === form.regionId || r.name.toLowerCase() === form.regionId.toLowerCase())
+      if (current) {
+        major.push(current)
+      }
+    }
+    return major
+  }, [allRegions, form.regionId])
 
   const adminUser = useMemo(() =>
     usersRaw.find(u => u.role === 'super_admin' || u.role === 'admin') ||
     usersRaw.find(u => u.email === authUser?.email) ||
     usersRaw[0]
   , [usersRaw, authUser])
-
   const createTour = useCreateTour()
   const updateTour = useUpdateTour()
   const deleteTour = useDeleteTour()
@@ -93,7 +139,6 @@ const TourManagement = memo(() => {
   const [showModal, setShowModal] = useState(false)
   const [editingId, setEditingId] = useState(null)
   const [activeTab, setActiveTab] = useState('overview')
-  const [form, setForm] = useState(EMPTY)
   const [imgPreview, setImgPreview] = useState(null)
   const [loading, setLoading] = useState(false)
   const [search, setSearch] = useState('')
@@ -150,35 +195,18 @@ const TourManagement = memo(() => {
     })
   }, [])
 
-  const REGION_COUNTRIES = {
-    'Africa': ['Rwanda','Kenya','Tanzania','Uganda','Ghana','Nigeria','South Africa','Morocco','Egypt','Ethiopia','Senegal','Ivory Coast','Benin','Togo','DRC (Congo)','Cameroon','Gabon','Republic of Congo','Central African Republic','Chad','Zimbabwe','Botswana','Zambia','Namibia','Mozambique','Algeria','Tunisia','Libya','Burundi'],
-    'North America': ['Canada','United States','Mexico'],
-    'South America': ['Brazil','Argentina','Colombia','Peru','Chile','Ecuador','Bolivia','Uruguay','Paraguay','Venezuela'],
-    'Europe': ['France','Italy','Spain','Germany','United Kingdom','Portugal','Netherlands','Greece','Switzerland','Austria','Belgium','Sweden','Norway','Denmark','Poland','Czech Republic','Hungary','Croatia','Romania','Bulgaria'],
-    'Asia': ['Japan','China','India','Thailand','Vietnam','Indonesia','Malaysia','Singapore','South Korea','Philippines','Nepal','Sri Lanka','Cambodia','Myanmar','Laos','Bangladesh','Pakistan'],
-    'Australia & Oceania': ['Australia','New Zealand','Fiji','Papua New Guinea','Samoa','Tonga','Vanuatu'],
-    'Caribbean': ['Jamaica','Barbados','Trinidad and Tobago','Bahamas','Cuba','Dominican Republic','Haiti','Saint Lucia','Grenada','Antigua and Barbuda'],
-    'Middle East': ['UAE','Saudi Arabia','Qatar','Jordan','Israel','Lebanon','Oman','Kuwait','Bahrain','Turkey','Iran','Iraq'],
-    'Central America': ['Guatemala','Belize','Honduras','El Salvador','Nicaragua','Costa Rica','Panama'],
-  }
-
   const filteredCountries = useMemo(() => {
     if (!form.regionId) return allCountries
-    const selectedRegionName = allRegions.find(r => r._id === form.regionId)?.name || ''
-    const nameList = REGION_COUNTRIES[selectedRegionName] || []
-    const byRegionId = allCountries.filter(c => c.regionId === form.regionId)
-    const byName = allCountries.filter(c => nameList.includes(c.name))
-    const seen = {}
-    const dbCountries = [...byRegionId, ...byName].filter(c => {
-      if (seen[c._id]) return false
-      seen[c._id] = true
-      return true
-    })
-    const dbNames = dbCountries.reduce((acc, c) => { acc[c.name] = true; return acc }, {})
-    const staticExtras = nameList
-      .filter(name => !dbNames[name])
-      .map(name => ({ _id: `static-${name}`, name, slug: '', countryCode: '', static: true }))
-    return [...dbCountries, ...staticExtras]
+    const selectedRegion = allRegions.find(r => r._id === form.regionId || r.slug === form.regionId || r.name.toLowerCase() === form.regionId?.toLowerCase())
+    const selectedRegionSlug = selectedRegion?.slug || form.regionId || ''
+    const groupKey = Object.keys(REGION_GROUP_SLUGS).find(key => REGION_GROUP_SLUGS[key].includes(selectedRegionSlug))
+    const groupSlugs = groupKey ? REGION_GROUP_SLUGS[groupKey] : [selectedRegionSlug]
+    const groupRegionIds = allRegions
+      .filter(r => groupSlugs.includes(r.slug))
+      .map(r => r._id)
+    return allCountries.filter(c =>
+      c.regionId === form.regionId || groupRegionIds.includes(c.regionId)
+    )
   }, [form.regionId, allRegions, allCountries])
 
   const addInclusionItem  = useCallback(() => setInclItems(p => [...p, '']), [])
@@ -323,8 +351,8 @@ const TourManagement = memo(() => {
 
   const handleDelete = async (id, name) => {
     if (!window.confirm(`Delete "${name}"? This cannot be undone.`)) return
-    try { await deleteTour({ id }); toast.success(`"${name}" deleted`) }
-    catch(e) { toast.error('Error: ' + e.message) }
+    try { await deleteTour(id); toast.success(`"${name}" deleted`) }
+    catch(e) { toast.error('Error: ' + (e.message || 'Unknown error')) }
   }
 
   const handleSubmit = async e => {
@@ -400,7 +428,7 @@ const TourManagement = memo(() => {
         featured: false,
       }
       if (editingId) {
-        await updateTour({ id: editingId, ...payload })
+        await updateTour(editingId, payload)
         toast.success('Tour updated ✓')
       } else {
         await createTour({ ...payload, createdBy: adminUser?._id || authUser._id })
@@ -546,7 +574,11 @@ const TourManagement = memo(() => {
                   <Field label="Region">
                     <select value={form.regionId} onChange={e=>{set('regionId',e.target.value); set('countryId','')}} style={inp}>
                       <option value="">Select region</option>
-                      {allRegions.map(r=><option key={r._id} value={r._id}>{r.name}</option>)}
+                      {discoverRegions.map(r => {
+                        const key = r._id || r.slug || r.__discoverSlug || r.name
+                        const value = r._id || r.slug || r.__discoverSlug
+                        return <option key={key} value={value}>{r.name}</option>
+                      })}
                     </select>
                   </Field>
                   <Field label="Country">

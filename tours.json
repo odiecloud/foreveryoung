@@ -1,0 +1,297 @@
+[
+  {
+    "name": "Beautiful Vermont: Green Mountains & Charm",
+    "slug": "beautiful-vermont-green-mountains-charm",
+    "shortDescription": "Discover the beauty of Vermont on this 9-day tour. Visit Shelburne Museum, cruise Lake Champlain, tour maple farms, explore Stowe Village, and taste Ben & Jerry's ice cream!",
+    "description": "Experience the beauty and charm of the Green Mountain State on this 9-day guided bus tour! Explore the unique Shelburne Museum with its 39 antique buildings and 220-foot steamboat. Enjoy a scenic dinner cruise on beautiful Lake Champlain. Visit the Rock of Ages Granite Quarry and see how real Vermont Maple Syrup is made. Tour charming Stowe Village, browse the Vermont History Museum, and enjoy a taste of Ben & Jerry's Ice Cream. This tour captures the essence of Vermont's natural beauty and small-town charm.",
+    "bestFor": "Nature, Scenery, History, Food, Shopping",
+    "destination": "Shelburne, Burlington, Montpelier, Stowe",
+    "destinationCountry": "United States",
+    "region": "North America",
+    "category": "cultural_tours",
+    "price": 0,
+    "durationDays": 9,
+    "durationNights": 8,
+    "startDate": "2027-05-07",
+    "endDate": "2027-10-15",
+    "heroEyebrow": "The Green Mountain State",
+    "heroTitle": "Beautiful Vermont — 9 Days",
+    "heroDescription": "Discover the beauty and charm of Vermont on this 9-day tour. Explore Shelburne Museum, cruise Lake Champlain, taste maple syrup, and visit Ben & Jerry's. The ultimate New England escape!",
+    "inclusions": [
+      "Deluxe motorcoach transportation — video and restroom equipped, 54 seats",
+      "8 nights quality lodging in Vermont",
+      "All breakfasts (except departure day) and most dinners",
+      "Shelburne Museum admission — 45 acres, 39 buildings, 150,000 items",
+      "Church Street Marketplace visit in Burlington",
+      "Scenic dinner cruise on Lake Champlain with entertainment",
+      "Vermont Granite Museum admission",
+      "Hope Cemetery tour",
+      "Vermont History Museum admission",
+      "Goodrich's Maple Farm sugarhouse tour with samples",
+      "Cold Hollow Cider Mill tasting",
+      "Stowe Village visit",
+      "Ben & Jerry's Ice Cream Factory tour with sample",
+      "National Civil War Museum admission",
+      "Saratoga Gaming visit",
+      "Hershey's Chocolate World visit",
+      "Dinner party with entertainment",
+      "Professional English-speaking guides throughout"
+    ],
+    "exclusions": [
+      "Meals not specified in itinerary",
+      "Personal expenses and souvenirs",
+      "Travel insurance (recommended)",
+      "Gratuities for guides and drivers"
+    ],
+    "inclusionDetails": {
+      "transport": "Deluxe motorcoach transportation — video and restroom equipped, 54 seats. Professional driver included throughout the tour.",
+      "meals": "All breakfasts included (except on departure day) and most dinners at quality local restaurants. Special Dinner Cruise on Lake Champlain included on Day 4 with entertainment.",
+      "permitsAndFees": "All entry fees to attractions listed in the itinerary are included — including Shelburne Museum, Vermont Granite Museum, Hope Cemetery, Vermont History Museum, Goodrich's Maple Farm, Cold Hollow Cider Mill, Ben & Jerry's Ice Cream Factory, National Civil War Museum, and Hershey's Chocolate World.",
+      "experiences": "Shelburne Museum tour; Church Street Marketplace; dinner cruise on Lake Champlain with entertainment; Vermont Granite Museum; Hope Cemetery tour; Vermont History Museum; Goodrich's Maple Farm sugarhouse tour with samples; Cold Hollow Cider Mill tasting; Stowe Village visit; Ben & Jerry's Ice Cream Factory tour with sample; National Civil War Museum; Saratoga Gaming; Hershey's Chocolate World; dinner party with entertainment.",
+      "flights": "Not included in this tour. Tour is ground transportation only.",
+      "insurance": "Not included. Travel insurance is highly recommended and can be arranged separately.",
+      "personalExpensesNote": "Tips, souvenirs, optional activities, meals not specified, and casino gaming are at your own expense."
+    },
+    "inclusionsSummary": "All breakfasts, most dinners, 8 nights lodging, deluxe motorcoach, Shelburne Museum, Lake Champlain dinner cruise, maple farm, cider mill, and Ben & Jerry's tour included.",
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Journey to Vermont",
+        "description": "Board your spacious, video and restroom-equipped motorcoach and set off for beautiful Vermont! Tonight, check into an en route hotel for a good night's rest."
+      },
+      {
+        "day": 2,
+        "title": "National Civil War Museum",
+        "description": "After enjoying a Continental Breakfast, depart for the National Civil War Museum in Harrisburg, PA. Later in the day, enjoy Dinner and check into your en route hotel."
+      },
+      {
+        "day": 3,
+        "title": "Arrival in Vermont",
+        "description": "After enjoying a Continental Breakfast, arrive in the beautiful state of Vermont! Dine at a local restaurant tonight before enjoying your four-night stay."
+      },
+      {
+        "day": 4,
+        "title": "Shelburne Museum & Lake Champlain Cruise",
+        "description": "After enjoying a Continental Breakfast, depart for the Shelburne Museum. This outdoor museum spans 45 acres with 39 antique buildings, including a schoolhouse, jail, lighthouse, railroad station, barns, and a 220-foot steamboat. With a collection of 150,000 items, it's a stunning attraction. Next, head to downtown Burlington's Church Street Marketplace — an award-winning open-air mall with over 100 places to shop and dine. This evening, enjoy a scenic Dinner Cruise on beautiful Lake Champlain, complete with entertainment and dance floor."
+      },
+      {
+        "day": 5,
+        "title": "Granite Museum, Maple Farm & History Museum",
+        "description": "Today, enjoy a Continental Breakfast followed by a visit to the Vermont Granite Museum. Discover the science of granite and Vermont's granite industry heritage. Continue with a tour of Hope Cemetery, known for its superb granite craftsmanship on memorials. Then visit Montpelier — Vermont's State Capitol — and the Vermont History Museum. This afternoon, tour Goodrich's Maple Farm — a family-owned business producing high-quality maple syrup for generations. Visit the Sugarhouse for a tour and presentation, followed by free time in the gift shop with samples. This evening, enjoy a Dinner Party with Entertainment."
+      },
+      {
+        "day": 6,
+        "title": "Cider Mill, Stowe Village & Ben & Jerry's",
+        "description": "After enjoying a Continental Breakfast, take a scenic drive to the Cold Hollow Cider Mill — one of New England's leading producers of fresh apple cider. Enjoy a taste of fresh apple cider while learning how it's made. Then visit Stowe Village — a charming New England village. Later, take a tour of the world-famous Ben & Jerry's Ice Cream Factory. This fully guided factory tour shows you the complete ice cream making process, followed by a sample of their freshly made ice cream. This evening, dine at a local restaurant."
+      },
+      {
+        "day": 7,
+        "title": "Saratoga Gaming",
+        "description": "Enjoy a Continental Breakfast before leaving for a visit to Saratoga Gaming. Later that day, after a relaxing Dinner, check into your en route hotel."
+      },
+      {
+        "day": 8,
+        "title": "Hershey's Chocolate World",
+        "description": "Today, enjoy a Continental Breakfast and visit Hershey's Chocolate World in Hershey, PA! Tonight, relax in your en route hotel."
+      },
+      {
+        "day": 9,
+        "title": "Journey Home",
+        "description": "After enjoying a Continental Breakfast, depart for home — a perfect time to chat with your friends about all the fun things you've done, the great sights you've seen, and where your next group trip will take you!"
+      }
+    ],
+    "status": "active",
+    "featured": false,
+    "maxParticipants": 54,
+    "availableDates": "May 7 – October 15, 2027",
+    "priceDisplay": "$1,169"
+  },
+  {
+    "name": "Indiana Countryside Amish Adventure",
+    "slug": "indiana-countryside-amish-adventure",
+    "shortDescription": "Experience Amish country on this 6-day tour. Tour Amish homesteads, hand-feed bison, shop at authentic Amish markets, and enjoy live shows at the Blue Gate Theatre!",
+    "description": "Experience the gorgeous scenic farmland of Shipshewana, Indiana on this 6-day guided bus tour! Take a deep dive into Amish culture, thrilling live shows, and authentic food. Enjoy a full-day narrated tour of Amish scenic country with a visit to an Amish homestead where you'll see real craftsmen at work. Hand-feed majestic bison at Cook's Bison Ranch. Shop at E & S, a famous Amish food market, and for Amish home decor at Eash Sales. See an award-winning live show at The Blue Gate Theatre. Eat an authentic Amish dinner served by a real Amish family. Hunt for treasures at Shipshewana Trading Place, a nationally recognized Flea Market, and stroll the charming streets of downtown Shipshewana.",
+    "bestFor": "Culture, History, Shopping, Food, Family",
+    "destination": "Shipshewana, Indiana",
+    "destinationCountry": "United States",
+    "region": "North America",
+    "category": "cultural_tours",
+    "price": 0,
+    "durationDays": 6,
+    "durationNights": 5,
+    "startDate": "2027-05-07",
+    "endDate": "2027-10-15",
+    "heroEyebrow": "Indiana's Amish Country",
+    "heroTitle": "Amish Country Adventure — 6 Days",
+    "heroDescription": "Experience the charm of Indiana's Amish country on this 6-day tour. Tour Amish homesteads, hand-feed bison, shop at authentic markets, and enjoy live shows at the Blue Gate Theatre.",
+    "inclusions": [
+      "Deluxe motorcoach transportation — video and restroom equipped, 54 seats",
+      "5 nights quality lodging in Indiana",
+      "All breakfasts (except departure day) and most dinners",
+      "Full-day guided tour of Indiana's Amish Country",
+      "Tour of an Amish homestead with craftsman demonstration",
+      "Authentic Amish dinner at an Amish homestead",
+      "Cook's Bison Ranch scenic wagon tour with bison feeding",
+      "Shipshewana Trading Place visit — nationally recognized flea market",
+      "Menno-Hof Interpretive Center admission — Amish & Mennonite story",
+      "Eash Sales — Amish home decor shopping",
+      "E & S Foods — famous Amish food market",
+      "Downtown Shipshewana free time",
+      "Blue Gate Theatre show (seasonal)",
+      "National Museum of the United States Air Force admission",
+      "Dinner party with entertainment",
+      "Professional English-speaking guides throughout"
+    ],
+    "exclusions": [
+      "Meals not specified in itinerary",
+      "Personal expenses and souvenirs",
+      "Optional Ben's Soft Pretzels experience (available at additional cost)",
+      "Travel insurance (recommended)",
+      "Gratuities for guides and drivers"
+    ],
+    "inclusionDetails": {
+      "transport": "Deluxe motorcoach transportation — video and restroom equipped, 54 seats. Professional driver included throughout the tour.",
+      "meals": "All breakfasts included (except on departure day) and most dinners at quality local restaurants. Special Authentic Amish Dinner included on Day 3 at an Amish homestead.",
+      "permitsAndFees": "All entry fees to attractions listed in the itinerary are included — including National Museum of the United States Air Force, Menno-Hof Interpretive Center, Cook's Bison Ranch, and Blue Gate Theatre show.",
+      "experiences": "Full-day guided tour of Indiana's Amish Country; tour of an Amish homestead with craftsman demonstration; authentic Amish dinner; Cook's Bison Ranch scenic wagon tour with bison feeding; Shipshewana Trading Place; Menno-Hof Interpretive Center; Eash Sales; E & S Foods; downtown Shipshewana free time; Blue Gate Theatre show; National Museum of the United States Air Force; dinner party with entertainment.",
+      "flights": "Not included in this tour. Tour is ground transportation only.",
+      "insurance": "Not included. Travel insurance is highly recommended and can be arranged separately.",
+      "personalExpensesNote": "Tips, souvenirs, optional activities (Ben's Soft Pretzels), and meals not specified are at your own expense."
+    },
+    "inclusionsSummary": "All breakfasts, most dinners, 5 nights lodging, deluxe motorcoach, Amish country tour, bison ranch wagon ride, authentic Amish dinner, and Blue Gate Theatre show included.",
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Journey to Shipshewana",
+        "description": "Depart your group's location in a spacious, video and restroom-equipped motorcoach as you head for your destination: Shipshewana, Indiana's Amish Country! Tonight, check into an en route hotel for a good night's rest."
+      },
+      {
+        "day": 2,
+        "title": "National Museum of the US Air Force",
+        "description": "Today after enjoying a Continental Breakfast, enjoy a visit to the National Museum of the United States Air Force in Dayton, OH. Next, continue towards your destination. Tonight, enjoy Dinner and check into your Shipshewana area hotel for a three-night stay."
+      },
+      {
+        "day": 3,
+        "title": "Full Day Amish Country Tour",
+        "description": "Begin the day by enjoying a Continental Breakfast, before departing for a full day Guided Tour of Indiana's Amish Country. During your tour, you will see local sites such as the famous barn quilts, the Brown-Swiss Dairy Farm Barn, and seasonal gardens. Next, enjoy a visit to downtown Shipshewana, where you'll have lunch on your own and free time for shopping. Then, your Guided Tour continues with a Tour of an Amish Homestead. See the Amish Lifestyle close-up as you tour an Amish Farmhouse. Visit an Amish craftsman at work, such as a Furniture Maker, a Rug Weaver, or a Leather Smith. Afterwards, enjoy an Authentic Amish Dinner at an Amish Homestead before returning to your hotel."
+      },
+      {
+        "day": 4,
+        "title": "Cook's Bison Ranch & Shipshewana Trading Place",
+        "description": "Begin the day by enjoying a Continental Breakfast, before heading to Cook's Bison Ranch for an unforgettable experience. Take a Scenic Wagon Tour of their majestic ranch while seeing the bison up-close and feeding them too if you wish! Then, depart for shopping and lunch on your own at Shipshewana Trading Place — consistently ranked one of the top five Flea Markets in the Country. Then depart for a visit to Menno-Hof Interpretive Center. This immersive journey through the Amish and Mennonite story features a guided audio-video presentation and six distinct rooms. Next, enjoy Dinner before experiencing the evening show."
+      },
+      {
+        "day": 5,
+        "title": "Amish Shopping & Departure",
+        "description": "After a Continental Breakfast, your Countryside Amish Adventure finishes with an exploration of Amish Country Goods at Eash Sales and E & S Foods, located next to each other. These combined one-of-a-kind Amish tailored experiences are where you can buy unique Amish foods and see how Amish culture makes handcrafted home décor. This evening, relax at your en route hotel."
+      },
+      {
+        "day": 6,
+        "title": "Journey Home",
+        "description": "Today after enjoying a Continental Breakfast, you depart for home — a perfect time to chat with your friends about all the fun things you've done, the spectacular sights you've seen, and where your next group trip will take you!"
+      }
+    ],
+    "status": "active",
+    "featured": false,
+    "maxParticipants": 54,
+    "availableDates": "May 7 – October 15, 2027",
+    "priceDisplay": "$659"
+  },
+  {
+    "name": "Mackinac Island & Beautiful Northern Michigan",
+    "slug": "mackinac-island-northern-michigan",
+    "shortDescription": "Step back in time on this 7-day tour to Mackinac Island. Enjoy a horse-drawn carriage tour, cruise the Soo Locks, explore Colonial Michilimackinac, and experience Northern Michigan's charm!",
+    "description": "Step back into a quaint lifestyle in a waterfront setting on this 7-day guided bus tour to Mackinac Island and beautiful Northern Michigan! Travel by ferry boat across the waters to idyllic Mackinac Island, where cars are prohibited and travel is done by horse and carriage. Enjoy a horse and carriage tour with free time to explore. Visit Sault Sainte Marie and take an exciting cruise across Soo Locks. Enjoy a guided tour of Mackinaw City and visit Colonial Michilimackinac — an 18th-Century living history village. With optional gaming at Kewadin Casino and visits to the Tower of History and Cross in the Woods, this tour offers the perfect blend of history, nature, and relaxation.",
+    "bestFor": "History, Nature, Scenery, Family, Adventure",
+    "destination": "Mackinac Island, Sault Sainte Marie, Mackinaw City",
+    "destinationCountry": "United States",
+    "region": "North America",
+    "category": "adventure_tours",
+    "price": 0,
+    "durationDays": 7,
+    "durationNights": 6,
+    "startDate": "2027-05-07",
+    "endDate": "2027-10-15",
+    "heroEyebrow": "Northern Michigan's Crown Jewel",
+    "heroTitle": "Mackinac Island & Northern Michigan — 7 Days",
+    "heroDescription": "Step back in time on this 7-day tour to Mackinac Island. Enjoy a horse-drawn carriage tour, cruise the Soo Locks, explore Colonial Michilimackinac, and experience the charm of Northern Michigan.",
+    "inclusions": [
+      "Deluxe motorcoach transportation — video and restroom equipped, 54 seats",
+      "6 nights quality lodging in Northern Michigan",
+      "All breakfasts (except departure day) and most dinners",
+      "Ferry boat ride to Mackinac Island",
+      "Horse and carriage tour on Mackinac Island",
+      "Free time on Mackinac Island to explore",
+      "Soo Locks boat cruise in Sault Sainte Marie",
+      "Free time in Sault Sainte Marie",
+      "Guided tour of Mackinaw City",
+      "Old Mackinac Point Lighthouse visit",
+      "Colonial Michilimackinac admission — 18th-century living history village",
+      "Mackinaw Crossings free time",
+      "Frankenmuth visit — 'Michigan's Little Bavaria'",
+      "Gaming at a Northern Michigan Casino",
+      "Professional English-speaking guides throughout"
+    ],
+    "exclusions": [
+      "Meals not specified in itinerary",
+      "Personal expenses and souvenirs",
+      "Optional Tower of History visit (available at additional cost)",
+      "Optional Cross in the Woods visit (available at additional cost)",
+      "Optional gaming at Kewadin Casino (personal expense)",
+      "Travel insurance (recommended)",
+      "Gratuities for guides and drivers"
+    ],
+    "inclusionDetails": {
+      "transport": "Deluxe motorcoach transportation — video and restroom equipped, 54 seats. Professional driver included throughout the tour. Ferry boat transportation to and from Mackinac Island included.",
+      "meals": "All breakfasts included (except on departure day) and most dinners at quality local restaurants.",
+      "permitsAndFees": "All entry fees to attractions listed in the itinerary are included — including Mackinac Island ferry, carriage tour, Soo Locks boat cruise, Old Mackinac Point Lighthouse, Colonial Michilimackinac, and gaming at Northern Michigan Casino.",
+      "experiences": "Ferry boat ride to Mackinac Island; horse and carriage tour with free time to explore; Soo Locks boat cruise; free time in Sault Sainte Marie; guided tour of Mackinaw City; Old Mackinac Point Lighthouse; Colonial Michilimackinac 18th-century living history village; Mackinaw Crossings; Frankenmuth visit; gaming at Northern Michigan Casino.",
+      "flights": "Not included in this tour. Tour is ground transportation only.",
+      "insurance": "Not included. Travel insurance is highly recommended and can be arranged separately.",
+      "personalExpensesNote": "Tips, souvenirs, optional activities (Tower of History, Cross in the Woods, Kewadin Casino gaming), and meals not specified are at your own expense."
+    },
+    "inclusionsSummary": "All breakfasts, most dinners, 6 nights lodging, deluxe motorcoach, Mackinac Island ferry and carriage tour, Soo Locks cruise, and Colonial Michilimackinac admission included.",
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Journey to Northern Michigan",
+        "description": "Board your spacious, video and restroom-equipped motorcoach and set off for Northern Michigan. Enjoy the beautiful scenery along the way before checking into your en route hotel tonight."
+      },
+      {
+        "day": 2,
+        "title": "Arrival in Northern Michigan",
+        "description": "After enjoying a Continental Breakfast, continue towards Northern Michigan. Later, arrive at your destination. This evening, enjoy Dinner and check into your hotel for a four-night stay."
+      },
+      {
+        "day": 3,
+        "title": "Soo Locks Cruise & Sault Sainte Marie",
+        "description": "After today's Continental Breakfast, head for Sault Sainte Marie, MI and take an exciting Cruise through the Soo Locks. Next, enjoy lunch on your own and spend some free time in Sault Sainte Marie. Watch ships enter and depart the Locks from the observation area or browse the unique local shops and boutiques. Later, enjoy gaming at a Northern Michigan Casino. Tonight, have Dinner at a local restaurant before returning to your hotel."
+      },
+      {
+        "day": 4,
+        "title": "Mackinac Island & Carriage Tour",
+        "description": "After enjoying a Continental Breakfast, your adventure begins with a ferryboat ride to peaceful Mackinac Island where the only mode of transportation is by Horse and Carriage. Take a leisurely Carriage Ride Tour of the island and see splendid sites like the Arch Rock and Lilac Lane. Enjoy some free time to explore this quaint island. Later, cross the Straits of Mackinac again and enjoy a lovely Dinner at a local restaurant."
+      },
+      {
+        "day": 5,
+        "title": "Mackinaw City & Colonial Michilimackinac",
+        "description": "After enjoying a Continental Breakfast, take a Guided Tour of Quaint Mackinaw City. Next, see the Old Mackinac Point Lighthouse, dating back to 1892. After some free time at Mackinaw Crossings, visit Colonial Michilimackinac — a 1700s era Village. Later, enjoy Dinner with your friends."
+      },
+      {
+        "day": 6,
+        "title": "Frankenmuth — Michigan's Little Bavaria",
+        "description": "Enjoy a Continental Breakfast before leaving for 'Michigan's Little Bavaria', Frankenmuth, MI. This evening, relax at your en route hotel."
+      },
+      {
+        "day": 7,
+        "title": "Journey Home",
+        "description": "Today enjoy a Continental Breakfast and depart for home — a perfect time to chat with your friends about all the fun things you've done, the great sights you've seen, and where your next group trip will take you!"
+      }
+    ],
+    "status": "active",
+    "featured": false,
+    "maxParticipants": 54,
+    "availableDates": "May 7 – October 15, 2027",
+    "priceDisplay": "$879"
+  }
+]

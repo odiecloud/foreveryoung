@@ -27,8 +27,9 @@ const Login = () => {
 
     setLoading(true)
     try {
-      const user = await loginMutation({ email: email.trim(), password })
-      if (!user) { toast.error('Invalid email or password'); return }
+      const response = await loginMutation({ email: email.trim(), password })
+      const user = response?.user ?? response
+      if (!user || (!user._id && !user.id)) { toast.error('Invalid email or password'); return }
 
       loginUser({
         _id: user._id || user.id,
@@ -38,7 +39,7 @@ const Login = () => {
         role: user.role || 'client'
       })
 
-      toast.success(`Welcome back, ${user.firstName}!`)
+      toast.success(`Welcome back, ${user.firstName || 'Admin'}!`)
       const dest = ADMIN_ROLES.includes(user.role) ? '/admin/dashboard' : '/dashboard'
       setTimeout(() => navigate(dest), 900)
     } catch (err) {

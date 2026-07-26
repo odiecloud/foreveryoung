@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Clock, Users, MapPin, Star, Globe, Camera, Sun, Heart, Flag, Map, Search } from 'lucide-react'
+import { ArrowRight, Clock, Users, MapPin, Star, Globe, Camera, Sun, Heart, Flag, Map as MapIcon, Search } from 'lucide-react'
 import Footer from '../../../components/Footer'
 import SubdomainNav from '../SubdomainNav'
 import CountryOpportunities from '../../../components/CountryOpportunities'
@@ -9,7 +9,7 @@ import useReveal from '../../../hooks/useReveal'
 
 const FONT = "'Inter', system-ui, sans-serif"
 
-const ICON_MAP = { globe: Globe, camera: Camera, star: Star, location: MapPin, sun: Sun, heart: Heart, map: Map, flag: Flag }
+const ICON_MAP = { globe: Globe, camera: Camera, star: Star, location: MapPin, sun: Sun, heart: Heart, map: MapIcon, flag: Flag }
 
 const TOUR_CATEGORIES = [
   { label: 'All Tours', value: null },
@@ -892,18 +892,31 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
   const [tourSearchTerm, setTourSearchTerm] = useState('')
 
   const data = COUNTRY_DATA[countrySlug] || {}
-  const { name: countryName = countrySlug, heroImage = '', description = '', highlights = [] } = data
+  const queryCountrySlug = COUNTRY_DB_SLUG_MAP[countrySlug] || countrySlug
+  const country = useCountryBySlug(queryCountrySlug)
+  const countryName = country?.name || data.name || countrySlug
+  const heroImage = data.heroImage || ''
+  const description = data.description || ''
+  const highlights = data.highlights || []
 
   useEffect(() => { document.title = `${countryName} Tours | Forever Young Tours` }, [countryName])
 
-  const queryCountrySlug = COUNTRY_DB_SLUG_MAP[countrySlug] || countrySlug
-  const country = useCountryBySlug(queryCountrySlug)
   const idTours = useToursByCountry(country?._id)
   const nameTours = useToursByDestinationCountry(countryName)
 
-  const rawTours = (idTours && idTours.length > 0) ? idTours : nameTours
-  const isLoadingTours = idTours === undefined && nameTours === undefined
-  const allTours = rawTours ?? []
+  const mergedTours = useMemo(() => {
+    const tours = [...(idTours || []), ...(nameTours || [])]
+    const unique = new Map()
+    tours.forEach((tour) => {
+      if (tour && tour._id) {
+        unique.set(tour._id, tour)
+      }
+    })
+    return Array.from(unique.values())
+  }, [idTours, nameTours])
+
+  const isLoadingTours = idTours === undefined || nameTours === undefined
+  const allTours = mergedTours
 
   const isTourForCountry = (tour) => {
     if (!tour) return false
@@ -916,7 +929,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
   }
 
   const filteredTours = useMemo(() => {
-    let tours = allTours.filter(t => t._id && /^[a-zA-Z0-9_]{10,}$/.test(t._id))
+    let tours = allTours.filter(t => t._id && typeof t._id === 'string')
     if (countrySlug === 'visit-ca' || countrySlug === 'visit-us') {
       tours = tours.filter(isTourForCountry)
     }

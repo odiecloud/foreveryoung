@@ -57,7 +57,7 @@ const Register = () => {
 
     setLoading(true)
     try {
-      const newUser = await register({
+      const response = await register({
         email: formData.email,
         firstName: formData.firstName,
         lastName: formData.lastName,
@@ -65,8 +65,9 @@ const Register = () => {
         role: 'client',
         status: 'active'
       })
+      const newUser = response?.user ?? response
 
-      if (newUser) {
+      if (newUser && (newUser._id || newUser.id)) {
         loginUser({
           _id: newUser._id || newUser.id,
           email: newUser.email,

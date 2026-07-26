@@ -48,8 +48,8 @@ export const toursAPI = {
 
 // Countries API
 export const countriesAPI = {
-  getAll: async () => {
-    const { data } = await api.get('/api/countries');
+  getAll: async (status) => {
+    const { data } = await api.get('/api/countries', { params: { status } });
     return data;
   },
   getFeatured: async () => {
