@@ -84,13 +84,28 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
   const [activeImg, setActiveImg] = useState(0)
   const [copied, setCopied] = useState(false)
   const [isMobile, setIsMobile] = useState(window.innerWidth < 900)
+  const [stickyBarVisible, setStickyBarVisible] = useState(true)
   const thumbRef = useRef(null)
+  const footerRef = useRef(null)
 
   useEffect(() => {
     const onResize = () => setIsMobile(window.innerWidth < 900)
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)
   }, [])
+
+  // Hide sticky bar when footer or inline booking card is visible
+  useEffect(() => {
+    if (!isMobile) return
+    const observer = new IntersectionObserver(
+      ([entry]) => setStickyBarVisible(!entry.isIntersecting),
+      { threshold: 0.01 }
+    )
+    const footer = document.querySelector('footer')
+    if (footer) observer.observe(footer)
+    if (footerRef.current) observer.observe(footerRef.current)
+    return () => observer.disconnect()
+  }, [isMobile])
 
   useEffect(() => {
     if (!thumbRef.current) return
@@ -386,7 +401,11 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
             )}
 
             {/* BOOKING CARD — mobile only (shows at bottom of content on mobile) */}
-            {isMobile && <BookingCard />}
+            {isMobile && (
+              <div ref={footerRef}>
+                <BookingCard />
+              </div>
+            )}
           </div>
 
           {/* ── RIGHT COLUMN — desktop only ── */}
@@ -481,7 +500,7 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
       </div>
 
       {/* STICKY MOBILE BOTTOM BAR */}
-      {isMobile && (
+      {isMobile && stickyBarVisible && (
         <div style={{ position: 'fixed', bottom: 0, left: 0, right: 0, background: 'white', borderTop: '1px solid #e2e8f0', padding: '12px 16px', display: 'flex', gap: '10px', alignItems: 'center', zIndex: 50, boxShadow: '0 -4px 16px rgba(0,0,0,0.1)' }}>
           <button onClick={handleBookNow} style={{ flex: 1, padding: '14px', background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', color: 'white', border: 'none', borderRadius: '9px', fontWeight: 800, cursor: 'pointer', fontSize: '0.95rem', fontFamily: FONT }}>
             Book Now

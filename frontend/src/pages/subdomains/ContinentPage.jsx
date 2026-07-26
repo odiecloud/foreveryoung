@@ -265,7 +265,7 @@ const ContinentPage = ({
         }
       `}</style>
 
-      <SubdomainNav label={regionName} />
+      <SubdomainNav label={regionName} showBackButton />
 
       {/* ── HERO ── */}
       <section className="cp-hero">

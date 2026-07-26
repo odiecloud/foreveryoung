@@ -47,7 +47,7 @@ const SubdomainTourDetail = ({ subdomain }) => {
 
   return (
     <div>
-      <SubdomainNav label={label} />
+      <SubdomainNav label={label} showBackButton />
       <TourDetail
         onBookNow={handleBookNow}
         onContact={handleContact}

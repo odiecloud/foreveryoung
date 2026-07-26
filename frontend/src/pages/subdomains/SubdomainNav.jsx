@@ -67,11 +67,11 @@ const SubdomainNav = ({ label, showBackButton = false }) => {
           transform: translateY(-1px);
           box-shadow: 0 6px 20px rgba(14,165,233,0.55);
         }
-        .sn-logo { display: block; max-height: 90px; height: 90px; width: auto; }
+        .sn-logo { display: block; max-height: 56px; height: 56px; width: auto; }
         @media (max-width: 480px) {
           .sn-back-btn { padding: 7px 13px; font-size: 0.74rem; }
           .sn-book-btn { padding: 9px 18px; font-size: 0.8rem; }
-          .sn-logo { height: 72px; max-height: 72px; }
+          .sn-logo { height: 44px; max-height: 44px; }
         }
       `}</style>
       <nav style={{
@@ -89,7 +89,7 @@ const SubdomainNav = ({ label, showBackButton = false }) => {
             src="/images/FYT_Logo.png"
             alt="Forever Young Tours"
             className="sn-logo"
-            style={{ height: '76px', width: 'auto', objectFit: 'contain', flexShrink: 0 }}
+            style={{ width: 'auto', objectFit: 'contain', flexShrink: 0 }}
           />
         </a>
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import LoadingSpinner from '../components/LoadingSpinner'
 import { useFeaturedTours, useFeaturedCountries, useRegionsWithCountries } from '../hooks/useConvex'
 import FeaturedDestination from '../components/FeaturedDestination'
@@ -36,25 +36,13 @@ const Home = () => {
   const [selectedRegion, setSelectedRegion] = useState('Africa')
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const [heroImageIndex, setHeroImageIndex] = useState(0)
-
-  const heroImages = [
-    'nathalie-lays-746phvt-D9w-unsplash.jpg',
-    'aj-robsin-BuQ1RZckYW4-unsplash.jpg',
-    'tholaal-mohamed-0VGDSqt_-Ew-unsplash.jpg',
-  ]
+  const heroVideoRef = useRef(null)
 
   const carouselImages = [
     'eva-darron-oCdVtGFeDC0-unsplash.jpg',
     'karl-paul-baldacchino-88GJt1cCKKs-unsplash.jpg',
     'justin-lane-fzsJesR92jE-unsplash.jpg'
   ]
-
-  useEffect(() => {
-    const heroInterval = setInterval(() => {
-      setHeroImageIndex((prev) => (prev + 1) % heroImages.length)
-    }, 5000)
-    return () => clearInterval(heroInterval)
-  }, [])
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -265,7 +253,7 @@ const Home = () => {
         }
       `}</style>
       
-      {/* HERO SECTION - FULL BLEED WITH CAROUSEL */}
+      {/* HERO SECTION - FULL BLEED WITH VIDEO */}
       <section className="home-hero-section" style={{
         position: 'relative',
         display: 'flex',
@@ -273,25 +261,32 @@ const Home = () => {
         marginTop: '-64px',
         paddingTop: '64px'
       }}>
-        {/* HERO CAROUSEL - rotating background images */}
-        {heroImages.map((img, idx) => (
-          <div
-            key={idx}
-            style={{
-              position: 'absolute',
-              inset: 0,
-              backgroundImage: `url(/images/${img})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              backgroundAttachment: 'fixed',
-              opacity: heroImageIndex === idx ? 1 : 0,
-              transition: 'opacity 1.5s ease-in-out'
-            }}
-          />
-        ))}
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.25) 0%, rgba(3,105,161,0.2) 60%, rgba(14,165,233,0.15) 100%)' }} />
+        {/* HERO VIDEO BACKGROUND */}
+        <video
+          autoPlay
+          muted
+          playsInline
+          ref={heroVideoRef}
+          onLoadedMetadata={() => { if (heroVideoRef.current) heroVideoRef.current.currentTime = 65 }}
+          onTimeUpdate={() => {
+            if (heroVideoRef.current && heroVideoRef.current.currentTime >= 82) {
+              heroVideoRef.current.currentTime = 65
+            }
+          }}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            zIndex: 0
+          }}
+        >
+          <source src="/video/Beauty is Africa.mp4" type="video/mp4" />
+        </video>
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.25) 0%, rgba(3,105,161,0.2) 60%, rgba(14,165,233,0.15) 100%)', zIndex: 1 }} />
 
-        <div className="home-hero-content relative z-10">
+        <div className="home-hero-content relative z-10" style={{ position: 'relative', zIndex: 2 }}>
           <div style={{ flex: '1', minWidth: 0, textAlign: 'left' }}>
             <h1
               className="font-black text-white leading-tight mb-6"
@@ -319,19 +314,6 @@ const Home = () => {
               }}
             >
               Explore Africa's savannas, the Caribbean's turquoise shores, Asia's ancient temples, Europe's storybook villages, the Americas' wild frontiers, and the unmapped wonders beyond.
-            </p>
-            <p
-              className="text-white mb-8 leading-relaxed"
-              style={{
-                fontSize: '1.1rem',
-                color: '#fef3c7',
-                lineHeight: '1.5',
-                textShadow: '0 1px 4px rgba(0, 0, 0, 0.2)',
-                fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
-                fontWeight: 800
-              }}
-            >
-              Travel Bold. Stay Forever Young.
             </p>
             
 

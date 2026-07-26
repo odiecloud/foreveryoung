@@ -186,10 +186,11 @@ const Navbar = ({ topbarVisible }) => {
           border-top: none;
           border-bottom: 1px solid rgba(14,165,233,0.18);
           box-shadow: 0 12px 40px rgba(15,23,42,0.14);
-          transform: translateY(-100%);
-          transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+          transform: translateY(-110%);
+          transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
           opacity: 0;
           overflow-y: auto;
+          overflow-x: hidden;
           padding: 20px 0 24px;
         }
         .fyt-drawer.open { transform: translateY(0); opacity: 1; }
@@ -336,18 +337,10 @@ const Navbar = ({ topbarVisible }) => {
           ))}
         </nav>
 
-        <div style={{ padding: '16px 12px 24px', borderTop: '1px solid rgba(14,165,233,0.15)', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <div style={{ padding: '16px 12px 24px', borderTop: '1px solid rgba(14,165,233,0.15)' }}>
           <Link to="/membership" onClick={() => setMobileMenuOpen(false)}
             style={{ display: 'block', padding: '13px 20px', borderRadius: '9999px', background: 'linear-gradient(135deg, #0ea5e9, #0369a1)', color: 'white', fontFamily: FONT, fontSize: '0.9rem', fontWeight: 700, textAlign: 'center', textDecoration: 'none' }}
           >Become a Member</Link>
-          <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
-            <a href="https://iforeveryoungtours.com" target="_blank" rel="noopener noreferrer" onClick={() => setMobileMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#0369a1', fontFamily: FONT, fontSize: '0.85rem', fontWeight: 500, textDecoration: 'none' }}>
-              <HiGlobeAlt style={{ width: '18px', height: '18px' }} /> Website
-            </a>
-            <a href="mailto:info@iforeveryoungtours.com" onClick={() => setMobileMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#0369a1', fontFamily: FONT, fontSize: '0.85rem', fontWeight: 500, textDecoration: 'none' }}>
-              <HiMail style={{ width: '18px', height: '18px' }} /> Email
-            </a>
-          </div>
         </div>
       </div>
 
@@ -361,7 +354,7 @@ const Navbar = ({ topbarVisible }) => {
               <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width: '64px', height: '64px' }} />
               <div>
                 <div style={{ fontFamily: FONT, fontSize: '15px', fontWeight: 900, color: textColor, lineHeight: 1.2, transition: 'color 0.3s', whiteSpace: 'nowrap' }}>Forever Young Tours</div>
-                <div style={{ fontFamily: FONT, fontSize: '10.5px', fontWeight: 500, color: opaque ? '#6b7280' : '#bae6fd', transition: 'color 0.3s', whiteSpace: 'nowrap' }}>Live Bold. Stay Forever Young.</div>
+                <div style={{ fontFamily: FONT, fontSize: '10.5px', fontWeight: 500, color: opaque ? '#6b7280' : '#ffffff', transition: 'color 0.3s', whiteSpace: 'nowrap' }}>Live Bold. Stay Forever Young.</div>
               </div>
             </Link>
 
@@ -422,18 +415,18 @@ const Navbar = ({ topbarVisible }) => {
           </div>
 
           {/* MOBILE ROW */}
-          <div className="fyt-mobile-row" style={{ justifyContent: 'space-between', padding: '0 18px' }}>
+          <div className="fyt-mobile-row" style={{ justifyContent: 'space-between', padding: '0 4px 0 8px' }}>
             <Link to="/"
-              style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none', marginLeft: '-8px' }}
+              style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}
             >
-              <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width: '40px', height: '40px' }} />
+              <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width: '38px', height: '38px' }} />
               <div>
-                <div className="fyt-mobile-brand" style={{ fontFamily: FONT, fontWeight: 900, color: textColor, lineHeight: 1.15, whiteSpace: 'nowrap', transition: 'color 0.3s', fontSize: '1.05rem' }}>Forever Young Tours</div>
+                <div className="fyt-mobile-brand" style={{ fontFamily: FONT, fontWeight: 900, color: textColor, lineHeight: 1.15, whiteSpace: 'nowrap', transition: 'color 0.3s', fontSize: '1rem' }}>Forever Young Tours</div>
               </div>
             </Link>
 
             <button onClick={() => setMobileMenuOpen(prev => !prev)}
-              style={{ background: 'rgba(255,255,255,0.12)', border: 'none', cursor: 'pointer', padding: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '14px', flexShrink: 0, transition: 'transform 0.2s ease, background 0.2s ease' }}
+              style={{ background: 'rgba(255,255,255,0.12)', border: 'none', cursor: 'pointer', padding: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '14px', flexShrink: 0, transition: 'transform 0.2s ease, background 0.2s ease', marginRight: '4px' }}
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             >
               {mobileMenuOpen ? (
