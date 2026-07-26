@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useScopedTours, useCountries, useRegions, useRecommendedTourId } from '../hooks/useConvex'
 import TourCard from '../components/TourCard'
 import LoadingSpinner from '../components/LoadingSpinner'
-import { Search, Mountain, Users, Ship, Building2, Leaf, Trophy, Mic2, Bus, Train, ArrowRight, Sparkles, MapPin, Clock, DollarSign, Globe, Compass } from 'lucide-react'
+import { Search, Mountain, Users, Ship, Building2, Leaf, Trophy, Mic2, Bus, Train, ArrowRight, Globe } from 'lucide-react'
 import { useRequireSubscription } from '../hooks/useRequireSubscription'
 
 // Detect MIME type from raw base64 magic bytes
@@ -42,6 +42,34 @@ const getImageSrc = (imageUrl) => {
   return null
 }
 
+// Continents matching the Discover navbar tab
+const NAVBAR_CONTINENTS = [
+  { label: 'Africa',          slug: 'africa' },
+  { label: 'Asia',            slug: 'asia' },
+  { label: 'Asia Pacific',    slug: 'oceania' },
+  { label: 'Caribbean',       slug: 'caribbean' },
+  { label: 'Central America', slug: 'central-america' },
+  { label: 'Europe',          slug: 'europe' },
+  { label: 'Middle East',     slug: 'middle-east' },
+  { label: 'North America',   slug: 'north-america' },
+  { label: 'South America',   slug: 'south-america' },
+]
+
+const CONTINENT_IMAGES = {
+  'africa':          '/images/africa.jpg',
+  'asia':            '/images/christian-joudrey-9bdt03k4ujw-unsplash.jpg',
+  'oceania':         '/images/philip-davis-D36S9FOHl-g-unsplash.jpg',
+  'caribbean':       '/images/stlucia.jpg',
+  'central-america': '/images/costarica.jpg',
+  'europe':          '/images/joss-woodhead-3wFRlwS91yk-unsplash.jpg',
+  'middle-east':     '/images/abdulrhman-alkhnaifer-kUANvJwGN4M-unsplash.jpg',
+  'north-america':   '/images/sophia-simoes-caxORE4n3ic-unsplash.jpg',
+  'south-america':   '/images/lisanto-D-zjBZPoWGk-unsplash.jpg',
+}
+
+// All continents are clickable — they all have pages
+const CONTINENTS_WITH_TOURS = new Set(['africa', 'asia', 'oceania', 'caribbean', 'central-america', 'europe', 'middle-east', 'north-america', 'south-america'])
+
 const FONT = "'Inter', system-ui, sans-serif"
 
 // Map display label → DB category value
@@ -75,6 +103,19 @@ const Tours = () => {
   const [selectedCountry, setSelectedCountry] = useState(searchParams.get('country') || '')
   const [selectedDate, setSelectedDate] = useState(searchParams.get('date') || '')
   const toursSectionRef = useRef(null)
+  const [contCarouselIdx, setContCarouselIdx] = useState(0)
+  const [contVisible, setContVisible] = useState(5)
+
+  useEffect(() => {
+    const updateContVisible = () => {
+      if (window.innerWidth < 480) setContVisible(2)
+      else if (window.innerWidth < 768) setContVisible(3)
+      else setContVisible(5)
+    }
+    updateContVisible()
+    window.addEventListener('resize', updateContVisible)
+    return () => window.removeEventListener('resize', updateContVisible)
+  }, [])
 
   const countries = useCountries('active') ?? []
   const regions = useRegions('active') ?? []
@@ -84,39 +125,38 @@ const Tours = () => {
     [countries]
   )
 
-  const uniqueCountries = useMemo(() => {
-    const allowedNames = new Set([
-      'Rwanda', 'Kenya', 'Tanzania', 'Uganda', 'Ethiopia', 'Mozambique', 'Madagascar',
-      'United States', 'Canada', 'Mexico'
-    ])
-    const seen = new Set()
+  // Countries with pages — always show these + any from actual tours
+  const COUNTRIES_WITH_PAGES = new Set([
+    'rwanda', 'kenya', 'tanzania', 'ghana', 'south africa', 'morocco',
+    'uganda', 'nigeria', 'egypt', 'united states', 'canada'
+  ])
 
+  // Only show countries that have pages or actual tours
+  const uniqueCountries = useMemo(() => {
+    const countryIdsWithTours = new Set(tours.map(t => t.countryId).filter(Boolean))
+    const countryNamesWithTours = new Set(tours.flatMap(t => [
+      (t.destinationCountry || '').toLowerCase(),
+      (t.destination || '').toLowerCase()
+    ]).filter(Boolean))
+
+    const seen = new Set()
     return countries
-      .filter(country => {
-        const name = (country.name || '').trim()
+      .filter(c => {
+        const name = (c.name || '').trim()
         if (!name) return false
-        if (!allowedNames.has(name)) return false
-        return true
+        return countryIdsWithTours.has(c._id) ||
+               countryNamesWithTours.has(name.toLowerCase()) ||
+               COUNTRIES_WITH_PAGES.has(name.toLowerCase())
       })
-      .map(country => ({ ...country, normalizedName: country.name.trim() }))
-      .filter(country => {
-        const key = country.normalizedName.toLowerCase()
+      .map(c => ({ ...c, normalizedName: c.name.trim() }))
+      .filter(c => {
+        const key = c.normalizedName.toLowerCase()
         if (seen.has(key)) return false
         seen.add(key)
         return true
       })
-      .sort((a, b) => {
-        const priority = ['United States', 'Canada', 'Mexico']
-        const aIdx = priority.findIndex(p => p.toLowerCase() === a.normalizedName.toLowerCase())
-        const bIdx = priority.findIndex(p => p.toLowerCase() === b.normalizedName.toLowerCase())
-        if (aIdx !== -1 || bIdx !== -1) {
-          if (aIdx === -1) return 1
-          if (bIdx === -1) return -1
-          return aIdx - bIdx
-        }
-        return a.normalizedName.localeCompare(b.normalizedName, undefined, { sensitivity: 'base' })
-      })
-  }, [countries, tours, regions])
+      .sort((a, b) => a.normalizedName.localeCompare(b.normalizedName, undefined, { sensitivity: 'base' }))
+  }, [countries, tours])
 
   useEffect(() => {
     setSearchTerm(searchParams.get('q') || '')
@@ -262,181 +302,145 @@ const Tours = () => {
           <div className="tours-hero-search" style={{ marginTop: '36px' }}>
             <style>{`
               .tours-hero-search { max-width: 1120px; margin: 0 auto; }
-              .tours-search-card { background: rgba(255,255,255,0.96); border-radius: 28px; padding: 28px 30px; box-shadow: 0 28px 90px rgba(15,23,42,0.12); border: 1px solid rgba(15,23,42,0.08); }
-              .tours-search-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; align-items: flex-end; }
-              .tours-search-field { min-width: 0; }
-              .tours-search-field label { display: block; margin-bottom: 8px; font-size: 0.78rem; font-weight: 700; color: #334155; text-transform: uppercase; letter-spacing: 0.04em; font-family: Inter, sans-serif; }
+              .tours-search-card { background: rgba(255,255,255,0.96); border-radius: 28px; padding: 24px 28px; box-shadow: 0 28px 90px rgba(15,23,42,0.12); border: 1px solid rgba(15,23,42,0.08); }
+              .tours-search-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+              .tours-search-field { flex: 1; min-width: 140px; }
+              .tours-search-field label { display: block; margin-bottom: 6px; font-size: 0.75rem; font-weight: 700; color: #334155; text-transform: uppercase; letter-spacing: 0.04em; font-family: Inter, sans-serif; }
               .tours-search-field input,
-              .tours-search-field select { width: 100%; padding: 14px 16px; border-radius: 16px; border: 1px solid #d1d5db; font-size: 0.95rem; font-family: Inter, sans-serif; outline: none; background: white; box-shadow: inset 0 1px 2px rgba(15,23,42,0.05); }
+              .tours-search-field select { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid #d1d5db; font-size: 0.92rem; font-family: Inter, sans-serif; outline: none; background: white; box-shadow: inset 0 1px 2px rgba(15,23,42,0.05); }
               .tours-search-field input::placeholder { color: #94a3b8; }
-              .tours-search-actions { display: flex; align-items: center; justify-content: flex-end; }
-              .tours-search-actions button { width: 100%; padding: 16px 20px; border: none; border-radius: 16px; background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%); color: white; font-weight: 800; font-family: Inter, sans-serif; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
-              .tours-search-actions button:hover { transform: translateY(-1px); box-shadow: 0 14px 26px rgba(14,165,233,0.25); }
-              .tours-search-actions button { width: 100%; padding: 16px 20px; border: none; border-radius: 16px; background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%); color: white; font-weight: 800; font-family: Inter, sans-serif; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
-              .tours-search-actions button:hover { transform: translateY(-1px); box-shadow: 0 14px 26px rgba(14,165,233,0.25); }
-              .tours-search-summary { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
-              .tours-search-stat { background: white; border-radius: 18px; border: 1px solid rgba(226,232,240,0.85); padding: 18px 20px; text-align: center; }
-              .tours-search-stat strong { display: block; font-size: 1.5rem; color: #0f172a; margin-bottom: 8px; line-height: 1.05; }
-              .tours-search-stat span { display: block; color: #64748b; font-size: 0.93rem; line-height: 1.6; }
-              @media (max-width: 1024px) { .tours-search-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-              @media (max-width: 640px) {
-                .tours-search-grid { grid-template-columns: 1fr; }
-                .tours-search-actions { justify-content: stretch; }
+              .tours-search-btn { flex-shrink: 0; padding: 12px 28px; border: none; border-radius: 14px; background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%); color: white; font-weight: 800; font-size: 0.95rem; font-family: Inter, sans-serif; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; white-space: nowrap; align-self: flex-end; }
+              .tours-search-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 26px rgba(14,165,233,0.25); }
+              .tours-search-summary { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
+              .tours-search-stat { background: #f8fafc; border-radius: 12px; border: 1px solid rgba(226,232,240,0.85); padding: 12px 16px; text-align: center; flex: 1; min-width: 80px; }
+              .tours-search-stat strong { display: block; font-size: 1.1rem; color: #0f172a; margin-bottom: 4px; line-height: 1.05; }
+              .tours-search-stat span { display: block; color: #64748b; font-size: 0.78rem; line-height: 1.5; }
+              @media (max-width: 768px) {
+                .tours-search-card { padding: 18px 16px; border-radius: 20px; }
+                .tours-search-row { flex-direction: column; gap: 10px; }
+                .tours-search-field { min-width: 0; width: 100%; }
+                .tours-search-field input, .tours-search-field select { padding: 11px 12px; font-size: 0.88rem; border-radius: 12px; }
+                .tours-search-btn { width: 100%; padding: 12px; font-size: 0.9rem; border-radius: 12px; }
+                .tours-search-summary { gap: 8px; }
+                .tours-search-stat { padding: 10px 8px; min-width: 60px; }
+                .tours-search-stat strong { font-size: 0.95rem; }
+                .tours-search-stat span { font-size: 0.7rem; }
               }
             `}</style>
 
             <div className="tours-search-card">
-                <form onSubmit={handleFilterSubmit}>
-                <div className="tours-search-grid">
+              <form onSubmit={handleFilterSubmit}>
+                <div className="tours-search-row">
                   <div className="tours-search-field">
                     <label>Search</label>
-                    <input
-                      type="text"
-                      placeholder={searchPlaceholder}
-                      value={searchTerm}
-                      onChange={e => setSearchTerm(e.target.value)}
-                    />
+                    <input type="text" placeholder={searchPlaceholder} value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
                   </div>
-
                   <div className="tours-search-field">
                     <label>Category</label>
                     <select value={selectedCategory} onChange={e => setSelectedCategory(e.target.value)}>
                       <option value="">All Types</option>
-                      {CATEGORIES.map(category => (
-                        <option key={category.value} value={category.value}>{category.label}</option>
-                      ))}
+                      {CATEGORIES.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
                     </select>
                   </div>
-
                   <div className="tours-search-field">
                     <label>Continent</label>
                     <select value={selectedRegion} onChange={e => setSelectedRegion(e.target.value)}>
                       <option value="">All Continents</option>
-                      {regions.map((region, idx) => (
-                        <option key={`${region._id || region.name}-${idx}`} value={region._id}>{region.name}</option>
-                      ))}
+                      {NAVBAR_CONTINENTS.map(c => {
+                        const region = regions.find(r => r.slug === c.slug || r.name?.toLowerCase() === c.label.toLowerCase())
+                        return <option key={c.slug} value={region?._id || c.slug}>{c.label}</option>
+                      })}
                     </select>
                   </div>
-
                   <div className="tours-search-field">
                     <label>Country</label>
                     <select value={selectedCountry} onChange={e => setSelectedCountry(e.target.value)}>
                       <option value="">All Countries</option>
-                      {uniqueCountries.map((country, idx) => (
-                        <option key={`${country._id || country.normalizedName}-${idx}`} value={country._id}>{country.normalizedName}</option>
-                      ))}
+                      {uniqueCountries.map((c, idx) => <option key={`${c._id || c.normalizedName}-${idx}`} value={c._id}>{c.normalizedName}</option>)}
                     </select>
                   </div>
-
-                  <div className="tours-search-actions" style={{ alignSelf: 'stretch' }}>
-                    <button type="submit">Search</button>
-                  </div>
+                  <button type="submit" className="tours-search-btn">Search</button>
                 </div>
               </form>
-
               <div className="tours-search-summary">
-                <div className="tours-search-stat">
-                  <strong>{rawDestinationCount || 0}+</strong>
-                  <span>Destinations</span>
-                </div>
-                <div className="tours-search-stat">
-                  <strong>{countriesCount || 0}+</strong>
-                  <span>Countries</span>
-                </div>
-                <div className="tours-search-stat">
-                  <strong>{regionsCount || 0}+</strong>
-                  <span>Continents</span>
-                </div>
-                <div className="tours-search-stat">
-                  <strong>{rawTypeCount || 0}+</strong>
-                  <span>Destination Types</span>
-                </div>
-                <div className="tours-search-stat">
-                  <strong>24/7</strong>
-                  <span>Travel Support</span>
-                </div>
+                <div className="tours-search-stat"><strong>{rawDestinationCount || 0}+</strong><span>Destinations</span></div>
+                <div className="tours-search-stat"><strong>{countriesCount || 0}+</strong><span>Countries</span></div>
+                <div className="tours-search-stat"><strong>{regionsCount || 0}+</strong><span>Continents</span></div>
+                <div className="tours-search-stat"><strong>{rawTypeCount || 0}+</strong><span>Tour Types</span></div>
+                <div className="tours-search-stat"><strong>24/7</strong><span>Support</span></div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* FEATURED (ADMIN RECOMMENDED) */}
-      {showFeatured ? (
-        <section style={{ padding: '28px 24px 0', background: '#fff' }}>
-          <div style={{ maxWidth: '1152px', margin: '0 auto' }}>
-            <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-[0_20px_70px_rgba(2,8,23,0.08)]">
-              <button
-                type="button"
-                onClick={handleFeaturedClick}
-                className="w-full text-left block"
-              >
-                <div className="relative h-56 md:h-72" style={{ background: 'linear-gradient(135deg, #0c4a6e, #0ea5e9)' }}>
-                  {(() => {
-                    const src =
-                      getImageSrc(featuredTour.imageUrl) ||
-                      getImageSrc(featuredTour.coverimagae) ||
-                      (() => {
-                        try {
-                          const imgs = JSON.parse(featuredTour.tourImagesJson || '[]')
-                          return Array.isArray(imgs) && imgs.length > 0
-                            ? getImageSrc(imgs[0]?.url || imgs[0])
-                            : null
-                        } catch { return null }
-                      })()
-                    return src ? (
-                      <img
-                        src={src}
-                        alt={featuredTour.name}
-                        className="absolute inset-0 w-full h-full object-cover"
-                        onError={(e) => { e.currentTarget.style.display = 'none' }}
-                      />
-                    ) : null
-                  })()}
-                  <div className="absolute inset-0 bg-gradient-to-r from-slate-950/70 via-slate-950/35 to-slate-950/10" />
-                  <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-end">
-                    <div className="inline-flex items-center gap-2 w-fit rounded-full bg-white/15 border border-white/20 px-3 py-1 text-white/90 text-xs font-black mb-3">
-                      <Sparkles className="w-4 h-4" />
-                      {recommendedTourId && recommendedTourId !== 'null' && tours.find(x => x._id === recommendedTourId) ? 'Recommended' : 'Featured Tour'}
-                    </div>
-                    <h2 className="text-white font-black" style={{ fontFamily: FONT, fontSize: 'clamp(1.4rem, 2.8vw, 2.2rem)', lineHeight: 1.1, letterSpacing: '-0.02em' }}>
-                      {featuredTour.name}
-                    </h2>
-                    <div className="mt-3 flex flex-wrap gap-2 text-[12px]">
-                      {featuredTour.destination ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-white/15 border border-white/20 px-3 py-1 text-white/90 font-semibold">
-                          <MapPin className="w-3.5 h-3.5" />
-                          {featuredTour.destination}
-                        </span>
-                      ) : null}
-                      {typeof featuredTour.durationDays === 'number' ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-white/15 border border-white/20 px-3 py-1 text-white/90 font-semibold">
-                          <Clock className="w-3.5 h-3.5" />
-                          {featuredTour.durationDays} days
-                        </span>
-                      ) : null}
-                      {typeof featuredTour.price === 'number' ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-white/15 border border-white/20 px-3 py-1 text-white/90 font-semibold">
-                          <DollarSign className="w-3.5 h-3.5" />
-                          {featuredTour.price}
-                        </span>
-                      ) : null}
-                    </div>
-                    <div className="mt-5 inline-flex items-center gap-2 text-white font-black text-sm">
-                      View details
-                      <ArrowRight className="w-4 h-4" />
-                    </div>
+      {/* EXPLORE BY CONTINENT */}
+      <section style={{ padding: '36px 0 0', background: '#fff' }}>
+        <div style={{ maxWidth: '1152px', margin: '0 auto', padding: '0 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
+          <h2 style={{ fontSize: '1.3rem', fontWeight: 900, color: '#0c1f32', fontFamily: FONT, letterSpacing: '-0.02em' }}>Explore by Continent</h2>
+          <div style={{ display: 'flex', gap: '8px' }}>
+            <button
+              onClick={() => setContCarouselIdx(i => Math.max(0, i - 1))}
+              disabled={contCarouselIdx === 0}
+              style={{ width: '32px', height: '32px', borderRadius: '50%', background: contCarouselIdx === 0 ? '#f1f5f9' : 'white', border: '1.5px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.08)', cursor: contCarouselIdx === 0 ? 'default' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
+            >
+              <svg width="14" height="14" fill="none" stroke={contCarouselIdx === 0 ? '#94a3b8' : '#0369a1'} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" /></svg>
+            </button>
+            <button
+              onClick={() => setContCarouselIdx(i => Math.min(NAVBAR_CONTINENTS.length - contVisible, i + 1))}
+              disabled={contCarouselIdx >= NAVBAR_CONTINENTS.length - contVisible}
+              style={{ width: '32px', height: '32px', borderRadius: '50%', background: contCarouselIdx >= NAVBAR_CONTINENTS.length - contVisible ? '#f1f5f9' : 'white', border: '1.5px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.08)', cursor: contCarouselIdx >= NAVBAR_CONTINENTS.length - contVisible ? 'default' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, pointerEvents: contCarouselIdx >= NAVBAR_CONTINENTS.length - contVisible ? 'none' : 'auto' }}
+            >
+              <svg width="14" height="14" fill="none" stroke={contCarouselIdx >= NAVBAR_CONTINENTS.length - contVisible ? '#94a3b8' : '#0369a1'} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+        </div>
+        <style>{`
+          .cont-track { display: flex; gap: 14px; transition: transform 0.4s cubic-bezier(0.22,1,0.36,1); }
+          .cont-card { flex: 0 0 calc((100% - 4 * 14px) / 5); border-radius: 16px; overflow: hidden; position: relative; height: 130px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+          .cont-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.22); }
+          @media (max-width: 768px) {
+            .cont-card { flex: 0 0 calc((100% - 2 * 14px) / 3) !important; height: 110px; }
+          }
+          @media (max-width: 480px) {
+            .cont-card { flex: 0 0 calc((100% - 14px) / 2) !important; height: 100px; }
+          }
+        `}</style>
+        <div style={{ overflow: 'hidden', padding: '0 24px 24px', maxWidth: '1152px', margin: '0 auto' }}>
+          <div
+            className="cont-track"
+            style={{ transform: `translateX(calc(-${contCarouselIdx} * (calc((100% - ${(contVisible - 1)} * 14px) / ${contVisible}) + 14px)))` }}
+          >
+            {NAVBAR_CONTINENTS.map(cont => {
+              const img = CONTINENT_IMAGES[cont.slug]
+              return (
+                <div
+                  key={cont.slug}
+                  className="cont-card"
+                  onClick={() => navigate(`/discover/${cont.slug}`)}
+                >
+                  {img ? <img src={img} alt={cont.label} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg,#0c4a6e,#0ea5e9)' }} />}
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.1) 60%)' }} />
+                  <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '10px 12px' }}>
+                    <p style={{ color: 'white', fontWeight: 800, fontSize: '0.85rem', fontFamily: FONT, margin: 0, textShadow: '0 1px 4px rgba(0,0,0,0.5)' }}>{cont.label}</p>
                   </div>
                 </div>
-              </button>
-            </div>
+              )
+            })}
           </div>
-        </section>
-      ) : null}
+        </div>
+      </section>
 
       {/* TOURS GRID */}
       <section ref={toursSectionRef} style={{ padding: '48px 24px 64px', background: 'linear-gradient(180deg,#f0f9ff 0%,#e0f2fe 100%)', minHeight: '400px' }}>
         <div style={{ maxWidth: '1152px', margin: '0 auto' }}>
+
+          {!(selectedCategory || searchTerm || selectedCountry || selectedRegion || selectedDate) && (
+            <div style={{ marginBottom: '32px' }}>
+              <h2 style={{ fontSize: '1.6rem', fontWeight: 900, color: '#0c1f32', fontFamily: FONT, letterSpacing: '-0.02em' }}>All Tours</h2>
+              <p style={{ color: '#64748b', fontFamily: FONT, fontSize: '0.9rem', marginTop: '4px' }}>{tours.length} tour{tours.length !== 1 ? 's' : ''} available</p>
+            </div>
+          )}
 
           {(selectedCategory || searchTerm || selectedCountry || selectedRegion || selectedDate) && (
             <div style={{ marginBottom: '32px' }}>

@@ -38,6 +38,21 @@ const Home = () => {
   const [heroImageIndex, setHeroImageIndex] = useState(0)
   const heroVideoRef = useRef(null)
 
+  useEffect(() => {
+    const vid = heroVideoRef.current
+    if (!vid) return
+    const tryPlay = () => {
+      vid.currentTime = 65
+      vid.play().catch(() => {})
+    }
+    if (vid.readyState >= 2) {
+      tryPlay()
+    } else {
+      vid.addEventListener('canplay', tryPlay, { once: true })
+    }
+    return () => vid.removeEventListener('canplay', tryPlay)
+  }, [])
+
   const carouselImages = [
     'eva-darron-oCdVtGFeDC0-unsplash.jpg',
     'karl-paul-baldacchino-88GJt1cCKKs-unsplash.jpg',
@@ -128,7 +143,7 @@ const Home = () => {
           animation: fadeInOut 4s ease-in-out;
         }
         .home-hero-content {
-          padding-top: calc(7rem - 20px);
+          padding-top: calc(5rem - 20px);
           padding-left: 60px;
           padding-right: 60px;
           display: flex;
@@ -263,11 +278,12 @@ const Home = () => {
       }}>
         {/* HERO VIDEO BACKGROUND */}
         <video
+          key="hero-video"
           autoPlay
           muted
           playsInline
+          preload="auto"
           ref={heroVideoRef}
-          onLoadedMetadata={() => { if (heroVideoRef.current) heroVideoRef.current.currentTime = 65 }}
           onTimeUpdate={() => {
             if (heroVideoRef.current && heroVideoRef.current.currentTime >= 82) {
               heroVideoRef.current.currentTime = 65
@@ -480,63 +496,78 @@ const Home = () => {
         </div>
       </section>
 
-      {/* TOUR CATEGORIES SECTION - CLEAN CARD GRID */}
-      <section className="py-24 px-6 reveal-section" style={{ background: 'linear-gradient(160deg, #f0f9ff 0%, #dbeafe 100%)' }}>
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16 reveal-item">
+      {/* TOUR CATEGORIES SECTION - HORIZONTAL CAROUSEL */}
+      <section className="py-24 px-0 reveal-section" style={{ background: 'linear-gradient(160deg, #f0f9ff 0%, #dbeafe 100%)', overflow: 'hidden' }}>
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-12 reveal-item">
             <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', marginBottom: '12px' }}>
               Tour Categories
             </h2>
             <p style={{ fontSize: '1.05rem', color: '#587089', fontFamily: 'Inter, sans-serif', fontWeight: 500, lineHeight: 1.6 }}>
-              Explore our carefully curated selection of travel experiences tailored to every interest and travel style
+              Explore our carefully curated selection of travel experiences
             </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal-section">
-            {tourCategories.map((category, i) => (
-              <div key={i} className="reveal-item group cursor-pointer" onClick={() => window.location.href = `/tours?category=${category.value}`}>
-                {/* IMAGE CARD */}
-                <div
-                  className="rounded-2xl overflow-hidden mb-6 transition-all duration-500 cursor-pointer"
-                  style={{
-                    boxShadow: '0 8px 24px rgba(14, 165, 233, 0.08)',
-                    height: '240px'
-                  }}
-                >
-                  <img
-                    src={`/images/${category.img}`}
-                    alt={category.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                </div>
+        </div>
 
-                {/* TEXT CONTENT - BELOW IMAGE */}
-                <div>
-                  <h3 style={{
-                    fontSize: '1.1rem',
-                    fontWeight: 800,
-                    color: '#0c1f32',
-                    letterSpacing: '-0.01em',
-                    fontFamily: 'Inter, sans-serif',
-                    marginBottom: '8px',
-                    lineHeight: 1.25
-                  }}>
-                    {category.title}
-                  </h3>
-                  <p style={{
-                    fontSize: '0.95rem',
-                    color: '#587089',
-                    fontFamily: 'Inter, sans-serif',
-                    lineHeight: 1.6,
-                    fontWeight: 400
-                  }}>
-                    {category.desc}
-                  </p>
+        {/* Carousel */}
+        {(() => {
+          const [catIdx, setCatIdx] = React.useState(0)
+          const [visibleCount, setVisibleCount] = React.useState(3)
+
+          React.useEffect(() => {
+            const update = () => {
+              if (window.innerWidth < 480) setVisibleCount(1)
+              else if (window.innerWidth < 768) setVisibleCount(2)
+              else setVisibleCount(3)
+            }
+            update()
+            window.addEventListener('resize', update)
+            return () => window.removeEventListener('resize', update)
+          }, [])
+
+          const maxIdx = tourCategories.length - visibleCount
+          const canPrev = catIdx > 0
+          const canNext = catIdx < maxIdx
+          return (
+            <div style={{ position: 'relative' }}>
+              <button
+                onClick={() => setCatIdx(i => Math.max(0, i - 1))}
+                disabled={!canPrev}
+                style={{ position: 'absolute', left: '8px', top: '50%', transform: 'translateY(-50%)', zIndex: 10, width: '40px', height: '40px', borderRadius: '50%', background: canPrev ? 'white' : 'rgba(255,255,255,0.5)', border: '2px solid rgba(14,165,233,0.2)', boxShadow: '0 4px 16px rgba(0,0,0,0.12)', cursor: canPrev ? 'pointer' : 'default', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+              >
+                <svg width="16" height="16" fill="none" stroke={canPrev ? '#0369a1' : '#94a3b8'} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" /></svg>
+              </button>
+              <button
+                onClick={() => setCatIdx(i => Math.min(maxIdx, i + 1))}
+                disabled={!canNext}
+                style={{ position: 'absolute', right: '8px', top: '50%', transform: 'translateY(-50%)', zIndex: 10, width: '40px', height: '40px', borderRadius: '50%', background: canNext ? 'white' : 'rgba(255,255,255,0.5)', border: '2px solid rgba(14,165,233,0.2)', boxShadow: '0 4px 16px rgba(0,0,0,0.12)', cursor: canNext ? 'pointer' : 'default', display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: canNext ? 'auto' : 'none' }}
+              >
+                <svg width="16" height="16" fill="none" stroke={canNext ? '#0369a1' : '#94a3b8'} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>
+              </button>
+              <div style={{ overflow: 'hidden', padding: '0 56px' }}>
+                <div style={{ display: 'flex', gap: '16px', transition: 'transform 0.4s cubic-bezier(0.22,1,0.36,1)', transform: `translateX(calc(-${catIdx} * (100% / ${visibleCount} + 16px / ${visibleCount})))` }}>
+                  {tourCategories.map((category, i) => (
+                    <div
+                      key={i}
+                      className="group cursor-pointer"
+                      onClick={() => window.location.href = `/tours?category=${category.value}`}
+                      style={{ flex: `0 0 calc(${100 / visibleCount}% - ${16 * (visibleCount - 1) / visibleCount}px)`, minWidth: 0 }}
+                    >
+                      <div className="rounded-2xl overflow-hidden transition-all duration-500" style={{ boxShadow: '0 8px 24px rgba(14,165,233,0.08)', height: visibleCount === 1 ? '340px' : '300px', position: 'relative' }}>
+                        <img src={`/images/${category.img}`} alt={category.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 55%)' }} />
+                        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '20px 16px' }}>
+                          <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'white', fontFamily: 'Inter, sans-serif', marginBottom: '6px', textShadow: '0 2px 8px rgba(0,0,0,0.4)' }}>{category.title}</h3>
+                          <p style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.85)', fontFamily: 'Inter, sans-serif', lineHeight: 1.5 }}>{category.desc}</p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
+            </div>
+          )
+        })()}
       </section>
 
       {/* WHY FOREVER YOUNG TOURS SECTION - UNIQUE SPLIT DESIGN */}
@@ -602,34 +633,38 @@ const Home = () => {
             <p style={{ fontSize: '1.05rem', color: '#587089', textAlign: 'center', fontFamily: 'Inter, sans-serif', fontWeight: 500, maxWidth: '700px', margin: '0 auto' }}>Explore handpicked destinations across Africa and beyond, curated for unforgettable adventures</p>
           </div>
 
-          {/* Region Tabs — all same style, active = blue bg + white text */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px', marginBottom: '48px' }} className="reveal-item">
-            {featuredTabs.map(tab => {
-              const isActive = selectedRegion === tab.value
-              return (
-                <button
-                  key={tab.value}
-                  onClick={() => setSelectedRegion(tab.value)}
-                  style={{
-                    padding: 'clamp(7px, 1.5vw, 9px) clamp(14px, 3vw, 24px)',
-                    borderRadius: '9999px',
-                    fontFamily: 'Inter, sans-serif',
-                    fontSize: 'clamp(0.78rem, 2vw, 0.9rem)',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    transition: 'all 0.2s ease',
-                    border: isActive ? 'none' : '2px solid #d1d5db',
-                    background: isActive ? 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)' : '#f9fafb',
-                    color: isActive ? '#ffffff' : '#374151',
-                    boxShadow: isActive ? '0 4px 14px rgba(14,165,233,0.35)' : 'none',
-                    transform: isActive ? 'translateY(-1px)' : 'translateY(0)',
-                    whiteSpace: 'nowrap'
-                  }}
-                >
-                  {tab.label}
-                </button>
-              )
-            })}
+          {/* Region Tabs — pill bar with underline active indicator */}
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '48px' }} className="reveal-item">
+            <div style={{ display: 'inline-flex', background: 'white', borderRadius: '9999px', padding: '6px 8px', boxShadow: '0 2px 16px rgba(14,165,233,0.10)', border: '1px solid rgba(14,165,233,0.12)', gap: '2px', flexWrap: 'wrap', justifyContent: 'center' }}>
+              {featuredTabs.map(tab => {
+                const isActive = selectedRegion === tab.value
+                return (
+                  <button
+                    key={tab.value}
+                    onClick={() => setSelectedRegion(tab.value)}
+                    style={{
+                      position: 'relative',
+                      padding: '8px 22px',
+                      borderRadius: '9999px',
+                      fontFamily: 'Inter, sans-serif',
+                      fontSize: 'clamp(0.78rem, 2vw, 0.9rem)',
+                      fontWeight: isActive ? 700 : 500,
+                      cursor: 'pointer',
+                      border: 'none',
+                      background: 'transparent',
+                      color: isActive ? '#0369a1' : '#374151',
+                      transition: 'color 0.2s',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {tab.label}
+                    {isActive && (
+                      <span style={{ position: 'absolute', bottom: '2px', left: '50%', transform: 'translateX(-50%)', width: '28px', height: '3px', borderRadius: '9999px', background: 'linear-gradient(90deg, #0ea5e9, #0369a1)', display: 'block' }} />
+                    )}
+                  </button>
+                )
+              })}
+            </div>
           </div>
 
           {/* Country Cards */}
@@ -642,7 +677,7 @@ const Home = () => {
                 { name: 'Kenya',        img: 'Kenya.jpg',       desc: 'Safari capital of the world — the Maasai Mara and coastal paradise.', href: '/subdomains/country/discover-ke' },
                 { name: 'Ghana',        img: 'Ghana.jpg',       desc: 'Gateway to West Africa — rich history, vibrant culture, warm hospitality.', href: '/subdomains/country/discover-gh' },
                 { name: 'Morocco',      img: 'Morroco.jpg',     desc: 'Where the Sahara meets the Atlantic — ancient medinas and golden dunes.', href: '/subdomains/country/discover-ma' },
-                { name: 'Tanzania',     img: 'Tanzania.jpg',    desc: 'Serengeti, Kilimanjaro, and Zanzibar — Africa\'s crown jewel.', href: '/subdomains/country/discover-tz' },
+                { name: 'Tanzania',     img: 'tanzania.jpg',    desc: 'Serengeti, Kilimanjaro, and Zanzibar — Africa\'s crown jewel.', href: '/subdomains/country/discover-tz' },
               ],
               Caribbean: [
                 { name: 'Jamaica',         img: 'jamaica.jpg',         desc: 'Reggae rhythms, Blue Mountains, and white-sand beaches at Negril and Montego Bay.', href: '/discover/caribbean' },
