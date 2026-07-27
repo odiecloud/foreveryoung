@@ -331,7 +331,7 @@ const Home = () => {
             transition: 'opacity 0.35s ease-in'
           }}
         >
-          <source src="/video/Beauty is Africa.mp4" type="video/mp4" />
+          <source src="https://foreveryoung-assets.s3.eu-north-1.amazonaws.com/video/Beauty-is-Africa.mp4" type="video/mp4" />
         </video>
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.25) 0%, rgba(3,105,161,0.2) 60%, rgba(14,165,233,0.15) 100%)', zIndex: 2, opacity: heroVideoReady ? 1 : 0, transition: 'opacity 0.35s ease-in' }} />
 
