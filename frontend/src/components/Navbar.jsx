@@ -7,10 +7,41 @@ import { FaGlobeEurope, FaGlobeAsia } from "react-icons/fa";
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
+const LeafArrow = ({ color = 'currentColor', className = '', style = {} }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="9" height="6" fill="none" className={className} style={{ flexShrink: 0, transition: 'transform 0.2s ease', transformOrigin: 'center', transform: 'rotate(0deg)', ...style }}>
+    <path fill={color} fillRule="evenodd" d="M5.088 4.318c1.746-.244 3.467-1.646 3.38-4.296-1.937-.21-3.714 1.097-4.233 2.81C3.714 1.102 1.958-.18.002.03c-.055 2.56 1.501 3.9 3.09 4.24-.1.34-.016.724.253.993l.737.737.74-.74a1 1 0 0 0 .266-.941" clipRule="evenodd" />
+  </svg>
+)
+
+const CONTINENT_IMAGES = {
+  'Africa':          '/images/africa.jpg',
+  'Asia':            '/images/christian-joudrey-9bdt03k4ujw-unsplash.jpg',
+  'Asia Pacific':    '/images/philip-davis-D36S9FOHl-g-unsplash.jpg',
+  'Caribbean':       '/images/stlucia.jpg',
+  'Central America': '/images/costarica.jpg',
+  'Europe':          '/images/joss-woodhead-3wFRlwS91yk-unsplash.jpg',
+  'Middle East':     '/images/abdulrhman-alkhnaifer-kUANvJwGN4M-unsplash.jpg',
+  'North America':   '/images/sophia-simoes-caxORE4n3ic-unsplash.jpg',
+  'South America':   '/images/lisanto-D-zjBZPoWGk-unsplash.jpg',
+}
+
+const CONTINENT_DESCS = {
+  'Africa':          'Safaris, ancient cultures, and breathtaking landscapes across 54 nations.',
+  'Asia':            'Ancient temples, vibrant cities, and diverse cultures from India to Japan.',
+  'Asia Pacific':    'Great Barrier Reef, Māori culture, and Pacific island paradise.',
+  'Caribbean':       'Turquoise waters, reggae rhythms, and island escapes.',
+  'Central America': 'Rainforests, volcanoes, and pristine Pacific and Caribbean coasts.',
+  'Europe':          'Iconic cities, world-class art, and centuries of history.',
+  'Middle East':     'Ancient wonders, luxury deserts, and legendary hospitality.',
+  'North America':   'Grand Canyon, NYC skyline, and epic road trips.',
+  'South America':   'Amazon rainforest, Machu Picchu, and Carnival in Rio.',
+}
+
 const Navbar = ({ topbarVisible }) => {
   const location = useLocation()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const [hoveredContinent, setHoveredContinent] = useState('Africa')
   const [activeSubmenu, setActiveSubmenu] = useState(null)
 
   const DARK_HERO_PAGES = ['/', '/tours', '/solutions', '/travel', '/calendar', '/membership', '/blog', '/tours/all', '/tours/signature-circuits', '/tours/by-country', '/tours/by-category', '/tours/group-travel', '/tours/custom-tours', '/tours/corporate-mice', '/tours/travel-services']
@@ -151,7 +182,7 @@ const Navbar = ({ topbarVisible }) => {
           overflow: visible;
         }
         .fyt-header.scrolled {
-          background: rgba(255,255,255,0.82) !important;
+          background: rgba(255,255,255,0.92) !important;
           backdrop-filter: blur(28px) saturate(200%) !important;
           -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
           box-shadow: 0 4px 32px rgba(14,165,233,0.13) !important;
@@ -379,9 +410,9 @@ const Navbar = ({ topbarVisible }) => {
         .fyt-nav-item { position: relative; }
         .fyt-dropdown {
           position: absolute;
-          top: calc(100% + 8px);
+          top: calc(100% + 12px);
           left: 50%;
-          transform: translateX(-50%) translateY(-12px);
+          transform: translateX(-50%);
           background: rgba(255,255,255,0.99);
           backdrop-filter: blur(16px);
           -webkit-backdrop-filter: blur(16px);
@@ -389,7 +420,7 @@ const Navbar = ({ topbarVisible }) => {
           border: 1px solid rgba(14,165,233,0.15);
           box-shadow: 0 20px 56px rgba(14,165,233,0.18), 0 4px 16px rgba(0,0,0,0.10);
           min-width: 260px;
-          z-index: 10000;
+          z-index: 10002;
           padding: 10px;
           opacity: 0;
           visibility: hidden;
@@ -401,8 +432,15 @@ const Navbar = ({ topbarVisible }) => {
           opacity: 1;
           visibility: visible;
           pointer-events: all;
-          transform: translateX(-50%) translateY(0);
+          transform: translateX(-50%);
           transition-delay: 0s, 0s, 0s;
+        }
+        .fyt-dropdown-arrow {
+          transition: transform 0.2s ease;
+          display: inline-flex;
+        }
+        .fyt-nav-item:hover .fyt-dropdown-arrow {
+          transform: rotate(180deg);
         }
         /* Desktop dropdown — smooth CSS transition with delay */
         .fyt-nav-item {
@@ -440,6 +478,10 @@ const Navbar = ({ topbarVisible }) => {
           color: #000000; flex-shrink: 0; display: flex; align-items: center;
         }
 
+        @keyframes contImgFade {
+          from { opacity: 0; transform: scale(1.04); }
+          to   { opacity: 1; transform: scale(1); }
+        }
         /* Hero text responsive */
         @media (max-width: 480px) {
           .hero-tagline { font-size: 1.55rem !important; }
@@ -457,7 +499,7 @@ const Navbar = ({ topbarVisible }) => {
 
       {/* MOBILE FLOATING DRAWER */}
       <div className={`fyt-drawer ${mobileMenuOpen ? 'open' : ''}${activeSubmenu ? ' has-sub' : ''}`}
-        style={{ top: topbarVisible ? '96px' : '68px' }}
+        style={{ top: topbarVisible ? '96px' : '64px' }}
       >
         {/* ── MAIN LIST ── */}
         <div className="fyt-drawer-main">
@@ -486,9 +528,7 @@ const Navbar = ({ topbarVisible }) => {
                     </span>
                     {item.label}
                   </span>
-                  <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{ flexShrink: 0, opacity: 0.5 }}>
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-                  </svg>
+                      <LeafArrow color={activeSubmenu === item.label ? '#0369a1' : '#64748b'} />
                 </button>
               ) : (
                 <Link to={item.to}
@@ -534,7 +574,9 @@ const Navbar = ({ topbarVisible }) => {
       </div>
 
       {/* HEADER */}
-      <header className={`fyt-header ${opaque ? 'scrolled' : 'top'}${mobileMenuOpen ? ' menu-open' : ''}`} style={{ paddingTop: topbarVisible ? '32px' : '0px' }}>
+      <header className={`fyt-header ${opaque ? 'scrolled' : 'top'}${mobileMenuOpen ? ' menu-open' : ''}`}
+        style={{ paddingTop: topbarVisible ? '32px' : '0px' }}
+      >
         <div className="fyt-header-inner" style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 20px' }}>
 
           {/* DESKTOP */}
@@ -564,18 +606,59 @@ const Navbar = ({ topbarVisible }) => {
                         onMouseLeave={e => { e.currentTarget.style.color = textColor; e.currentTarget.style.background = 'transparent' }}
                       >
                         {item.label}
-                        {item.hasDropdown && <HiChevronDown size={15} style={{ color: iconColor, transition: 'color 0.3s' }} />}
+                        {item.hasDropdown && <LeafArrow color={iconColor} className="fyt-dropdown-arrow" />}
                       </Link>
                       {item.hasDropdown && (
-                        <div className="fyt-dropdown">
-                          <div className="fyt-dropdown-grid">
-                            {item.dropdownItems?.map(sub => (
-                              <Link key={sub.to} to={sub.to} className="fyt-dropdown-link">
-                                {sub.icon && <span className="fyt-icon">{sub.icon}</span>}
-                                {sub.label}
-                              </Link>
-                            ))}
-                          </div>
+                        <div className="fyt-dropdown" style={item.label === 'Discover' ? { minWidth: '680px', padding: '16px', overflow: 'visible' } : {}}>
+                          {item.label === 'Discover' ? (
+                            <div style={{ display: 'flex', gap: '16px', alignItems: 'stretch' }}>
+                              {/* Left: 2-col continent grid */}
+                              <div style={{ flex: '0 0 320px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px', alignContent: 'start' }}>
+                                {item.dropdownItems?.map(sub => (
+                                  <Link
+                                    key={sub.to} to={sub.to}
+                                    style={{
+                                      display: 'flex', alignItems: 'center', gap: '8px',
+                                      padding: '9px 12px', borderRadius: '10px',
+                                      fontFamily: FONT, fontWeight: 600, fontSize: '0.88rem',
+                                      textDecoration: 'none',
+                                      background: hoveredContinent === sub.label ? '#f0f9ff' : 'transparent',
+                                      color: hoveredContinent === sub.label ? '#0369a1' : '#0c1f32',
+                                      transition: 'background 0.15s, color 0.15s',
+                                      whiteSpace: 'nowrap',
+                                    }}
+                                    onMouseEnter={() => setHoveredContinent(sub.label)}
+                                  >
+                                    <span style={{ color: hoveredContinent === sub.label ? '#0369a1' : '#64748b', display: 'flex', flexShrink: 0 }}>{sub.icon}</span>
+                                    {sub.label}
+                                  </Link>
+                                ))}
+                              </div>
+                              {/* Right: image panel with padding so it doesn't touch edges */}
+                              <div style={{ flex: 1, borderRadius: '14px', overflow: 'hidden', position: 'relative', minHeight: '280px' }}>
+                                <img
+                                  key={hoveredContinent}
+                                  src={CONTINENT_IMAGES[hoveredContinent] || '/images/africa.jpg'}
+                                  alt={hoveredContinent}
+                                  style={{ width: '100%', height: '100%', objectFit: 'cover', animation: 'contImgFade 0.3s ease', display: 'block' }}
+                                />
+                                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.68) 0%, transparent 55%)' }} />
+                                <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '16px 18px' }}>
+                                  <p style={{ color: 'white', fontWeight: 800, fontSize: '1rem', fontFamily: FONT, margin: '0 0 4px' }}>{hoveredContinent}</p>
+                                  <p style={{ color: 'rgba(255,255,255,0.82)', fontSize: '0.78rem', fontFamily: FONT, margin: 0, lineHeight: 1.5 }}>{CONTINENT_DESCS[hoveredContinent]}</p>
+                                </div>
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="fyt-dropdown-grid">
+                              {item.dropdownItems?.map(sub => (
+                                <Link key={sub.to} to={sub.to} className="fyt-dropdown-link">
+                                  {sub.icon && <span className="fyt-icon">{sub.icon}</span>}
+                                  {sub.label}
+                                </Link>
+                              ))}
+                            </div>
+                          )}
                         </div>
                       )}
                     </>

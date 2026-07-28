@@ -336,7 +336,7 @@ const Home = () => {
                 wordSpacing: '0.1em'
               }}
             >
-              <span style={{ fontWeight: 300, letterSpacing: '0.04em', fontFamily: "'Copperplate Light', 'Copperplate Gothic Light', 'Copperplate', sans-serif" }}>Discover</span> The World
+              <span style={{ fontWeight: 300, letterSpacing: '0.04em', fontFamily: "'Copperplate Light', 'Copperplate Gothic Light', 'Copperplate', sans-serif" }}>Discover</span> <span style={{ fontWeight: 700 }}>The World</span>
             </h1>
             <p
               className="text-white mb-6 leading-relaxed"
@@ -650,7 +650,7 @@ const Home = () => {
           {/* SECTION HEADER */}
           <div className="text-center mb-14 reveal-item">
             <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', marginBottom: '12px' }}>Featured Destinations</h2>
-            <p style={{ fontSize: '1.05rem', color: '#587089', textAlign: 'center', fontFamily: 'Inter, sans-serif', fontWeight: 500, maxWidth: '700px', margin: '0 auto' }}>Explore handpicked destinations across Africa and beyond, curated for unforgettable adventures</p>
+            <p style={{ fontSize: '1.05rem', color: '#587089', fontFamily: 'Inter, sans-serif', fontWeight: 500, maxWidth: '700px', margin: '0 auto' }}>Explore handpicked destinations across Africa and beyond, curated for unforgettable adventures</p>
           </div>
 
           {/* Region Tabs — pill bar with underline active indicator */}
@@ -926,53 +926,52 @@ const Home = () => {
         </div>
       </section>
 
-      {/* READY TO EXPLORE SECTION - EXTENDED IMAGE CARD */}
-      <section className="py-20 px-6" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
+      {/* READY TO EXPLORE SECTION - TEXT LEFT, IMAGE CARD RIGHT */}
+      <section className="py-16 px-6" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
         <div className="max-w-6xl mx-auto">
-          <div
-            className="rounded-3xl border overflow-hidden group transition-all hover:shadow-2xl relative h-96 lg:h-96"
-            style={{
-              border: '2px solid rgba(14, 165, 233, 0.15)',
-              boxShadow: '0 10px 40px rgba(14, 165, 233, 0.08)'
-            }}
-          >
-            {/* Background Image */}
-            <img
-              src="/images/pietro-de-grandi-T7K4aEPoGGk-unsplash.jpg"
-              alt="Ready to Explore"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            />
-            {/* Gradient Overlay */}
-            <div style={{
-              position: 'absolute',
-              inset: 0,
-              background: 'linear-gradient(135deg, rgba(12,74,110,0.5) 0%, rgba(3,105,161,0.4) 60%, rgba(14,165,233,0.3) 100%)'
-            }}></div>
-            
-            {/* Content Overlay */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-center text-white px-6 lg:px-12">
-                <h2 className="text-4xl lg:text-5xl font-black mb-4" style={{ fontFamily: 'Inter, sans-serif', textShadow: '0 4px 12px rgba(0, 0, 0, 0.3)' }}>Ready to Explore?</h2>
-                <p className="text-lg lg:text-xl opacity-95 font-semibold mb-8" style={{ fontFamily: 'Inter, sans-serif', textShadow: '0 2px 8px rgba(0, 0, 0, 0.3)' }}>
-                  Join thousands of travelers discovering the world while unlocking business opportunities.
+          <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-12">
+            <div className="w-full lg:w-1/2" style={{ minWidth: 0 }}>
+              <div style={{ maxWidth: '520px' }}>
+                <h2 className="text-3xl lg:text-4xl font-black mb-5" style={{ fontFamily: 'Inter, sans-serif', color: '#0f172a', lineHeight: 1.1 }}>Ready to explore?</h2>
+                <p className="text-base lg:text-lg opacity-95 mb-8" style={{ fontFamily: 'Inter, sans-serif', color: '#334155', lineHeight: 1.8 }}>
+                  Discover how our curated travel experiences connect you to authentic destinations, memorable adventures, and powerful business opportunities — all in one seamless journey.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center flex-wrap">
+                <div className="flex flex-col sm:flex-row gap-4 flex-wrap">
                   <a
                     href="/membership"
-                    className="inline-flex items-center gap-2 py-4 px-8 rounded-full text-sky-600 font-bold text-base transition-all hover:shadow-lg hover:-translate-y-0.5 bg-white hover:bg-opacity-95"
+                    className="inline-flex items-center justify-center gap-2 py-4 px-8 rounded-full font-bold text-base transition-all hover:-translate-y-0.5"
                     style={{
-                      boxShadow: '0 4px 15px rgba(0, 0, 0, 0.2)'
+                      background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
+                      color: '#ffffff',
+                      boxShadow: '0 12px 30px rgba(14, 165, 233, 0.25)'
                     }}
                   >
                     Become a Member
                   </a>
                   <a
                     href="/tours"
-                    className="inline-flex items-center gap-2 py-4 px-8 rounded-full font-bold text-base transition-all hover:shadow-lg hover:-translate-y-0.5 border-2 border-white text-white bg-transparent hover:bg-white hover:bg-opacity-10"
+                    className="inline-flex items-center justify-center gap-2 py-4 px-8 rounded-full font-bold text-base transition-all hover:-translate-y-0.5"
+                    style={{
+                      background: 'rgba(255, 255, 255, 0.92)',
+                      color: '#0f172a',
+                      border: '2px solid rgba(14, 165, 233, 0.16)',
+                      boxShadow: '0 10px 24px rgba(15, 23, 42, 0.08)'
+                    }}
                   >
                     Explore Tours
                   </a>
                 </div>
+              </div>
+            </div>
+
+            <div className="w-full lg:w-1/2 flex justify-end" style={{ minWidth: 0 }}>
+              <div className="rounded-3xl overflow-hidden shadow-2xl" style={{ border: '2px solid rgba(14, 165, 233, 0.14)', background: '#ffffff', width: '100%', maxWidth: '560px', minHeight: '340px' }}>
+                <img
+                  src="/images/pietro-de-grandi-T7K4aEPoGGk-unsplash.jpg"
+                  alt="Ready to Explore"
+                  className="w-full h-full object-cover"
+                  style={{ minHeight: '340px' }}
+                />
               </div>
             </div>
           </div>
