@@ -1,101 +1,77 @@
 [
   {
-    "name": "Beautiful Vermont: Green Mountains & Charm",
-    "slug": "beautiful-vermont-green-mountains-charm",
-    "shortDescription": "Discover the beauty of Vermont on this 9-day tour. Visit Shelburne Museum, cruise Lake Champlain, tour maple farms, explore Stowe Village, and taste Ben & Jerry's ice cream!",
-    "description": "Experience the beauty and charm of the Green Mountain State on this 9-day guided bus tour! Explore the unique Shelburne Museum with its 39 antique buildings and 220-foot steamboat. Enjoy a scenic dinner cruise on beautiful Lake Champlain. Visit the Rock of Ages Granite Quarry and see how real Vermont Maple Syrup is made. Tour charming Stowe Village, browse the Vermont History Museum, and enjoy a taste of Ben & Jerry's Ice Cream. This tour captures the essence of Vermont's natural beauty and small-town charm.",
-    "bestFor": "Nature, Scenery, History, Food, Shopping",
-    "destination": "Shelburne, Burlington, Montpelier, Stowe",
+    "name": "Amelia Island, St. Augustine & Jacksonville",
+    "slug": "amelia-island-st-augustine-jacksonville",
+    "shortDescription": "Explore Florida's historic coast on this 5-day tour. Visit America's oldest city St. Augustine, beautiful Amelia Island, and Jacksonville with a narrated river cruise!",
+    "description": "This bus tour to Florida takes you to three exciting warm-weather destinations: Amelia Island, Saint Augustine, and Jacksonville! Enjoy the age-old splendor of Saint Augustine, the first and oldest city in America. Take a guided tour of the city and shop historic George Street. Visit the famous Fountain of Youth. Continue to the beautiful Atlantic barrier island of Amelia Island for a guided tour and stroll along stunning Fernandina Beach. Finally, visit Jacksonville with a guided tour and a narrated cruise along the St. Johns River. With optional visits to the Clara White Mission Museum and a full-day Trolley Tour of St. Augustine, this Florida vacation package is a perfect getaway for your group!",
+    "bestFor": "History, Beaches, Sightseeing, Shopping, Culture",
+    "destination": "Amelia Island, St. Augustine, Jacksonville, Florida",
     "destinationCountry": "United States",
     "region": "North America",
     "category": "cultural_tours",
     "price": 0,
-    "durationDays": 9,
-    "durationNights": 8,
-    "startDate": "2027-05-07",
-    "endDate": "2027-10-15",
-    "heroEyebrow": "The Green Mountain State",
-    "heroTitle": "Beautiful Vermont — 9 Days",
-    "heroDescription": "Discover the beauty and charm of Vermont on this 9-day tour. Explore Shelburne Museum, cruise Lake Champlain, taste maple syrup, and visit Ben & Jerry's. The ultimate New England escape!",
+    "durationDays": 5,
+    "durationNights": 4,
+    "startDate": "2027-01-08",
+    "endDate": "2027-12-10",
+    "heroEyebrow": "Florida's Historic Coast",
+    "heroTitle": "Amelia Island, St. Augustine & Jacksonville — 5 Days",
+    "heroDescription": "Explore Florida's historic coast on this 5-day tour. Visit America's oldest city St. Augustine, beautiful Amelia Island, and Jacksonville with a narrated river cruise.",
     "inclusions": [
       "Deluxe motorcoach transportation — video and restroom equipped, 54 seats",
-      "8 nights quality lodging in Vermont",
+      "4 nights quality lodging in the Jacksonville area",
       "All breakfasts (except departure day) and most dinners",
-      "Shelburne Museum admission — 45 acres, 39 buildings, 150,000 items",
-      "Church Street Marketplace visit in Burlington",
-      "Scenic dinner cruise on Lake Champlain with entertainment",
-      "Vermont Granite Museum admission",
-      "Hope Cemetery tour",
-      "Vermont History Museum admission",
-      "Goodrich's Maple Farm sugarhouse tour with samples",
-      "Cold Hollow Cider Mill tasting",
-      "Stowe Village visit",
-      "Ben & Jerry's Ice Cream Factory tour with sample",
-      "National Civil War Museum admission",
-      "Saratoga Gaming visit",
-      "Hershey's Chocolate World visit",
-      "Dinner party with entertainment",
+      "Guided tour of Amelia Island",
+      "Visit to Fernandina Beach Historical District",
+      "Guided tour of St. Augustine",
+      "Free time on historic St. George Street",
+      "Visit to Fountain of Youth",
+      "Guided tour of Jacksonville",
+      "Narrated cruise on the St. Johns River",
+      "Dinner Party with Entertainment",
       "Professional English-speaking guides throughout"
     ],
     "exclusions": [
       "Meals not specified in itinerary",
       "Personal expenses and souvenirs",
+      "Optional Clara White Mission Museum visit (available at additional cost)",
+      "Optional full-day Trolley Tour of St. Augustine (available at additional cost)",
       "Travel insurance (recommended)",
       "Gratuities for guides and drivers"
     ],
     "inclusionDetails": {
       "transport": "Deluxe motorcoach transportation — video and restroom equipped, 54 seats. Professional driver included throughout the tour.",
-      "meals": "All breakfasts included (except on departure day) and most dinners at quality local restaurants. Special Dinner Cruise on Lake Champlain included on Day 4 with entertainment.",
-      "permitsAndFees": "All entry fees to attractions listed in the itinerary are included — including Shelburne Museum, Vermont Granite Museum, Hope Cemetery, Vermont History Museum, Goodrich's Maple Farm, Cold Hollow Cider Mill, Ben & Jerry's Ice Cream Factory, National Civil War Museum, and Hershey's Chocolate World.",
-      "experiences": "Shelburne Museum tour; Church Street Marketplace; dinner cruise on Lake Champlain with entertainment; Vermont Granite Museum; Hope Cemetery tour; Vermont History Museum; Goodrich's Maple Farm sugarhouse tour with samples; Cold Hollow Cider Mill tasting; Stowe Village visit; Ben & Jerry's Ice Cream Factory tour with sample; National Civil War Museum; Saratoga Gaming; Hershey's Chocolate World; dinner party with entertainment.",
+      "meals": "All breakfasts included (except on departure day) and most dinners at quality local restaurants.",
+      "permitsAndFees": "All entry fees to attractions listed in the itinerary are included — including Fountain of Youth, guided tours, and river cruise.",
+      "experiences": "Guided tour of Amelia Island; Fernandina Beach Historical District; guided tour of St. Augustine; historic St. George Street; Fountain of Youth; guided tour of Jacksonville; narrated St. Johns River cruise; dinner party with entertainment.",
       "flights": "Not included in this tour. Tour is ground transportation only.",
       "insurance": "Not included. Travel insurance is highly recommended and can be arranged separately.",
-      "personalExpensesNote": "Tips, souvenirs, optional activities, meals not specified, and casino gaming are at your own expense."
+      "personalExpensesNote": "Tips, souvenirs, optional activities (Clara White Mission Museum, Trolley Tour), and meals not specified are at your own expense."
     },
-    "inclusionsSummary": "All breakfasts, most dinners, 8 nights lodging, deluxe motorcoach, Shelburne Museum, Lake Champlain dinner cruise, maple farm, cider mill, and Ben & Jerry's tour included.",
+    "inclusionsSummary": "All breakfasts, most dinners, 4 nights lodging, deluxe motorcoach, guided tours, Fountain of Youth, and St. Johns River cruise included.",
     "itinerary": [
       {
         "day": 1,
-        "title": "Journey to Vermont",
-        "description": "Board your spacious, video and restroom-equipped motorcoach and set off for beautiful Vermont! Tonight, check into an en route hotel for a good night's rest."
+        "title": "Arrival in Jacksonville",
+        "description": "Board your spacious, video and restroom-equipped motorcoach and set off for the sunshine of Jacksonville, Florida! Upon arrival, enjoy a leisurely Dinner at a local restaurant, then check into your Jacksonville area hotel for a four-night stay."
       },
       {
         "day": 2,
-        "title": "National Civil War Museum",
-        "description": "After enjoying a Continental Breakfast, depart for the National Civil War Museum in Harrisburg, PA. Later in the day, enjoy Dinner and check into your en route hotel."
+        "title": "Amelia Island & Fernandina Beach",
+        "description": "After a Continental Breakfast, enjoy a scenic drive along the coast accompanied by your guide. Learn about the Kingsley Plantation and Florida's unusual history as you head to Amelia Island, the southernmost of the Atlantic coast barrier islands. After taking a Guided Tour of this beautiful island, visit the historical district in Fernandina Beach and have an opportunity to stroll along this stunning beach. This evening, enjoy a Dinner Party with Entertainment."
       },
       {
         "day": 3,
-        "title": "Arrival in Vermont",
-        "description": "After enjoying a Continental Breakfast, arrive in the beautiful state of Vermont! Dine at a local restaurant tonight before enjoying your four-night stay."
+        "title": "St. Augustine & Fountain of Youth",
+        "description": "Today after enjoying a Continental Breakfast, take a Guided Tour of charming St. Augustine, America's 1st city. Later, enjoy lunch on your own and free time to browse the shops on historic St. George Street. Next, stop for a visit to the famous Fountain of Youth. Tonight, relax and enjoy Dinner at a local area restaurant."
       },
       {
         "day": 4,
-        "title": "Shelburne Museum & Lake Champlain Cruise",
-        "description": "After enjoying a Continental Breakfast, depart for the Shelburne Museum. This outdoor museum spans 45 acres with 39 antique buildings, including a schoolhouse, jail, lighthouse, railroad station, barns, and a 220-foot steamboat. With a collection of 150,000 items, it's a stunning attraction. Next, head to downtown Burlington's Church Street Marketplace — an award-winning open-air mall with over 100 places to shop and dine. This evening, enjoy a scenic Dinner Cruise on beautiful Lake Champlain, complete with entertainment and dance floor."
+        "title": "Jacksonville & St. Johns River Cruise",
+        "description": "Today, enjoy a Continental Breakfast and start the day with a Guided Tour of beautiful Jacksonville, Florida. Afterwards, experience a Narrated Cruise on the St. Johns River. This evening, enjoy Dinner at a local area restaurant."
       },
       {
         "day": 5,
-        "title": "Granite Museum, Maple Farm & History Museum",
-        "description": "Today, enjoy a Continental Breakfast followed by a visit to the Vermont Granite Museum. Discover the science of granite and Vermont's granite industry heritage. Continue with a tour of Hope Cemetery, known for its superb granite craftsmanship on memorials. Then visit Montpelier — Vermont's State Capitol — and the Vermont History Museum. This afternoon, tour Goodrich's Maple Farm — a family-owned business producing high-quality maple syrup for generations. Visit the Sugarhouse for a tour and presentation, followed by free time in the gift shop with samples. This evening, enjoy a Dinner Party with Entertainment."
-      },
-      {
-        "day": 6,
-        "title": "Cider Mill, Stowe Village & Ben & Jerry's",
-        "description": "After enjoying a Continental Breakfast, take a scenic drive to the Cold Hollow Cider Mill — one of New England's leading producers of fresh apple cider. Enjoy a taste of fresh apple cider while learning how it's made. Then visit Stowe Village — a charming New England village. Later, take a tour of the world-famous Ben & Jerry's Ice Cream Factory. This fully guided factory tour shows you the complete ice cream making process, followed by a sample of their freshly made ice cream. This evening, dine at a local restaurant."
-      },
-      {
-        "day": 7,
-        "title": "Saratoga Gaming",
-        "description": "Enjoy a Continental Breakfast before leaving for a visit to Saratoga Gaming. Later that day, after a relaxing Dinner, check into your en route hotel."
-      },
-      {
-        "day": 8,
-        "title": "Hershey's Chocolate World",
-        "description": "Today, enjoy a Continental Breakfast and visit Hershey's Chocolate World in Hershey, PA! Tonight, relax in your en route hotel."
-      },
-      {
-        "day": 9,
         "title": "Journey Home",
         "description": "After enjoying a Continental Breakfast, depart for home — a perfect time to chat with your friends about all the fun things you've done, the great sights you've seen, and where your next group trip will take you!"
       }
@@ -103,195 +79,967 @@
     "status": "active",
     "featured": false,
     "maxParticipants": 54,
-    "availableDates": "May 7 – October 15, 2027",
-    "priceDisplay": "$1,169"
+    "availableDates": "January 8 – February 25, 2027 | February 26 – April 29, 2027 | April 30 – October 28, 2027 | October 29 – December 10, 2027",
+    "priceDisplay": "$595"
   },
   {
-    "name": "Indiana Countryside Amish Adventure",
-    "slug": "indiana-countryside-amish-adventure",
-    "shortDescription": "Experience Amish country on this 6-day tour. Tour Amish homesteads, hand-feed bison, shop at authentic Amish markets, and enjoy live shows at the Blue Gate Theatre!",
-    "description": "Experience the gorgeous scenic farmland of Shipshewana, Indiana on this 6-day guided bus tour! Take a deep dive into Amish culture, thrilling live shows, and authentic food. Enjoy a full-day narrated tour of Amish scenic country with a visit to an Amish homestead where you'll see real craftsmen at work. Hand-feed majestic bison at Cook's Bison Ranch. Shop at E & S, a famous Amish food market, and for Amish home decor at Eash Sales. See an award-winning live show at The Blue Gate Theatre. Eat an authentic Amish dinner served by a real Amish family. Hunt for treasures at Shipshewana Trading Place, a nationally recognized Flea Market, and stroll the charming streets of downtown Shipshewana.",
-    "bestFor": "Culture, History, Shopping, Food, Family",
-    "destination": "Shipshewana, Indiana",
+    "name": "Biltmore Estate & North Carolina's Blue Ridge Mountains",
+    "slug": "biltmore-estate-blue-ridge-mountains",
+    "shortDescription": "Discover the grandeur of the Biltmore Estate and the beauty of Asheville on this 3-day tour. Explore America's largest home, scenic Blue Ridge Parkway, and Art Deco architecture!",
+    "description": "Discover the charm of Asheville, NC and the grandeur of the Biltmore Estate Mansion on this 3-day guided bus tour! Experience a full day at the lavish Biltmore Estate, America's largest privately owned home, including the new Antler Village with shopping, dining, and historical exhibits. Enjoy a scenic Blue Ridge Parkway tour and visit the Folk Art Center. Take a guided tour of Asheville, famous for its Art Deco architecture, and visit the magnificent St. Lawrence Basilica and the Thomas Wolfe Memorial State Historic Site.",
+    "bestFor": "History, Architecture, Scenery, Shopping, Culture",
+    "destination": "Asheville, North Carolina",
     "destinationCountry": "United States",
     "region": "North America",
     "category": "cultural_tours",
     "price": 0,
-    "durationDays": 6,
-    "durationNights": 5,
-    "startDate": "2027-05-07",
-    "endDate": "2027-10-15",
-    "heroEyebrow": "Indiana's Amish Country",
-    "heroTitle": "Amish Country Adventure — 6 Days",
-    "heroDescription": "Experience the charm of Indiana's Amish country on this 6-day tour. Tour Amish homesteads, hand-feed bison, shop at authentic markets, and enjoy live shows at the Blue Gate Theatre.",
+    "durationDays": 3,
+    "durationNights": 2,
+    "startDate": "2027-03-12",
+    "endDate": "2027-12-09",
+    "heroEyebrow": "America's Largest Home",
+    "heroTitle": "Biltmore Estate & Blue Ridge Mountains — 3 Days",
+    "heroDescription": "Discover the grandeur of the Biltmore Estate and the beauty of Asheville on this 3-day tour. Explore America's largest home, scenic Blue Ridge Parkway, and Art Deco architecture.",
     "inclusions": [
       "Deluxe motorcoach transportation — video and restroom equipped, 54 seats",
-      "5 nights quality lodging in Indiana",
+      "2 nights quality lodging in the Asheville area",
       "All breakfasts (except departure day) and most dinners",
-      "Full-day guided tour of Indiana's Amish Country",
-      "Tour of an Amish homestead with craftsman demonstration",
-      "Authentic Amish dinner at an Amish homestead",
-      "Cook's Bison Ranch scenic wagon tour with bison feeding",
-      "Shipshewana Trading Place visit — nationally recognized flea market",
-      "Menno-Hof Interpretive Center admission — Amish & Mennonite story",
-      "Eash Sales — Amish home decor shopping",
-      "E & S Foods — famous Amish food market",
-      "Downtown Shipshewana free time",
-      "Blue Gate Theatre show (seasonal)",
-      "National Museum of the United States Air Force admission",
-      "Dinner party with entertainment",
+      "Full day visit to Biltmore Estate — House, Gardens, Antler Village & Winery",
+      "Thomas Wolfe Memorial State Historic Site admission",
+      "Guided tour of Asheville — Art Deco architecture",
+      "Visit to St. Lawrence Basilica",
+      "Scenic Blue Ridge Parkway drive",
+      "Visit to Folk Art Center",
+      "Dinner Party with Entertainment",
       "Professional English-speaking guides throughout"
     ],
     "exclusions": [
       "Meals not specified in itinerary",
       "Personal expenses and souvenirs",
-      "Optional Ben's Soft Pretzels experience (available at additional cost)",
       "Travel insurance (recommended)",
       "Gratuities for guides and drivers"
     ],
     "inclusionDetails": {
       "transport": "Deluxe motorcoach transportation — video and restroom equipped, 54 seats. Professional driver included throughout the tour.",
-      "meals": "All breakfasts included (except on departure day) and most dinners at quality local restaurants. Special Authentic Amish Dinner included on Day 3 at an Amish homestead.",
-      "permitsAndFees": "All entry fees to attractions listed in the itinerary are included — including National Museum of the United States Air Force, Menno-Hof Interpretive Center, Cook's Bison Ranch, and Blue Gate Theatre show.",
-      "experiences": "Full-day guided tour of Indiana's Amish Country; tour of an Amish homestead with craftsman demonstration; authentic Amish dinner; Cook's Bison Ranch scenic wagon tour with bison feeding; Shipshewana Trading Place; Menno-Hof Interpretive Center; Eash Sales; E & S Foods; downtown Shipshewana free time; Blue Gate Theatre show; National Museum of the United States Air Force; dinner party with entertainment.",
+      "meals": "All breakfasts included (except on departure day) and most dinners at quality local restaurants.",
+      "permitsAndFees": "All entry fees to attractions listed in the itinerary are included — including Biltmore Estate, Thomas Wolfe Memorial, and Folk Art Center.",
+      "experiences": "Full day at Biltmore Estate with House, Gardens, Antler Village and Winery; Thomas Wolfe Memorial State Historic Site; guided tour of Asheville with Art Deco architecture; St. Lawrence Basilica; scenic Blue Ridge Parkway drive; Folk Art Center; dinner party with entertainment.",
       "flights": "Not included in this tour. Tour is ground transportation only.",
       "insurance": "Not included. Travel insurance is highly recommended and can be arranged separately.",
-      "personalExpensesNote": "Tips, souvenirs, optional activities (Ben's Soft Pretzels), and meals not specified are at your own expense."
+      "personalExpensesNote": "Tips, souvenirs, optional activities, and meals not specified are at your own expense."
     },
-    "inclusionsSummary": "All breakfasts, most dinners, 5 nights lodging, deluxe motorcoach, Amish country tour, bison ranch wagon ride, authentic Amish dinner, and Blue Gate Theatre show included.",
+    "inclusionsSummary": "All breakfasts, most dinners, 2 nights lodging, deluxe motorcoach, Biltmore Estate admission, guided Asheville tour, and Blue Ridge Parkway included.",
     "itinerary": [
       {
         "day": 1,
-        "title": "Journey to Shipshewana",
-        "description": "Depart your group's location in a spacious, video and restroom-equipped motorcoach as you head for your destination: Shipshewana, Indiana's Amish Country! Tonight, check into an en route hotel for a good night's rest."
+        "title": "Arrival & Thomas Wolfe Memorial",
+        "description": "Depart your group's location in a spacious, video and restroom-equipped motorcoach as you head for your destination: beautiful Asheville, North Carolina, nestled among the Blue Ridge Mountains! Upon arrival, visit the Thomas Wolfe Memorial State Historic Site — the setting of Thomas Wolfe's epic autobiographical novel 'Look Homeward, Angel.' Later that day, enjoy a relaxing Dinner and check into your Asheville area hotel for a two-night stay."
       },
       {
         "day": 2,
-        "title": "National Museum of the US Air Force",
-        "description": "Today after enjoying a Continental Breakfast, enjoy a visit to the National Museum of the United States Air Force in Dayton, OH. Next, continue towards your destination. Tonight, enjoy Dinner and check into your Shipshewana area hotel for a three-night stay."
+        "title": "Biltmore Estate Full Day",
+        "description": "Begin the day by enjoying a Continental Breakfast, before departing for a visit to the spectacular Biltmore Estate, America's largest privately owned home. Your visit includes experiencing the Biltmore House and Gardens. You will also visit the Antler Village and Winery — Biltmore's village that connects the estate's present and past, providing a relaxing place for dining, shopping, historical exhibits, and new ways to experience Biltmore's hospitality. Later, enjoy Dinner with entertainment before returning to your hotel for the night."
       },
       {
         "day": 3,
-        "title": "Full Day Amish Country Tour",
-        "description": "Begin the day by enjoying a Continental Breakfast, before departing for a full day Guided Tour of Indiana's Amish Country. During your tour, you will see local sites such as the famous barn quilts, the Brown-Swiss Dairy Farm Barn, and seasonal gardens. Next, enjoy a visit to downtown Shipshewana, where you'll have lunch on your own and free time for shopping. Then, your Guided Tour continues with a Tour of an Amish Homestead. See the Amish Lifestyle close-up as you tour an Amish Farmhouse. Visit an Amish craftsman at work, such as a Furniture Maker, a Rug Weaver, or a Leather Smith. Afterwards, enjoy an Authentic Amish Dinner at an Amish Homestead before returning to your hotel."
-      },
-      {
-        "day": 4,
-        "title": "Cook's Bison Ranch & Shipshewana Trading Place",
-        "description": "Begin the day by enjoying a Continental Breakfast, before heading to Cook's Bison Ranch for an unforgettable experience. Take a Scenic Wagon Tour of their majestic ranch while seeing the bison up-close and feeding them too if you wish! Then, depart for shopping and lunch on your own at Shipshewana Trading Place — consistently ranked one of the top five Flea Markets in the Country. Then depart for a visit to Menno-Hof Interpretive Center. This immersive journey through the Amish and Mennonite story features a guided audio-video presentation and six distinct rooms. Next, enjoy Dinner before experiencing the evening show."
-      },
-      {
-        "day": 5,
-        "title": "Amish Shopping & Departure",
-        "description": "After a Continental Breakfast, your Countryside Amish Adventure finishes with an exploration of Amish Country Goods at Eash Sales and E & S Foods, located next to each other. These combined one-of-a-kind Amish tailored experiences are where you can buy unique Amish foods and see how Amish culture makes handcrafted home décor. This evening, relax at your en route hotel."
-      },
-      {
-        "day": 6,
-        "title": "Journey Home",
-        "description": "Today after enjoying a Continental Breakfast, you depart for home — a perfect time to chat with your friends about all the fun things you've done, the spectacular sights you've seen, and where your next group trip will take you!"
+        "title": "Asheville Tour & Journey Home",
+        "description": "Enjoy a Continental Breakfast before departing for a Guided Tour of Asheville. Downtown Asheville features more Art Deco architecture than any other southern city outside of Miami Beach. You will also see the magnificent St. Lawrence Basilica. Later, depart for home — a perfect time to chat with your friends about all the fun things you've done, the spectacular sights you've seen, and where your next group trip will take you!"
       }
     ],
     "status": "active",
     "featured": false,
     "maxParticipants": 54,
-    "availableDates": "May 7 – October 15, 2027",
-    "priceDisplay": "$659"
+    "availableDates": "March 12 – March 25, 2027 | April 2 – September 30, 2027 | October 1 – November 4, 2027 | November 5 – December 9, 2027",
+    "priceDisplay": "$415"
   },
   {
-    "name": "Mackinac Island & Beautiful Northern Michigan",
-    "slug": "mackinac-island-northern-michigan",
-    "shortDescription": "Step back in time on this 7-day tour to Mackinac Island. Enjoy a horse-drawn carriage tour, cruise the Soo Locks, explore Colonial Michilimackinac, and experience Northern Michigan's charm!",
-    "description": "Step back into a quaint lifestyle in a waterfront setting on this 7-day guided bus tour to Mackinac Island and beautiful Northern Michigan! Travel by ferry boat across the waters to idyllic Mackinac Island, where cars are prohibited and travel is done by horse and carriage. Enjoy a horse and carriage tour with free time to explore. Visit Sault Sainte Marie and take an exciting cruise across Soo Locks. Enjoy a guided tour of Mackinaw City and visit Colonial Michilimackinac — an 18th-Century living history village. With optional gaming at Kewadin Casino and visits to the Tower of History and Cross in the Woods, this tour offers the perfect blend of history, nature, and relaxation.",
-    "bestFor": "History, Nature, Scenery, Family, Adventure",
-    "destination": "Mackinac Island, Sault Sainte Marie, Mackinaw City",
+    "name": "Charleston, South Carolina Bus Tour",
+    "slug": "charleston-south-carolina-bus-tour",
+    "shortDescription": "Experience Southern charm and history on this 5-day Charleston tour. Visit Middleton Place, McLeod Plantation, Joseph Manigault House, Charleston Tea Garden, and enjoy a harbor cruise!",
+    "description": "Get a taste of history and Southern culture on this 5-day guided bus tour to Charleston, South Carolina! Visit Middleton Place with 65 acres of America's oldest landscaping. Enjoy a relaxing harbor cruise highlighting landmarks around Charleston. Take guided tours of the historic McLeod Plantation and the Joseph Manigault House. Explore the historic Charleston City Market and tour the Charleston Tea Garden with a trolley tour of the plantation and factory tour. Your group will appreciate the rich history of this unique, Southern coastal city!",
+    "bestFor": "History, Culture, Gardens, Shopping, Southern Charm",
+    "destination": "Charleston, South Carolina",
+    "destinationCountry": "United States",
+    "region": "North America",
+    "category": "cultural_tours",
+    "price": 0,
+    "durationDays": 5,
+    "durationNights": 4,
+    "startDate": "2027-01-29",
+    "endDate": "2027-12-10",
+    "heroEyebrow": "Southern Charm & History",
+    "heroTitle": "Charleston, South Carolina — 5 Days",
+    "heroDescription": "Experience Southern charm and history on this 5-day Charleston tour. Visit Middleton Place, McLeod Plantation, Joseph Manigault House, Charleston Tea Garden, and enjoy a harbor cruise.",
+    "inclusions": [
+      "Deluxe motorcoach transportation — video and restroom equipped, 54 seats",
+      "4 nights quality lodging in the Charleston area",
+      "All breakfasts (except departure day) and most dinners",
+      "Middleton Place admission — 65 acres of America's oldest landscaping",
+      "Charleston Harbor Cruise",
+      "McLeod Plantation Historic Site guided tour",
+      "Historic Charleston City Market visit",
+      "Photo stop at Angel Oak Tree (400+ years old)",
+      "Guided tour of Charleston",
+      "Joseph Manigault House tour",
+      "Charleston Tea Garden admission — Trolley tour & factory tour",
+      "Professional English-speaking guides throughout"
+    ],
+    "exclusions": [
+      "Meals not specified in itinerary",
+      "Personal expenses and souvenirs",
+      "Optional Black History and Gullah Heritage tour (available at additional cost)",
+      "Travel insurance (recommended)",
+      "Gratuities for guides and drivers"
+    ],
+    "inclusionDetails": {
+      "transport": "Deluxe motorcoach transportation — video and restroom equipped, 54 seats. Professional driver included throughout the tour.",
+      "meals": "All breakfasts included (except on departure day) and most dinners at quality local restaurants.",
+      "permitsAndFees": "All entry fees to attractions listed in the itinerary are included — including Middleton Place, McLeod Plantation, Joseph Manigault House, Charleston Tea Garden, and harbor cruise.",
+      "experiences": "Middleton Place with 65 acres of landscaping; Charleston Harbor Cruise; McLeod Plantation guided tour; Historic Charleston City Market; Angel Oak Tree photo stop; guided tour of Charleston; Joseph Manigault House tour; Charleston Tea Garden with trolley and factory tour.",
+      "flights": "Not included in this tour. Tour is ground transportation only.",
+      "insurance": "Not included. Travel insurance is highly recommended and can be arranged separately.",
+      "personalExpensesNote": "Tips, souvenirs, optional Black History and Gullah Heritage tour, and meals not specified are at your own expense."
+    },
+    "inclusionsSummary": "All breakfasts, most dinners, 4 nights lodging, deluxe motorcoach, Middleton Place, harbor cruise, plantation tours, and Tea Garden included.",
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival in Charleston",
+        "description": "Depart your group's location in a spacious, video and restroom-equipped motorcoach as you head for your destination: Charleston, South Carolina! This evening, enjoy Dinner and check into your Charleston area hotel for a four-night stay."
+      },
+      {
+        "day": 2,
+        "title": "Middleton Place & Harbor Cruise",
+        "description": "After a Continental Breakfast, head to historic Middleton Place. This impressive attraction contains 65 acres of America's oldest landscaping. Experience the garden, animal stables, the Chapel, Rice Mill, and more! After lunch on your own and free time in Downtown Charleston, enjoy a scenic Harbor Cruise. Enjoy the beauty of the Charleston Harbor and learn the rich history of the 'Holy City.' This evening, enjoy Dinner before heading back to your hotel."
+      },
+      {
+        "day": 3,
+        "title": "McLeod Plantation, City Market & Angel Oak",
+        "description": "After a Continental Breakfast, enjoy a Guided Tour of McLeod Plantation Historic Site. Established in 1851, this important 37-acre Gullah/Geechee heritage site has been carefully preserved. Later, enjoy lunch on your own and free time to explore The Historic Charleston City Market. Next, enjoy a short photo stop at the famed Angel Oak Tree, estimated to be 400 years old! This evening, enjoy Dinner before heading back to your hotel."
+      },
+      {
+        "day": 4,
+        "title": "Charleston Tour, Joseph Manigault House & Tea Garden",
+        "description": "After a Continental Breakfast, enjoy both a Guided Tour of Charleston and an intimate tour inside the historic Joseph Manigault House. Afterwards, visit the Charleston Tea Garden. At this unique tea garden, take a factory tour and see how tea is made, including tasting samples at the Tea Bar. A highlight includes a Trolley Tour of the garden. This evening, enjoy Dinner before heading back to your hotel."
+      },
+      {
+        "day": 5,
+        "title": "Journey Home",
+        "description": "Enjoy a Continental Breakfast before departing for home — a perfect time to chat with your friends about all the fun things you've done, the great sights you've seen, and where your next group trip will take you!"
+      }
+    ],
+    "status": "active",
+    "featured": false,
+    "maxParticipants": 54,
+    "availableDates": "January 29 – February 25, 2027 | February 26 – July 1, 2027 | July 9 – October 28, 2027 | October 29 – December 10, 2027",
+    "priceDisplay": "$669"
+  },
+  {
+    "name": "Miami, Fort Lauderdale & Key West Bus Tour",
+    "slug": "miami-fort-lauderdale-key-west",
+    "shortDescription": "Experience the best of South Florida on this 7-day tour. Visit Miami's South Beach, Key West, Fort Lauderdale's 'Venice of America,' and the enchanting Coral Castle!",
+    "description": "Enjoy some fun in the sun on this 7-day guided bus tour to Miami and Key West! This vacation package includes a guided tour featuring many sights in Miami, including famous South Beach known for its Art Deco architecture and lively activity. See the beautiful Atlantic Ocean and the enchanting Coral Castle. Experience a cruise along Biscayne Bay, where you will see the elaborate mansions of the rich and famous. Enjoy a tour to Key West for the day. Finally, stop at the beautiful oceanfront Hollywood Beach 'Broadwalk,' named one of America's best beach boardwalks. This bus trip brings you all this excitement in the beautiful Florida sunshine!",
+    "bestFor": "Beaches, Sightseeing, Culture, Entertainment, Shopping",
+    "destination": "Miami, Fort Lauderdale, Key West, Florida",
     "destinationCountry": "United States",
     "region": "North America",
     "category": "adventure_tours",
     "price": 0,
     "durationDays": 7,
     "durationNights": 6,
-    "startDate": "2027-05-07",
-    "endDate": "2027-10-15",
-    "heroEyebrow": "Northern Michigan's Crown Jewel",
-    "heroTitle": "Mackinac Island & Northern Michigan — 7 Days",
-    "heroDescription": "Step back in time on this 7-day tour to Mackinac Island. Enjoy a horse-drawn carriage tour, cruise the Soo Locks, explore Colonial Michilimackinac, and experience the charm of Northern Michigan.",
+    "startDate": "2027-01-08",
+    "endDate": "2027-12-10",
+    "heroEyebrow": "South Florida Sunshine",
+    "heroTitle": "Miami, Fort Lauderdale & Key West — 7 Days",
+    "heroDescription": "Experience the best of South Florida on this 7-day tour. Visit Miami's South Beach, Key West, Fort Lauderdale's 'Venice of America,' and the enchanting Coral Castle.",
     "inclusions": [
       "Deluxe motorcoach transportation — video and restroom equipped, 54 seats",
-      "6 nights quality lodging in Northern Michigan",
+      "6 nights quality lodging in the Miami area",
       "All breakfasts (except departure day) and most dinners",
-      "Ferry boat ride to Mackinac Island",
-      "Horse and carriage tour on Mackinac Island",
-      "Free time on Mackinac Island to explore",
-      "Soo Locks boat cruise in Sault Sainte Marie",
-      "Free time in Sault Sainte Marie",
-      "Guided tour of Mackinaw City",
-      "Old Mackinac Point Lighthouse visit",
-      "Colonial Michilimackinac admission — 18th-century living history village",
-      "Mackinaw Crossings free time",
-      "Frankenmuth visit — 'Michigan's Little Bavaria'",
-      "Gaming at a Northern Michigan Casino",
+      "Full-day guided tour of Miami",
+      "Free time in South Beach and Miami Beach",
+      "Coral Castle Museum admission",
+      "Full-day excursion to Key West — free time to explore",
+      "Hollywood Beach Broadwalk visit",
+      "Sightseeing cruise on Fort Lauderdale's New River — 'Venice of America'",
+      "Loggerhead Marinelife Center visit",
+      "Dinner Party with Entertainment",
       "Professional English-speaking guides throughout"
     ],
     "exclusions": [
       "Meals not specified in itinerary",
       "Personal expenses and souvenirs",
-      "Optional Tower of History visit (available at additional cost)",
-      "Optional Cross in the Woods visit (available at additional cost)",
-      "Optional gaming at Kewadin Casino (personal expense)",
       "Travel insurance (recommended)",
       "Gratuities for guides and drivers"
     ],
     "inclusionDetails": {
-      "transport": "Deluxe motorcoach transportation — video and restroom equipped, 54 seats. Professional driver included throughout the tour. Ferry boat transportation to and from Mackinac Island included.",
+      "transport": "Deluxe motorcoach transportation — video and restroom equipped, 54 seats. Professional driver included throughout the tour.",
       "meals": "All breakfasts included (except on departure day) and most dinners at quality local restaurants.",
-      "permitsAndFees": "All entry fees to attractions listed in the itinerary are included — including Mackinac Island ferry, carriage tour, Soo Locks boat cruise, Old Mackinac Point Lighthouse, Colonial Michilimackinac, and gaming at Northern Michigan Casino.",
-      "experiences": "Ferry boat ride to Mackinac Island; horse and carriage tour with free time to explore; Soo Locks boat cruise; free time in Sault Sainte Marie; guided tour of Mackinaw City; Old Mackinac Point Lighthouse; Colonial Michilimackinac 18th-century living history village; Mackinaw Crossings; Frankenmuth visit; gaming at Northern Michigan Casino.",
+      "permitsAndFees": "All entry fees to attractions listed in the itinerary are included — including Coral Castle, Loggerhead Marinelife Center, and sightseeing cruise.",
+      "experiences": "Full-day guided tour of Miami; South Beach free time; Coral Castle Museum; Key West excursion with free time; Hollywood Beach Broadwalk; Fort Lauderdale New River sightseeing cruise through 'Venice of America'; Loggerhead Marinelife Center; dinner party with entertainment.",
       "flights": "Not included in this tour. Tour is ground transportation only.",
       "insurance": "Not included. Travel insurance is highly recommended and can be arranged separately.",
-      "personalExpensesNote": "Tips, souvenirs, optional activities (Tower of History, Cross in the Woods, Kewadin Casino gaming), and meals not specified are at your own expense."
+      "personalExpensesNote": "Tips, souvenirs, optional activities, and meals not specified are at your own expense."
     },
-    "inclusionsSummary": "All breakfasts, most dinners, 6 nights lodging, deluxe motorcoach, Mackinac Island ferry and carriage tour, Soo Locks cruise, and Colonial Michilimackinac admission included.",
+    "inclusionsSummary": "All breakfasts, most dinners, 6 nights lodging, deluxe motorcoach, Miami tour, Key West excursion, Coral Castle, and river cruise included.",
     "itinerary": [
       {
         "day": 1,
-        "title": "Journey to Northern Michigan",
-        "description": "Board your spacious, video and restroom-equipped motorcoach and set off for Northern Michigan. Enjoy the beautiful scenery along the way before checking into your en route hotel tonight."
+        "title": "Journey to Miami",
+        "description": "Board your spacious, video and restroom-equipped motorcoach and set off for the exciting subtropical climates of Miami, Ft. Lauderdale, and Key West! This evening, settle into a comfortable en route hotel for a good night's rest."
       },
       {
         "day": 2,
-        "title": "Arrival in Northern Michigan",
-        "description": "After enjoying a Continental Breakfast, continue towards Northern Michigan. Later, arrive at your destination. This evening, enjoy Dinner and check into your hotel for a four-night stay."
+        "title": "Arrival in Miami",
+        "description": "Today, after a Continental Breakfast, arrive in sunny Miami, Florida. Tonight, enjoy Dinner and check into your Miami area hotel for a four-night stay."
       },
       {
         "day": 3,
-        "title": "Soo Locks Cruise & Sault Sainte Marie",
-        "description": "After today's Continental Breakfast, head for Sault Sainte Marie, MI and take an exciting Cruise through the Soo Locks. Next, enjoy lunch on your own and spend some free time in Sault Sainte Marie. Watch ships enter and depart the Locks from the observation area or browse the unique local shops and boutiques. Later, enjoy gaming at a Northern Michigan Casino. Tonight, have Dinner at a local restaurant before returning to your hotel."
+        "title": "Miami Tour, South Beach & Coral Castle",
+        "description": "Start your day with a Continental Breakfast before departing for a full-day Guided Tour of Miami. Next, head for exciting and glamorous Miami Beach and the famous South Beach area! Browse the unique galleries, specialty shops, and designer boutiques. Next, enjoy a visit to the amazing Coral Castle — built by one man from 1923 to 1951, carving 1,100 tons of coral rock. Tonight, enjoy Dinner with Live Entertainment."
       },
       {
         "day": 4,
-        "title": "Mackinac Island & Carriage Tour",
-        "description": "After enjoying a Continental Breakfast, your adventure begins with a ferryboat ride to peaceful Mackinac Island where the only mode of transportation is by Horse and Carriage. Take a leisurely Carriage Ride Tour of the island and see splendid sites like the Arch Rock and Lilac Lane. Enjoy some free time to explore this quaint island. Later, cross the Straits of Mackinac again and enjoy a lovely Dinner at a local restaurant."
+        "title": "Key West Excursion",
+        "description": "After a Continental Breakfast, depart for Key West — the Southernmost City in the Continental U.S.A. Discover this enchanting place while enjoying free time to experience the sights and sounds of Key West. Later that day, return to your Miami area hotel."
       },
       {
         "day": 5,
-        "title": "Mackinaw City & Colonial Michilimackinac",
-        "description": "After enjoying a Continental Breakfast, take a Guided Tour of Quaint Mackinaw City. Next, see the Old Mackinac Point Lighthouse, dating back to 1892. After some free time at Mackinaw Crossings, visit Colonial Michilimackinac — a 1700s era Village. Later, enjoy Dinner with your friends."
+        "title": "Hollywood Beach & Fort Lauderdale Cruise",
+        "description": "Enjoy a Continental Breakfast before leaving for the beautiful oceanfront Hollywood Beach 'Broadwalk,' named one of America's best beach boardwalks. Admire the Atlantic Ocean while strolling this brick-paved promenade. Next, enjoy a Sightseeing Cruise down the 'Venice of America,' Fort Lauderdale's New River, sailing through Millionaire's Row with homes of the Rich and Famous. Tonight, enjoy Dinner at a local restaurant."
       },
       {
         "day": 6,
-        "title": "Frankenmuth — Michigan's Little Bavaria",
-        "description": "Enjoy a Continental Breakfast before leaving for 'Michigan's Little Bavaria', Frankenmuth, MI. This evening, relax at your en route hotel."
+        "title": "Loggerhead Marinelife Center",
+        "description": "After a Continental Breakfast, enjoy a visit to the Loggerhead Marinelife Center in Juno Beach, FL. Immerse yourself in the wonders of the ocean. This evening, relax at your en route hotel."
       },
       {
         "day": 7,
         "title": "Journey Home",
-        "description": "Today enjoy a Continental Breakfast and depart for home — a perfect time to chat with your friends about all the fun things you've done, the great sights you've seen, and where your next group trip will take you!"
+        "description": "After enjoying a Continental Breakfast, depart for home — a time to chat with your friends about all the fun things you've done, the great sights you've seen, and where your next group trip will take you!"
       }
     ],
     "status": "active",
     "featured": false,
     "maxParticipants": 54,
-    "availableDates": "May 7 – October 15, 2027",
-    "priceDisplay": "$879"
+    "availableDates": "January 8 – February 25, 2027 | February 26 – April 29, 2027 | April 30 – October 21, 2027 | November 5 – December 10, 2027",
+    "priceDisplay": "$915"
+  },
+  {
+    "name": "San Antonio, Texas Bus Tour",
+    "slug": "san-antonio-texas-bus-tour",
+    "shortDescription": "Experience the true spirit of Texas on this 7-day San Antonio tour. Visit the Alamo, Mission San Jose, River Walk, LBJ Ranch, and the National Museum of the Pacific War!",
+    "description": "Experience the true spirit of Texas on this 7-day guided bus tour to San Antonio! Stand where history took place at the Alamo and enjoy the IMAX movie 'ALAMO: The Price of Freedom.' Visit Mission San Jose, established in 1720. Take a guided tour of San Antonio's many historical sites. Explore Fredericksburg, home of the National Museum of the Pacific War. Cruise the famous River Walk District and embrace rich culture at El Mercado. Tour the LBJ Ranch at the Lyndon B. Johnson National Historic Park. This tour captures the essence of the American West!",
+    "bestFor": "History, Culture, Sightseeing, Nature, Western Heritage",
+    "destination": "San Antonio, Texas",
+    "destinationCountry": "United States",
+    "region": "North America",
+    "category": "cultural_tours",
+    "price": 0,
+    "durationDays": 7,
+    "durationNights": 6,
+    "startDate": "2027-01-15",
+    "endDate": "2027-12-10",
+    "heroEyebrow": "The True Spirit of Texas",
+    "heroTitle": "San Antonio & The Alamo — 7 Days",
+    "heroDescription": "Experience the true spirit of Texas on this 7-day tour. Stand at the Alamo, visit Mission San Jose, cruise the River Walk, explore the LBJ Ranch, and discover the National Museum of the Pacific War.",
+    "inclusions": [
+      "Deluxe motorcoach transportation — video and restroom equipped, 54 seats",
+      "6 nights quality lodging in the San Antonio area",
+      "All breakfasts (except departure day) and most dinners",
+      "Guided tour of San Antonio — San Fernando Cathedral, King William District, El Mercado",
+      "Visit to Japanese Tea Garden",
+      "Scenic cruise on the River Walk",
+      "National Museum of the Pacific War — George Bush Gallery",
+      "Tour of LBJ Ranch — Lyndon B. Johnson National Historical Park",
+      "San Antonio Missions National Historical Park — Mission San Jose",
+      "IMAX Movie — 'ALAMO: The Price of Freedom'",
+      "Visit to The Alamo — 'The Shrine of Liberty'",
+      "Visit to Museum of Fine Arts (Houston)",
+      "Dinner Party with Entertainment",
+      "Professional English-speaking guides throughout"
+    ],
+    "exclusions": [
+      "Meals not specified in itinerary",
+      "Personal expenses and souvenirs",
+      "Travel insurance (recommended)",
+      "Gratuities for guides and drivers"
+    ],
+    "inclusionDetails": {
+      "transport": "Deluxe motorcoach transportation — video and restroom equipped, 54 seats. Professional driver included throughout the tour.",
+      "meals": "All breakfasts included (except on departure day) and most dinners at quality local restaurants.",
+      "permitsAndFees": "All entry fees to attractions listed in the itinerary are included — including National Museum of the Pacific War, LBJ Ranch, Missions National Park, IMAX, and Alamo.",
+      "experiences": "Guided tour of San Antonio; Japanese Tea Garden; River Walk cruise; National Museum of the Pacific War; LBJ Ranch tour; Missions National Park with Mission San Jose; IMAX 'ALAMO: The Price of Freedom'; The Alamo; Museum of Fine Arts; dinner party with entertainment.",
+      "flights": "Not included in this tour. Tour is ground transportation only.",
+      "insurance": "Not included. Travel insurance is highly recommended and can be arranged separately.",
+      "personalExpensesNote": "Tips, souvenirs, optional activities, and meals not specified are at your own expense."
+    },
+    "inclusionsSummary": "All breakfasts, most dinners, 6 nights lodging, deluxe motorcoach, guided tours, Alamo, River Walk cruise, Missions National Park, LBJ Ranch, and Pacific War Museum included.",
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Journey to San Antonio",
+        "description": "Depart your group's location in a spacious, video and restroom-equipped motorcoach, enjoying the great scenery along the way. Settle into a comfortable en route hotel for a good night's rest."
+      },
+      {
+        "day": 2,
+        "title": "Arrival in San Antonio",
+        "description": "After a Continental Breakfast, continue towards beautiful San Antonio, TX — Home of the Alamo! Enjoy Dinner and check into your San Antonio area hotel for a four-night stay."
+      },
+      {
+        "day": 3,
+        "title": "San Antonio Tour, River Walk & El Mercado",
+        "description": "After enjoying a Continental Breakfast, your adventure begins with a Guided Tour of San Antonio. The tour includes visits to San Fernando Cathedral, the King William Historical District, and El Mercado. This afternoon, visit the enchanting Japanese Tea Garden. Enjoy Dinner, then head to the famous River Walk for a Scenic Cruise!"
+      },
+      {
+        "day": 4,
+        "title": "Fredericksburg, Pacific War Museum & LBJ Ranch",
+        "description": "Enjoy a Continental Breakfast before departing for Fredericksburg — 'Jewel of the Texas Hill Country.' Start with a visit to the National Museum of the Pacific War, including the George Bush Gallery. Then depart for the Lyndon B. Johnson National Historical Park for a narrated driving Tour of the LBJ Ranch. This evening, enjoy Dinner with entertainment."
+      },
+      {
+        "day": 5,
+        "title": "Missions National Park, IMAX & The Alamo",
+        "description": "Start the day with a Continental Breakfast. Depart for a visit to the San Antonio Missions National Historical Park. Experience the 'Queen of the Missions' — Mission San Jose, established in 1720. Later, go to the IMAX Theatre to see 'ALAMO: The Price of Freedom.' Then, stand where history took place when you visit The Alamo. This evening, relax and enjoy Dinner."
+      },
+      {
+        "day": 6,
+        "title": "Museum of Fine Arts",
+        "description": "Enjoy a Continental Breakfast before leaving for the Museum of Fine Arts in Houston. This evening, relax at your en route hotel."
+      },
+      {
+        "day": 7,
+        "title": "Journey Home",
+        "description": "After enjoying a Continental Breakfast, depart for home — a perfect time to chat with your friends about all the fun things you've done, the great sights you've seen, and where your next group trip will take you!"
+      }
+    ],
+    "status": "active",
+    "featured": false,
+    "maxParticipants": 54,
+    "availableDates": "January 15 – February 25, 2027 | February 26 – October 28, 2027 | October 29 – December 10, 2027",
+    "priceDisplay": "$759"
+  },
+  {
+    "name": "Savannah Georgia, Jekyll Island & Beaufort",
+    "slug": "savannah-georgia-jekyll-island-beaufort",
+    "shortDescription": "Experience old-world Southern charm on this 5-day tour. Explore Savannah, Jekyll Island, St. Simons Island, and Beaufort with trolley tours, mansion views, and a Savannah Theatre show!",
+    "description": "Get a taste of old-world Southern charm on this 5-day guided bus tour to Savannah, Jekyll Island, and Beaufort! This vacation package combines a full experience in Savannah with the beauty of these fascinating Southern treasures. See the breathtaking Victorian homes that make Savannah famous and enjoy a guided trolley tour of the historic district. Island-hop to Jekyll and St. Simons islands — home to the 'Millionaires Club' and charming boutiques. Enjoy an evening show at the historic Savannah Theatre. Finally, visit the historic city of Beaufort and see Parris Island marine base. With optional visits to the First African Baptist Church and Beaufort's Penn Center, this tour captures the essence of Southern coastal charm.",
+    "bestFor": "History, Southern Charm, Gardens, Shopping, Entertainment",
+    "destination": "Savannah, Georgia; Jekyll Island; Beaufort, South Carolina",
+    "destinationCountry": "United States",
+    "region": "North America",
+    "category": "cultural_tours",
+    "price": 0,
+    "durationDays": 5,
+    "durationNights": 4,
+    "startDate": "2027-01-29",
+    "endDate": "2027-12-10",
+    "heroEyebrow": "Old-World Southern Charm",
+    "heroTitle": "Savannah, Jekyll Island & Beaufort — 5 Days",
+    "heroDescription": "Experience old-world Southern charm on this 5-day tour. Explore Savannah, Jekyll Island, St. Simons Island, and Beaufort with trolley tours, mansion views, and a Savannah Theatre show.",
+    "inclusions": [
+      "Deluxe motorcoach transportation — video and restroom equipped, 54 seats",
+      "4 nights quality lodging in the Savannah area",
+      "All breakfasts (except departure day) and most dinners",
+      "Guided trolley tour of Savannah — Hop-On/Hop-Off privileges",
+      "Free time on historic River Street",
+      "Guided tour of St. Simons Island",
+      "Guided tram tour of Jekyll Island — 'Millionaires Club'",
+      "Evening show at the historic Savannah Theatre",
+      "Guided tour of Beaufort, SC — 'Queen of the Carolina Sea Islands'",
+      "Port Royal Sound Maritime Museum visit",
+      "Cypress Wetlands Rookery visit",
+      "Dinner Party with Entertainment",
+      "Professional English-speaking guides throughout"
+    ],
+    "exclusions": [
+      "Meals not specified in itinerary",
+      "Personal expenses and souvenirs",
+      "Optional First African Baptist Church visit (available at additional cost)",
+      "Optional Penn Center visit (available at additional cost)",
+      "Travel insurance (recommended)",
+      "Gratuities for guides and drivers"
+    ],
+    "inclusionDetails": {
+      "transport": "Deluxe motorcoach transportation — video and restroom equipped, 54 seats. Professional driver included throughout the tour.",
+      "meals": "All breakfasts included (except on departure day) and most dinners at quality local restaurants.",
+      "permitsAndFees": "All entry fees to attractions listed in the itinerary are included — including trolley tours, tram tour, Savannah Theatre, maritime museum, and rookery.",
+      "experiences": "Guided trolley tour of Savannah with Hop-On/Hop-Off privileges; historic River Street free time; guided tour of St. Simons Island; guided tram tour of Jekyll Island with 'Millionaires Club'; evening show at historic Savannah Theatre; guided tour of Beaufort; Port Royal Sound Maritime Museum; Cypress Wetlands Rookery; dinner party with entertainment.",
+      "flights": "Not included in this tour. Tour is ground transportation only.",
+      "insurance": "Not included. Travel insurance is highly recommended and can be arranged separately.",
+      "personalExpensesNote": "Tips, souvenirs, optional activities (First African Baptist Church, Penn Center), and meals not specified are at your own expense."
+    },
+    "inclusionsSummary": "All breakfasts, most dinners, 4 nights lodging, deluxe motorcoach, trolley tours, island tours, Savannah Theatre show, and maritime museum included.",
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival in Savannah",
+        "description": "Board your spacious, video and restroom-equipped motorcoach and head toward beautiful Savannah, Georgia for a four-night stay! This evening, enjoy a leisurely Dinner and check into a Savannah area hotel."
+      },
+      {
+        "day": 2,
+        "title": "Savannah Trolley Tour & River Street",
+        "description": "After a Continental Breakfast, start your journey with a Guided Trolley Tour of Savannah, the 'Belle of Georgia.' You'll see extraordinary architectural marvels, beautiful oak-lined streets, and lovely 'town squares.' Enjoy Hop-On/Hop-Off Privileges on the Trolley for the rest of the day. Enjoy free time on historic River Street, featuring unique 18th-century 'ballast stone' streets and 19th-century cotton warehouses now home to fine eateries, unusual shops, and antique galleries. Tonight, enjoy Dinner with Entertainment."
+      },
+      {
+        "day": 3,
+        "title": "St. Simons Island & Jekyll Island",
+        "description": "After enjoying a Continental Breakfast, depart for a Guided Tour of St. Simons Island. Take a stroll among moss-draped oaks or shop at the interesting boutiques and specialty shops. Later, take a Guided Tram Tour of Jekyll Island. See how the nation's wealthiest citizens like J.P. Morgan and William Rockefeller lived and played — including a stop at the exclusive 'Millionaires Club.' After Dinner, enjoy an evening show at the Famous Savannah Theatre."
+      },
+      {
+        "day": 4,
+        "title": "Beaufort, Maritime Museum & Cypress Wetlands",
+        "description": "Today, after a Continental Breakfast, enjoy a Guided Tour of Magnificent Beaufort, SC — 'Queen of the Carolina Sea Islands.' Beaufort's history dates back to the 1500s. Its striking mansions and scenery served as the backdrop for several major motion pictures including 'The Big Chill' and 'Forrest Gump.' Also stop by the Port Royal Sound Maritime Museum and the Cypress Wetlands Rookery — a wildlife preserve where you can see local birds and marine life up close. Tonight, enjoy a nice Dinner."
+      },
+      {
+        "day": 5,
+        "title": "Journey Home",
+        "description": "Today, after enjoying a Continental Breakfast, depart for home — a perfect time to chat with your friends about all the fun things you've done, the great sights you've seen, and where your next group trip will take you!"
+      }
+    ],
+    "status": "active",
+    "featured": false,
+    "maxParticipants": 54,
+    "availableDates": "January 29 – February 25, 2027 | February 26 – October 28, 2027 | October 29 – December 10, 2027",
+    "priceDisplay": "$669"
+  },
+  {
+    "name": "Albuquerque & Santa Fe, New Mexico",
+    "slug": "albuquerque-santa-fe-new-mexico",
+    "shortDescription": "Experience Southwestern art, culture, and natural beauty on this 9-day tour. Visit Acoma Pueblo, soar the Sandia Peak Tramway, and explore historic Santa Fe!",
+    "description": "Southwestern art, culture, and natural beauty surround you on this 9-day guided bus tour to Santa Fe and Albuquerque. Experience an intimate view of Native American traditional lifestyle at Acoma Pueblo, a hilltop village also known as Sky City. Soar gently above the Sandia Mountains in the Sandia Peak Tramway. Enjoy a full-day guided tour of Santa Fe, experiencing the art and architecture that makes this charming city famous. Visit the lively Santa Fe Plaza and see the grandeur of St. Francis Cathedral. Includes visits to the New Mexico Veterans Memorial, Old Town Albuquerque, the Sculpture Gardens, and the Albuquerque Museum. This once-in-a-lifetime bus vacation trip is complete with the rich heritage and stunning landscapes of the Land of Enchantment.",
+    "bestFor": "Culture, History, Art, Scenery, Native American Heritage",
+    "destination": "Albuquerque, Santa Fe, New Mexico",
+    "destinationCountry": "United States",
+    "region": "North America",
+    "category": "cultural_tours",
+    "price": 0,
+    "durationDays": 9,
+    "durationNights": 8,
+    "startDate": "2027-04-23",
+    "endDate": "2027-10-20",
+    "heroEyebrow": "The Land of Enchantment",
+    "heroTitle": "Albuquerque & Santa Fe — 9 Days",
+    "heroDescription": "Experience Southwestern art, culture, and natural beauty on this 9-day tour. Visit Acoma Pueblo, soar the Sandia Peak Tramway, and explore historic Santa Fe.",
+    "inclusions": [
+      "Deluxe motorcoach transportation — video and restroom equipped, 54 seats",
+      "8 nights quality lodging in the Albuquerque area",
+      "All breakfasts (except departure day) and most dinners",
+      "Guided tour of Acoma Pueblo — 'Sky City'",
+      "Sandia Peak Tramway ride",
+      "Full-day guided tour of Santa Fe",
+      "Santa Fe Plaza visit",
+      "St. Francis Cathedral visit",
+      "New Mexico Veterans Memorial visit",
+      "Old Town Albuquerque visit",
+      "Albuquerque Museum & Sculpture Gardens visit",
+      "Oklahoma City National Memorial visit",
+      "American Quarter Horse Hall of Fame & Museum visit",
+      "Fort Smith National Historic Site visit",
+      "Dinner Party with Entertainment",
+      "Professional English-speaking guides throughout"
+    ],
+    "exclusions": [
+      "Meals not specified in itinerary",
+      "Personal expenses and souvenirs",
+      "Travel insurance (recommended)",
+      "Gratuities for guides and drivers"
+    ],
+    "inclusionDetails": {
+      "transport": "Deluxe motorcoach transportation — video and restroom equipped, 54 seats. Professional driver included throughout the tour.",
+      "meals": "All breakfasts included (except on departure day) and most dinners at quality local restaurants.",
+      "permitsAndFees": "All entry fees to attractions listed in the itinerary are included — including Acoma Pueblo, Sandia Peak Tramway, Albuquerque Museum, and all memorials.",
+      "experiences": "Guided tour of Acoma Pueblo; Sandia Peak Tramway ride; full-day guided tour of Santa Fe; Santa Fe Plaza; St. Francis Cathedral; New Mexico Veterans Memorial; Old Town Albuquerque; Albuquerque Museum & Sculpture Gardens; Oklahoma City National Memorial; American Quarter Horse Hall of Fame & Museum; Fort Smith National Historic Site; dinner party with entertainment.",
+      "flights": "Not included in this tour. Tour is ground transportation only.",
+      "insurance": "Not included. Travel insurance is highly recommended and can be arranged separately.",
+      "personalExpensesNote": "Tips, souvenirs, optional activities, and meals not specified are at your own expense."
+    },
+    "inclusionsSummary": "All breakfasts, most dinners, 8 nights lodging, deluxe motorcoach, Acoma Pueblo, Sandia Peak Tramway, Santa Fe tour, and museum visits included.",
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Journey to New Mexico",
+        "description": "Depart your group's location in a spacious, video and restroom-equipped motorcoach, enjoying the great scenery along the way. Settle into a comfortable en route hotel for a good night's rest."
+      },
+      {
+        "day": 2,
+        "title": "Oklahoma City National Memorial",
+        "description": "After enjoying a Continental Breakfast, depart for the Oklahoma City National Memorial. At this stirring memorial, pay respects to those who were lost in the 1995 Oklahoma City bombings. Later in the day, enjoy Dinner and check into your en route hotel."
+      },
+      {
+        "day": 3,
+        "title": "Arrival in Albuquerque",
+        "description": "Start your day with a Continental Breakfast before departing for your beautiful destination, the 'Land of Enchantment.' Upon arrival, enjoy a relaxing Dinner and check into your Albuquerque area hotel for a four-night stay."
+      },
+      {
+        "day": 4,
+        "title": "Acoma Pueblo & New Mexico Veterans Memorial",
+        "description": "After a Continental Breakfast, set off for a visit to Acoma Pueblo, a hilltop village also known as Sky City, which has been home to Native Americans for over 900 continuous years. Enjoy a Guided Tour of this ancient village, where they still live simply in a lifestyle that dates back centuries. Tour their 'San Esteban del Rey' mission, and browse their authentic crafts. Then, depart for the New Mexico Veterans Memorial. Tonight, enjoy Dinner and Entertainment."
+      },
+      {
+        "day": 5,
+        "title": "Santa Fe Tour & Cathedral",
+        "description": "Today, after a Continental Breakfast, depart for the legendary city of Santa Fe, where artistry and beautiful Southwestern architecture surround you. Enjoy a Guided Tour of Santa Fe. This afternoon, visit the vibrant Santa Fe Plaza, where artisans sell their own handmade works, amidst Santa Fe's most historic sites. See the grandeur of the Saint Francis Cathedral. Enjoy Dinner before returning to your hotel."
+      },
+      {
+        "day": 6,
+        "title": "Sculpture Gardens, Old Town & Sandia Peak Tramway",
+        "description": "After enjoying a Continental Breakfast, begin your day in the beautiful Sculpture Gardens at the Albuquerque Museum — and inside, learn a brief history of the city. Then visit Old Town Albuquerque, a historic area with old Southwestern charm, where unique shops and cafés abound. Next, gently soar over the mountains in the Sandia Peak Tramway. The enclosed tramway takes you 2 miles up to the stunning mountain peak, to see one of the most beautiful views in all of New Mexico. Tonight, enjoy a relaxing Dinner."
+      },
+      {
+        "day": 7,
+        "title": "American Quarter Horse Hall of Fame",
+        "description": "Enjoy a Continental Breakfast before leaving for the American Quarter Horse Hall of Fame & Museum in Amarillo, TX. Later that day, after a relaxing Dinner, check into your en route hotel."
+      },
+      {
+        "day": 8,
+        "title": "Fort Smith National Historic Site",
+        "description": "Today, enjoy a Continental Breakfast and visit the Fort Smith National Historic Site in Fort Smith, AR. Tonight, relax in your en route hotel."
+      },
+      {
+        "day": 9,
+        "title": "Journey Home",
+        "description": "Today, after enjoying a Continental Breakfast, depart for home — a perfect time to chat with your friends about all the fun things you've done, the great sights you've seen, and where your next group trip will take you!"
+      }
+    ],
+    "status": "active",
+    "featured": false,
+    "maxParticipants": 54,
+    "availableDates": "April 23 – October 20, 2027",
+    "priceDisplay": "$1,199"
+  },
+  {
+    "name": "Colorado & The Rocky Mountains",
+    "slug": "colorado-rocky-mountains",
+    "shortDescription": "Get an up-close view of the breathtaking Rocky Mountains on this 9-day tour. Visit Royal Gorge, Garden of the Gods, Manitou Springs, and the US Air Force Academy!",
+    "description": "Get an up-close view of the breathtaking Rocky Mountains on this 9-day guided bus tour to Colorado! Experience a great day visiting Colorado's 'Natural Wonder,' the Royal Gorge, and soar above the Gorge in an Aerial Tram. Visit the United States Air Force Academy. Enjoy the historic town of Manitou Springs at the base of Pike's Peak. Tour Garden of the Gods, a magnificent park of red sandstone formations. Visit the US Olympic & Paralympic Museum and take a guided tour of Colorado Springs on this unforgettable bus trip!",
+    "bestFor": "Nature, Scenery, Adventure, History, Sightseeing",
+    "destination": "Colorado Springs, Royal Gorge, Colorado",
+    "destinationCountry": "United States",
+    "region": "North America",
+    "category": "adventure_tours",
+    "price": 0,
+    "durationDays": 9,
+    "durationNights": 8,
+    "startDate": "2027-05-14",
+    "endDate": "2027-10-08",
+    "heroEyebrow": "The Rocky Mountain Experience",
+    "heroTitle": "Colorado & The Rocky Mountains — 9 Days",
+    "heroDescription": "Get an up-close view of the breathtaking Rocky Mountains on this 9-day tour. Visit Royal Gorge, Garden of the Gods, Manitou Springs, and the US Air Force Academy.",
+    "inclusions": [
+      "Deluxe motorcoach transportation — video and restroom equipped, 54 seats",
+      "8 nights quality lodging in scenic Colorado",
+      "All breakfasts (except departure day) and most dinners",
+      "Royal Gorge Bridge & Park — Aerial Tram ride",
+      "Garden of the Gods guided tour",
+      "Historic Manitou Springs visit",
+      "US Olympic & Paralympic Museum admission",
+      "Guided tour of Colorado Springs",
+      "United States Air Force Academy visit",
+      "Penrose Heritage Museum visit",
+      "Flying W Ranch — Chuckwagon Dinner with Entertainment",
+      "Winston Churchill Memorial visit",
+      "Prairie Museum of Art and History visit",
+      "Hallmark Visitors Center visit",
+      "Professional English-speaking guides throughout"
+    ],
+    "exclusions": [
+      "Meals not specified in itinerary",
+      "Personal expenses and souvenirs",
+      "Travel insurance (recommended)",
+      "Gratuities for guides and drivers"
+    ],
+    "inclusionDetails": {
+      "transport": "Deluxe motorcoach transportation — video and restroom equipped, 54 seats. Professional driver included throughout the tour.",
+      "meals": "All breakfasts included (except on departure day) and most dinners at quality local restaurants. Special Chuckwagon Dinner with Entertainment at Flying W Ranch included.",
+      "permitsAndFees": "All entry fees to attractions listed in the itinerary are included — including Royal Gorge, Garden of the Gods, US Olympic Museum, Air Force Academy, and all museums.",
+      "experiences": "Royal Gorge Bridge & Park with Aerial Tram; Garden of the Gods guided tour; Historic Manitou Springs; US Olympic & Paralympic Museum; guided tour of Colorado Springs; US Air Force Academy; Penrose Heritage Museum; Flying W Ranch Chuckwagon Dinner with Entertainment; Winston Churchill Memorial; Prairie Museum of Art and History; Hallmark Visitors Center.",
+      "flights": "Not included in this tour. Tour is ground transportation only.",
+      "insurance": "Not included. Travel insurance is highly recommended and can be arranged separately.",
+      "personalExpensesNote": "Tips, souvenirs, optional activities, and meals not specified are at your own expense."
+    },
+    "inclusionsSummary": "All breakfasts, most dinners, 8 nights lodging, deluxe motorcoach, Royal Gorge, Garden of the Gods, Olympic Museum, and Air Force Academy included.",
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Journey to Colorado",
+        "description": "Depart your group's location in a spacious, video and restroom-equipped motorcoach as you head for your destination: spectacular Colorado! This evening, check into an en route hotel."
+      },
+      {
+        "day": 2,
+        "title": "Winston Churchill Memorial",
+        "description": "After enjoying a Continental Breakfast, depart for the Winston Churchill Memorial in Fulton, MO. Later in the day, enjoy Dinner and check into your en route hotel."
+      },
+      {
+        "day": 3,
+        "title": "Arrival in Colorado Springs",
+        "description": "Enjoy a Continental Breakfast before continuing towards your destination. Later, enjoy a relaxing Dinner and check into your Colorado Springs area hotel for four nights."
+      },
+      {
+        "day": 4,
+        "title": "Manitou Springs & Garden of the Gods",
+        "description": "Start the day with a Continental Breakfast before heading for a visit to Historic Manitou Springs located at the foot of famous Pikes Peak. While there, taste the spring waters that made Manitou famous. Then depart for a guided tour of Garden of the Gods, the magnificent park of red sandstone formations. This evening, enjoy Dinner at a local restaurant."
+      },
+      {
+        "day": 5,
+        "title": "Colorado Springs Tour & Flying W Ranch",
+        "description": "After a Continental Breakfast, depart with your guide for a tour of Colorado Springs. Visit the Penrose Heritage Museum, exploring exhibits showcasing artifacts from the lives of Spencer and Julie Penrose. Continue to the General Bradley and Zita Hosmer Visitor Center, discovering more about the U.S. Air Force Academy's mission and heritage. This evening, enjoy a Chuckwagon Dinner with Entertainment at the Flying W Ranch."
+      },
+      {
+        "day": 6,
+        "title": "Royal Gorge & Aerial Tram",
+        "description": "After enjoying a Continental Breakfast, depart for Colorado's 'Natural Wonder' — the Royal Gorge. At the Royal Gorge Bridge and Park, view the breathtaking Gorge, cross the suspension bridge, and ride the Aerial Tram. Visit the Visitor Center and explore the story of the Royal Gorge at the Plaza Theater. Tonight, enjoy Dinner with Entertainment."
+      },
+      {
+        "day": 7,
+        "title": "Prairie Museum of Art and History",
+        "description": "Enjoy a Continental Breakfast before leaving for the Prairie Museum of Art and History in Colby, Kansas. Later that day, after a relaxing Dinner, check into your en route hotel."
+      },
+      {
+        "day": 8,
+        "title": "Hallmark Visitors Center",
+        "description": "After enjoying a Continental Breakfast, depart for the Hallmark Visitors Center in Kansas City, MO. Tonight, relax in your en route hotel."
+      },
+      {
+        "day": 9,
+        "title": "Journey Home",
+        "description": "Today, after enjoying a Continental Breakfast, depart for home — a perfect time to chat with your friends about all the fun things you've done, the great sights you've seen, and where your next group trip will take you!"
+      }
+    ],
+    "status": "active",
+    "featured": false,
+    "maxParticipants": 54,
+    "availableDates": "May 14 – June 24, 2027 | July 23 – October 8, 2027",
+    "priceDisplay": "$1,205"
+  },
+  {
+    "name": "Grand Canyon, Las Vegas & Hoover Dam",
+    "slug": "grand-canyon-las-vegas-hoover-dam",
+    "shortDescription": "Experience three amazing destinations on this 13-day tour. Tour the Grand Canyon, visit the Hoover Dam, explore Route 66, and enjoy the excitement of the Las Vegas Strip!",
+    "description": "Experience three of America's most amazing destinations on this 13-day guided bus tour! Take in breathtaking views with a guided tour of Grand Canyon National Park — covering more than 1.2 million acres. Experience the spectacular Grand Canyon 'Hidden Secrets' IMAX movie. Visit the legendary Hoover Dam, a concrete arch-gravity dam on the Colorado River. Explore the truly unique and historic Route 66 Museum. Enjoy gaming and the thrills of the famous Las Vegas Strip. With optional stops in Zion National Park or Petrified Forest National Park, this tour offers the ultimate Southwest adventure.",
+    "bestFor": "Adventure, Sightseeing, Nature, Gaming, History",
+    "destination": "Grand Canyon, Las Vegas, Hoover Dam, Arizona, Nevada",
+    "destinationCountry": "United States",
+    "region": "North America",
+    "category": "adventure_tours",
+    "price": 0,
+    "durationDays": 13,
+    "durationNights": 12,
+    "startDate": "2027-03-29",
+    "endDate": "2027-10-10",
+    "heroEyebrow": "The Ultimate Southwest Adventure",
+    "heroTitle": "Grand Canyon, Las Vegas & Hoover Dam — 13 Days",
+    "heroDescription": "Experience three of America's most amazing destinations on this 13-day tour. Tour the Grand Canyon, visit the legendary Hoover Dam, explore the Route 66 Museum, and enjoy the excitement of the Las Vegas Strip.",
+    "inclusions": [
+      "Deluxe motorcoach transportation — video and restroom equipped, 54 seats",
+      "12 nights quality lodging — including 3 nights at a Las Vegas Casino Hotel and 2 nights in Flagstaff",
+      "All breakfasts (except departure day) and most dinners",
+      "Free day in Las Vegas — explore the Strip, game, shop, or see a show",
+      "Guided tour of Grand Canyon National Park",
+      "IMAX Grand Canyon Movie — 'Hidden Secrets' at National Geographic Visitor Center",
+      "Hoover Dam Visitor Center admission",
+      "Hoover Dam Bypass Bridge visit",
+      "Guided tour of Historic Boulder City",
+      "Photo stop at Lake Mead Overlook",
+      "Route 66 Museum visit (Clinton, OK)",
+      "Route 66 Museum visit (Kingman, AZ)",
+      "Mohave Museum of History and Arts visit",
+      "Petrified Forest National Park visit",
+      "William J. Clinton Presidential Library visit",
+      "American Quarter Horse Hall of Fame & Museum visit",
+      "Northwest New Mexico Visitor Center visit",
+      "Fort Smith National Historic Site visit",
+      "Professional English-speaking guides throughout"
+    ],
+    "exclusions": [
+      "Meals not specified in itinerary",
+      "Personal expenses and souvenirs",
+      "Optional Zion National Park visit (available based on group location)",
+      "Optional Petrified Forest National Park visit (available based on group location)",
+      "Travel insurance (recommended)",
+      "Gratuities for guides and drivers"
+    ],
+    "inclusionDetails": {
+      "transport": "Deluxe motorcoach transportation — video and restroom equipped, 54 seats. Professional driver included throughout the tour.",
+      "meals": "All breakfasts included (except on departure day) and most dinners at quality local restaurants.",
+      "permitsAndFees": "All entry fees to attractions listed in the itinerary are included — including Grand Canyon National Park, IMAX movie, Hoover Dam Visitor Center, and all museums.",
+      "experiences": "Guided tour of Grand Canyon National Park; IMAX Grand Canyon movie; Hoover Dam Visitor Center and Bypass Bridge; guided tour of Historic Boulder City; Lake Mead Overlook photo stop; Route 66 Museums in Clinton and Kingman; Mohave Museum of History and Arts; Petrified Forest National Park; Clinton Presidential Library; American Quarter Horse Hall of Fame; Northwest New Mexico Visitor Center; Fort Smith National Historic Site; free day in Las Vegas.",
+      "flights": "Not included in this tour. Tour is ground transportation only.",
+      "insurance": "Not included. Travel insurance is highly recommended and can be arranged separately.",
+      "personalExpensesNote": "Tips, souvenirs, optional activities (Zion National Park, Petrified Forest), meals not specified, and casino gaming are at your own expense."
+    },
+    "inclusionsSummary": "All breakfasts, most dinners, 12 nights lodging including Las Vegas casino hotel, deluxe motorcoach, Grand Canyon tour, Hoover Dam visit, IMAX movie, and all attraction entries included.",
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Journey Begins",
+        "description": "Depart in a spacious, video and restroom-equipped motorcoach for exciting Las Vegas! Tonight, settle into a comfortable en route hotel for a good night's rest."
+      },
+      {
+        "day": 2,
+        "title": "Clinton Presidential Library",
+        "description": "After enjoying a Continental Breakfast, depart for Little Rock, AR, for a visit to the William J. Clinton Presidential Library. The library contains nearly 2 million photographs and over 75,000 museum artifacts. Later, enjoy Dinner and check into your en route hotel."
+      },
+      {
+        "day": 3,
+        "title": "Route 66 Museum",
+        "description": "Enjoy a Continental Breakfast before leaving for the Route 66 Museum in Clinton, OK. Later that day, after a relaxing Dinner, check into your en route hotel."
+      },
+      {
+        "day": 4,
+        "title": "Northwest New Mexico Visitor Center",
+        "description": "Enjoy a Continental Breakfast before leaving for the Northwest New Mexico Visitor Center in Grants, NM. Later, check into your en route hotel."
+      },
+      {
+        "day": 5,
+        "title": "Arrival in Las Vegas",
+        "description": "Enjoy a Continental Breakfast before departing for exciting Las Vegas. Today, check into a Las Vegas Casino Hotel for a three-night stay."
+      },
+      {
+        "day": 6,
+        "title": "Free Day in Las Vegas",
+        "description": "Enjoy a FREE DAY in Las Vegas to do what you wish! Enjoy as much gaming as you please, explore the famous Las Vegas Strip, do some shopping, or see an exciting show!"
+      },
+      {
+        "day": 7,
+        "title": "Hoover Dam & Boulder City",
+        "description": "Today, see one of our country's great engineering marvels — the legendary Hoover Dam. Visit the Hoover Dam Visitor Center and see the Hoover Dam Bypass Bridge. Continue with a Guided Tour of historic Boulder City. Then, stop at the Lake Mead Overlook — a perfect spot to take in panoramic views. Tonight, enjoy Dinner at a local restaurant."
+      },
+      {
+        "day": 8,
+        "title": "Kingman & Route 66",
+        "description": "Depart for a visit to Kingman, Arizona. Enjoy the Route 66 Museum — Kingman's tribute to the road that took Americans across this great land. Also visit the Mohave Museum of History and Arts. This evening, enjoy Dinner and check into a hotel in the Flagstaff, Arizona area for a two-night stay."
+      },
+      {
+        "day": 9,
+        "title": "Grand Canyon National Park",
+        "description": "Enjoy a Continental Breakfast before departing for a visit to the magnificent and spectacular Grand Canyon National Park. Today, also see the IMAX Grand Canyon Movie at the National Geographic Visitor Center. This evening, enjoy Dinner and return to your hotel."
+      },
+      {
+        "day": 10,
+        "title": "Petrified Forest National Park",
+        "description": "Enjoy a Continental Breakfast before leaving for a visit to the Petrified Forest National Park. Later, check into your en route hotel."
+      },
+      {
+        "day": 11,
+        "title": "American Quarter Horse Hall of Fame",
+        "description": "Enjoy a Continental Breakfast before leaving for the American Quarter Horse Hall of Fame & Museum in Amarillo, TX. This evening, enjoy Dinner and check into your en route hotel."
+      },
+      {
+        "day": 12,
+        "title": "Fort Smith National Historic Site",
+        "description": "Enjoy a Continental Breakfast before departing for the Fort Smith National Historic Site in Fort Smith, AR. Tonight, rest in your en route hotel."
+      },
+      {
+        "day": 13,
+        "title": "Journey Home",
+        "description": "After enjoying a Continental Breakfast, depart for home — a perfect time to chat with your friends about all the fun things you've done, the great sights you've seen, and where your next group trip will take you!"
+      }
+    ],
+    "status": "active",
+    "featured": false,
+    "maxParticipants": 54,
+    "availableDates": "March 29 – June 27, 2027 | September 6 – October 10, 2027",
+    "priceDisplay": "$1,829"
+  },
+  {
+    "name": "Mount Rushmore & Badlands of South Dakota",
+    "slug": "mount-rushmore-badlands-south-dakota",
+    "shortDescription": "See Mount Rushmore up close on this 9-day tour. Visit Crazy Horse Memorial, Custer State Park, Deadwood, Badlands National Park, and more!",
+    "description": "Our bus tour to Mount Rushmore takes you up close to one of America's most iconic sights — the presidential faces carved into the side of this famous mountain. The region is set in the beautiful backdrop of the Black Hills. This bus trip also visits another marvel of larger-than-life carving — the Crazy Horse Memorial, an ongoing work in progress. Enjoy the Wildlife Loop at Custer State Park, one of the best spots in the area for wildlife viewing. Continue in the old western town of Deadwood. This vacation package also includes visits to the unique Journey Museum, High Plains Western Heritage Center, and Borglum Historical Center. With optional visits to Yellowstone National Park, Devils Tower National Park, or gaming at Deadwood Casino, this tour offers the ultimate Black Hills experience.",
+    "bestFor": "History, Nature, Scenery, Wildlife, Sightseeing",
+    "destination": "Mount Rushmore, Black Hills, South Dakota",
+    "destinationCountry": "United States",
+    "region": "North America",
+    "category": "adventure_tours",
+    "price": 0,
+    "durationDays": 9,
+    "durationNights": 8,
+    "startDate": "2027-05-14",
+    "endDate": "2027-10-08",
+    "heroEyebrow": "America's Shrine of Democracy",
+    "heroTitle": "Mount Rushmore & Badlands — 9 Days",
+    "heroDescription": "See Mount Rushmore up close on this 9-day tour. Visit Crazy Horse Memorial, Custer State Park, Deadwood, Badlands National Park, and more.",
+    "inclusions": [
+      "Deluxe motorcoach transportation — video and restroom equipped, 54 seats",
+      "8 nights quality lodging in South Dakota",
+      "All breakfasts (except departure day) and most dinners",
+      "Mount Rushmore National Memorial visit",
+      "Crazy Horse Memorial visit",
+      "Wildlife Loop Road at Custer State Park",
+      "Guided tour of Deadwood",
+      "Borglum Historical Center visit",
+      "High Plains Western Heritage Center visit",
+      "Journey Museum visit",
+      "Badlands National Park visit",
+      "Wall Drug Store visit",
+      "Corn Palace visit",
+      "National World War I Museum at Liberty Memorial visit",
+      "Dinner Party with Entertainment",
+      "Professional English-speaking guides throughout"
+    ],
+    "exclusions": [
+      "Meals not specified in itinerary",
+      "Personal expenses and souvenirs",
+      "Optional Yellowstone National Park visit (available at additional cost)",
+      "Optional Devils Tower National Monument visit (available at additional cost)",
+      "Optional gaming at Deadwood Casino (personal expense)",
+      "Travel insurance (recommended)",
+      "Gratuities for guides and drivers"
+    ],
+    "inclusionDetails": {
+      "transport": "Deluxe motorcoach transportation — video and restroom equipped, 54 seats. Professional driver included throughout the tour.",
+      "meals": "All breakfasts included (except on departure day) and most dinners at quality local restaurants.",
+      "permitsAndFees": "All entry fees to attractions listed in the itinerary are included — including Mount Rushmore, Crazy Horse Memorial, Custer State Park, and all museums.",
+      "experiences": "Mount Rushmore National Memorial; Crazy Horse Memorial; Wildlife Loop Road at Custer State Park; guided tour of Deadwood; Borglum Historical Center; High Plains Western Heritage Center; Journey Museum; Badlands National Park; Wall Drug Store; Corn Palace; National World War I Museum at Liberty Memorial; dinner party with entertainment.",
+      "flights": "Not included in this tour. Tour is ground transportation only.",
+      "insurance": "Not included. Travel insurance is highly recommended and can be arranged separately.",
+      "personalExpensesNote": "Tips, souvenirs, optional activities (Yellowstone, Devils Tower, casino gaming), and meals not specified are at your own expense."
+    },
+    "inclusionsSummary": "All breakfasts, most dinners, 8 nights lodging, deluxe motorcoach, Mount Rushmore, Crazy Horse Memorial, Custer State Park, and all museum visits included.",
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Journey to South Dakota",
+        "description": "Board your spacious, video and restroom-equipped motorcoach and set off for the legendary Black Hills of South Dakota. Tonight, check into an en route hotel for a good night's rest."
+      },
+      {
+        "day": 2,
+        "title": "Scenic Drive to South Dakota",
+        "description": "After enjoying a Continental Breakfast, continue on your adventure towards the Black Hills of South Dakota enjoying the great scenery along the way. Later in the day, enjoy Dinner and check into your en route hotel."
+      },
+      {
+        "day": 3,
+        "title": "Badlands National Park & Wall Drug",
+        "description": "Today, after enjoying a Continental Breakfast, depart for a visit to the spectacular Badlands National Park. Then, visit the amazing Wall Drug Store before having Dinner and checking into your South Dakota area hotel."
+      },
+      {
+        "day": 4,
+        "title": "Mount Rushmore & Custer State Park",
+        "description": "Start the day with a Continental Breakfast before heading to the Borglum Historical Center, where you will learn the story of Gutzon Borglum, the sculptor of Mount Rushmore. Afterward, visit Mount Rushmore National Memorial, America's 'Shrine of Democracy.' Then enjoy a Tour of Wildlife Loop Road at Custer State Park. This evening, enjoy Dinner and entertainment."
+      },
+      {
+        "day": 5,
+        "title": "High Plains Heritage Center & Deadwood",
+        "description": "After enjoying a Continental Breakfast, visit the High Plains Western Heritage Center. Then, head for Deadwood, South Dakota, the former home of Wild Bill Hickok and Calamity Jane. Enjoy a Guided Tour of Deadwood, have some gaming excitement, and later, enjoy Dinner."
+      },
+      {
+        "day": 6,
+        "title": "Journey Museum & Crazy Horse Memorial",
+        "description": "Today, after a Continental Breakfast, visit the unique Journey Museum, which tells the complete history of the mystical Black Hills. Then, prepare for an inspirational sight at the magnificent Crazy Horse Memorial. Learn about the sculptor Korczak Ziolkowski, his vision, and the loving family who continues his life's work. This evening, enjoy Dinner and entertainment."
+      },
+      {
+        "day": 7,
+        "title": "Corn Palace",
+        "description": "Enjoy a Continental Breakfast before leaving for the famous Corn Palace. Later that day, after a relaxing Dinner, check into your en route hotel."
+      },
+      {
+        "day": 8,
+        "title": "National World War I Museum",
+        "description": "Today, after a Continental Breakfast, visit the National World War I Museum at Liberty Memorial in Kansas City, MO. Tonight, relax in your en route hotel."
+      },
+      {
+        "day": 9,
+        "title": "Journey Home",
+        "description": "Today, after enjoying a Continental Breakfast, depart for home — a perfect time to chat with your friends about all the fun things you've done, the great sights you've seen, and where your next group trip will take you!"
+      }
+    ],
+    "status": "active",
+    "featured": false,
+    "maxParticipants": 54,
+    "availableDates": "May 14 – May 20, 2027 | May 21 – July 1, 2027 | July 9 – July 29, 2027 | August 13 – August 19, 2027 | August 20 – September 23, 2027 | September 24 – October 8, 2027",
+    "priceDisplay": "$1,099"
+  },
+  {
+    "name": "San Antonio, Texas Bus Tour",
+    "slug": "san-antonio-texas-bus-tour",
+    "shortDescription": "Experience the true spirit of Texas on this 7-day San Antonio tour. Visit the Alamo, Mission San Jose, River Walk, LBJ Ranch, and the National Museum of the Pacific War!",
+    "description": "Experience the true spirit of Texas on this 7-day guided bus tour to San Antonio! Stand where history took place at the Alamo and enjoy the IMAX movie 'ALAMO: The Price of Freedom.' Visit Mission San Jose, established in 1720. Take a guided tour of San Antonio's many historical sites. Explore Fredericksburg, home of the National Museum of the Pacific War. Cruise the famous River Walk District and embrace rich culture at El Mercado. Tour the LBJ Ranch at the Lyndon B. Johnson National Historic Park. This tour captures the essence of the American West!",
+    "bestFor": "History, Culture, Sightseeing, Nature, Western Heritage",
+    "destination": "San Antonio, Texas",
+    "destinationCountry": "United States",
+    "region": "North America",
+    "category": "cultural_tours",
+    "price": 0,
+    "durationDays": 7,
+    "durationNights": 6,
+    "startDate": "2027-01-15",
+    "endDate": "2027-12-10",
+    "heroEyebrow": "The True Spirit of Texas",
+    "heroTitle": "San Antonio & The Alamo — 7 Days",
+    "heroDescription": "Experience the true spirit of Texas on this 7-day tour. Stand at the Alamo, visit Mission San Jose, cruise the River Walk, explore the LBJ Ranch, and discover the National Museum of the Pacific War.",
+    "inclusions": [
+      "Deluxe motorcoach transportation — video and restroom equipped, 54 seats",
+      "6 nights quality lodging in the San Antonio area",
+      "All breakfasts (except departure day) and most dinners",
+      "Guided tour of San Antonio — San Fernando Cathedral, King William District, El Mercado",
+      "Visit to Japanese Tea Garden",
+      "Scenic cruise on the River Walk",
+      "National Museum of the Pacific War — George Bush Gallery",
+      "Tour of LBJ Ranch — Lyndon B. Johnson National Historical Park",
+      "San Antonio Missions National Historical Park — Mission San Jose",
+      "IMAX Movie — 'ALAMO: The Price of Freedom'",
+      "Visit to The Alamo — 'The Shrine of Liberty'",
+      "Visit to Museum of Fine Arts (Houston)",
+      "Dinner Party with Entertainment",
+      "Professional English-speaking guides throughout"
+    ],
+    "exclusions": [
+      "Meals not specified in itinerary",
+      "Personal expenses and souvenirs",
+      "Travel insurance (recommended)",
+      "Gratuities for guides and drivers"
+    ],
+    "inclusionDetails": {
+      "transport": "Deluxe motorcoach transportation — video and restroom equipped, 54 seats. Professional driver included throughout the tour.",
+      "meals": "All breakfasts included (except on departure day) and most dinners at quality local restaurants.",
+      "permitsAndFees": "All entry fees to attractions listed in the itinerary are included — including National Museum of the Pacific War, LBJ Ranch, Missions National Park, IMAX, and Alamo.",
+      "experiences": "Guided tour of San Antonio; Japanese Tea Garden; River Walk cruise; National Museum of the Pacific War; LBJ Ranch tour; Missions National Park with Mission San Jose; IMAX 'ALAMO: The Price of Freedom'; The Alamo; Museum of Fine Arts; dinner party with entertainment.",
+      "flights": "Not included in this tour. Tour is ground transportation only.",
+      "insurance": "Not included. Travel insurance is highly recommended and can be arranged separately.",
+      "personalExpensesNote": "Tips, souvenirs, optional activities, and meals not specified are at your own expense."
+    },
+    "inclusionsSummary": "All breakfasts, most dinners, 6 nights lodging, deluxe motorcoach, guided tours, Alamo, River Walk cruise, Missions National Park, LBJ Ranch, and Pacific War Museum included.",
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Journey to San Antonio",
+        "description": "Depart your group's location in a spacious, video and restroom-equipped motorcoach, enjoying the great scenery along the way. Settle into a comfortable en route hotel for a good night's rest."
+      },
+      {
+        "day": 2,
+        "title": "Arrival in San Antonio",
+        "description": "After a Continental Breakfast, continue towards beautiful San Antonio, TX — Home of the Alamo! Enjoy Dinner and check into your San Antonio area hotel for a four-night stay."
+      },
+      {
+        "day": 3,
+        "title": "San Antonio Tour, River Walk & El Mercado",
+        "description": "After enjoying a Continental Breakfast, your adventure begins with a Guided Tour of San Antonio. The tour includes visits to San Fernando Cathedral, the King William Historical District, and El Mercado. This afternoon, visit the enchanting Japanese Tea Garden. Enjoy Dinner, then head to the famous River Walk for a Scenic Cruise!"
+      },
+      {
+        "day": 4,
+        "title": "Fredericksburg, Pacific War Museum & LBJ Ranch",
+        "description": "Enjoy a Continental Breakfast before departing for Fredericksburg — 'Jewel of the Texas Hill Country.' Start with a visit to the National Museum of the Pacific War, including the George Bush Gallery. Then depart for the Lyndon B. Johnson National Historical Park for a narrated driving Tour of the LBJ Ranch. This evening, enjoy Dinner with entertainment."
+      },
+      {
+        "day": 5,
+        "title": "Missions National Park, IMAX & The Alamo",
+        "description": "Start the day with a Continental Breakfast. Depart for a visit to the San Antonio Missions National Historical Park. Experience the 'Queen of the Missions' — Mission San Jose, established in 1720. Later, go to the IMAX Theatre to see 'ALAMO: The Price of Freedom.' Then, stand where history took place when you visit The Alamo. This evening, relax and enjoy Dinner."
+      },
+      {
+        "day": 6,
+        "title": "Museum of Fine Arts",
+        "description": "Enjoy a Continental Breakfast before leaving for the Museum of Fine Arts in Houston. This evening, relax at your en route hotel."
+      },
+      {
+        "day": 7,
+        "title": "Journey Home",
+        "description": "After enjoying a Continental Breakfast, depart for home — a perfect time to chat with your friends about all the fun things you've done, the great sights you've seen, and where your next group trip will take you!"
+      }
+    ],
+    "status": "active",
+    "featured": false,
+    "maxParticipants": 54,
+    "availableDates": "January 15 – February 25, 2027 | February 26 – October 28, 2027 | October 29 – December 10, 2027",
+    "priceDisplay": "$759"
   }
 ]

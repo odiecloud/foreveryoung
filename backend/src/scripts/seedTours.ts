@@ -42,6 +42,12 @@ const run = async () => {
 
     const inclusionDetails = tour.inclusionDetails ?? {};
 
+    // Resolve countryId and regionId from DB by slug
+    const countryRecord = await prisma.country.findFirst({
+      where: { slug: "visit-us" },
+      select: { id: true, regionId: true },
+    });
+
     const data = {
       slug: tour.slug,
       name: tour.name,
@@ -76,6 +82,8 @@ const run = async () => {
       startDate: tour.startDate ?? null,
       endDate: tour.endDate ?? null,
       itineraryDaysJson,
+      countryId: countryRecord?.id ?? null,
+      regionId: countryRecord?.regionId ?? null,
       updatedAt: new Date(),
     };
 
