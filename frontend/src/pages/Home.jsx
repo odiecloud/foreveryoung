@@ -318,7 +318,7 @@ const Home = () => {
             backgroundColor: 'transparent'
           }}
         >
-          <source src="/video/Beauty is Africa.mp4" type="video/mp4" />
+          <source src="https://foreveryoung-assets.s3.eu-north-1.amazonaws.com/video/Beauty-is-Africa.mp4" type="video/mp4" />
         </video>
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.25) 0%, rgba(3,105,161,0.2) 60%, rgba(14,165,233,0.15) 100%)', zIndex: 2, opacity: 1, transition: 'opacity 0.15s ease-in' }} />
 

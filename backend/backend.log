@@ -1,0 +1,92 @@
+
+> foreveryoung-backend@0.1.0 dev
+> ts-node-dev --respawn --transpile-only src/index.ts
+
+[INFO] 11:05:58 ts-node-dev ver. 2.0.0 (using ts-node ver. 10.9.2, typescript ver. 5.9.3)
+(node:24792) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Backend listening on http://localhost:4000
+[0mGET /api/tours/featured [32m200[0m 380.430 ms - 2265327[0m
+[0mOPTIONS /api/analytics/track [32m200[0m 6.431 ms - 2[0m
+[0mPOST /api/analytics/track [33m404[0m 55.933 ms - 159[0m
+[0mOPTIONS /api/news?limit=50 [32m200[0m 0.540 ms - 2[0m
+[0mGET /api/news?limit=50 [33m404[0m 1.886 ms - 147[0m
+[0mOPTIONS /api/players?featured=true [32m200[0m 0.260 ms - 2[0m
+[0mGET /api/players?featured=true [33m404[0m 0.606 ms - 150[0m
+[0mOPTIONS /api/social [32m200[0m 0.412 ms - 2[0m
+[0mOPTIONS /api/sponsors [32m200[0m 0.486 ms - 2[0m
+[0mGET /api/social [33m404[0m 0.821 ms - 149[0m
+[0mOPTIONS /api/news?limit=20 [32m200[0m 0.288 ms - 2[0m
+[0mGET /api/sponsors [33m404[0m 4.233 ms - 151[0m
+[0mGET /api/news?limit=20 [33m404[0m 0.831 ms - 147[0m
+[0mOPTIONS /api/sports [32m200[0m 0.228 ms - 2[0m
+[0mGET /api/sports [33m404[0m 0.445 ms - 149[0m
+[0mPOST /api/analytics/track [33m404[0m 1.725 ms - 159[0m
+[0mOPTIONS /api/teams [32m200[0m 0.497 ms - 2[0m
+[0mGET /api/teams [33m404[0m 0.770 ms - 148[0m
+[0mOPTIONS /api/matches [32m200[0m 0.270 ms - 2[0m
+[0mGET /api/matches [33m404[0m 0.415 ms - 150[0m
+[0mGET /api/news?limit=50 [33m404[0m 0.412 ms - 147[0m
+[0mGET /api/players?featured=true [33m404[0m 0.513 ms - 150[0m
+[0mGET /api/social [33m404[0m 0.919 ms - 149[0m
+[0mGET /api/sponsors [33m404[0m 0.549 ms - 151[0m
+[0mGET /api/news?limit=20 [33m404[0m 0.687 ms - 147[0m
+[0mGET /api/sports [33m404[0m 0.353 ms - 149[0m
+[0mGET /api/teams [33m404[0m 0.387 ms - 148[0m
+[0mGET /api/matches [33m404[0m 0.383 ms - 150[0m
+[0mOPTIONS /api/analytics/track [32m200[0m 0.403 ms - 2[0m
+[0mPOST /api/analytics/track [33m404[0m 0.706 ms - 159[0m
+[0mOPTIONS /api/news?limit=50 [32m200[0m 0.305 ms - 2[0m
+[0mGET /api/news?limit=50 [33m404[0m 0.781 ms - 147[0m
+[0mOPTIONS /api/players?featured=true [32m200[0m 0.224 ms - 2[0m
+[0mOPTIONS /api/social [32m200[0m 0.260 ms - 2[0m
+[0mOPTIONS /api/sponsors [32m200[0m 1.397 ms - 2[0m
+[0mOPTIONS /api/news?limit=20 [32m200[0m 0.307 ms - 2[0m
+[0mOPTIONS /api/sports [32m200[0m 0.255 ms - 2[0m
+[0mOPTIONS /api/matches [32m200[0m 0.339 ms - 2[0m
+[0mOPTIONS /api/teams [32m200[0m 0.228 ms - 2[0m
+[0mPOST /api/analytics/track [33m404[0m 0.917 ms - 159[0m
+[0mGET /api/players?featured=true [33m404[0m 0.400 ms - 150[0m
+[0mGET /api/social [33m404[0m 0.319 ms - 149[0m
+[0mGET /api/sponsors [33m404[0m 2.180 ms - 151[0m
+[0mGET /api/sports [33m404[0m 2.442 ms - 149[0m
+[0mGET /api/news?limit=50 [33m404[0m 2.428 ms - 147[0m
+[0mGET /api/news?limit=20 [33m404[0m 1.723 ms - 147[0m
+[0mGET /api/matches [33m404[0m 1.248 ms - 150[0m
+[0mGET /api/teams [33m404[0m 2.341 ms - 148[0m
+[0mGET /api/sponsors [33m404[0m 1.115 ms - 151[0m
+[0mGET /api/sports [33m404[0m 0.343 ms - 149[0m
+[0mGET /api/players?featured=true [33m404[0m 0.407 ms - 150[0m
+[0mGET /api/social [33m404[0m 1.260 ms - 149[0m
+[0mGET /api/news?limit=20 [33m404[0m 7.216 ms - 147[0m
+[0mGET /api/matches [33m404[0m 16.142 ms - 150[0m
+[0mGET /api/teams [33m404[0m 0.420 ms - 148[0m
+[0mOPTIONS /api/analytics/track [32m200[0m 0.248 ms - 2[0m
+[0mPOST /api/analytics/track [33m404[0m 0.669 ms - 159[0m
+[0mOPTIONS /api/news?limit=50 [32m200[0m 0.278 ms - 2[0m
+[0mGET /api/news?limit=50 [33m404[0m 0.363 ms - 147[0m
+[0mOPTIONS /api/players?featured=true [32m200[0m 0.203 ms - 2[0m
+[0mOPTIONS /api/social [32m200[0m 0.214 ms - 2[0m
+[0mOPTIONS /api/sponsors [32m200[0m 0.215 ms - 2[0m
+[0mGET /api/players?featured=true [33m404[0m 0.340 ms - 150[0m
+[0mGET /api/social [33m404[0m 0.350 ms - 149[0m
+[0mOPTIONS /api/news?limit=20 [32m200[0m 0.210 ms - 2[0m
+[0mGET /api/sponsors [33m404[0m 0.401 ms - 151[0m
+[0mGET /api/news?limit=20 [33m404[0m 0.456 ms - 147[0m
+[0mPOST /api/analytics/track [33m404[0m 0.779 ms - 159[0m
+[0mOPTIONS /api/sports [32m200[0m 0.205 ms - 2[0m
+[0mOPTIONS /api/teams [32m200[0m 0.237 ms - 2[0m
+[0mGET /api/sports [33m404[0m 0.332 ms - 149[0m
+[0mOPTIONS /api/matches [32m200[0m 0.246 ms - 2[0m
+[0mGET /api/teams [33m404[0m 0.338 ms - 148[0m
+[0mGET /api/news?limit=50 [33m404[0m 0.363 ms - 147[0m
+[0mGET /api/matches [33m404[0m 0.315 ms - 150[0m
+[0mGET /api/players?featured=true [33m404[0m 0.313 ms - 150[0m
+[0mGET /api/social [33m404[0m 0.401 ms - 149[0m
+[0mGET /api/sponsors [33m404[0m 0.319 ms - 151[0m
+[0mGET /api/news?limit=20 [33m404[0m 0.306 ms - 147[0m
+[0mGET /api/sports [33m404[0m 0.350 ms - 149[0m
+[0mGET /api/teams [33m404[0m 0.428 ms - 148[0m
+[0mGET /api/matches [33m404[0m 0.315 ms - 150[0m
+[0mGET /uploads/1784215719079-nmb6sywjtk.png [33m404[0m 0.268 ms - 175[0m
+[0mGET /uploads/1784215434409-b40vic4szlk.jpg [33m404[0m 0.215 ms - 176[0m
