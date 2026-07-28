@@ -1,48 +1,245 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react'
+import React, { useState, useEffect, useMemo, useRef, forwardRef, useImperativeHandle } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { useScopedTours, useCountries, useRegions, useRecommendedTourId } from '../hooks/useConvex'
-import TourCard from '../components/TourCard'
-import LoadingSpinner from '../components/LoadingSpinner'
-import { Search, Mountain, Users, Ship, Building2, Leaf, Trophy, Mic2, Bus, Train, ArrowRight, Globe } from 'lucide-react'
-import { useRequireSubscription } from '../hooks/useRequireSubscription'
+import { useCountries, useRegions } from '../hooks/useConvex'
+import { Mountain, Users, Ship, Building2, Leaf, Trophy, Mic2, Bus, Train } from 'lucide-react'
 
-// Detect MIME type from raw base64 magic bytes
-const detectBase64Mime = (b64) => {
-  try {
-    const head = atob(b64.slice(0, 16))
-    // PNG magic: \x89PNG
-    if (head.startsWith('\x89PNG')) return 'image/png'
-    // GIF magic: GIF87a or GIF89a
-    if (head.startsWith('GIF8')) return 'image/gif'
-    // WEBP: RIFF....WEBP
-    if (head.startsWith('RIFF') && head.slice(8, 12) === 'WEBP') return 'image/webp'
-    // JPEG: starts with \xFF\xD8
-    if (head.charCodeAt(0) === 0xFF && head.charCodeAt(1) === 0xD8) return 'image/jpeg'
-  } catch { /* ignore */ }
-  return 'image/jpeg' // default fallback
+// ─── All destination entries ──────────────────────────────────────────────────
+const ALL_DESTINATIONS = [
+  // Live — clickable (have active tours)
+  { name: 'United States', region: 'North America', continent: 'north-america', img: '/images/united states.jpg',  path: '/subdomains/country/visit-us', live: true },
+  { name: 'Canada',        region: 'North America', continent: 'north-america', img: '/images/canada.jpg',          path: '/subdomains/country/visit-ca', live: true },
+  { name: 'Rwanda',        region: 'Africa',        continent: 'africa',        img: '/images/Rwanda.jpg',          path: '/subdomains/country/visit-rw', live: true },
+  // Coming soon
+  { name: 'Kenya',         region: 'Africa',        continent: 'africa',        img: '/images/Kenya.jpg',           live: false },
+  { name: 'Tanzania',      region: 'Africa',        continent: 'africa',        img: '/images/tanzania.jpg',        live: false },
+  { name: 'Ghana',         region: 'Africa',        continent: 'africa',        img: '/images/Ghana.jpg',           live: false },
+  { name: 'South Africa',  region: 'Africa',        continent: 'africa',        img: '/images/south africa.jpg',    live: false },
+  { name: 'Morocco',       region: 'Africa',        continent: 'africa',        img: '/images/Morroco.jpg',         live: false },
+  { name: 'Uganda',        region: 'Africa',        continent: 'africa',        img: '/images/uganda.jpg',          live: false },
+  { name: 'Nigeria',       region: 'Africa',        continent: 'africa',        img: '/images/benin.jpg',           live: false },
+  { name: 'Egypt',         region: 'Africa',        continent: 'africa',        img: '/images/egypt.jpg',           live: false },
+  { name: 'Jamaica',       region: 'Caribbean',     continent: 'caribbean',     img: '/images/jamaica.jpg',         live: false },
+  { name: 'Colombia',      region: 'South America', continent: 'south-america', img: '/images/colombia.jpg',        live: false },
+  { name: 'Japan',         region: 'Asia',          continent: 'asia',          img: '/images/christian-joudrey-9bdt03k4ujw-unsplash.jpg', live: false },
+  { name: 'France',        region: 'Europe',        continent: 'europe',        img: '/images/paris.jpg',           live: false },
+  { name: 'UAE',           region: 'Middle East',   continent: 'middle-east',   img: '/images/UAE.jpg',             live: false },
+  { name: 'Costa Rica',    region: 'Central America',continent:'central-america',img: '/images/costarica.jpg',      live: false },
+  { name: 'Australia',     region: 'Asia Pacific',  continent: 'oceania',       img: '/images/philip-davis-D36S9FOHl-g-unsplash.jpg', live: false },
+  { name: 'Brazil',        region: 'South America', continent: 'south-america', img: '/images/lisanto-D-zjBZPoWGk-unsplash.jpg',      live: false },
+  { name: 'Senegal',       region: 'Africa',        continent: 'africa',        img: '/images/senegal.jpg',         live: false },
+]
+
+// Groups of 3 destinations per slide (kept for total count)
+const SLIDES = []
+for (let i = 0; i < ALL_DESTINATIONS.length; i += 3) {
+  SLIDES.push(ALL_DESTINATIONS.slice(i, i + 3))
 }
 
-// Resolves any image value (URL, base64 with prefix, raw base64) to a valid src string
-const getImageSrc = (imageUrl) => {
-  if (!imageUrl || typeof imageUrl !== 'string') return null
-  // Already a valid data URI
-  if (imageUrl.startsWith('data:')) return imageUrl
-  // Absolute URL
-  if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) return imageUrl
-  // Real local path: starts with / AND has an image extension (not raw base64 /9j/...)
-  if (imageUrl.startsWith('/') && /\.(jpe?g|png|gif|webp|svg|avif)(\?.*)?$/i.test(imageUrl)) return imageUrl
-  // If it starts with /9j/ it's a raw JPEG base64 (not a real path)
-  // Anything else that's reasonably long is treated as raw base64
-  if (imageUrl.length > 100) {
-    // Strip any accidental data URI prefix that got doubled
-    const clean = imageUrl.startsWith('/9j/') ? imageUrl : imageUrl.replace(/^data:[^,]+,/, '')
-    const mime = detectBase64Mime(clean)
-    return `data:${mime};base64,${clean}`
-  }
-  return null
-}
+const DestinationsGallery = forwardRef(function DestinationsGallery(
+  { sectionRef, navigate, destinations },
+  ref
+) {
+  const [slide, setSlide] = useState(0)
+  const trackRef = useRef(null)
+  const viewportRef = useRef(null)
+  const pageSize = 2
+  const total = Math.max(1, Math.ceil(destinations.length / pageSize))
+  const [offsets, setOffsets] = useState([])
 
-// Continents matching the Discover navbar tab
+  useImperativeHandle(ref, () => ({
+    goToSlide: (idx) => setSlide(Math.max(0, Math.min(idx, total - 1)))
+  }))
+
+  // Reset to slide 0 when destinations list changes
+  useEffect(() => { setSlide(0) }, [destinations])
+
+  useEffect(() => {
+    const compute = () => {
+      if (!trackRef.current) return
+      const cards = Array.from(trackRef.current.children)
+      const gap = 14
+      const newOffsets = [0]
+      for (let s = 1; s < total; s++) {
+        const startIdx = s * pageSize
+        let px = 0
+        for (let i = 0; i < startIdx && i < cards.length; i++) {
+          px += cards[i].offsetWidth + gap
+        }
+        newOffsets.push(px)
+      }
+      setOffsets(newOffsets)
+    }
+    // slight delay so DOM is painted
+    const t = setTimeout(compute, 80)
+    window.addEventListener('resize', compute)
+    return () => { clearTimeout(t); window.removeEventListener('resize', compute) }
+  }, [])
+
+  const goTo = (next) => setSlide(next)
+  const pad = n => String(n).padStart(2, '0')
+
+  return (
+    <section ref={sectionRef} style={{ padding: '64px 0 80px', background: '#f0f0f0' }}>
+      <style>{`
+        .dg-wrap { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+        .dg-title { font-family: Inter, system-ui, sans-serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 900; color: #0c1f32; letter-spacing: -0.03em; margin: 0 0 40px; }
+
+        /* ── Carousel ── */
+        .dg-viewport {
+          overflow: hidden;
+          width: 100%;
+        }
+        .dg-track {
+          display: flex;
+          flex-direction: row;
+          align-items: flex-start;
+          gap: 14px;
+          transition: transform 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+          will-change: transform;
+        }
+        /* Big card — every even index (0,2,4...) */
+        .dg-card-big {
+          flex: 0 0 56%;
+          height: 420px;
+          border-radius: 20px;
+          overflow: hidden;
+          position: relative;
+        }
+        /* Small card — every odd index (1,3,5...) */
+        .dg-card-sm {
+          flex: 0 0 19%;
+          height: 330px;
+          border-radius: 20px;
+          overflow: hidden;
+          position: relative;
+        }
+        .dg-card-big img, .dg-card-sm img {
+          width: 100%; height: 100%; object-fit: cover; display: block;
+          transition: transform 0.45s ease;
+        }
+        .dg-live:hover img { transform: scale(1.04); cursor: pointer; }
+        .dg-soon-card { cursor: default; }
+
+        /* Smooth slide transition */
+        .dg-label {
+          position: absolute; bottom: 0; left: 0; right: 0;
+          padding: 48px 20px 18px;
+          background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, transparent 100%);
+          pointer-events: none;
+        }
+        .dg-label-name {
+          font-family: Inter, system-ui, sans-serif;
+          font-size: 1.15rem; font-weight: 800; color: #fff;
+          margin: 0 0 6px; letter-spacing: -0.01em;
+          text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+        }
+        .dg-card-sm .dg-label-name { font-size: 0.88rem; }
+        .dg-label-region {
+          display: inline-flex; align-items: center; gap: 4px;
+          background: rgba(255,255,255,0.15); backdrop-filter: blur(6px);
+          border: 1px solid rgba(255,255,255,0.25); border-radius: 9999px;
+          padding: 3px 9px;
+          font-family: Inter, system-ui, sans-serif;
+          font-size: 0.68rem; font-weight: 700; color: rgba(255,255,255,0.9);
+        }
+        .dg-soon-badge {
+          position: absolute; top: 14px; right: 14px;
+          background: rgba(15,23,42,0.75); backdrop-filter: blur(8px);
+          border: 1px solid rgba(255,255,255,0.2);
+          border-radius: 9999px; padding: 4px 12px;
+          font-family: Inter, system-ui, sans-serif;
+          font-size: 0.68rem; font-weight: 700; color: #fde68a;
+          letter-spacing: 0.08em; text-transform: uppercase;
+        }
+        .dg-soon-dim { position: absolute; inset: 0; background: rgba(15,23,42,0.22); pointer-events: none; }
+
+        /* Controls row */
+        .dg-controls { display: flex; align-items: center; gap: 18px; margin-top: 28px; }
+        .dg-arrow {
+          width: 48px; height: 48px; border-radius: 9999px;
+          border: 1.5px solid #d1d5db; background: white;
+          display: flex; align-items: center; justify-content: center;
+          cursor: pointer; transition: background 0.18s, border-color 0.18s, box-shadow 0.18s;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+          flex-shrink: 0;
+        }
+        .dg-arrow:hover:not(:disabled) { background: #0c1f32; border-color: #0c1f32; box-shadow: 0 6px 20px rgba(12,31,50,0.18); }
+        .dg-arrow:hover:not(:disabled) svg { stroke: white; }
+        .dg-arrow:disabled { opacity: 0.35; cursor: default; }
+        .dg-counter {
+          font-family: Inter, system-ui, sans-serif;
+          font-size: 0.9rem; font-weight: 600; color: #64748b;
+          letter-spacing: 0.04em;
+        }
+        .dg-counter strong { color: #0c1f32; }
+
+        @media (max-width: 768px) {
+          .dg-card-big { flex: 0 0 60%; height: 300px; }
+          .dg-card-sm  { flex: 0 0 22%; height: 230px; }
+          .dg-label-name { font-size: 0.88rem; }
+          .dg-card-sm .dg-label-name { font-size: 0.72rem; }
+          .dg-arrow { width: 40px; height: 40px; }
+        }
+        @media (max-width: 520px) {
+          .dg-card-big { flex: 0 0 72%; height: 220px; }
+          .dg-card-sm  { flex: 0 0 28%; height: 170px; }
+        }
+      `}</style>
+
+      <div className="dg-wrap">
+        <h2 className="dg-title">Discover Destinations</h2>
+
+        {destinations.length === 0 ? (
+          <div style={{ textAlign: 'center', padding: '60px 0' }}>
+            <p style={{ fontFamily: "'Inter',sans-serif", color: '#64748b', fontSize: '1rem' }}>No destinations found for this selection.</p>
+          </div>
+        ) : (() => {
+          const CardLabel = ({ dest }) => (
+            <div className="dg-label">
+              <p className="dg-label-name">{dest.name}</p>
+              <span className="dg-label-region">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                {dest.region}
+              </span>
+            </div>
+          )
+          const cardClass = (idx) => idx % 2 === 0 ? 'dg-card-big' : 'dg-card-sm'
+          return (
+            <>
+              <div className="dg-viewport" ref={viewportRef}>
+                <div ref={trackRef} className="dg-track" style={{ transform: `translateX(-${offsets[slide] || 0}px)` }}>
+                  {destinations.map((dest, i) => (
+                    <div
+                      key={dest.name}
+                      className={`${cardClass(i)} ${dest.live ? 'dg-live' : 'dg-soon-card'}`}
+                      onClick={() => dest.live && navigate(dest.path)}
+                    >
+                      <img src={dest.img} alt={dest.name} />
+                      {!dest.live && <div className="dg-soon-dim" />}
+                      {!dest.live && <span className="dg-soon-badge">Coming Soon</span>}
+                      <CardLabel dest={dest} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="dg-controls">
+                <button className="dg-arrow" disabled={slide === 0} onClick={() => goTo(Math.max(0, slide - 1))} aria-label="Previous">
+                  <svg width="18" height="18" fill="none" stroke="#0c1f32" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span className="dg-counter"><strong>{pad(slide + 1)}</strong> | {pad(total)}</span>
+                <button className="dg-arrow" disabled={slide === total - 1} onClick={() => goTo(Math.min(total - 1, slide + 1))} aria-label="Next">
+                  <svg width="18" height="18" fill="none" stroke="#0c1f32" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+              </div>
+            </>
+          )
+        })()}
+      </div>
+    </section>
+  )
+})
+
+
 const NAVBAR_CONTINENTS = [
   { label: 'Africa',          slug: 'africa' },
   { label: 'Asia',            slug: 'asia' },
@@ -67,219 +264,79 @@ const CONTINENT_IMAGES = {
   'south-america':   '/images/lisanto-D-zjBZPoWGk-unsplash.jpg',
 }
 
-// All continents are clickable — they all have pages
-const CONTINENTS_WITH_TOURS = new Set(['africa', 'asia', 'oceania', 'caribbean', 'central-america', 'europe', 'middle-east', 'north-america', 'south-america'])
-
 const FONT = "'Inter', system-ui, sans-serif"
-
-// Map display label → DB category value
-const CATEGORIES = [
-  { label: 'Adventure Tours',    value: 'adventure_tours',   icon: Mountain },
-  { label: 'Cultural Tours',     value: 'cultural_tours',    icon: Users },
-  { label: 'City Breaks',        value: 'city_break_tours',  icon: Building2 },
-  { label: 'Agro Tours',         value: 'agro_tours',        icon: Leaf },
-  { label: 'Cruises',            value: 'cruises_tours',     icon: Ship },
-  { label: 'Sports Tourism',     value: 'sports_tours',      icon: Trophy },
-  { label: 'Conferences & Expos',value: 'conference_tours',  icon: Mic2 },
-  { label: 'Motorcoach Tours',   value: 'motorcoach_tours',  icon: Bus },
-  { label: 'Rail Tours',         value: 'rail_tours',        icon: Train },
-]
 
 const Tours = () => {
   const navigate = useNavigate()
-  const { requireSubscription } = useRequireSubscription()
-  const toursRaw = useScopedTours('active')          // undefined = still loading
-  const tours = Array.isArray(toursRaw) ? toursRaw : []
-  const isLoading = toursRaw === undefined
+  const countries = useCountries('active') ?? []
+  const regions   = useRegions('active')   ?? []
 
-  const allToursWithCanadaSample = tours
+  const [selectedContSlug, setSelectedContSlug] = useState('')  // e.g. 'africa'
+  const [selectedCountryName, setSelectedCountryName] = useState('')
 
-  const recommendedTourId = useRecommendedTourId()
-
-  const [searchParams, setSearchParams] = useSearchParams()
-  const [searchTerm, setSearchTerm] = useState(searchParams.get('q') || '')
-  const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category') || '')
-  const [selectedRegion, setSelectedRegion] = useState(searchParams.get('region') || '')
-  const [selectedCountry, setSelectedCountry] = useState(searchParams.get('country') || '')
-  const [selectedDate, setSelectedDate] = useState(searchParams.get('date') || '')
-  const toursSectionRef = useRef(null)
+  const contCarouselRef = useRef(null)
+  const destGalleryRef  = useRef(null)
   const [contCarouselIdx, setContCarouselIdx] = useState(0)
   const [contVisible, setContVisible] = useState(5)
 
   useEffect(() => {
-    const updateContVisible = () => {
+    const update = () => {
       if (window.innerWidth < 480) setContVisible(2)
       else if (window.innerWidth < 768) setContVisible(3)
       else setContVisible(5)
     }
-    updateContVisible()
-    window.addEventListener('resize', updateContVisible)
-    return () => window.removeEventListener('resize', updateContVisible)
+    update()
+    window.addEventListener('resize', update)
+    return () => window.removeEventListener('resize', update)
   }, [])
 
-  const countries = useCountries('active') ?? []
-  const regions = useRegions('active') ?? []
+  // Countries dropdown — filtered by selected continent
+  const continentCountries = useMemo(() => {
+    if (!selectedContSlug) return ALL_DESTINATIONS.map(d => d.name)
+    return ALL_DESTINATIONS.filter(d => d.continent === selectedContSlug).map(d => d.name)
+  }, [selectedContSlug])
 
-  const countriesById = useMemo(
-    () => new Map(countries.map(c => [c._id, c])),
-    [countries]
-  )
+  // Destinations shown in carousel — filtered by continent (and optionally country)
+  const [activeDestinations, setActiveDestinations] = useState(ALL_DESTINATIONS)
 
-  // Countries with pages — always show these + any from actual tours
-  const COUNTRIES_WITH_PAGES = new Set([
-    'rwanda', 'kenya', 'tanzania', 'ghana', 'south africa', 'morocco',
-    'uganda', 'nigeria', 'egypt', 'united states', 'canada'
-  ])
+  const handleExplore = (e) => {
+    e.preventDefault()
 
-  // Only show countries that have pages or actual tours
-  const uniqueCountries = useMemo(() => {
-    const countryIdsWithTours = new Set(tours.map(t => t.countryId).filter(Boolean))
-    const countryNamesWithTours = new Set(tours.flatMap(t => [
-      (t.destinationCountry || '').toLowerCase(),
-      (t.destination || '').toLowerCase()
-    ]).filter(Boolean))
+    // 1. Filter destinations
+    let filtered = ALL_DESTINATIONS
+    if (selectedContSlug) filtered = filtered.filter(d => d.continent === selectedContSlug)
+    if (selectedCountryName) filtered = filtered.filter(d => d.name.toLowerCase() === selectedCountryName.toLowerCase())
+    setActiveDestinations(filtered.length ? filtered : ALL_DESTINATIONS)
 
-    const seen = new Set()
-    return countries
-      .filter(c => {
-        const name = (c.name || '').trim()
-        if (!name) return false
-        return countryIdsWithTours.has(c._id) ||
-               countryNamesWithTours.has(name.toLowerCase()) ||
-               COUNTRIES_WITH_PAGES.has(name.toLowerCase())
-      })
-      .map(c => ({ ...c, normalizedName: c.name.trim() }))
-      .filter(c => {
-        const key = c.normalizedName.toLowerCase()
-        if (seen.has(key)) return false
-        seen.add(key)
-        return true
-      })
-      .sort((a, b) => a.normalizedName.localeCompare(b.normalizedName, undefined, { sensitivity: 'base' }))
-  }, [countries, tours])
+    // 2. Scroll continent carousel to selected continent
+    if (selectedContSlug) {
+      const idx = NAVBAR_CONTINENTS.findIndex(c => c.slug === selectedContSlug)
+      if (idx !== -1) {
+        const newIdx = Math.max(0, Math.min(idx, NAVBAR_CONTINENTS.length - contVisible))
+        setContCarouselIdx(newIdx)
+      }
+    }
 
-  useEffect(() => {
-    setSearchTerm(searchParams.get('q') || '')
-    setSelectedCategory(searchParams.get('category') || '')
-    setSelectedRegion(searchParams.get('region') || '')
-    setSelectedCountry(searchParams.get('country') || '')
-    setSelectedDate(searchParams.get('date') || '')
-  }, [searchParams])
+    // 3. Jump destinations carousel to selected country
+    if (selectedCountryName && destGalleryRef.current) {
+      const list = selectedContSlug
+        ? ALL_DESTINATIONS.filter(d => d.continent === selectedContSlug)
+        : ALL_DESTINATIONS
+      const destIdx = list.findIndex(d => d.name.toLowerCase() === selectedCountryName.toLowerCase())
+      if (destIdx !== -1) destGalleryRef.current.goToSlide(Math.floor(destIdx / 2))
+    }
 
-  const selectedRegionCountryIds = useMemo(() => {
-    if (!selectedRegion) return new Set()
-    return new Set(countries.filter(c => c.regionId === selectedRegion).map(c => c._id))
-  }, [countries, selectedRegion])
-
-  const selectedRegionCountryNames = useMemo(() => {
-    if (!selectedRegion) return new Set()
-    return new Set(countries
-      .filter(c => c.regionId === selectedRegion)
-      .map(c => (c.name || '').toLowerCase())
-      .filter(Boolean)
-    )
-  }, [countries, selectedRegion])
-
-  const normalizedSearch = searchTerm.trim().toLowerCase()
-
-  const filteredTours = useMemo(() => {
-    return (tours || []).filter(tour => {
-      const name = (tour.name || '').toLowerCase()
-      const description = (tour.description || '').toLowerCase()
-      const destination = (tour.destination || '').toLowerCase()
-      const destinationCountry = (tour.destinationCountry || '').toLowerCase()
-      const tourCategory = tour.category || ''
-
-      const matchesSearch = !normalizedSearch ||
-        name.includes(normalizedSearch) ||
-        description.includes(normalizedSearch) ||
-        destination.includes(normalizedSearch) ||
-        destinationCountry.includes(normalizedSearch)
-
-      const matchesCategory = !selectedCategory || tourCategory === selectedCategory
-
-      const selectedCountryName = (countriesById.get(selectedCountry)?.name || '').toLowerCase()
-      const matchesCountry = !selectedCountry ||
-        tour.countryId === selectedCountry ||
-        destinationCountry === selectedCountryName ||
-        destination === selectedCountryName
-
-      const matchesRegion = !selectedRegion ||
-        tour.regionId === selectedRegion ||
-        selectedRegionCountryIds.has(tour.countryId) ||
-        selectedRegionCountryNames.has(destinationCountry) ||
-        selectedRegionCountryNames.has(destination)
-
-      const matchesDate = !selectedDate || (tour.startDate && new Date(tour.startDate) >= new Date(selectedDate))
-
-      return matchesSearch && matchesCategory && matchesCountry && matchesRegion && matchesDate
-    })
-  }, [tours, normalizedSearch, selectedCategory, selectedCountry, selectedRegion, selectedDate, countriesById, selectedRegionCountryIds, selectedRegionCountryNames])
-
-  const handleFilterSubmit = (event) => {
-    event.preventDefault()
-    const params = new URLSearchParams()
-    if (searchTerm) params.set('q', searchTerm)
-    if (selectedCategory) params.set('category', selectedCategory)
-    if (selectedRegion) params.set('region', selectedRegion)
-    if (selectedCountry) params.set('country', selectedCountry)
-    if (selectedDate) params.set('date', selectedDate)
-    setSearchParams(params)
+    // 4. Smooth scroll to continent section
     setTimeout(() => {
-      if (toursSectionRef.current) {
-        const offset = 88
-        const top = toursSectionRef.current.getBoundingClientRect().top + window.pageYOffset - offset
+      if (contCarouselRef.current) {
+        const top = contCarouselRef.current.getBoundingClientRect().top + window.pageYOffset - 88
         window.scrollTo({ top, behavior: 'smooth' })
       }
-    }, 90)
+    }, 60)
   }
 
-  const clearFilters = () => {
-    setSearchTerm('')
-    setSelectedCategory('')
-    setSelectedRegion('')
-    setSelectedCountry('')
-    setSelectedDate('')
-    setSearchParams({})
-  }
-
-  const rawDestinationCount = useMemo(() => {
-    return new Set((tours || []).map(t => (t.destinationCountry || t.destination || '').trim().toLowerCase()).filter(Boolean)).size
-  }, [tours])
-
-  const rawTypeCount = useMemo(() => {
-    return new Set((tours || []).map(t => t.category).filter(Boolean)).size
-  }, [tours])
-
-  const toursCount = tours.length
   const countriesCount = countries.length
-  const regionsCount = regions.length
-  const activeFiltersCount = [searchTerm, selectedCategory, selectedRegion, selectedCountry, selectedDate].filter(Boolean).length
-  const activeCategoryLabel = CATEGORIES.find(c => c.value === selectedCategory)?.label || ''
-
-  const featuredTour = (() => {
-    // If still loading recommendedTourId, try to show first available tour as preview
-    if (recommendedTourId === undefined) {
-      // Still loading — try first featured or active tour as a placeholder
-      const firstFeatured = tours.find(t => t.featured) || tours[0] || null
-      return firstFeatured
-    }
-    if (!recommendedTourId || recommendedTourId === 'null') {
-      // No recommendation set — fallback to first featured/active tour
-      return tours.find(t => t.featured) || tours[0] || null
-    }
-    const t = tours.find(x => x._id === recommendedTourId)
-    return t ?? (tours.find(t => t.featured) || tours[0] || null)
-  })()
-
-  const showFeatured = !!featuredTour && !selectedCategory && !searchTerm
-
-  const handleFeaturedClick = () => {
-    if (!featuredTour) return
-    requireSubscription(() => navigate(`/tour/${featuredTour._id}`))
-  }
-
-  const searchPlaceholder = 'Search destinations, cities...'
+  const regionsCount   = regions.length
 
   return (
     <>
@@ -329,44 +386,29 @@ const Tours = () => {
             `}</style>
 
             <div className="tours-search-card">
-              <form onSubmit={handleFilterSubmit}>
+              <form onSubmit={handleExplore}>
                 <div className="tours-search-row">
                   <div className="tours-search-field">
-                    <label>Search</label>
-                    <input type="text" placeholder={searchPlaceholder} value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
-                  </div>
-                  <div className="tours-search-field">
-                    <label>Category</label>
-                    <select value={selectedCategory} onChange={e => setSelectedCategory(e.target.value)}>
-                      <option value="">All Types</option>
-                      {CATEGORIES.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
-                    </select>
-                  </div>
-                  <div className="tours-search-field">
                     <label>Continent</label>
-                    <select value={selectedRegion} onChange={e => setSelectedRegion(e.target.value)}>
+                    <select value={selectedContSlug} onChange={e => { setSelectedContSlug(e.target.value); setSelectedCountryName('') }}>
                       <option value="">All Continents</option>
-                      {NAVBAR_CONTINENTS.map(c => {
-                        const region = regions.find(r => r.slug === c.slug || r.name?.toLowerCase() === c.label.toLowerCase())
-                        return <option key={c.slug} value={region?._id || c.slug}>{c.label}</option>
-                      })}
+                      {NAVBAR_CONTINENTS.map(c => <option key={c.slug} value={c.slug}>{c.label}</option>)}
                     </select>
                   </div>
                   <div className="tours-search-field">
                     <label>Country</label>
-                    <select value={selectedCountry} onChange={e => setSelectedCountry(e.target.value)}>
+                    <select value={selectedCountryName} onChange={e => setSelectedCountryName(e.target.value)}>
                       <option value="">All Countries</option>
-                      {uniqueCountries.map((c, idx) => <option key={`${c._id || c.normalizedName}-${idx}`} value={c._id}>{c.normalizedName}</option>)}
+                      {continentCountries.map(name => <option key={name} value={name}>{name}</option>)}
                     </select>
                   </div>
-                  <button type="submit" className="tours-search-btn">Search</button>
+                  <button type="submit" className="tours-search-btn">Explore</button>
                 </div>
               </form>
               <div className="tours-search-summary">
-                <div className="tours-search-stat"><strong>{rawDestinationCount || 0}+</strong><span>Destinations</span></div>
                 <div className="tours-search-stat"><strong>{countriesCount || 0}+</strong><span>Countries</span></div>
                 <div className="tours-search-stat"><strong>{regionsCount || 0}+</strong><span>Continents</span></div>
-                <div className="tours-search-stat"><strong>{rawTypeCount || 0}+</strong><span>Tour Types</span></div>
+                <div className="tours-search-stat"><strong>{ALL_DESTINATIONS.length}+</strong><span>Destinations</span></div>
                 <div className="tours-search-stat"><strong>24/7</strong><span>Support</span></div>
               </div>
             </div>
@@ -375,7 +417,7 @@ const Tours = () => {
       </section>
 
       {/* EXPLORE BY CONTINENT */}
-      <section style={{ padding: '36px 0 0', background: '#fff' }}>
+      <section ref={contCarouselRef} style={{ padding: '36px 0 0', background: '#fff' }}>
         <div style={{ maxWidth: '1152px', margin: '0 auto', padding: '0 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
           <h2 style={{ fontSize: '1.3rem', fontWeight: 900, color: '#0c1f32', fontFamily: FONT, letterSpacing: '-0.02em' }}>Explore by Continent</h2>
           <div style={{ display: 'flex', gap: '8px' }}>
@@ -431,58 +473,8 @@ const Tours = () => {
         </div>
       </section>
 
-      {/* TOURS GRID */}
-      <section ref={toursSectionRef} style={{ padding: '48px 24px 64px', background: 'linear-gradient(180deg,#f0f9ff 0%,#e0f2fe 100%)', minHeight: '400px' }}>
-        <div style={{ maxWidth: '1152px', margin: '0 auto' }}>
-
-          {!(selectedCategory || searchTerm || selectedCountry || selectedRegion || selectedDate) && (
-            <div style={{ marginBottom: '32px' }}>
-              <h2 style={{ fontSize: '1.6rem', fontWeight: 900, color: '#0c1f32', fontFamily: FONT, letterSpacing: '-0.02em' }}>All Tours</h2>
-              <p style={{ color: '#64748b', fontFamily: FONT, fontSize: '0.9rem', marginTop: '4px' }}>{tours.length} tour{tours.length !== 1 ? 's' : ''} available</p>
-            </div>
-          )}
-
-          {(selectedCategory || searchTerm || selectedCountry || selectedRegion || selectedDate) && (
-            <div style={{ marginBottom: '32px' }}>
-              <h2 style={{ fontSize: '1.6rem', fontWeight: 900, color: '#0c1f32', fontFamily: FONT, letterSpacing: '-0.02em' }}>
-                {activeCategoryLabel || 'Search Results'}
-              </h2>
-              {!isLoading && (
-                <p style={{ color: '#64748b', fontFamily: FONT, fontSize: '0.9rem', marginTop: '4px' }}>
-                  {filteredTours.length} tour{filteredTours.length !== 1 ? 's' : ''} found
-                </p>
-              )}
-            </div>
-          )}
-
-          {isLoading ? (
-            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '60px 20px' }}>
-              <LoadingSpinner size="sm" text="Loading tours..." />
-            </div>
-          ) : filteredTours.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '40px 20px' }}>
-              <p style={{ fontSize: '1rem', color: '#64748b', fontFamily: FONT, marginBottom: '16px' }}>
-                {searchTerm ? `No tours found matching "${searchTerm}"` : 'No tours found with the selected filters.'}
-              </p>
-              <p style={{ fontSize: '0.9rem', color: '#94a3b8', fontFamily: FONT, marginBottom: '24px' }}>Try adjusting your filters or clear them to show all tours.</p>
-              <button
-                onClick={clearFilters}
-                style={{ padding: '10px 20px', background: 'linear-gradient(135deg, #0ea5e9, #0369a1)', color: 'white', border: 'none', borderRadius: '9999px', fontWeight: 600, cursor: 'pointer', fontFamily: FONT }}
-              >
-                View All Tours
-              </button>
-            </div>
-          ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(310px, 1fr))', gap: '26px' }}>
-              {filteredTours.map((tour, idx) => (
-                <TourCard key={tour._id || idx} tour={tour} />
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-
-
+      {/* DISCOVER DESTINATIONS — screenshot-style gallery slider */}
+      <DestinationsGallery ref={destGalleryRef} sectionRef={null} navigate={navigate} destinations={activeDestinations} />
     </>
   )
 }
