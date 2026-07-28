@@ -601,6 +601,7 @@ const COUNTRY_DATA = {
   },
   'visit-ca': {
     name: 'Canada', heroImage: '/images/canada.jpg',
+    description: 'From the cobblestone streets of Old Québec to the vast Canadian Rockies — a land of bilingual charm, maple-scented seasons, and some of North America\'s most scenic motorcoach routes.',
     highlights: [
       { icon: 'globe', title: 'Montreal Bus Tours', desc: 'Guided city circuits taking you through Old Montreal, Plateau Mont-Royal, and world-class culinary neighbourhoods.' },
       { icon: 'location', title: 'Québec City Heritage', desc: 'Historic streets, 17th-century fortifications, and the Château Frontenac create a romantic bus tour backdrop.' },
@@ -612,6 +613,7 @@ const COUNTRY_DATA = {
   },
   'visit-us': {
     name: 'United States', heroImage: '/images/united states.jpg',
+    description: 'From the Grand Canyon\'s breathtaking rim to the neon glow of the Las Vegas Strip — America\'s iconic landscapes, vibrant cities, and legendary road trips await on every guided tour.',
     highlights: [
       { icon: 'globe', title: 'Iconic Cities', desc: 'New York, Los Angeles, Chicago, and Miami each offer unforgettable culture, dining, and entertainment.' },
       { icon: 'location', title: 'National Parks', desc: 'America\'s national park system includes Yellowstone, Grand Canyon, Yosemite, and many more bucket-list landscapes.' },

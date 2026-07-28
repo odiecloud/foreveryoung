@@ -137,20 +137,67 @@ const SubscribePopup = () => {
         onClick={closePopup}
       />
 
+      {/* Responsive styles */}
+      <style>{`
+        .sp-modal {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          width: 100%;
+          max-width: 860px;
+          max-height: 92vh;
+          overflow-y: auto;
+          background: white;
+          border-radius: 20px;
+          box-shadow: 0 24px 64px rgba(0,0,0,0.28);
+          position: relative;
+          font-family: ${FONT};
+        }
+        .sp-left {
+          background: linear-gradient(160deg, #0c4a6e 0%, #0369a1 55%, #0ea5e9 100%);
+          padding: 32px 28px;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+          min-height: 420px;
+        }
+        .sp-right {
+          padding: 32px 28px;
+          background: white;
+          display: flex;
+          flex-direction: column;
+        }
+        @media (max-width: 640px) {
+          .sp-modal {
+            grid-template-columns: 1fr;
+            max-height: 95vh;
+            border-radius: 16px;
+          }
+          .sp-left {
+            padding: 20px 18px;
+            min-height: unset;
+            gap: 10px;
+          }
+          .sp-left .sp-tour-image { display: none; }
+          .sp-right {
+            padding: 24px 20px;
+          }
+        }
+        @media (max-width: 400px) {
+          .sp-modal { border-radius: 12px; }
+          .sp-left { display: none; }
+          .sp-right { padding: 18px 16px; }
+        }
+      `}</style>
+
       {/* Modal */}
-      <div style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px', pointerEvents: 'none' }}>
+      <div style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '12px', pointerEvents: 'none' }}>
         <div
           onClick={e => e.stopPropagation()}
-          style={{
-            pointerEvents: 'auto', background: 'white', borderRadius: '20px',
-            boxShadow: '0 24px 64px rgba(0,0,0,0.28)', overflow: 'hidden',
-            width: '100%', maxWidth: '860px', maxHeight: '92vh', overflowY: 'auto',
-            display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            fontFamily: FONT, position: 'relative',
-          }}
+          className="sp-modal"
+          style={{ pointerEvents: 'auto' }}
         >
           {/* ── LEFT: Recommended Tour ── */}
-          <div style={{ background: 'linear-gradient(160deg, #0c4a6e 0%, #0369a1 55%, #0ea5e9 100%)', padding: '32px 28px', display: 'flex', flexDirection: 'column', gap: '16px', minHeight: '420px' }}>
+          <div className="sp-left">
             {/* Header */}
             <div>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.25)', borderRadius: '9999px', padding: '4px 12px', color: 'white', fontSize: '0.7rem', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '10px' }}>
@@ -167,7 +214,7 @@ const SubscribePopup = () => {
             </div>
 
             {/* Tour image */}
-            <div style={{ borderRadius: '14px', overflow: 'hidden', position: 'relative', background: 'rgba(0,0,0,0.25)', aspectRatio: '16/9', flexShrink: 0 }}>
+            <div className="sp-tour-image" style={{ borderRadius: '14px', overflow: 'hidden', position: 'relative', background: 'rgba(0,0,0,0.25)', aspectRatio: '16/9', flexShrink: 0 }}>
               {tourImage ? (
                 <img
                   src={tourImage}
@@ -211,7 +258,7 @@ const SubscribePopup = () => {
           </div>
 
           {/* ── RIGHT: Form ── */}
-          <div style={{ padding: '32px 28px', background: 'white', display: 'flex', flexDirection: 'column', gap: '0' }}>
+          <div className="sp-right">
             <div style={{ marginBottom: '20px' }}>
               <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#0c1f32', margin: '0 0 6px' }}>Stay Updated</h3>
               <p style={{ fontSize: '0.85rem', color: '#64748b', margin: 0 }}>Subscribe to unlock tour details and get exclusive travel updates.</p>
