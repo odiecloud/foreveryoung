@@ -482,32 +482,7 @@ const Tours = () => {
         </div>
       </section>
 
-      {/* TOUR TYPES INFO */}
-      <section className="py-20 px-6 bg-gray-50">
-        <div className="max-w-6xl mx-auto">
-          <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3.15rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: FONT, textAlign: 'center', marginBottom: '64px' }}>
-            Types of Tours
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              { icon: Mountain,  title: 'Adventure Tours',  desc: "Thrilling experiences in nature's most magnificent settings" },
-              { icon: Users,     title: 'Cultural Tours',   desc: 'Immerse yourself in traditions, heritage, and local communities' },
-              { icon: Ship,      title: 'Cruises',          desc: 'Luxury ocean voyages with unparalleled comfort and elegance' },
-              { icon: Building2, title: 'City Breaks',      desc: 'Urban exploration with sophisticated experiences' },
-            ].map((type, i) => (
-              <div key={i} className="card text-center hover:shadow-2xl transition-all duration-300 group">
-                <div className="flex justify-center mb-6">
-                  <div className="p-4 rounded-full bg-gradient-to-br from-sky-100 to-blue-100 group-hover:from-sky-200 group-hover:to-blue-200 transition-all">
-                    <type.icon className="w-8 h-8 text-sky-600" />
-                  </div>
-                </div>
-                <h4 style={{ fontSize: '1.18rem', fontWeight: 800, color: '#10243d', letterSpacing: '-0.02em', fontFamily: FONT, marginBottom: '12px' }}>{type.title}</h4>
-                <p style={{ fontSize: '0.98rem', color: '#587089', fontFamily: FONT, lineHeight: 1.6 }}>{type.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+
     </>
   )
 }

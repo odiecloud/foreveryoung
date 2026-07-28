@@ -11,7 +11,7 @@ const Navbar = ({ topbarVisible }) => {
   const location = useLocation()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
-  const [mobileOpenDropdown, setMobileOpenDropdown] = useState(null)
+  const [activeSubmenu, setActiveSubmenu] = useState(null)
 
   const DARK_HERO_PAGES = ['/', '/tours', '/solutions', '/travel', '/calendar', '/membership', '/blog', '/tours/all', '/tours/signature-circuits', '/tours/by-country', '/tours/by-category', '/tours/group-travel', '/tours/custom-tours', '/tours/corporate-mice', '/tours/travel-services']
   const forceOpaque = !DARK_HERO_PAGES.includes(location.pathname)
@@ -24,7 +24,7 @@ const Navbar = ({ topbarVisible }) => {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > 1024) { setMobileMenuOpen(false); setMobileOpenDropdown(null) }
+      if (window.innerWidth > 1024) { setMobileMenuOpen(false); setActiveSubmenu(null) }
     }
     window.addEventListener('resize', handleResize, { passive: true })
     return () => window.removeEventListener('resize', handleResize)
@@ -32,6 +32,7 @@ const Navbar = ({ topbarVisible }) => {
 
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? 'hidden' : ''
+    if (!mobileMenuOpen) setActiveSubmenu(null)
     return () => { document.body.style.overflow = '' }
   }, [mobileMenuOpen])
 
@@ -150,17 +151,23 @@ const Navbar = ({ topbarVisible }) => {
           overflow: visible;
         }
         .fyt-header.scrolled {
-          background: rgba(255,255,255,0.92) !important;
-          backdrop-filter: blur(18px) !important;
-          -webkit-backdrop-filter: blur(18px) !important;
-          box-shadow: 0 2px 24px rgba(14,165,233,0.10) !important;
-          border-bottom: 1px solid rgba(14,165,233,0.12) !important;
+          background: rgba(255,255,255,0.82) !important;
+          backdrop-filter: blur(28px) saturate(200%) !important;
+          -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+          box-shadow: 0 4px 32px rgba(14,165,233,0.13) !important;
+          border-bottom: 1px solid rgba(14,165,233,0.14) !important;
+          border-radius: 0 0 24px 24px !important;
         }
         .fyt-header.top {
           background: transparent !important;
-          backdrop-filter: none !important;
+          backdrop-filter: blur(12px) saturate(160%) !important;
+          -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
           box-shadow: none !important;
           border-bottom: none !important;
+          border-radius: 0 0 24px 24px !important;
+        }
+        .fyt-header.menu-open {
+          border-radius: 0 0 24px 24px !important;
         }
         .fyt-desktop-row {
           display: flex; align-items: center; height: 64px; gap: 12px;
@@ -175,36 +182,200 @@ const Navbar = ({ topbarVisible }) => {
           .fyt-mobile-row { display: flex; }
         }
 
-        /* Drawer */
+        /* Drawer — floating card, inset from edges, rounded all sides */
         .fyt-drawer {
-          position: fixed; left: 0; right: 0;
-          width: 100vw; z-index: 999;
-          display: flex; flex-direction: column;
-          background: rgba(255,255,255,0.98);
-          backdrop-filter: blur(24px) saturate(180%);
-          -webkit-backdrop-filter: blur(24px) saturate(180%);
-          border-top: none;
-          border-bottom: 1px solid rgba(14,165,233,0.18);
-          box-shadow: 0 12px 40px rgba(15,23,42,0.14);
-          transform: translateY(-110%);
-          transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+          position: fixed;
+          top: 12px;
+          right: 12px;
+          bottom: 12px;
+          width: 82vw;
+          max-width: 310px;
+          z-index: 1001;
+          display: flex;
+          flex-direction: column;
+          background: #ffffff;
+          box-shadow: 0 32px 80px rgba(15,23,42,0.24), 0 4px 20px rgba(15,23,42,0.10);
+          transform: translateX(calc(100% + 24px));
+          transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
           opacity: 0;
           overflow-y: auto;
           overflow-x: hidden;
-          padding: 20px 0 24px;
+          padding: 0;
+          border-radius: 24px;
         }
-        .fyt-drawer.open { transform: translateY(0); opacity: 1; }
+        .fyt-drawer.open {
+          transform: translateX(0);
+          opacity: 1;
+        }
+        @media (max-width: 400px) {
+          .fyt-drawer {
+            top: 10px; right: 10px; bottom: 10px;
+            width: calc(100vw - 20px);
+            max-width: calc(100vw - 20px);
+          }
+        }
 
+        /* ── OVERLAY ── */
         .fyt-overlay {
-          position: fixed; inset: 0; z-index: 998;
-          background: rgba(10, 18, 33, 0.20);
-          backdrop-filter: blur(4px);
+          position: fixed; inset: 0; z-index: 1000;
+          background: rgba(10,18,33,0.28);
+          backdrop-filter: blur(2px);
           opacity: 0; pointer-events: none;
-          transition: opacity 0.25s ease;
+          transition: opacity 0.3s ease;
         }
         .fyt-overlay.open { opacity: 1; pointer-events: all; }
 
-        /* Desktop dropdown — smooth CSS transition with delay */
+        /* ── DRAWER — attached to navbar bottom, floats as card ── */
+        .fyt-drawer {
+          position: fixed;
+          top: 64px;        /* flush under navbar */
+          right: 12px;
+          width: 260px;
+          max-height: calc(100vh - 80px);
+          z-index: 1001;
+          display: flex;
+          flex-direction: row;  /* main list + submenu side by side */
+          background: #ffffff;
+          border-radius: 20px;
+          box-shadow: 0 24px 64px rgba(15,23,42,0.18), 0 4px 16px rgba(15,23,42,0.08);
+          transform: translateY(-12px) scale(0.97);
+          transform-origin: top right;
+          transition: transform 0.32s cubic-bezier(0.22,1,0.36,1), opacity 0.28s ease;
+          opacity: 0;
+          pointer-events: none;
+          overflow: hidden;
+        }
+        .fyt-drawer.open {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+          pointer-events: all;
+        }
+        /* when submenu is open, widen the drawer */
+        .fyt-drawer.has-sub {
+          width: 520px;
+          max-width: calc(100vw - 24px);
+        }
+
+        /* ── MAIN NAV LIST ── */
+        .fyt-drawer-main {
+          width: 260px;
+          min-width: 260px;
+          display: flex;
+          flex-direction: column;
+          overflow-y: auto;
+          padding: 12px 10px 16px;
+          border-right: 1px solid #f1f5f9;
+        }
+        .fyt-drawer-label {
+          padding: 6px 12px 10px;
+          font-size: 0.65rem;
+          font-weight: 800;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: #94a3b8;
+          font-family: ${FONT};
+        }
+        .fyt-drawer-item {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          padding: 11px 14px;
+          border-radius: 12px;
+          font-family: ${FONT};
+          font-size: 0.95rem;
+          font-weight: 600;
+          color: #0c1f32;
+          text-decoration: none;
+          cursor: pointer;
+          border: none;
+          background: transparent;
+          width: 100%;
+          text-align: left;
+          white-space: nowrap;
+          overflow: hidden;
+          transition: background 0.15s, color 0.15s;
+        }
+        .fyt-drawer-item:hover, .fyt-drawer-item.active {
+          background: #f0f9ff;
+          color: #0369a1;
+        }
+        .fyt-drawer-item.active {
+          background: #e0f2fe;
+          font-weight: 700;
+        }
+        .fyt-drawer-item-left {
+          display: flex; align-items: center; gap: 10px;
+        }
+        .fyt-drawer-item-icon {
+          width: 32px; height: 32px;
+          border-radius: 8px;
+          background: #f8fafc;
+          display: flex; align-items: center; justify-content: center;
+          flex-shrink: 0;
+          color: #64748b;
+          transition: background 0.15s;
+        }
+        .fyt-drawer-item.active .fyt-drawer-item-icon {
+          background: #bae6fd;
+          color: #0369a1;
+        }
+
+        /* ── SUBMENU PANEL (slides in from right side) ── */
+        .fyt-drawer-sub {
+          width: 260px;
+          min-width: 260px;
+          display: flex;
+          flex-direction: column;
+          overflow-y: auto;
+          padding: 12px 10px 16px;
+          animation: subSlideIn 0.25s cubic-bezier(0.22,1,0.36,1);
+        }
+        @keyframes subSlideIn {
+          from { opacity: 0; transform: translateX(16px); }
+          to   { opacity: 1; transform: translateX(0); }
+        }
+        .fyt-drawer-sub-title {
+          padding: 6px 12px 10px;
+          font-size: 0.65rem;
+          font-weight: 800;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: #0369a1;
+          font-family: ${FONT};
+        }
+        .fyt-drawer-sub-item {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 10px 14px;
+          border-radius: 10px;
+          font-family: ${FONT};
+          font-size: 0.88rem;
+          font-weight: 500;
+          color: #374151;
+          text-decoration: none;
+          transition: background 0.15s, color 0.15s;
+        }
+        .fyt-drawer-sub-item:hover {
+          background: #f0f9ff;
+          color: #0369a1;
+        }
+
+        /* ── DRAWER FOOTER ── */
+        .fyt-drawer-footer {
+          padding: 10px 10px 12px;
+          border-top: 1px solid #f1f5f9;
+          flex-shrink: 0;
+        }
+
+        @media (max-width: 600px) {
+          .fyt-drawer { right: 8px; width: calc(100vw - 16px); }
+          .fyt-drawer.has-sub { width: calc(100vw - 16px); }
+          .fyt-drawer-main { width: 50%; min-width: 0; }
+          .fyt-drawer-sub { width: 50%; min-width: 0; }
+          .fyt-drawer-item { padding: 10px 10px; font-size: 0.88rem; }
+        }
         .fyt-nav-item { position: relative; }
         .fyt-dropdown {
           position: absolute;
@@ -233,7 +404,7 @@ const Navbar = ({ topbarVisible }) => {
           transform: translateX(-50%) translateY(0);
           transition-delay: 0s, 0s, 0s;
         }
-        /* Keep dropdown visible when hovering near it */
+        /* Desktop dropdown — smooth CSS transition with delay */
         .fyt-nav-item {
           position: relative;
           z-index: 10001;
@@ -284,68 +455,86 @@ const Navbar = ({ topbarVisible }) => {
 
       <div className={`fyt-overlay ${mobileMenuOpen ? 'open' : ''}`} onClick={() => setMobileMenuOpen(false)} />
 
-      {/* MOBILE DRAWER */}
-      <div className={`fyt-drawer ${mobileMenuOpen ? 'open' : ''}`} style={{ top: `${drawerTop}px`, maxHeight: `calc(100vh - ${drawerTop}px)` }}>
-        <nav style={{ padding: '16px 14px', flex: 1 }}>
+      {/* MOBILE FLOATING DRAWER */}
+      <div className={`fyt-drawer ${mobileMenuOpen ? 'open' : ''}${activeSubmenu ? ' has-sub' : ''}`}
+        style={{ top: topbarVisible ? '96px' : '68px' }}
+      >
+        {/* ── MAIN LIST ── */}
+        <div className="fyt-drawer-main">
+          <div className="fyt-drawer-label">Navigation</div>
+
           {navItems.map(item => (
-            <div key={item.label} style={{ marginBottom: '2px' }}>
+            <div key={item.label}>
               {item.external ? (
-                <a href={item.to} target="_blank" rel="noopener noreferrer" onClick={() => setMobileMenuOpen(false)}
-                  style={{ display: 'block', padding: '12px 14px', borderRadius: '10px', fontFamily: FONT, fontSize: '1rem', fontWeight: 600, color: '#0c1f32', textDecoration: 'none', transition: 'background 0.15s' }}
-                  onMouseEnter={e => e.currentTarget.style.background = 'rgba(14,165,233,0.12)'}
-                  onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
-                >{item.label}</a>
+                <a href={item.to} target="_blank" rel="noopener noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="fyt-drawer-item"
+                >
+                  <span className="fyt-drawer-item-left">
+                    <span className="fyt-drawer-item-icon"><HiGlobe size={15} /></span>
+                    {item.label}
+                  </span>
+                </a>
+              ) : item.hasDropdown ? (
+                <button
+                  className={`fyt-drawer-item${activeSubmenu === item.label ? ' active' : ''}`}
+                  onClick={() => setActiveSubmenu(activeSubmenu === item.label ? null : item.label)}
+                >
+                  <span className="fyt-drawer-item-left">
+                    <span className="fyt-drawer-item-icon">
+                      {item.dropdownItems?.[0]?.icon || <HiGlobe size={15} />}
+                    </span>
+                    {item.label}
+                  </span>
+                  <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{ flexShrink: 0, opacity: 0.5 }}>
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
               ) : (
-                <>
-                  {item.hasDropdown ? (
-                    <button
-                      onClick={() => setMobileOpenDropdown(mobileOpenDropdown === item.label ? null : item.label)}
-                      style={{ width: '100%', padding: '12px 14px', borderRadius: '10px', fontFamily: FONT, fontSize: '1rem', fontWeight: 600, color: '#0c1f32', background: mobileOpenDropdown === item.label ? 'rgba(14,165,233,0.12)' : 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left', display: 'flex', justifyContent: 'space-between', alignItems: 'center', transition: 'background 0.15s' }}
-                      onMouseEnter={e => { if (mobileOpenDropdown !== item.label) e.currentTarget.style.background = 'rgba(14,165,233,0.08)' }}
-                      onMouseLeave={e => { if (mobileOpenDropdown !== item.label) e.currentTarget.style.background = 'transparent' }}
-                    >
-                      {item.label}
-                      <HiChevronDown size={16} style={{ transform: mobileOpenDropdown === item.label ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.22s ease', color: '#111827', flexShrink: 0 }} />
-                    </button>
-                  ) : (
-                    <Link
-                      to={item.to}
-                      onClick={() => setMobileMenuOpen(false)}
-                      style={{ display: 'block', padding: '12px 14px', borderRadius: '10px', fontFamily: FONT, fontSize: '1rem', fontWeight: 600, color: '#0c1f32', textDecoration: 'none', transition: 'background 0.15s' }}
-                      onMouseEnter={e => e.currentTarget.style.background = 'rgba(14,165,233,0.12)'}
-                      onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
-                    >{item.label}</Link>
-                  )}
-                  {item.hasDropdown && mobileOpenDropdown === item.label && (
-                    <div style={{ marginLeft: '8px', marginTop: '2px', marginBottom: '4px', borderLeft: '2px solid rgba(14,165,233,0.25)', paddingLeft: '8px' }}>
-                      {item.dropdownItems?.map(sub => (
-                        <Link key={sub.to} to={sub.to}
-                          onClick={() => { setMobileMenuOpen(false); setMobileOpenDropdown(null) }}
-                          style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 12px', borderRadius: '8px', fontFamily: FONT, fontWeight: 600, fontSize: '0.95rem', color: '#374151', textDecoration: 'none', transition: 'background 0.15s, color 0.15s', marginBottom: '1px' }}
-                          onMouseEnter={e => { e.currentTarget.style.background = 'rgba(14,165,233,0.1)'; e.currentTarget.style.color = '#0369a1' }}
-                          onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#374151' }}
-                        >
-                          {sub.icon && <span style={{ display: 'flex', alignItems: 'center', color: '#111827', flexShrink: 0 }}>{sub.icon}</span>}
-                          {sub.label}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </>
+                <Link to={item.to}
+                  className="fyt-drawer-item"
+                  onClick={() => { setMobileMenuOpen(false); setActiveSubmenu(null) }}
+                >
+                  <span className="fyt-drawer-item-left">
+                    <span className="fyt-drawer-item-icon"><HiGlobe size={15} /></span>
+                    {item.label}
+                  </span>
+                </Link>
               )}
             </div>
           ))}
-        </nav>
 
-        <div style={{ padding: '16px 12px 24px', borderTop: '1px solid rgba(14,165,233,0.15)' }}>
-          <Link to="/membership" onClick={() => setMobileMenuOpen(false)}
-            style={{ display: 'block', padding: '13px 20px', borderRadius: '9999px', background: 'linear-gradient(135deg, #0ea5e9, #0369a1)', color: 'white', fontFamily: FONT, fontSize: '0.9rem', fontWeight: 700, textAlign: 'center', textDecoration: 'none' }}
-          >Become a Member</Link>
+          <div className="fyt-drawer-footer">
+            <Link to="/membership"
+              onClick={() => { setMobileMenuOpen(false); setActiveSubmenu(null) }}
+              style={{ display: 'block', padding: '12px', borderRadius: '12px', background: 'linear-gradient(135deg,#0ea5e9,#0369a1)', color: 'white', fontFamily: FONT, fontSize: '0.88rem', fontWeight: 800, textAlign: 'center', textDecoration: 'none', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
+            >Become a Member</Link>
+          </div>
         </div>
+
+        {/* ── SUBMENU PANEL ── */}
+        {activeSubmenu && (() => {
+          const parent = navItems.find(i => i.label === activeSubmenu)
+          if (!parent) return null
+          return (
+            <div className="fyt-drawer-sub">
+              <div className="fyt-drawer-sub-title">{parent.label}</div>
+              {parent.dropdownItems?.map(sub => (
+                <Link key={sub.to} to={sub.to}
+                  className="fyt-drawer-sub-item"
+                  onClick={() => { setMobileMenuOpen(false); setActiveSubmenu(null) }}
+                >
+                  {sub.icon && <span style={{ color: '#94a3b8', flexShrink: 0, display: 'flex' }}>{sub.icon}</span>}
+                  {sub.label}
+                </Link>
+              ))}
+            </div>
+          )
+        })()}
       </div>
 
       {/* HEADER */}
-      <header className={`fyt-header ${opaque ? 'scrolled' : 'top'}`} style={{ paddingTop: topbarVisible ? '32px' : '0px' }}>
+      <header className={`fyt-header ${opaque ? 'scrolled' : 'top'}${mobileMenuOpen ? ' menu-open' : ''}`} style={{ paddingTop: topbarVisible ? '32px' : '0px' }}>
         <div className="fyt-header-inner" style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 20px' }}>
 
           {/* DESKTOP */}

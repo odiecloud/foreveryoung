@@ -114,9 +114,9 @@ const Home = () => {
   ]
 
   const testimonials = [
-    { name: 'Aline M.', trip: 'Rwanda Signature Circuit', quote: 'Perfectly organized and deeply meaningful. I felt supported the entire journey.', rating: 5 },
-    { name: 'David K.', trip: 'Morocco Cultural Journey', quote: 'Culture, comfort, and a smooth itinerary. Exactly what I wanted.', rating: 5 },
-    { name: 'Sophie T.', trip: 'Caribbean Cruise Escape', quote: 'Effortless luxury. Great planning and an amazing community vibe.', rating: 5 }
+    { name: 'Aline M.', country: 'Rwanda', trip: 'Rwanda Signature Circuit', quote: 'Perfectly organized and deeply meaningful. Every detail was handled with care — from the gorilla trekking permits to the lodge transfers. I felt supported the entire journey and came home a different person.', rating: 5 },
+    { name: 'David K.', country: 'United Kingdom', trip: 'Morocco Cultural Journey', quote: 'Culture, comfort, and a smooth itinerary. The guides were exceptional — knowledgeable, warm, and genuinely passionate about sharing their country. Exactly what I wanted from a premium travel experience.', rating: 5 },
+    { name: 'Sophie T.', country: 'United States', trip: 'Caribbean Cruise Escape', quote: 'Effortless luxury from start to finish. The planning was flawless, the community of fellow travelers was incredible, and the destinations exceeded every expectation. Already planning my next trip.', rating: 5 }
   ]
 
   const economicGatewayItems = [
@@ -293,7 +293,9 @@ const Home = () => {
         backgroundImage: 'url(/images/nathalie-lays-746phvt-D9w-unsplash.jpg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat'
+        backgroundRepeat: 'no-repeat',
+        borderRadius: '0 0 40px 40px',
+        overflow: 'hidden',
       }}>
         {/* HERO VIDEO BACKGROUND */}
         <video
@@ -873,38 +875,50 @@ const Home = () => {
         </div>
       </section>
 
-      {/* TESTIMONIALS SECTION */}
-      <section className="py-24 px-6 reveal-section" style={{ background: '#ffffff' }}>
+      {/* TESTIMONIALS SECTION — editorial, no cards */}
+      <section className="py-24 px-6 reveal-section" style={{ background: '#ffffff', overflow: 'hidden' }}>
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16 reveal-item">
-            <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', marginBottom: '12px' }}>
-              Traveler Reviews
+          <div className="reveal-item" style={{ marginBottom: '64px' }}>
+            <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#f0f9ff', color: '#0369a1', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '16px' }}>Traveler Reviews</span>
+            <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', marginBottom: '0', maxWidth: '520px' }}>
+              Voices from the Journey
             </h2>
-            <p style={{ fontSize: '1.05rem', color: '#587089', fontFamily: 'Inter, sans-serif', fontWeight: 500, lineHeight: 1.6 }}>
-              Hear from our global community of explorers who've experienced unforgettable journeys
-            </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 reveal-section">
-            {testimonials.map((testimonial, i) => (
-              <div
-                key={i}
-                className="rounded-3xl border p-8 transition-all hover:shadow-xl hover:-translate-y-2 reveal-item"
-                style={{
-                  background: 'linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(240, 249, 255, 0.9) 100%)',
-                  border: '2px solid rgba(14, 165, 233, 0.15)',
-                  boxShadow: '0 10px 40px rgba(14, 165, 233, 0.08)'
-                }}
-              >
-                <div className="flex gap-1 mb-4">
-                  {[...Array(testimonial.rating)].map((_, j) => (
-                    <Star key={j} className="w-5 h-5 text-yellow-500 fill-yellow-500" />
+
+          <style>{`
+            .testimonial-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; }
+            .testimonial-item { padding: 0 40px 0 0; border-right: 1px solid #e5e7eb; }
+            .testimonial-item:last-child { border-right: none; padding-right: 0; padding-left: 40px; }
+            .testimonial-item:nth-child(2) { padding: 0 40px; }
+            @media (max-width: 768px) {
+              .testimonial-row { grid-template-columns: 1fr; gap: 48px; }
+              .testimonial-item { border-right: none !important; border-bottom: 1px solid #e5e7eb; padding: 0 0 48px 0 !important; }
+              .testimonial-item:last-child { border-bottom: none; padding-bottom: 0 !important; }
+            }
+          `}</style>
+
+          <div className="testimonial-row reveal-section">
+            {testimonials.map((t, i) => (
+              <div key={i} className="testimonial-item reveal-item">
+                {/* Stars */}
+                <div style={{ display: 'flex', gap: '3px', marginBottom: '20px' }}>
+                  {[...Array(t.rating)].map((_, j) => (
+                    <Star key={j} size={14} style={{ color: '#f59e0b', fill: '#f59e0b' }} />
                   ))}
                 </div>
-                <p className="text-gray-700 italic mb-6 text-lg font-semibold leading-relaxed" style={{ fontFamily: 'Inter, sans-serif' }}>"{testimonial.quote}"</p>
-                <div className="border-t border-gray-200 pt-4">
-                  <p className="font-black text-gray-900 text-base" style={{ fontFamily: 'Inter, sans-serif' }}>{testimonial.name}</p>
-                  <p className="text-sm text-sky-600 font-semibold">{testimonial.trip}</p>
+                {/* Quote mark */}
+                <div style={{ fontSize: '4rem', lineHeight: 0.8, color: '#bae6fd', fontFamily: 'Georgia, serif', marginBottom: '16px', userSelect: 'none' }}>&ldquo;</div>
+                {/* Quote text */}
+                <p style={{ fontSize: 'clamp(0.95rem, 1.8vw, 1.05rem)', color: '#1e293b', lineHeight: 1.78, fontFamily: 'Inter, sans-serif', fontWeight: 400, marginBottom: '28px', fontStyle: 'italic' }}>
+                  {t.quote}
+                </p>
+                {/* Divider */}
+                <div style={{ width: '32px', height: '2px', background: 'linear-gradient(90deg, #0ea5e9, #0369a1)', borderRadius: '9999px', marginBottom: '16px' }} />
+                {/* Author */}
+                <div>
+                  <p style={{ fontFamily: 'Inter, sans-serif', fontWeight: 800, fontSize: '0.95rem', color: '#0c1f32', marginBottom: '2px' }}>{t.name}</p>
+                  <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.78rem', color: '#0369a1', fontWeight: 600, marginBottom: '2px' }}>{t.trip}</p>
+                  <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', color: '#94a3b8', fontWeight: 500 }}>{t.country}</p>
                 </div>
               </div>
             ))}

@@ -3,12 +3,13 @@ import React from 'react'
 const FONT = "'Inter', system-ui, sans-serif"
 
 const getMainSiteUrl = (path = '') => {
-  if (typeof window === 'undefined') return `https://iforeveryoungtours.com${path}`
+  if (typeof window === 'undefined') return `https://www.iforeveryoungtours.com${path}`
   const host = window.location.hostname
   if (host === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(host)) return path || '/'
+  // Always redirect to www. to avoid 403 on bare domain
   const parts = host.split('.')
-  if (parts.length >= 3) return `https://www.${parts.slice(-2).join('.')}${path}`
-  return `https://iforeveryoungtours.com${path}`
+  const baseDomain = parts.length >= 2 ? parts.slice(-2).join('.') : 'iforeveryoungtours.com'
+  return `https://www.${baseDomain}${path}`
 }
 
 const SubdomainNav = ({ label, showBackButton = false }) => {
