@@ -1,10 +1,10 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useRef, useMemo } from 'react'
 import LoadingSpinner from '../components/LoadingSpinner'
-import { useFeaturedTours, useFeaturedCountries, useRegionsWithCountries } from '../hooks/useConvex'
+import { useFeaturedTours, useFeaturedCountries, useRegionsWithCountries, useCountries, useRegions } from '../hooks/useConvex'
 import FeaturedDestination from '../components/FeaturedDestination'
 import SearchBar from '../components/SearchBar'
 import FeaturedOpportunities from '../components/FeaturedOpportunities'
-import { CheckCircle, Zap, Globe, Star, ArrowRight, Briefcase, Lightbulb, Users, TrendingUp, MapPin, Clock } from 'lucide-react'
+import { CheckCircle, Zap, Globe, Star, ArrowRight, Briefcase, Lightbulb, Users, TrendingUp, MapPin, Clock, Search, Mountain, Ship, Building2, Leaf, Trophy, Mic2, Bus, Train, Calendar, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useNavigate, Link } from 'react-router-dom'
 
 const SLUG_MAP = {
@@ -16,6 +16,18 @@ const SLUG_MAP = {
   'Oceania': 'oceania',
 }
 const COUNTRY_SLUGS = new Set(['discover-rw','discover-ke','discover-gh','discover-ma','discover-tz','discover-za','discover-ug','discover-ng','discover-eg'])
+const FONT = "'Inter', system-ui, sans-serif"
+const CONTINENT_IMAGES = {
+  africa:          '/images/africa.jpg',
+  asia:            '/images/christian-joudrey-9bdt03k4ujw-unsplash.jpg',
+  oceania:         '/images/philip-davis-D36S9FOHl-g-unsplash.jpg',
+  caribbean:       '/images/stlucia.jpg',
+  'central-america': '/images/costarica.jpg',
+  europe:          '/images/joss-woodhead-3wFRlwS91yk-unsplash.jpg',
+  'middle-east':   '/images/abdulrhman-alkhnaifer-kUANvJwGN4M-unsplash.jpg',
+  'north-america': '/images/sophia-simoes-caxORE4n3ic-unsplash.jpg',
+  'south-america': '/images/lisanto-D-zjBZPoWGk-unsplash.jpg',
+}
 
 const getDestinationHref = (name) => {
   const slug = SLUG_MAP[name]
@@ -28,16 +40,117 @@ const getDestinationHref = (name) => {
   return `https://${slug}.${base}`
 }
 
+const NAVBAR_CONTINENTS = [
+  { label: 'Africa',          slug: 'africa' },
+  { label: 'Asia',            slug: 'asia' },
+  { label: 'Asia Pacific',    slug: 'oceania' },
+  { label: 'Caribbean',       slug: 'caribbean' },
+  { label: 'Central America', slug: 'central-america' },
+  { label: 'Europe',          slug: 'europe' },
+  { label: 'Middle East',     slug: 'middle-east' },
+  { label: 'North America',   slug: 'north-america' },
+  { label: 'South America',   slug: 'south-america' },
+]
+
+const CONTINENT_DESCS = {
+  africa: 'From the Serengeti to Cape Town, explore wildlife, vibrant cultures, and luxury safari stays across the continent.',
+  asia: 'Ancient temples, bustling megacities, and dramatic landscapes await from the Himalayas to island paradises.',
+  oceania: 'Ocean adventures, island escapes, and rich cultural journeys across Australia, New Zealand, and the Pacific.',
+  caribbean: 'Sun-soaked islands, turquoise seas, and beachfront luxury across the Caribbean.',
+  'central-america': 'Rainforests, volcanoes, and coastal charm through Central America’s most inspiring destinations.',
+  europe: 'Iconic cities, timeless history, and scenic escapes across Europe’s distinctive regions.',
+  'middle-east': 'Luxury, ancient wonders, and desert adventures in the Middle East’s most compelling destinations.',
+  'north-america': 'From national parks to vibrant cities, North America delivers bold landscapes and unforgettable journeys.',
+  'south-america': 'Rainforests, mountains, and iconic culture combine for unforgettable travel through South America.',
+}
+
+const DEST_TYPES = [
+  { label: 'Adventure Tours',     value: 'adventure_tours' },
+  { label: 'Cultural Tours',      value: 'cultural_tours' },
+  { label: 'City Breaks',         value: 'city_break_tours' },
+  { label: 'Agro Tours',          value: 'agro_tours' },
+  { label: 'Cruises',             value: 'cruises_tours' },
+  { label: 'Sports Tourism',      value: 'sports_tours' },
+  { label: 'Conferences & Expos', value: 'conference_tours' },
+  { label: 'Motorcoach Tours',    value: 'motorcoach_tours' },
+  { label: 'Rail Tours',          value: 'rail_tours' },
+]
+
+const ALL_HOME_DESTINATIONS = [
+  { name: 'United States', continent: 'north-america' },
+  { name: 'Canada',        continent: 'north-america' },
+  { name: 'Rwanda',        continent: 'africa' },
+  { name: 'Kenya',         continent: 'africa' },
+  { name: 'Tanzania',      continent: 'africa' },
+  { name: 'Ghana',         continent: 'africa' },
+  { name: 'South Africa',  continent: 'africa' },
+  { name: 'Morocco',       continent: 'africa' },
+  { name: 'Uganda',        continent: 'africa' },
+  { name: 'Nigeria',       continent: 'africa' },
+  { name: 'Egypt',         continent: 'africa' },
+  { name: 'Jamaica',       continent: 'caribbean' },
+  { name: 'Colombia',      continent: 'south-america' },
+  { name: 'Japan',         continent: 'asia' },
+  { name: 'France',        continent: 'europe' },
+  { name: 'UAE',           continent: 'middle-east' },
+  { name: 'Costa Rica',    continent: 'central-america' },
+  { name: 'Australia',     continent: 'oceania' },
+  { name: 'Brazil',        continent: 'south-america' },
+  { name: 'Senegal',       continent: 'africa' },
+]
+
 const Home = () => {
+  const navigate = useNavigate()
   const featuredToursRaw = useFeaturedTours()
   const featuredTours = featuredToursRaw ?? []
   const featuredCountries = useFeaturedCountries() ?? []
   const regionsWithCountries = useRegionsWithCountries('active') ?? []
+  const countries = useCountries('active') ?? []
+  const regions   = useRegions('active')   ?? []
+
+  // Hero search
+  const [heroTab, setHeroTab] = useState('search')
+  const [heroSearch, setHeroSearch] = useState('')
+  const [heroDestType, setHeroDestType] = useState('')
+  const [heroContinent, setHeroContinent] = useState('')
+  const [heroCountry, setHeroCountry] = useState('')
+  const [heroDate, setHeroDate] = useState('')
+  const [selectedContinentSlug, setSelectedContinentSlug] = useState('africa')
+
+  const selectedContinent = useMemo(() => {
+    return NAVBAR_CONTINENTS.find(c => c.slug === selectedContinentSlug) || NAVBAR_CONTINENTS[0]
+  }, [selectedContinentSlug])
+
+  const selectedContinentCountries = useMemo(() => {
+    return ALL_HOME_DESTINATIONS.filter(item => item.continent === selectedContinentSlug)
+      .map(item => item.name)
+      .slice(0, 4)
+  }, [selectedContinentSlug])
+
+  const heroCountryList = useMemo(() => {
+    if (!heroContinent) return ALL_HOME_DESTINATIONS.map(d => d.name)
+    return ALL_HOME_DESTINATIONS.filter(d => d.continent === heroContinent).map(d => d.name)
+  }, [heroContinent])
+
+  const handleHeroSearch = (e) => {
+    e.preventDefault()
+    const params = new URLSearchParams()
+    if (heroSearch)    params.set('q', heroSearch)
+    if (heroDestType)  params.set('category', heroDestType)
+    if (heroContinent) params.set('continent', heroContinent)
+    if (heroCountry)   params.set('country', heroCountry)
+    if (heroDate)      params.set('date', heroDate)
+    navigate(`/tours?${params.toString()}`)
+  }
   const [selectedRegion, setSelectedRegion] = useState('Africa')
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
-  const [heroImageIndex, setHeroImageIndex] = useState(0)
   const [heroVideoReady, setHeroVideoReady] = useState(false)
   const heroVideoRef = useRef(null)
+  // Continent carousel refs and state
+  const contCarouselRef = useRef(null)
+  const [contCarouselIdx, setContCarouselIdx] = useState(0)
+  const [contVisible, setContVisible] = useState(5)
+  const maxContIndex = useMemo(() => Math.max(0, NAVBAR_CONTINENTS.length - contVisible), [contVisible])
 
   useEffect(() => {
     const vid = heroVideoRef.current
@@ -68,17 +181,44 @@ const Home = () => {
     }
   }, [])
 
-  const carouselImages = [
-    'eva-darron-oCdVtGFeDC0-unsplash.jpg',
-    'karl-paul-baldacchino-88GJt1cCKKs-unsplash.jpg',
-    'justin-lane-fzsJesR92jE-unsplash.jpg'
+  const heroImages = [
+    '/images/aj-robsin-BuQ1RZckYW4-unsplash.jpg',
+    '/images/pietro-de-grandi-T7K4aEPoGGk-unsplash.jpg',
+    '/images/nathalie-lays-lG-n5lAr_dA-unsplash.jpg',
   ]
+  const [heroBgIdx, setHeroBgIdx] = useState(0)
+  useEffect(() => {
+    const t = setInterval(() => setHeroBgIdx(i => (i + 1) % heroImages.length), 5000)
+    return () => clearInterval(t)
+  }, [heroImages.length])
+
+  const premiumCarouselImages = [
+    '/images/rohit-varma-fMie92h_Hg0-unsplash.jpg',
+    '/images/justin-lane-fzsJesR92jE-unsplash.jpg',
+    '/images/karl-paul-baldacchino-88GJt1cCKKs-unsplash.jpg',
+  ]
+  const [premiumImageIndex, setPremiumImageIndex] = useState(0)
+  useEffect(() => {
+    const t = setInterval(() => setPremiumImageIndex(i => (i + 1) % premiumCarouselImages.length), 5200)
+    return () => clearInterval(t)
+  }, [premiumCarouselImages.length])
+
+  const handleContPrev = () => setContCarouselIdx(i => Math.max(0, i - 1))
+  const handleContNext = () => setContCarouselIdx(i => Math.min(maxContIndex, i + 1))
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % carouselImages.length)
-    }, 4000)
-    return () => clearInterval(interval)
+    setContCarouselIdx(i => Math.min(i, maxContIndex))
+  }, [maxContIndex])
+
+  useEffect(() => {
+    const updateVisible = () => {
+      if (window.innerWidth < 480) setContVisible(2)
+      else if (window.innerWidth < 768) setContVisible(3)
+      else setContVisible(5)
+    }
+    updateVisible()
+    window.addEventListener('resize', updateVisible)
+    return () => window.removeEventListener('resize', updateVisible)
   }, [])
 
   const featuredTabs = [
@@ -89,8 +229,6 @@ const Home = () => {
     { label: 'North East', value: 'Europe' },
     { label: 'West', value: 'Middle East' },
   ]
-
-  const regions = ['Africa', 'Caribbean', 'Europe', 'Asia', 'Middle East', 'Americas']
 
   const tourCategories = [
     { title: 'Adventure Tours', value: 'adventure_tours', desc: 'Explore the world\'s most breathtaking landscapes through curated adventure experiences.', img: 'Adventure Tours.jpg' },
@@ -126,352 +264,244 @@ const Home = () => {
     { title: 'Business Expansion', desc: 'Enter new markets through our networks', icon: Users }
   ]
 
+  const TourCategoriesCarousel = ({ categories }) => {
+    const [tcIdx, setTcIdx] = useState(0)
+    const trackRef = useRef(null)
+    const [offset, setOffset] = useState(0)
+
+    const handleNext = () => setTcIdx(i => (i + 1) % categories.length)
+
+    useEffect(() => {
+      if (!trackRef.current) return
+      const card = trackRef.current.children[0]
+      if (!card) return
+      const cardW = card.offsetWidth + 20
+      setOffset(tcIdx * cardW)
+    }, [tcIdx, categories.length])
+
+    return (
+      <div className="tc-layout">
+        <div>
+          <p style={{ fontFamily:'Inter,sans-serif', fontSize:'0.75rem', fontWeight:700, color:'#0ea5e9', letterSpacing:'0.12em', textTransform:'uppercase', marginBottom:'12px' }}>Experiences</p>
+          <h2 style={{ fontFamily:'Inter,sans-serif', fontSize:'clamp(2rem,3vw,2.8rem)', fontWeight:900, color:'#0c1f32', lineHeight:1.1, letterSpacing:'-0.02em', marginBottom:'16px' }}>Tour Categories</h2>
+          <p style={{ fontFamily:'Inter,sans-serif', fontSize:'1rem', color:'#587089', lineHeight:1.7, marginBottom:'32px' }}>Explore our carefully curated selection of travel experiences</p>
+          <button className="tc-next-btn" onClick={handleNext} aria-label="Next category">
+            <svg width="20" height="20" fill="none" stroke="#0c1f32" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div className="tc-track-wrap">
+          <div ref={trackRef} className="tc-track" style={{ transform: `translateX(-${offset}px)` }}>
+            {[...categories, ...categories].map((cat, i) => (
+              <div key={i} className="tc-card" onClick={() => window.location.href=`/tours?category=${cat.value}`}>
+                <img src={`/images/${cat.img}`} alt={cat.title} />
+                <div style={{ position:'absolute', inset:0, background:'linear-gradient(to top,rgba(0,0,0,0.72) 0%,transparent 55%)' }} />
+                <div style={{ position:'absolute', bottom:0, left:0, right:0, padding:'20px 18px' }}>
+                  <h3 style={{ fontFamily:'Inter,sans-serif', fontSize:'1rem', fontWeight:800, color:'white', marginBottom:'6px', textShadow:'0 2px 8px rgba(0,0,0,0.4)' }}>{cat.title}</h3>
+                  <p style={{ fontFamily:'Inter,sans-serif', fontSize:'0.78rem', color:'rgba(255,255,255,0.88)', lineHeight:1.5 }}>{cat.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div>
       <style>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-20px); }
-        }
-        @keyframes spin {
-          from { transform: rotate(34deg); }
-          to { transform: rotate(394deg); }
-        }
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(16px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeInOut {
-          0% { opacity: 0; }
-          10% { opacity: 1; }
-          90% { opacity: 1; }
-          100% { opacity: 0; }
-        }
-        .carousel-image {
-          position: absolute;
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          animation: fadeInOut 4s ease-in-out infinite;
-        }
-        .carousel-image.active {
-          animation: fadeInOut 4s ease-in-out;
-        }
-        .home-hero-content {
-          padding-top: calc(5rem - 20px);
-          padding-left: 60px;
-          padding-right: 60px;
-          display: flex;
-          align-items: center;
-          gap: 60px;
-          max-width: 1400px;
-          margin: 0 auto;
-          width: 100%;
-        }
-        /* iPad / medium screens: show smaller circle, reduce padding */
-        @media (max-width: 1280px) {
-          .home-hero-content {
-            padding-left: 40px !important;
-            padding-right: 40px !important;
-            gap: 40px !important;
-          }
-          /* Show circle on iPad range but smaller */
-          .hero-circle { display: flex !important; }
-          .hero-circle-inner { width: 220px !important; height: 220px !important; }
-        }
-        /* Tablet portrait */
-        @media (max-width: 1024px) {
-          .home-hero-content {
-            padding-left: 32px !important;
-            padding-right: 32px !important;
-            gap: 32px !important;
-          }
-          .hero-circle { display: flex !important; }
-          .hero-circle-inner { width: 180px !important; height: 180px !important; }
-        }
-        /* Mobile landscape / small tablet */
-        @media (max-width: 768px) {
-          .home-hero-content {
-            padding-top: calc(5.5rem + 12px) !important;
-            padding-left: 20px !important;
-            padding-right: 20px !important;
-            flex-direction: column !important;
-            gap: 24px !important;
-            align-items: flex-start !important;
-          }
-          .hero-circle { display: none !important; }
-        }
-        /* Small phones */
-        @media (max-width: 480px) {
-          .home-hero-content {
-            padding-top: calc(5rem + 8px) !important;
-            padding-left: 16px !important;
-            padding-right: 16px !important;
-            align-items: center !important;
-            text-align: center !important;
-          }
-          .home-hero-content > div {
-            text-align: center !important;
-            width: 100% !important;
-          }
-          .home-hero-content h1 {
-            text-align: center !important;
-          }
-          .home-hero-content p {
-            text-align: center !important;
-          }
-          .hero-circle { display: none !important; }
-          .hero-btns {
-            justify-content: center !important;
-          }
-        }
-        /* Responsive hero height
-           border-box is global via Tailwind preflight, so height includes paddingTop.
-           marginTop:-64px + height:calc(100vh+64px) = section fills exactly 0 to 100vh.
-        */
-        .home-hero-section {
-          height: calc(100vh + 64px);
-          min-height: 764px;
-        }
-        /* Nest Hub (1024x600) */
-        @media (max-width: 1024px) and (max-height: 600px) {
-          .home-hero-section {
-            height: calc(100vh + 64px) !important;
-            min-height: 664px !important;
-          }
-          .home-hero-content {
-            padding-top: calc(4rem + 8px) !important;
-          }
-          .home-hero-content h1 {
-            font-size: 1.5rem !important;
-            margin-bottom: 0.75rem !important;
-          }
-          .home-hero-content p {
-            font-size: 0.85rem !important;
-            margin-bottom: 1rem !important;
-          }
-        }
-        @media (max-width: 1024px) {
-          .home-hero-section {
-            height: calc(85vh + 64px) !important;
-            min-height: 664px !important;
-          }
-        }
-        @media (max-width: 768px) {
-          .home-hero-section {
-            height: calc(80vh + 64px) !important;
-            min-height: 614px !important;
-          }
-        }
-        @media (max-width: 640px) {
-          .home-hero-section {
-            height: calc(75vh + 64px) !important;
-            min-height: 564px !important;
-          }
-        }
-        @media (max-width: 480px) {
-          .home-hero-section {
-            height: calc(70vh + 64px) !important;
-            min-height: 544px !important;
-          }
-        }
-        @media (max-width: 380px) {
-          .home-hero-section {
-            height: calc(68vh + 64px) !important;
-            min-height: 514px !important;
-          }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
+        @keyframes spin { from{transform:rotate(34deg)} to{transform:rotate(394deg)} }
+        @keyframes fadeInOut { 0%{opacity:0} 10%{opacity:1} 90%{opacity:1} 100%{opacity:0} }
+        .home-hero-section { height:calc(100vh + 64px); min-height:764px; }
+        @media(max-width:1024px){.home-hero-section{height:calc(85vh + 64px)!important;min-height:664px!important;}}
+        @media(max-width:768px){.home-hero-section{height:calc(80vh + 64px)!important;min-height:614px!important;}}
+        @media(max-width:480px){.home-hero-section{height:calc(70vh + 64px)!important;min-height:544px!important;}}
+
+        /* Search card */
+        .hsc-card{background:white;border-radius:16px;box-shadow:0 20px 60px rgba(15,23,42,0.18);overflow:hidden;max-width:1100px;margin:0 auto;}
+        .hsc-tabs{display:flex;border-bottom:1px solid #e5e7eb;}
+        .hsc-tab{padding:14px 24px;font-family:Inter,sans-serif;font-size:0.88rem;font-weight:600;color:#64748b;border:none;background:transparent;cursor:pointer;border-bottom:2px solid transparent;transition:all 0.18s;white-space:nowrap;}
+        .hsc-tab.active{color:#0369a1;border-bottom-color:#0369a1;background:#f0f9ff;}
+        .hsc-body{padding:20px 24px 16px;}
+        .hsc-row{display:flex;gap:0;align-items:stretch;}
+        .hsc-field{flex:1;min-width:0;border-right:1px solid #e5e7eb;padding:0 16px;}
+        .hsc-field:first-child{padding-left:0;}
+        .hsc-field label{display:block;font-family:Inter,sans-serif;font-size:0.7rem;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;}
+        .hsc-field input,.hsc-field select{width:100%;border:none;outline:none;font-family:Inter,sans-serif;font-size:0.9rem;color:#0c1f32;background:transparent;padding:0;}
+        .hsc-field input::placeholder{color:#94a3b8;}
+        .hsc-field select{color:#0c1f32;cursor:pointer;}
+        .hsc-field select option{color:#0c1f32;}
+        .hsc-search-btn{flex-shrink:0;padding:0 28px;border:none;border-radius:0 0 0 0;background:linear-gradient(135deg,#0ea5e9,#0369a1);color:white;font-family:Inter,sans-serif;font-weight:800;font-size:0.9rem;cursor:pointer;display:flex;align-items:center;gap:8px;transition:opacity 0.18s;}
+        .hsc-search-btn:hover{opacity:0.9;}
+        .hsc-stats{display:flex;gap:28px;padding:12px 24px 14px;border-top:1px solid #f1f5f9;flex-wrap:wrap;}
+        .hsc-stat{display:flex;align-items:center;gap:8px;}
+        .hsc-stat-icon{color:#0369a1;flex-shrink:0;}
+        .hsc-stat-text strong{display:block;font-family:Inter,sans-serif;font-size:0.88rem;font-weight:800;color:#0c1f32;line-height:1.2;}
+        .hsc-stat-text span{font-family:Inter,sans-serif;font-size:0.72rem;color:#64748b;}
+        @media(max-width:768px){
+          .hsc-row{flex-direction:column;gap:12px;}
+          .hsc-field{border-right:none;border-bottom:1px solid #e5e7eb;padding:0 0 12px;}
+          .hsc-field:last-of-type{border-bottom:none;}
+          .hsc-search-btn{border-radius:10px;padding:12px;justify-content:center;margin-top:8px;}
+          .hsc-stats{gap:16px;}
+          .hsc-tab{padding:12px 16px;font-size:0.8rem;}
         }
       `}</style>
-      
-      {/* HERO SECTION - FULL BLEED WITH VIDEO */}
-      <section className="home-hero-section" style={{
-        position: 'relative',
-        display: 'flex',
-        alignItems: 'center',
-        marginTop: '-64px',
-        paddingTop: '64px',
-        backgroundImage: 'url(/images/nathalie-lays-746phvt-D9w-unsplash.jpg)',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-        borderRadius: '0 0 40px 40px',
-        overflow: 'hidden',
-      }}>
-        {/* HERO VIDEO BACKGROUND */}
-        <video
-          key="hero-video"
-          autoPlay
-          muted
-          playsInline
-          preload="auto"
-          loop
-          ref={heroVideoRef}
-          style={{
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            zIndex: 1,
-            opacity: heroVideoReady ? 1 : 0,
-            transition: 'opacity 0.35s ease-in',
-            backgroundColor: 'transparent'
-          }}
-        >
-          <source src="https://foreveryoung-assets.s3.eu-north-1.amazonaws.com/video/Beauty-is-Africa.mp4" type="video/mp4" />
-        </video>
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,74,110,0.25) 0%, rgba(3,105,161,0.2) 60%, rgba(14,165,233,0.15) 100%)', zIndex: 2, opacity: 1, transition: 'opacity 0.15s ease-in' }} />
 
-        <div className="home-hero-content relative z-10" style={{ position: 'relative', zIndex: 2 }}>
-          <div style={{ flex: '1', minWidth: 0, textAlign: 'left' }}>
-            <h1
-              className="font-black text-white leading-tight mb-6"
-              style={{
-                fontSize: 'clamp(2.8rem, 6vw, 5.5rem)',
-                lineHeight: '1.2',
-                letterSpacing: '-0.02em',
-                textShadow: '0 2px 8px rgba(0, 0, 0, 0.3)',
-                fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
-                fontWeight: 900,
-                wordSpacing: '0.1em'
-              }}
-            >
-              <span style={{ fontWeight: 300, letterSpacing: '0.04em', fontFamily: "'Copperplate Light', 'Copperplate Gothic Light', 'Copperplate', sans-serif" }}>Discover</span> <span style={{ fontWeight: 700 }}>The World</span>
+      {/* HERO */}
+      <section style={{ minHeight: '760px', position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'flex-end', marginTop: '-88px', paddingTop: '88px', borderRadius: '0 0 40px 40px', paddingBottom: '60px' }}>
+        {/* Switching background images */}
+        {heroImages.map((src, i) => (
+          <div key={src} style={{ position: 'absolute', inset: 0, transition: 'opacity 1.2s ease-in-out', opacity: heroBgIdx === i ? 1 : 0, zIndex: 1 }}>
+            <img src={src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          </div>
+        ))}
+        <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.52)', zIndex: 2 }} />
+        <div className="max-w-6xl w-full relative" style={{ padding: '0 24px', margin: '0 auto', zIndex: 3 }}>
+          <div style={{ maxWidth: '760px', marginBottom: '32px' }}>
+            <h1 className="font-black text-white mb-4" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(1.8rem, 3.5vw, 2.7rem)', lineHeight: 1.05, letterSpacing: '-0.02em', textShadow: '0 16px 36px rgba(15,23,42,0.28)' }}>
+              Discover 10,000+ <span style={{ color: '#7dd3fc' }}>Destinations</span> Across All Continents
             </h1>
-            <p
-              className="text-white mb-6 leading-relaxed"
-              style={{
-                fontSize: '1.05rem',
-                color: 'rgba(255, 255, 255, 0.92)',
-                lineHeight: '1.6',
-                textShadow: '0 1px 4px rgba(0, 0, 0, 0.2)',
-                fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
-                fontWeight: 500
-              }}
-            >
-              Explore Africa's savannas, the Caribbean's turquoise shores, Asia's ancient temples, Europe's storybook villages, the Americas' wild frontiers, and the unmapped wonders beyond.
+            <p style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(0.95rem, 2vw, 1.1rem)', color: 'rgba(255,255,255,0.88)', lineHeight: 1.6, margin: 0 }}>
+              Your worldwide journey begins here. Explore cities, cultures, adventures and experiences that last a lifetime.
             </p>
-            
-
-            <div style={{ display: 'flex', gap: '10px', flexWrap: 'nowrap', justifyContent: 'flex-start' }} className="hero-btns">
-              <a
-                href="/discover/africa"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px',
-                  borderRadius: '9999px',
-                  color: 'white',
-                  fontWeight: 700,
-                  transition: 'all 0.2s',
-                  background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
-                  boxShadow: '0 4px 20px rgba(14, 165, 233, 0.3)',
-                  fontSize: 'clamp(0.75rem, 2vw, 0.95rem)',
-                  padding: 'clamp(9px, 2vw, 12px) clamp(16px, 3vw, 24px)',
-                  whiteSpace: 'nowrap',
-                  textDecoration: 'none'
-                }}
-              >
-                Discover Destinations
-                <ArrowRight style={{ width: '16px', height: '16px' }} />
-              </a>
-              <a
-                href="/membership"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px',
-                  borderRadius: '9999px',
-                  fontWeight: 700,
-                  transition: 'all 0.2s',
-                  background: 'rgba(255, 255, 255, 0.15)',
-                  border: '2px solid rgba(255, 255, 255, 0.4)',
-                  color: 'white',
-                  fontSize: 'clamp(0.75rem, 2vw, 0.95rem)',
-                  padding: 'clamp(9px, 2vw, 12px) clamp(16px, 3vw, 24px)',
-                  whiteSpace: 'nowrap',
-                  textDecoration: 'none'
-                }}
-              >
-                Join Our Community
-                <ArrowRight style={{ width: '16px', height: '16px' }} />
-              </a>
-            </div>
           </div>
 
-          {/* CIRCLE ANIMATION — visible on tablet+ (hidden on phones via CSS) */}
-          <div className="hero-circle flex-1 flex justify-center items-center" style={{ animation: 'float 3s ease-in-out infinite' }}>
-            <div className="hero-circle-inner" style={{
-              position: 'relative',
-              width: '360px',
-              height: '360px',
-              flexShrink: 0
-            }}>
-              {/* Outer spinning ring */}
-              <div style={{
-                position: 'absolute',
-                inset: 0,
-                borderRadius: '50%',
-                border: '2px solid rgba(255,255,255,0.15)',
-                borderTop: '2px solid rgba(255,255,255,0.85)',
-                borderRight: '2px solid rgba(255,255,255,0.55)',
-                animation: 'spin 8s linear infinite'
-              }}>
-                {/* Orbiting dot - right */}
-                <div style={{
-                  position: 'absolute',
-                  width: '44px',
-                  height: '44px',
-                  borderRadius: '50%',
-                  background: 'linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.4) 100%)',
-                  boxShadow: '0 4px 20px rgba(0,0,0,0.25)',
-                  right: '-22px',
-                  top: 'calc(50% - 22px)'
-                }}></div>
-                {/* Orbiting dot - top */}
-                <div style={{
-                  position: 'absolute',
-                  width: '30px',
-                  height: '30px',
-                  borderRadius: '50%',
-                  background: 'linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.4) 100%)',
-                  boxShadow: '0 4px 14px rgba(0,0,0,0.2)',
-                  top: '-15px',
-                  left: 'calc(50% - 15px)'
-                }}></div>
+          <div className="tours-hero-search" style={{ marginTop: '36px', marginLeft: 0 }}>
+            <style>{`
+              .tours-hero-search { max-width: 1120px; margin: 0 auto; }
+              .tours-search-card { background: linear-gradient(135deg, rgba(255,255,255,0.96) 0%, rgba(236,249,255,0.88) 40%, rgba(217,235,255,0.8) 100%); border-radius: 28px; padding: 28px 30px; box-shadow: 0 42px 128px rgba(14,165,233,0.14); border: 1px solid rgba(190,219,255,0.92); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); position: relative; overflow: hidden; animation: floatSearchCard 10s ease-in-out infinite alternate; }
+              .tours-search-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at top left, rgba(255,255,255,0.88), rgba(255,255,255,0) 42%), radial-gradient(circle at 85% 18%, rgba(56,189,248,0.18), rgba(56,189,248,0) 22%), linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0)); pointer-events: none; }
+              .tours-search-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; position: relative; z-index: 1; }
+              .tours-search-card * { position: relative; z-index: 1; }
+              @keyframes floatSearchCard { from { transform: translateY(0px); } to { transform: translateY(-6px); } }
+              .tours-search-field { flex: 1; min-width: 140px; }
+              .tours-search-field label { display: block; margin-bottom: 6px; font-size: 0.75rem; font-weight: 700; color: #334155; text-transform: uppercase; letter-spacing: 0.04em; font-family: Inter, sans-serif; }
+              .tours-search-field input,
+              .tours-search-field select { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid #d1d5db; font-size: 0.92rem; font-family: Inter, sans-serif; outline: none; background: white; box-shadow: inset 0 1px 2px rgba(15,23,42,0.05); }
+              .tours-search-field input::placeholder { color: #94a3b8; }
+              .tours-search-btn { flex-shrink: 0; padding: 12px 28px; border: none; border-radius: 14px; background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%); color: white; font-weight: 800; font-size: 0.95rem; font-family: Inter, sans-serif; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; white-space: nowrap; align-self: flex-end; }
+              .tours-search-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 26px rgba(14,165,233,0.25); }
+              .tours-search-summary { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
+              .tours-search-stat { background: #f8fafc; border-radius: 12px; border: 1px solid rgba(226,232,240,0.85); padding: 12px 16px; text-align: center; flex: 1; min-width: 80px; }
+              .tours-search-stat strong { display: block; font-size: 1.1rem; color: #0f172a; margin-bottom: 4px; line-height: 1.05; }
+              .tours-search-stat span { display: block; color: #64748b; font-size: 0.78rem; line-height: 1.5; }
+              @media (max-width: 768px) {
+                .tours-search-card { padding: 18px 16px; border-radius: 20px; }
+                .tours-search-row { flex-direction: column; gap: 10px; }
+                .tours-search-field { min-width: 0; width: 100%; }
+                .tours-search-field input, .tours-search-field select { padding: 11px 12px; font-size: 0.88rem; border-radius: 12px; }
+                .tours-search-btn { width: 100%; padding: 12px; font-size: 0.9rem; border-radius: 12px; }
+                .tours-search-summary { gap: 8px; }
+                .tours-search-stat { padding: 10px 8px; min-width: 60px; }
+                .tours-search-stat strong { font-size: 0.95rem; }
+                .tours-search-stat span { font-size: 0.7rem; }
+              }
+            `}</style>
+
+            <div className="tours-search-card" style={{ marginLeft: 0, maxWidth: '100%' }}>
+              <form onSubmit={handleHeroSearch}>
+                <div className="tours-search-row">
+                  <div className="tours-search-field" style={{ flex: '1.4' }}>
+                    <label>Search</label>
+                    <input type="text" placeholder="Search destinations, cities..." value={heroSearch} onChange={e => setHeroSearch(e.target.value)} />
+                  </div>
+                  <div className="tours-search-field">
+                    <label>Destination Type</label>
+                    <select value={heroDestType} onChange={e => setHeroDestType(e.target.value)}>
+                      <option value="">All Types</option>
+                      {DEST_TYPES.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
+                    </select>
+                  </div>
+                  <div className="tours-search-field">
+                    <label>Continent</label>
+                    <select value={heroContinent} onChange={e => { setHeroContinent(e.target.value); setHeroCountry('') }}>
+                      <option value="">All Continents</option>
+                      {NAVBAR_CONTINENTS.map(c => <option key={c.slug} value={c.slug}>{c.label}</option>)}
+                    </select>
+                  </div>
+                  <div className="tours-search-field">
+                    <label>Country</label>
+                    <select value={heroCountry} onChange={e => setHeroCountry(e.target.value)}>
+                      <option value="">All Countries</option>
+                      {heroCountryList.map(n => <option key={n} value={n}>{n}</option>)}
+                    </select>
+                  </div>
+                  <button type="submit" className="tours-search-btn">Search</button>
+                </div>
+              </form>
+              <div className="tours-search-summary">
+                <div className="tours-search-stat"><strong>10,000+</strong><span>Destinations</span></div>
+                <div className="tours-search-stat"><strong>195+</strong><span>Countries</span></div>
+                <div className="tours-search-stat"><strong>7</strong><span>Continents</span></div>
+                <div className="tours-search-stat"><strong>25+</strong><span>Destination Types</span></div>
+                <div className="tours-search-stat"><strong>Tailor Made</strong><span>Just for You</span></div>
               </div>
-              {/* Second inner ring */}
-              <div style={{
-                position: 'absolute',
-                inset: '40px',
-                borderRadius: '50%',
-                border: '1.5px solid rgba(255,255,255,0.25)',
-                borderBottom: '1.5px solid rgba(255,255,255,0.7)',
-                animation: 'spin 5s linear infinite reverse'
-              }}>
-                <div style={{
-                  position: 'absolute',
-                  width: '22px',
-                  height: '22px',
-                  borderRadius: '50%',
-                  background: 'rgba(255,255,255,0.8)',
-                  bottom: '-11px',
-                  left: 'calc(50% - 11px)'
-                }}></div>
-              </div>
-              {/* Inner filled circle */}
-              <div style={{
-                position: 'absolute',
-                inset: '90px',
-                borderRadius: '50%',
-                background: 'linear-gradient(135deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.08) 100%)',
-                border: '1px solid rgba(255,255,255,0.3)'
-              }}></div>
             </div>
           </div>
         </div>
+      </section>
+
+      {/* EXPLORE BY CONTINENT */}
+      <section ref={contCarouselRef} className="px-6" style={{ padding: '36px 0 0', background: '#fff' }}>
+        <div className="max-w-6xl mx-auto" style={{ marginBottom: '20px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '10px', marginBottom: '32px' }}>
+            <h2 style={{ fontSize: 'clamp(1.5rem,2vw,2.2rem)', fontWeight: 900, color: '#0c1f32', fontFamily: FONT, letterSpacing: '-0.02em', margin: 0 }}>Explore by Continent</h2>
+            <p style={{ maxWidth: '720px', color: '#475569', fontSize: '1rem', lineHeight: 1.7, margin: 0 }}>Browse curated continents and discover the regions that match your next adventure, all from one easy scroll.</p>
+          </div>
+        </div>
+        <style>{`
+          .cont-track { display: flex; gap: 14px; transition: transform 0.4s cubic-bezier(0.22,1,0.36,1); }
+          .cont-card { flex: 0 0 calc((100% - 4 * 14px) / 5); border-radius: 18px; overflow: hidden; position: relative; height: 160px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 18px rgba(0,0,0,0.14); }
+          .cont-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.2); }
+          .cont-nav { display: flex; justify-content: center; gap: 12px; margin-top: 24px; }
+          .cont-nav-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 9999px; border: 1px solid rgba(14,165,233,0.22); background: white; color: #0c1f32; font-weight: 700; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; box-shadow: 0 12px 28px rgba(15,23,42,0.08); }
+          .cont-nav-btn:hover:not(:disabled) { transform: translateY(-1px); background: #eff8ff; box-shadow: 0 14px 34px rgba(14,165,233,0.14); }
+          .cont-nav-btn:disabled { opacity: 0.45; cursor: not-allowed; background: #f8fafc; border-color: #e2e8f0; }
+          .cont-nav-btn svg { stroke: currentColor; }
+          @media (max-width: 1024px) {
+            .cont-card { height: 150px; }
+          }
+          @media (max-width: 768px) {
+            .cont-card { flex: 0 0 calc((100% - 2 * 14px) / 3) !important; height: 140px; }
+          }
+          @media (max-width: 480px) {
+            .cont-card { flex: 0 0 calc((100% - 14px) / 2) !important; height: 120px; }
+          }
+        `}</style>
+        <div style={{ overflow: 'hidden', padding: '0 24px 24px' }}>
+          <div className="max-w-6xl mx-auto">
+            <div className="cont-track"
+              style={{ transform: `translateX(calc(-${contCarouselIdx} * (calc((100% - ${(contVisible - 1)} * 14px) / ${contVisible}) + 14px)))` }}
+            >
+              {NAVBAR_CONTINENTS.map(cont => {
+              const img = CONTINENT_IMAGES[cont.slug]
+              return (
+                <div
+                  key={cont.slug}
+                  className="cont-card"
+                  onClick={() => navigate(`/discover/${cont.slug}`)}
+                >
+                  {img ? <img src={img} alt={cont.label} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg,#0c4a6e,#0ea5e9)' }} />}
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.12) 55%)' }} />
+                  <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '14px 14px 14px' }}>
+                    <p style={{ color: 'white', fontWeight: 900, fontSize: '1rem', fontFamily: FONT, margin: 0, textShadow: '0 1px 4px rgba(0,0,0,0.5)' }}>{cont.label}</p>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+          <div className="cont-nav">
+            <button type="button" onClick={handleContPrev} disabled={contCarouselIdx === 0} className="cont-nav-btn">
+              <ChevronLeft size={18} /> Previous
+            </button>
+            <button type="button" onClick={handleContNext} disabled={contCarouselIdx >= maxContIndex} className="cont-nav-btn">
+              Next <ChevronRight size={18} />
+            </button>
+          </div>
+        </div>
+      </div>
       </section>
 
       {/* WHAT WE DO SECTION - SPLIT LAYOUT */}
@@ -494,17 +524,17 @@ const Home = () => {
             {/* RIGHT SIDE - IMAGE CAROUSEL */}
             <div className="reveal-item">
               <div className="rounded-3xl overflow-hidden group transition-all hover:shadow-2xl relative" style={{ boxShadow: '0 10px 40px rgba(14, 165, 233, 0.12)', height: '400px' }}>
-                {carouselImages.map((img, idx) => (
+                {premiumCarouselImages.map((img, idx) => (
                   <img
                     key={idx}
-                    src={`/images/${img}`}
+                    src={img}
                     alt={`Premium Travel Experience ${idx + 1}`}
                     style={{
                       position: 'absolute',
                       width: '100%',
                       height: '100%',
                       objectFit: 'cover',
-                      opacity: currentImageIndex === idx ? 1 : 0,
+                      opacity: premiumImageIndex === idx ? 1 : 0,
                       transition: 'opacity 1s ease-in-out',
                       borderRadius: '24px'
                     }}
@@ -516,78 +546,23 @@ const Home = () => {
         </div>
       </section>
 
-      {/* TOUR CATEGORIES SECTION - HORIZONTAL CAROUSEL */}
-      <section className="py-24 px-0 reveal-section" style={{ background: 'linear-gradient(160deg, #f0f9ff 0%, #dbeafe 100%)', overflow: 'hidden' }}>
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="text-center mb-12 reveal-item">
-            <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', marginBottom: '12px' }}>
-              Tour Categories
-            </h2>
-            <p style={{ fontSize: '1.05rem', color: '#587089', fontFamily: 'Inter, sans-serif', fontWeight: 500, lineHeight: 1.6 }}>
-              Explore our carefully curated selection of travel experiences
-            </p>
-          </div>
+      {/* TOUR CATEGORIES — left text, right looping card slider */}
+      <section style={{ background: 'linear-gradient(160deg, #f0f9ff 0%, #dbeafe 100%)', padding: '80px 0', overflow: 'hidden' }}>
+        <div style={{ maxWidth: '1152px', margin: '0 auto', padding: '0 24px' }}>
+          <style>{`
+            .tc-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; align-items: center; }
+            .tc-track-wrap { overflow: hidden; position: relative; }
+            .tc-track { display: flex; gap: 20px; transition: transform 0.65s cubic-bezier(0.25,0.46,0.45,0.94); will-change: transform; }
+            .tc-card { flex: 0 0 72%; border-radius: 20px; overflow: hidden; position: relative; height: 340px; cursor: pointer; box-shadow: 0 12px 36px rgba(0,0,0,0.14); }
+            .tc-card img { width:100%; height:100%; object-fit:cover; display:block; transition: transform 0.5s ease; }
+            .tc-card:hover img { transform: scale(1.04); }
+            .tc-next-btn { width:52px; height:52px; border-radius:9999px; border:1.5px solid #d1d5db; background:white; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 4px 16px rgba(0,0,0,0.08); transition: background 0.18s, border-color 0.18s; margin-top:20px; }
+            .tc-next-btn:hover { background:#0c1f32; border-color:#0c1f32; }
+            .tc-next-btn:hover svg { stroke: white; }
+            @media(max-width:768px) { .tc-layout{grid-template-columns:1fr;} .tc-card{flex:0 0 85%;height:260px;} }
+          `}</style>
+          <TourCategoriesCarousel categories={tourCategories} />
         </div>
-
-        {/* Carousel */}
-        {(() => {
-          const [catIdx, setCatIdx] = React.useState(0)
-          const [visibleCount, setVisibleCount] = React.useState(3)
-
-          React.useEffect(() => {
-            const update = () => {
-              if (window.innerWidth < 480) setVisibleCount(1)
-              else if (window.innerWidth < 768) setVisibleCount(2)
-              else setVisibleCount(3)
-            }
-            update()
-            window.addEventListener('resize', update)
-            return () => window.removeEventListener('resize', update)
-          }, [])
-
-          const maxIdx = tourCategories.length - visibleCount
-          const canPrev = catIdx > 0
-          const canNext = catIdx < maxIdx
-          return (
-            <div style={{ position: 'relative' }}>
-              <button
-                onClick={() => setCatIdx(i => Math.max(0, i - 1))}
-                disabled={!canPrev}
-                style={{ position: 'absolute', left: '8px', top: '50%', transform: 'translateY(-50%)', zIndex: 10, width: '40px', height: '40px', borderRadius: '50%', background: canPrev ? 'white' : 'rgba(255,255,255,0.5)', border: '2px solid rgba(14,165,233,0.2)', boxShadow: '0 4px 16px rgba(0,0,0,0.12)', cursor: canPrev ? 'pointer' : 'default', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-              >
-                <svg width="16" height="16" fill="none" stroke={canPrev ? '#0369a1' : '#94a3b8'} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" /></svg>
-              </button>
-              <button
-                onClick={() => setCatIdx(i => Math.min(maxIdx, i + 1))}
-                disabled={!canNext}
-                style={{ position: 'absolute', right: '8px', top: '50%', transform: 'translateY(-50%)', zIndex: 10, width: '40px', height: '40px', borderRadius: '50%', background: canNext ? 'white' : 'rgba(255,255,255,0.5)', border: '2px solid rgba(14,165,233,0.2)', boxShadow: '0 4px 16px rgba(0,0,0,0.12)', cursor: canNext ? 'pointer' : 'default', display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: canNext ? 'auto' : 'none' }}
-              >
-                <svg width="16" height="16" fill="none" stroke={canNext ? '#0369a1' : '#94a3b8'} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>
-              </button>
-              <div style={{ overflow: 'hidden', padding: '0 56px' }}>
-                <div style={{ display: 'flex', gap: '16px', transition: 'transform 0.4s cubic-bezier(0.22,1,0.36,1)', transform: `translateX(calc(-${catIdx} * (100% / ${visibleCount} + 16px / ${visibleCount})))` }}>
-                  {tourCategories.map((category, i) => (
-                    <div
-                      key={i}
-                      className="group cursor-pointer"
-                      onClick={() => window.location.href = `/tours?category=${category.value}`}
-                      style={{ flex: `0 0 calc(${100 / visibleCount}% - ${16 * (visibleCount - 1) / visibleCount}px)`, minWidth: 0 }}
-                    >
-                      <div className="rounded-2xl overflow-hidden transition-all duration-500" style={{ boxShadow: '0 8px 24px rgba(14,165,233,0.08)', height: visibleCount === 1 ? '340px' : '300px', position: 'relative' }}>
-                        <img src={`/images/${category.img}`} alt={category.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 55%)' }} />
-                        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '20px 16px' }}>
-                          <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'white', fontFamily: 'Inter, sans-serif', marginBottom: '6px', textShadow: '0 2px 8px rgba(0,0,0,0.4)' }}>{category.title}</h3>
-                          <p style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.85)', fontFamily: 'Inter, sans-serif', lineHeight: 1.5 }}>{category.desc}</p>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )
-        })()}
       </section>
 
       {/* WHY FOREVER YOUNG TOURS SECTION - UNIQUE SPLIT DESIGN */}
@@ -689,8 +664,6 @@ const Home = () => {
 
           {/* Country Cards */}
           {(() => {
-            const FONT = "'Inter', system-ui, sans-serif"
-
             const staticCountries = {
               Africa: [
                 { name: 'Rwanda',       img: 'Rwanda.jpg',      desc: 'Land of a thousand hills — gorillas, culture, and breathtaking landscapes.', href: '/subdomains/country/discover-rw' },
@@ -926,55 +899,31 @@ const Home = () => {
         </div>
       </section>
 
-      {/* READY TO EXPLORE SECTION - TEXT LEFT, IMAGE CARD RIGHT */}
-      <section className="py-16 px-6" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-12">
-            <div className="w-full lg:w-1/2" style={{ minWidth: 0 }}>
-              <div style={{ maxWidth: '520px' }}>
-                <h2 className="text-3xl lg:text-4xl font-black mb-5" style={{ fontFamily: 'Inter, sans-serif', color: '#0f172a', lineHeight: 1.1 }}>Ready to explore?</h2>
-                <p className="text-base lg:text-lg opacity-95 mb-8" style={{ fontFamily: 'Inter, sans-serif', color: '#334155', lineHeight: 1.8 }}>
-                  Discover how our curated travel experiences connect you to authentic destinations, memorable adventures, and powerful business opportunities — all in one seamless journey.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 flex-wrap">
-                  <a
-                    href="/membership"
-                    className="inline-flex items-center justify-center gap-2 py-4 px-8 rounded-full font-bold text-base transition-all hover:-translate-y-0.5"
-                    style={{
-                      background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
-                      color: '#ffffff',
-                      boxShadow: '0 12px 30px rgba(14, 165, 233, 0.25)'
-                    }}
-                  >
-                    Become a Member
-                  </a>
-                  <a
-                    href="/tours"
-                    className="inline-flex items-center justify-center gap-2 py-4 px-8 rounded-full font-bold text-base transition-all hover:-translate-y-0.5"
-                    style={{
-                      background: 'rgba(255, 255, 255, 0.92)',
-                      color: '#0f172a',
-                      border: '2px solid rgba(14, 165, 233, 0.16)',
-                      boxShadow: '0 10px 24px rgba(15, 23, 42, 0.08)'
-                    }}
-                  >
-                    Explore Tours
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="w-full lg:w-1/2 flex justify-end" style={{ minWidth: 0 }}>
-              <div className="rounded-3xl overflow-hidden shadow-2xl" style={{ border: '2px solid rgba(14, 165, 233, 0.14)', background: '#ffffff', width: '100%', maxWidth: '560px', minHeight: '340px' }}>
-                <img
-                  src="/images/pietro-de-grandi-T7K4aEPoGGk-unsplash.jpg"
-                  alt="Ready to Explore"
-                  className="w-full h-full object-cover"
-                  style={{ minHeight: '340px' }}
-                />
-              </div>
+      {/* CTA BANNER — near footer */}
+      <section style={{ background: '#ffffff', padding: '72px 24px' }}>
+        <div style={{ maxWidth: '1152px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '36px', alignItems: 'center' }}>
+          <div>
+            <p style={{ fontFamily:'Inter,sans-serif', fontSize:'0.78rem', fontWeight:700, color:'#0ea5e9', letterSpacing:'0.12em', textTransform:'uppercase', marginBottom:'12px' }}>Start Your Journey</p>
+            <h2 style={{ fontFamily:'Inter,sans-serif', fontSize:'clamp(2.2rem,3vw,3.2rem)', fontWeight:900, color:'#0c1f32', lineHeight:1.05, letterSpacing:'-0.02em', margin:'0 0 16px' }}>
+              The World Is Waiting.<br />Are You Ready?
+            </h2>
+            <p style={{ fontFamily:'Inter,sans-serif', fontSize:'1rem', color:'#475569', lineHeight:1.75, maxWidth:'580px', margin:'0 0 32px' }}>
+              Join thousands of explorers who have discovered premium destinations, cultural experiences, and life-changing journeys through Forever Young Tours.
+            </p>
+            <div style={{ display:'flex', gap:'14px', flexWrap:'wrap' }}>
+              <a href="/membership" style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'14px 28px', borderRadius:'9999px', background:'linear-gradient(135deg,#0ea5e9,#0369a1)', color:'white', fontFamily:'Inter,sans-serif', fontWeight:800, fontSize:'0.95rem', textDecoration:'none', boxShadow:'0 8px 24px rgba(14,165,233,0.18)' }}>
+                Become a Member <ArrowRight size={16} />
+              </a>
+              <a href="/tours" style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'14px 28px', borderRadius:'9999px', background:'#f8fafc', border:'1.5px solid #cbd5e1', color:'#0c1f32', fontFamily:'Inter,sans-serif', fontWeight:700, fontSize:'0.95rem', textDecoration:'none' }}>
+                Explore Tours
+              </a>
             </div>
           </div>
+          <img
+            src="/images/pietro-de-grandi-T7K4aEPoGGk-unsplash.jpg"
+            alt="Ready to explore"
+            style={{ width:'100%', display:'block', borderRadius:'24px', objectFit:'cover', objectPosition:'center center' }}
+          />
         </div>
       </section>
     </div>

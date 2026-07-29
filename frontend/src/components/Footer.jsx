@@ -48,20 +48,20 @@ const Footer = () => {
     <footer style={{ background: BG, fontFamily: FONT, color: 'white' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 20px' }}>
 
-        {/* TOP ROW — Logo and description on the left, columns on the right */}
-        <div className="footer-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '48px', padding: '40px 0 32px', alignItems: 'start' }}>
+        {/* TOP ROW — Logo and description on the left, all links horizontally on the right */}
+        <div className="footer-grid" style={{ display: 'flex', gap: '36px', padding: '28px 0 18px', alignItems: 'flex-start', flexWrap: 'wrap' }}>
           {/* Left: Logo + Description */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', textAlign: 'center' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '16px', flex: '0 0 auto' }}>
             <div>
-              <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width: '120px', height: 'auto' }} />
+              <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width: '180px', height: 'auto' }} />
             </div>
             <div style={{ maxWidth: '320px' }}>
               <p style={{ fontSize: '0.9rem', fontWeight: 400, color: TEXT_MUTED, lineHeight: 1.6, margin: 0 }}>Curated global tours, cultural discovery, and premium travel experiences—built for explorers who live bold.</p>
             </div>
           </div>
 
-          {/* Right: Footer Columns */}
-          <div className="footer-columns" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '32px' }}>
+          {/* Right: All Footer Links Horizontally */}
+          <div className="footer-columns" style={{ display: 'flex', gap: '36px', flexWrap: 'nowrap', overflowX: 'auto', flex: '1', justifyContent: 'flex-start' }}>
             <div>
               <ColHeading>Ecosystem</ColHeading>
               <FooterLink to="/solutions/business-opportunities">Business Opportunities</FooterLink>
@@ -84,7 +84,7 @@ const Footer = () => {
             </div>
 
             <div>
-              <ColHeading>Core Services</ColHeading>
+              <ColHeading>Services</ColHeading>
               <FooterLink to="/tours">Group Travel & Tours</FooterLink>
               <FooterLink to="/solutions/technology">Technology Services</FooterLink>
               <FooterLink to="/solutions/business-opportunities">Business Development</FooterLink>
@@ -97,13 +97,13 @@ const Footer = () => {
               <FooterLink to="/terms">Terms & Conditions</FooterLink>
               <FooterLink to="/disclaimers">Disclaimers</FooterLink>
               <FooterLink to="/about/governance">Compliance</FooterLink>
-              
-              <div style={{ marginTop: '24px' }}>
-                <ColHeading>Actions</ColHeading>
-                <FooterLink to="/membership">Become a Member</FooterLink>
-                <FooterLink to="/tours">Explore Tours</FooterLink>
-                <FooterLink to="/solutions/partnerships">Join as a Partner</FooterLink>
-              </div>
+            </div>
+
+            <div>
+              <ColHeading>Actions</ColHeading>
+              <FooterLink to="/membership">Become a Member</FooterLink>
+              <FooterLink to="/tours">Explore Tours</FooterLink>
+              <FooterLink to="/solutions/partnerships">Join as a Partner</FooterLink>
             </div>
           </div>
         </div>
@@ -115,18 +115,18 @@ const Footer = () => {
         <div className="footer-bottom" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', padding: '20px 0' }}>
           <div style={{ flex: 1, minWidth: '280px' }}>
             <p style={{ color: TEXT_MUTED, fontSize: '0.85rem', margin: '3px 0 0', lineHeight: 1.5 }}>
-              All Oderson Holdings subsidiaries are Members of the ODIECLOUD²π Ecosystem.
+              Member of the ODIECLOUD²π Ecosystem and Oderson Holdings subsidiaries.
             </p>
             <p style={{ color: TEXT_MUTED, fontSize: '0.85rem', margin: '3px 0 0', lineHeight: 1.5 }}>
-              ODIECLOUD²π, ODIEBOARD, Oπ, ODIEXA, and AUREX are Registered Trademark and Service Marks of Oderson Holdings Ltd.
+              Forever Young Tours is a Registered Trademark and Service Mark of Oderson Holdings Ltd.
             </p>
             <p style={{ color: TEXT_MUTED, fontSize: '0.85rem', margin: '3px 0 0', lineHeight: 1.5 }}>
-              © Copyright Forever Young Tours. All Rights Reserved.
+              © Copyright The UnWilling Affiliate. All Rights Reserved.
             </p>
           </div>
           <div className="footer-logo-container" style={{ display: 'flex', gap: '20px', alignItems: 'center', justifyContent: 'center' }}>
             <div style={{ marginTop: '20px' }}>
-              <img src="/images/Powered_By_ODIEBOARD.png" alt="Powered by ODIEBOARD" style={{ height: '92px', width: 'auto', opacity: 0.85 }} />
+              <img src="/images/Powered_By_ODIEBOARD.png" alt="Powered by ODIEBOARD" style={{ height: '140px', width: 'auto', opacity: 0.85 }} />
             </div>
           </div>
         </div>
@@ -135,10 +135,8 @@ const Footer = () => {
         <style>{`
           /* Tablet and below */
           @media (max-width: 1024px) {
-            .footer-columns {
-              grid-template-columns: repeat(2, 1fr) !important;
-              gap: 24px !important;
-            }
+            .footer-columns { flex-wrap: wrap !important; gap: 24px !important; overflow: visible !important; }
+            .footer-grid { padding: 32px 0 24px !important; }
           }
 
           /* Mobile */

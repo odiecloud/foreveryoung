@@ -44,7 +44,7 @@ const Navbar = ({ topbarVisible }) => {
   const [hoveredContinent, setHoveredContinent] = useState('Africa')
   const [activeSubmenu, setActiveSubmenu] = useState(null)
 
-  const DARK_HERO_PAGES = ['/', '/tours', '/solutions', '/travel', '/calendar', '/membership', '/blog', '/tours/all', '/tours/signature-circuits', '/tours/by-country', '/tours/by-category', '/tours/group-travel', '/tours/custom-tours', '/tours/corporate-mice', '/tours/travel-services']
+  const DARK_HERO_PAGES = ['/', '/tours', '/travel', '/calendar', '/membership', '/blog', '/tours/all', '/tours/signature-circuits', '/tours/by-country', '/tours/by-category', '/tours/group-travel', '/tours/custom-tours', '/tours/corporate-mice', '/tours/travel-services']
   const forceOpaque = !DARK_HERO_PAGES.includes(location.pathname)
 
   useEffect(() => {
@@ -105,17 +105,7 @@ const Navbar = ({ topbarVisible }) => {
         
       ]
     },
-    {
-      label: 'Solutions', to: '/solutions', hasDropdown: true,
-      dropdownItems: [
-        { label: 'Business Opportunities', to: '/solutions/business-opportunities', icon: <HiOfficeBuilding size={18} /> },
-        { label: 'Career Opportunities', to: '/solutions/careers', icon: <HiUserGroup size={18} /> },
-        { label: 'Investment', to: '/solutions/investment', icon: <HiCurrencyDollar size={18} /> },
-        { label: 'Manufacturing', to: '/solutions/manufacturing', icon: <HiCog size={18} /> },
-        { label: 'Partnerships', to: '/solutions/partnerships', icon: <HiGlobe size={18} /> },
-        { label: 'Trade & Commerce', to: '/solutions/trade', icon: <HiBriefcase size={18} /> },
-      ]
-    },
+    
     {
       label: 'Tours & Travel', to: '/tours', hasDropdown: true,
       dropdownItems: [
@@ -126,7 +116,6 @@ const Navbar = ({ topbarVisible }) => {
         { label: 'Custom Tours', to: '/tours/custom-tours', icon: <HiSparkles size={18} /> },
         { label: 'Group Travel', to: '/tours/group-travel', icon: <HiUsers size={18} /> },
         { label: 'Signature Circuits', to: '/tours/signature-circuits', icon: <HiMap size={18} /> },
-        { label: 'Travel Services', to: '/tours/travel-services', icon: <HiPaperAirplane size={18} /> },
       ]
     },
     { label: 'Blog', to: '/blog', hasDropdown: false },
