@@ -205,14 +205,51 @@ const Home = () => {
     return ALL_HOME_DESTINATIONS.filter(d => d.continent === heroContinent).map(d => d.name)
   }, [heroContinent])
 
+  // Map continent slug → featuredTabs region value
+  const CONTINENT_TO_REGION = {
+    'africa':          'Africa',
+    'asia':            'Asia',
+    'oceania':         'Asia',
+    'caribbean':       'Caribbean',
+    'central-america': 'Americas',
+    'europe':          'Europe',
+    'middle-east':     'Middle East',
+    'north-america':   'Americas',
+    'south-america':   'Americas',
+  }
+
+  const featuredDestRef = useRef(null)
+  const tourCatRef = useRef(null)
+  const [searchHighlightCountry, setSearchHighlightCountry] = useState(null)
+
   const handleHeroSearch = (e) => {
     e.preventDefault()
+    // Destination Type selected → scroll to Tour Categories
+    if (heroDestType) {
+      if (heroContinent) {
+        const region = CONTINENT_TO_REGION[heroContinent]
+        if (region) setSelectedRegion(region)
+        setSearchHighlightCountry(heroCountry || null)
+      }
+      setTimeout(() => {
+        tourCatRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }, 50)
+      return
+    }
+    // Continent only → scroll to Featured Destinations
+    if (heroContinent) {
+      const region = CONTINENT_TO_REGION[heroContinent]
+      if (region) setSelectedRegion(region)
+      setSearchHighlightCountry(heroCountry || null)
+      setTimeout(() => {
+        featuredDestRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }, 50)
+      return
+    }
+    // Nothing specific → navigate to tours page
     const params = new URLSearchParams()
-    if (heroSearch)    params.set('q', heroSearch)
-    if (heroDestType)  params.set('category', heroDestType)
-    if (heroContinent) params.set('continent', heroContinent)
-    if (heroCountry)   params.set('country', heroCountry)
-    if (heroDate)      params.set('date', heroDate)
+    if (heroSearch)  params.set('q', heroSearch)
+    if (heroCountry) params.set('country', heroCountry)
     navigate(`/tours?${params.toString()}`)
   }
   const [selectedRegion, setSelectedRegion] = useState('Africa')
@@ -295,12 +332,12 @@ const Home = () => {
   }, [])
 
   const featuredTabs = [
-    { label: 'North', value: 'Africa' },
-    { label: 'Central', value: 'Caribbean' },
-    { label: 'South', value: 'Americas' },
-    { label: 'East', value: 'Asia' },
-    { label: 'North East', value: 'Europe' },
-    { label: 'West', value: 'Middle East' },
+    { label: 'Africa',       value: 'Africa' },
+    { label: 'Caribbean',    value: 'Caribbean' },
+    { label: 'Americas',     value: 'Americas' },
+    { label: 'Asia',         value: 'Asia' },
+    { label: 'Europe',       value: 'Europe' },
+    { label: 'Middle East',  value: 'Middle East' },
   ]
 
   const whyChooseUs = [
@@ -595,7 +632,7 @@ const Home = () => {
       </section>
 
       {/* TOUR CATEGORIES — left text, right coverflow carousel */}
-      <section style={{ background: 'linear-gradient(160deg, #f0f9ff 0%, #dbeafe 100%)', padding: '80px 0', overflow: 'hidden' }}>
+      <section ref={tourCatRef} style={{ background: 'linear-gradient(160deg, #f0f9ff 0%, #dbeafe 100%)', padding: '80px 0', overflow: 'hidden' }}>
         <div style={{ maxWidth: '1152px', margin: '0 auto', padding: '0 24px' }}>
           <style>{`
             .tc-layout { display: grid; grid-template-columns: 1fr 1.5fr; gap: 48px; align-items: center; }
@@ -672,7 +709,7 @@ const Home = () => {
       </section>
 
       {/* FEATURED DESTINATIONS SECTION */}
-      <section className="py-24 px-6 reveal-section" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
+      <section ref={featuredDestRef} className="py-24 px-6 reveal-section" style={{ background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
         <div className="max-w-7xl mx-auto">
 
           {/* SECTION HEADER */}
@@ -689,7 +726,7 @@ const Home = () => {
                 return (
                   <button
                     key={tab.value}
-                    onClick={() => setSelectedRegion(tab.value)}
+                    onClick={() => { setSelectedRegion(tab.value); setSearchHighlightCountry(null) }}
                     style={{
                       position: 'relative',
                       padding: '8px 22px',
@@ -779,9 +816,7 @@ const Home = () => {
                   onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'}
                   onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
                 />
-                {/* Gradient */}
                 <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.12) 55%, transparent 100%)' }} />
-                {/* Text */}
                 <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '20px 22px' }}>
                   <h3 style={{ fontSize: titleSize, fontWeight: 900, color: 'white', fontFamily: FONT, marginBottom: '6px', letterSpacing: '-0.02em', textShadow: '0 2px 8px rgba(0,0,0,0.4)' }}>
                     {country.name}
@@ -802,6 +837,46 @@ const Home = () => {
                 </div>
               </>
             )
+
+            // If a specific country was searched, show only that card full-width
+            if (searchHighlightCountry) {
+              const match = countries.find(c => c.name.toLowerCase() === searchHighlightCountry.toLowerCase())
+              if (match) {
+                return (
+                  <>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
+                      <p style={{ fontFamily: FONT, fontSize: '0.9rem', color: '#0369a1', fontWeight: 600, margin: 0 }}>
+                        Showing result for <strong>{match.name}</strong>
+                      </p>
+                      <button
+                        onClick={() => setSearchHighlightCountry(null)}
+                        style={{ fontFamily: FONT, fontSize: '0.82rem', fontWeight: 700, color: '#64748b', background: 'white', border: '1.5px solid #e2e8f0', borderRadius: '9999px', padding: '6px 16px', cursor: 'pointer' }}
+                      >
+                        ✕ Show all
+                      </button>
+                    </div>
+                    <div style={{ position: 'relative', borderRadius: '20px', overflow: 'hidden', boxShadow: '0 10px 32px rgba(0,0,0,0.14)', minHeight: '480px', cursor: 'pointer' }}
+                      onClick={() => match.href && (window.location.href = match.href)}>
+                      <CardContent country={match} titleSize="2.2rem" showFullDesc />
+                    </div>
+                  </>
+                )
+              }
+              // Country not in this region — show a not-found message
+              return (
+                <div style={{ textAlign: 'center', padding: '48px 0' }}>
+                  <p style={{ fontFamily: FONT, fontSize: '1rem', color: '#587089', marginBottom: '16px' }}>
+                    No destination found for <strong>{searchHighlightCountry}</strong> in this region.
+                  </p>
+                  <button
+                    onClick={() => setSearchHighlightCountry(null)}
+                    style={{ fontFamily: FONT, fontSize: '0.88rem', fontWeight: 700, color: 'white', background: 'linear-gradient(135deg,#0ea5e9,#0369a1)', border: 'none', borderRadius: '9999px', padding: '10px 24px', cursor: 'pointer' }}
+                  >
+                    Show all destinations
+                  </button>
+                </div>
+              )
+            }
 
             // ALL REGIONS: featured (left tall) + 2x2 grid (right)
             const [featured, ...rest] = countries

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { HiMenu, HiX, HiMail, HiChevronDown, HiAnnotation, HiInboxIn, HiBriefcase, HiOfficeBuilding, HiCurrencyDollar, HiCog, HiUserGroup, HiGlobe, HiMap, HiTag, HiViewBoards, HiUsers, HiSparkles, HiCube, HiPaperAirplane, HiBookOpen, HiShieldCheck, HiHeart, HiQuestionMarkCircle, HiInformationCircle, HiLightningBolt, HiCheckCircle, HiScale, HiUserAdd } from 'react-icons/hi'
+import { HiMenu, HiX, HiGlobeAlt, HiMail, HiChevronDown, HiAnnotation, HiInboxIn, HiBriefcase, HiOfficeBuilding, HiCurrencyDollar, HiCog, HiUserGroup, HiGlobe, HiMap, HiTag, HiViewBoards, HiUsers, HiSparkles, HiCube, HiPaperAirplane, HiBookOpen, HiShieldCheck, HiHeart, HiQuestionMarkCircle, HiInformationCircle, HiLightningBolt, HiCheckCircle, HiScale, HiUserAdd } from 'react-icons/hi'
 import { Link, useLocation } from 'react-router-dom'
 import { GiSouthAmerica, GiAfrica, GiEarthAfricaEurope, GiEarthAsiaOceania, GiEarthAmerica } from "react-icons/gi"
 import { FaEarthOceania } from "react-icons/fa6"
@@ -202,6 +202,10 @@ const Navbar = ({ topbarVisible }) => {
           .fyt-mobile-row { display: flex; }
         }
 
+        @media (max-width: 480px) {
+          .fyt-mobile-social-icons { display: none !important; }
+        }
+
         /* Drawer — floating card, inset from edges, rounded all sides */
         .fyt-drawer {
           position: fixed;
@@ -339,6 +343,19 @@ const Navbar = ({ topbarVisible }) => {
         .fyt-drawer-item.active .fyt-drawer-item-icon {
           background: #bae6fd;
           color: #0369a1;
+        }
+
+        .fyt-drawer-social {
+          display: none !important;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 10px;
+          border-top: 1px solid #f1f5f9;
+        }
+
+        @media (max-width: 480px) {
+          .fyt-mobile-social-icons { display: none !important; }
+          .fyt-drawer-social { display: flex !important; }
         }
 
         /* ── SUBMENU PANEL (slides in from right side) ── */
@@ -533,6 +550,21 @@ const Navbar = ({ topbarVisible }) => {
             </div>
           ))}
 
+          <div className="fyt-drawer-social">
+            <button
+              aria-label="Globe"
+              title="Globe"
+              style={{ width: '34px', height: '34px', borderRadius: '8px', color: '#64748b', display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none', background: '#f8fafc', cursor: 'default', marginRight: '10px' }}
+            >
+              <HiGlobeAlt style={{ width: '20px', height: '20px' }} />
+            </button>
+            <a href="mailto:info@iforeveryoungtours.com" title="Email"
+              style={{ width: '34px', height: '34px', borderRadius: '8px', color: '#64748b', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f8fafc', textDecoration: 'none' }}
+            >
+              <HiMail style={{ width: '20px', height: '20px' }} />
+            </a>
+          </div>
+
           <div className="fyt-drawer-footer">
             <Link to="/membership"
               onClick={() => { setMobileMenuOpen(false); setActiveSubmenu(null) }}
@@ -662,6 +694,15 @@ const Navbar = ({ topbarVisible }) => {
                 onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 6px 24px rgba(14,165,233,0.35)' }}
                 onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(14,165,233,0.25)' }}
               >Become a Member</Link>
+              <button
+                aria-label="Globe"
+                title="Globe"
+                style={{ width: '34px', height: '34px', borderRadius: '8px', color: iconColor, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'color 0.2s, background 0.2s', border: 'none', background: 'transparent', cursor: 'default' }}
+                onMouseEnter={e => { e.currentTarget.style.color = hoverColor; e.currentTarget.style.background = hoverBg }}
+                onMouseLeave={e => { e.currentTarget.style.color = iconColor; e.currentTarget.style.background = 'transparent' }}
+              >
+                <HiGlobeAlt style={{ width: '20px', height: '20px' }} />
+              </button>
               <a href="mailto:info@iforeveryoungtours.com" title="Email"
                 style={{ width: '34px', height: '34px', borderRadius: '8px', color: iconColor, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'color 0.2s, background 0.2s' }}
                 onMouseEnter={e => { e.currentTarget.style.color = hoverColor; e.currentTarget.style.background = hoverBg }}
@@ -681,16 +722,34 @@ const Navbar = ({ topbarVisible }) => {
               </div>
             </Link>
 
-            <button onClick={() => setMobileMenuOpen(prev => !prev)}
-              style={{ background: 'rgba(255,255,255,0.12)', border: 'none', cursor: 'pointer', padding: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '14px', flexShrink: 0, transition: 'transform 0.2s ease, background 0.2s ease', marginRight: '4px' }}
-              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-            >
-              {mobileMenuOpen ? (
-                <HiX style={{ width: '26px', height: '26px', color: opaque ? '#111827' : '#ffffff', transition: 'transform 0.2s ease' }} />
-              ) : (
-                <HiMenu style={{ width: '26px', height: '26px', color: opaque ? '#111827' : '#ffffff', transition: 'transform 0.2s ease, color 0.3s' }} />
-              )}
-            </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <div className="fyt-mobile-social-icons" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <button
+                  aria-label="Globe"
+                  title="Globe"
+                  style={{ width: '34px', height: '34px', borderRadius: '8px', color: iconColor, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'color 0.2s, background 0.2s', border: 'none', background: 'transparent', cursor: 'default' }}
+                  onMouseEnter={e => { e.currentTarget.style.color = hoverColor; e.currentTarget.style.background = hoverBg }}
+                  onMouseLeave={e => { e.currentTarget.style.color = iconColor; e.currentTarget.style.background = 'transparent' }}
+                >
+                  <HiGlobeAlt style={{ width: '20px', height: '20px' }} />
+                </button>
+                <a href="mailto:info@iforeveryoungtours.com" title="Email"
+                  style={{ width: '34px', height: '34px', borderRadius: '8px', color: iconColor, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'color 0.2s, background 0.2s' }}
+                  onMouseEnter={e => { e.currentTarget.style.color = hoverColor; e.currentTarget.style.background = hoverBg }}
+                  onMouseLeave={e => { e.currentTarget.style.color = iconColor; e.currentTarget.style.background = 'transparent' }}
+                ><HiMail style={{ width: '20px', height: '20px' }} /></a>
+              </div>
+              <button onClick={() => setMobileMenuOpen(prev => !prev)}
+                style={{ background: 'rgba(255,255,255,0.12)', border: 'none', cursor: 'pointer', padding: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '14px', flexShrink: 0, transition: 'transform 0.2s ease, background 0.2s ease', marginRight: '4px' }}
+                aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              >
+                {mobileMenuOpen ? (
+                  <HiX style={{ width: '26px', height: '26px', color: opaque ? '#111827' : '#ffffff', transition: 'transform 0.2s ease' }} />
+                ) : (
+                  <HiMenu style={{ width: '26px', height: '26px', color: opaque ? '#111827' : '#ffffff', transition: 'transform 0.2s ease, color 0.3s' }} />
+                )}
+              </button>
+            </div>
           </div>
 
         </div>
