@@ -51,7 +51,7 @@ const Footer = () => {
         {/* TOP ROW — Logo and description on the left, all links horizontally on the right */}
         <div className="footer-grid" style={{ display: 'flex', gap: '36px', padding: '28px 0 18px', alignItems: 'flex-start', flexWrap: 'wrap' }}>
           {/* Left: Logo + Description */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '16px', flex: '0 0 auto' }}>
+          <div className="footer-brand" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '16px', flex: '0 0 auto' }}>
             <div>
               <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width: '180px', height: 'auto' }} />
             </div>
@@ -77,10 +77,7 @@ const Footer = () => {
               <FooterLink to="/solutions">Solutions</FooterLink>
               <FooterLink to="/travel">Travel Services</FooterLink>
               <FooterLink to="/calendar">Tour Calendar</FooterLink>
-              <FooterLink to="/membership">Become a Member</FooterLink>
               <FooterLink to="/blog">Blog</FooterLink>
-              <FooterLink to="/about">About Us</FooterLink>
-              <FooterLink to="/contact">Contact</FooterLink>
             </div>
 
             <div>
@@ -104,6 +101,9 @@ const Footer = () => {
               <FooterLink to="/membership">Become a Member</FooterLink>
               <FooterLink to="/tours">Explore Tours</FooterLink>
               <FooterLink to="/solutions/partnerships">Join as a Partner</FooterLink>
+              <FooterLink to="/about">About Us</FooterLink>
+              <FooterLink to="/contact">Contact</FooterLink>
+              <FooterLink to="/membership">Membership</FooterLink>
             </div>
           </div>
         </div>
@@ -133,55 +133,76 @@ const Footer = () => {
 
         {/* Responsive Styles */}
         <style>{`
-          /* Tablet and below */
+          /* Tablet */
           @media (max-width: 1024px) {
-            .footer-columns { flex-wrap: wrap !important; gap: 24px !important; overflow: visible !important; }
+            .footer-columns {
+              flex-wrap: wrap !important;
+              gap: 24px !important;
+              overflow: visible !important;
+            }
             .footer-grid { padding: 32px 0 24px !important; }
           }
 
-          /* Mobile */
+          /* Mobile ≤ 768px */
           @media (max-width: 768px) {
             .footer-grid {
-              grid-template-columns: 1fr !important;
-              gap: 32px !important;
+              flex-direction: column !important;
+              gap: 28px !important;
               padding: 32px 0 24px !important;
             }
-            
-            .footer-columns {
-              grid-template-columns: 1fr !important;
-              gap: 28px !important;
+            .footer-brand {
+              width: 100% !important;
+              align-items: center !important;
+              text-align: center !important;
             }
-            
+            .footer-brand p {
+              text-align: center !important;
+            }
+            .footer-columns {
+              width: 100% !important;
+              flex-wrap: wrap !important;
+              gap: 24px !important;
+              overflow: visible !important;
+              justify-content: flex-start !important;
+            }
+            .footer-columns > div {
+              flex: 1 1 calc(50% - 12px) !important;
+              min-width: 140px !important;
+            }
             .footer-bottom {
               flex-direction: column !important;
               align-items: center !important;
               text-align: center !important;
-              padding: 16px 0 !important;
+              padding: 20px 0 !important;
+              gap: 16px !important;
             }
-            
-            .footer-bottom > div {
-              min-width: 100% !important;
+            .footer-bottom > div:first-child {
+              min-width: unset !important;
+              width: 100% !important;
             }
-            
             .footer-logo-container {
               width: 100% !important;
               justify-content: center !important;
-              margin-top: 16px !important;
+              margin-top: 0 !important;
+            }
+            .footer-logo-container img {
+              height: 160px !important;
             }
           }
 
-          /* Small phones */
+          /* Small phones ≤ 480px */
           @media (max-width: 480px) {
             footer > div {
               padding: 0 16px !important;
             }
-            
             .footer-grid {
               padding: 24px 0 20px !important;
             }
-            
+            .footer-columns > div {
+              flex: 1 1 100% !important;
+            }
             .footer-logo-container img {
-              height: 70px !important;
+              height: 140px !important;
             }
           }
         `}</style>

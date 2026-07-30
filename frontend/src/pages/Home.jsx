@@ -1,11 +1,16 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react'
+import { useNavigate, Link } from 'react-router-dom'
 import LoadingSpinner from '../components/LoadingSpinner'
 import { useFeaturedTours, useFeaturedCountries, useRegionsWithCountries, useCountries, useRegions } from '../hooks/useConvex'
 import FeaturedDestination from '../components/FeaturedDestination'
 import SearchBar from '../components/SearchBar'
 import FeaturedOpportunities from '../components/FeaturedOpportunities'
 import { CheckCircle, Zap, Globe, Star, ArrowRight, Briefcase, Lightbulb, Users, TrendingUp, MapPin, Clock, Search, Mountain, Ship, Building2, Leaf, Trophy, Mic2, Bus, Train, Calendar, ChevronLeft, ChevronRight } from 'lucide-react'
-import { useNavigate, Link } from 'react-router-dom'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import { EffectCoverflow, Navigation, Autoplay } from 'swiper/modules'
+import 'swiper/css'
+import 'swiper/css/effect-coverflow'
+import 'swiper/css/navigation'
 
 const SLUG_MAP = {
   'Rwanda': 'discover-rw', 'Kenya': 'discover-ke', 'Ghana': 'discover-gh',
@@ -98,6 +103,74 @@ const ALL_HOME_DESTINATIONS = [
   { name: 'Brazil',        continent: 'south-america' },
   { name: 'Senegal',       continent: 'africa' },
 ]
+
+const TOUR_CATEGORIES = [
+  { title: 'Adventure Tours', value: 'adventure_tours', desc: 'Explore the world\'s most breathtaking landscapes through curated adventure experiences.', img: 'Adventure Tours.jpg' },
+  { title: 'Agro Tours', value: 'agro_tours', desc: 'Discover agricultural innovation, agribusiness opportunities, and sustainable practices.', img: 'agro.jpg' },
+  { title: 'City Breaks', value: 'city_break_tours', desc: 'Experience the energy of global cities through curated short-stay experiences.', img: 'city breaks.jpg' },
+  { title: 'Cultural Exchanges', value: 'cultural_tours', desc: 'Engage deeply with local communities, traditions, and heritage.', img: 'cultural exchange.jpg' },
+  { title: 'Sports Tourism', value: 'sports_tours', desc: 'Travel around global sporting events, training camps, and competitions.', img: 'sagar-kulkarni-2Pi3Tj8o7II-unsplash.jpg' },
+  { title: 'Conferences & Expos', value: 'conference_tours', desc: 'Participate in international trade shows, exhibitions, and business summits.', img: 'Conferences & Expos.jpg' },
+  { title: 'Cruises', value: 'cruises_tours', desc: 'Luxury and experiential journeys across oceans, rivers, and coastal regions.', img: 'Cruises.jpg' },
+  { title: 'Motorcoach Tours', value: 'motorcoach_tours', desc: 'Structured group travel across multiple destinations.', img: 'motorcoach tours (2).jpg' },
+  { title: 'Rail Tours', value: 'rail_tours', desc: 'Scenic and immersive journeys by rail.', img: 'Rail Tours.jpg' }
+]
+
+const TourCategoriesCarousel = ({ categories }) => {
+  const [activeIdx, setActiveIdx] = useState(0)
+  const n = categories.length
+  const activeCat = categories[activeIdx]
+
+  const prev = () => setActiveIdx(i => Math.max(0, i - 1))
+  const next = () => setActiveIdx(i => Math.min(n - 1, i + 1))
+
+  const getCardStyle = (offset) => {
+    const abs = Math.abs(offset)
+    if (abs > 2) return { opacity: 0, pointerEvents: 'none', transform: `translateX(${offset > 0 ? 150 : -150}%) scale(0.4)`, zIndex: 0, transition: 'all 0.65s cubic-bezier(.25,.46,.45,.94)' }
+    if (abs === 0) return { opacity: 1, transform: 'translateX(0) scale(1) rotateY(0deg)', zIndex: 10, boxShadow: '0 20px 56px rgba(14,165,233,0.32), 0 0 0 2.5px #0ea5e9', transition: 'all 0.65s cubic-bezier(.25,.46,.45,.94)' }
+    if (abs === 1) return { opacity: 0.65, transform: `translateX(${offset * 62}%) scale(0.8) rotateY(${-offset * 25}deg)`, zIndex: 5, boxShadow: '0 8px 24px rgba(0,0,0,0.2)', transition: 'all 0.65s cubic-bezier(.25,.46,.45,.94)' }
+    return { opacity: 0.3, transform: `translateX(${offset * 78}%) scale(0.62) rotateY(${-offset * 38}deg)`, zIndex: 2, boxShadow: '0 4px 12px rgba(0,0,0,0.12)', transition: 'all 0.65s cubic-bezier(.25,.46,.45,.94)' }
+  }
+
+  return (
+    <div className="tc-layout">
+      <div>
+        <p style={{ fontFamily:'Inter,sans-serif', fontSize:'0.75rem', fontWeight:700, color:'#0ea5e9', letterSpacing:'0.12em', textTransform:'uppercase', marginBottom:'12px' }}>Experiences</p>
+        <h2 style={{ fontFamily:'Inter,sans-serif', fontSize:'clamp(2rem,3vw,2.8rem)', fontWeight:900, color:'#0c1f32', lineHeight:1.1, letterSpacing:'-0.02em', marginBottom:'16px' }}>Tour Categories</h2>
+        <p key={`t${activeIdx}`} className="tc-active-title">{activeCat.title}</p>
+        <p key={`d${activeIdx}`} className="tc-active-desc">{activeCat.desc}</p>
+        <a href={`/tours?category=${activeCat.value}`} style={{ display:'inline-flex', alignItems:'center', gap:'6px', padding:'10px 22px', borderRadius:'9999px', background:'linear-gradient(135deg,#0ea5e9,#0369a1)', color:'white', fontFamily:'Inter,sans-serif', fontWeight:700, fontSize:'0.88rem', textDecoration:'none', boxShadow:'0 4px 16px rgba(14,165,233,0.28)', marginBottom:'28px' }}>
+          Explore {activeCat.title} <ArrowRight size={14} />
+        </a>
+        <div style={{ display:'flex', gap:'12px' }}>
+          <button className="tc-nav-btn" onClick={prev} disabled={activeIdx === 0} aria-label="Previous"><ChevronLeft size={20} /></button>
+          <button className="tc-nav-btn" onClick={next} disabled={activeIdx === n - 1} aria-label="Next"><ChevronRight size={20} /></button>
+        </div>
+      </div>
+      <div className="tc-stage">
+        {categories.map((cat, i) => {
+          const offset = i - activeIdx
+          return (
+            <div
+              key={cat.value}
+              className="tc-cf-card"
+              style={getCardStyle(offset)}
+              onClick={() => {
+                if (offset === 0) window.location.href = `/tours?category=${cat.value}`
+                else if (offset > 0) next()
+                else prev()
+              }}
+            >
+              <img src={`/images/${cat.img}`} alt={cat.title} />
+              <div className="tc-cf-overlay" />
+              <div className="tc-cf-text"><h3>{cat.title}</h3></div>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
 
 const Home = () => {
   const navigate = useNavigate()
@@ -230,18 +303,6 @@ const Home = () => {
     { label: 'West', value: 'Middle East' },
   ]
 
-  const tourCategories = [
-    { title: 'Adventure Tours', value: 'adventure_tours', desc: 'Explore the world\'s most breathtaking landscapes through curated adventure experiences.', img: 'Adventure Tours.jpg' },
-    { title: 'Agro Tours', value: 'agro_tours', desc: 'Discover agricultural innovation, agribusiness opportunities, and sustainable practices.', img: 'agro.jpg' },
-    { title: 'City Breaks', value: 'city_break_tours', desc: 'Experience the energy of global cities through curated short-stay experiences.', img: 'city breaks.jpg' },
-    { title: 'Cultural Exchanges', value: 'cultural_tours', desc: 'Engage deeply with local communities, traditions, and heritage.', img: 'cultural exchange.jpg' },
-    { title: 'Sports Tourism', value: 'sports_tours', desc: 'Travel around global sporting events, training camps, and competitions.', img: 'sagar-kulkarni-2Pi3Tj8o7II-unsplash.jpg' },
-    { title: 'Conferences & Expos', value: 'conference_tours', desc: 'Participate in international trade shows, exhibitions, and business summits.', img: 'Conferences & Expos.jpg' },
-    { title: 'Cruises', value: 'cruises_tours', desc: 'Luxury and experiential journeys across oceans, rivers, and coastal regions.', img: 'Cruises.jpg' },
-    { title: 'Motorcoach Tours', value: 'motorcoach_tours', desc: 'Structured group travel across multiple destinations.', img: 'motorcoach tours (2).jpg' },
-    { title: 'Rail Tours', value: 'rail_tours', desc: 'Scenic and immersive journeys by rail.', img: 'Rail Tours.jpg' }
-  ]
-
   const whyChooseUs = [
     { title: 'Trade', desc: 'Access international markets, connect with global suppliers, and expand your business network across continents', img: 'wolfgang-weiser-V7mYpUD1q3o-unsplash.jpg', href: '/solutions/trade' },
     { title: 'Business Opportunities', desc: 'Discover vetted partnerships, enterprise collaborations, and growth strategies through immersive business travel', img: 'charles-forerunner-3fPXt37X6UQ-unsplash.jpg', href: '/solutions/business-opportunities' },
@@ -264,49 +325,6 @@ const Home = () => {
     { title: 'Business Expansion', desc: 'Enter new markets through our networks', icon: Users }
   ]
 
-  const TourCategoriesCarousel = ({ categories }) => {
-    const [tcIdx, setTcIdx] = useState(0)
-    const trackRef = useRef(null)
-    const [offset, setOffset] = useState(0)
-
-    const handleNext = () => setTcIdx(i => (i + 1) % categories.length)
-
-    useEffect(() => {
-      if (!trackRef.current) return
-      const card = trackRef.current.children[0]
-      if (!card) return
-      const cardW = card.offsetWidth + 20
-      setOffset(tcIdx * cardW)
-    }, [tcIdx, categories.length])
-
-    return (
-      <div className="tc-layout">
-        <div>
-          <p style={{ fontFamily:'Inter,sans-serif', fontSize:'0.75rem', fontWeight:700, color:'#0ea5e9', letterSpacing:'0.12em', textTransform:'uppercase', marginBottom:'12px' }}>Experiences</p>
-          <h2 style={{ fontFamily:'Inter,sans-serif', fontSize:'clamp(2rem,3vw,2.8rem)', fontWeight:900, color:'#0c1f32', lineHeight:1.1, letterSpacing:'-0.02em', marginBottom:'16px' }}>Tour Categories</h2>
-          <p style={{ fontFamily:'Inter,sans-serif', fontSize:'1rem', color:'#587089', lineHeight:1.7, marginBottom:'32px' }}>Explore our carefully curated selection of travel experiences</p>
-          <button className="tc-next-btn" onClick={handleNext} aria-label="Next category">
-            <svg width="20" height="20" fill="none" stroke="#0c1f32" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
-          </button>
-        </div>
-        <div className="tc-track-wrap">
-          <div ref={trackRef} className="tc-track" style={{ transform: `translateX(-${offset}px)` }}>
-            {[...categories, ...categories].map((cat, i) => (
-              <div key={i} className="tc-card" onClick={() => window.location.href=`/tours?category=${cat.value}`}>
-                <img src={`/images/${cat.img}`} alt={cat.title} />
-                <div style={{ position:'absolute', inset:0, background:'linear-gradient(to top,rgba(0,0,0,0.72) 0%,transparent 55%)' }} />
-                <div style={{ position:'absolute', bottom:0, left:0, right:0, padding:'20px 18px' }}>
-                  <h3 style={{ fontFamily:'Inter,sans-serif', fontSize:'1rem', fontWeight:800, color:'white', marginBottom:'6px', textShadow:'0 2px 8px rgba(0,0,0,0.4)' }}>{cat.title}</h3>
-                  <p style={{ fontFamily:'Inter,sans-serif', fontSize:'0.78rem', color:'rgba(255,255,255,0.88)', lineHeight:1.5 }}>{cat.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    )
-  }
-
   return (
     <div>
       <style>{`
@@ -317,6 +335,14 @@ const Home = () => {
         @media(max-width:1024px){.home-hero-section{height:calc(85vh + 64px)!important;min-height:664px!important;}}
         @media(max-width:768px){.home-hero-section{height:calc(80vh + 64px)!important;min-height:614px!important;}}
         @media(max-width:480px){.home-hero-section{height:calc(70vh + 64px)!important;min-height:544px!important;}}
+        @media(max-width:640px){
+          .hero-search-wrap { margin-top: 20px !important; }
+          .hero-text-wrap { margin-bottom: 16px !important; }
+        }
+        @media(min-width:641px) and (max-width:1023px){
+          .hero-search-wrap { margin-top: 16px !important; }
+          .hero-text-wrap { margin-bottom: 14px !important; }
+        }
 
         /* Search card */
         .hsc-card{background:white;border-radius:16px;box-shadow:0 20px 60px rgba(15,23,42,0.18);overflow:hidden;max-width:1100px;margin:0 auto;}
@@ -350,7 +376,7 @@ const Home = () => {
       `}</style>
 
       {/* HERO */}
-      <section style={{ minHeight: '760px', position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'flex-end', marginTop: '-88px', paddingTop: '88px', borderRadius: '0 0 40px 40px', paddingBottom: '60px' }}>
+      <section style={{ minHeight: '760px', position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'flex-end', marginTop: '-88px', paddingTop: '88px', borderRadius: '0 0 40px 40px', paddingBottom: 'clamp(24px, 5vw, 60px)' }}>
         {/* Switching background images */}
         {heroImages.map((src, i) => (
           <div key={src} style={{ position: 'absolute', inset: 0, transition: 'opacity 1.2s ease-in-out', opacity: heroBgIdx === i ? 1 : 0, zIndex: 1 }}>
@@ -359,7 +385,7 @@ const Home = () => {
         ))}
         <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.52)', zIndex: 2 }} />
         <div className="max-w-6xl w-full relative" style={{ padding: '0 24px', margin: '0 auto', zIndex: 3 }}>
-          <div style={{ maxWidth: '760px', marginBottom: '32px' }}>
+          <div style={{ maxWidth: '760px', marginBottom: '32px' }} className="hero-text-wrap">
             <h1 className="font-black text-white mb-4" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(1.8rem, 3.5vw, 2.7rem)', lineHeight: 1.05, letterSpacing: '-0.02em', textShadow: '0 16px 36px rgba(15,23,42,0.28)' }}>
               Discover 10,000+ <span style={{ color: '#7dd3fc' }}>Destinations</span> Across All Continents
             </h1>
@@ -368,7 +394,7 @@ const Home = () => {
             </p>
           </div>
 
-          <div className="tours-hero-search" style={{ marginTop: '36px', marginLeft: 0 }}>
+          <div className="tours-hero-search hero-search-wrap" style={{ marginTop: '36px', marginLeft: 0 }}>
             <style>{`
               .tours-hero-search { max-width: 1120px; margin: 0 auto; }
               .tours-search-card { background: linear-gradient(135deg, rgba(255,255,255,0.96) 0%, rgba(236,249,255,0.88) 40%, rgba(217,235,255,0.8) 100%); border-radius: 28px; padding: 28px 30px; box-shadow: 0 42px 128px rgba(14,165,233,0.14); border: 1px solid rgba(190,219,255,0.92); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); position: relative; overflow: hidden; animation: floatSearchCard 10s ease-in-out infinite alternate; }
@@ -387,6 +413,28 @@ const Home = () => {
               .tours-search-stat { background: #f8fafc; border-radius: 12px; border: 1px solid rgba(226,232,240,0.85); padding: 12px 16px; text-align: center; flex: 1; min-width: 80px; }
               .tours-search-stat strong { display: block; font-size: 1.1rem; color: #0f172a; margin-bottom: 4px; line-height: 1.05; }
               .tours-search-stat span { display: block; color: #64748b; font-size: 0.78rem; line-height: 1.5; }
+              @media (max-width: 640px) {
+                .tours-search-summary { display: flex; gap: 6px; margin-top: 10px; }
+                .tailor-made-stat { display: none; }
+                .tours-search-stat { padding: 7px 4px; min-width: 0; }
+                .tours-search-stat strong { font-size: 0.82rem; }
+                .tours-search-stat span { font-size: 0.62rem; }
+                .tours-search-card { padding: 16px 14px; border-radius: 18px; animation: none; }
+                .tours-search-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end; }
+                .tours-search-btn { grid-column: 1 / -1; width: 100%; padding: 11px; font-size: 0.9rem; border-radius: 12px; }
+                .tours-search-field input, .tours-search-field select { padding: 9px 10px; font-size: 0.82rem; border-radius: 10px; }
+                .tours-search-field label { font-size: 0.65rem; margin-bottom: 4px; }
+              }
+              @media (min-width: 641px) and (max-width: 1023px) {
+                .tours-search-card { padding: 18px 20px; border-radius: 20px; animation: none; }
+                .tours-search-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+                .tours-search-btn { grid-column: 1 / -1; width: 100%; padding: 11px; font-size: 0.9rem; border-radius: 12px; }
+                .tours-search-field input, .tours-search-field select { padding: 10px 12px; font-size: 0.88rem; border-radius: 12px; }
+                .tours-search-summary { gap: 8px; margin-top: 14px; }
+                .tours-search-stat { padding: 8px 6px; }
+                .tours-search-stat strong { font-size: 0.9rem; }
+                .tours-search-stat span { font-size: 0.68rem; }
+              }
               @media (max-width: 768px) {
                 .tours-search-card { padding: 18px 16px; border-radius: 20px; }
                 .tours-search-row { flex-direction: column; gap: 10px; }
@@ -436,7 +484,7 @@ const Home = () => {
                 <div className="tours-search-stat"><strong>195+</strong><span>Countries</span></div>
                 <div className="tours-search-stat"><strong>7</strong><span>Continents</span></div>
                 <div className="tours-search-stat"><strong>25+</strong><span>Destination Types</span></div>
-                <div className="tours-search-stat"><strong>Tailor Made</strong><span>Just for You</span></div>
+                <div className="tours-search-stat tailor-made-stat"><strong>Tailor Made</strong><span>Just for You</span></div>
               </div>
             </div>
           </div>
@@ -546,22 +594,27 @@ const Home = () => {
         </div>
       </section>
 
-      {/* TOUR CATEGORIES — left text, right looping card slider */}
+      {/* TOUR CATEGORIES — left text, right coverflow carousel */}
       <section style={{ background: 'linear-gradient(160deg, #f0f9ff 0%, #dbeafe 100%)', padding: '80px 0', overflow: 'hidden' }}>
         <div style={{ maxWidth: '1152px', margin: '0 auto', padding: '0 24px' }}>
           <style>{`
-            .tc-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; align-items: center; }
-            .tc-track-wrap { overflow: hidden; position: relative; }
-            .tc-track { display: flex; gap: 20px; transition: transform 0.65s cubic-bezier(0.25,0.46,0.45,0.94); will-change: transform; }
-            .tc-card { flex: 0 0 72%; border-radius: 20px; overflow: hidden; position: relative; height: 340px; cursor: pointer; box-shadow: 0 12px 36px rgba(0,0,0,0.14); }
-            .tc-card img { width:100%; height:100%; object-fit:cover; display:block; transition: transform 0.5s ease; }
-            .tc-card:hover img { transform: scale(1.04); }
-            .tc-next-btn { width:52px; height:52px; border-radius:9999px; border:1.5px solid #d1d5db; background:white; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 4px 16px rgba(0,0,0,0.08); transition: background 0.18s, border-color 0.18s; margin-top:20px; }
-            .tc-next-btn:hover { background:#0c1f32; border-color:#0c1f32; }
-            .tc-next-btn:hover svg { stroke: white; }
-            @media(max-width:768px) { .tc-layout{grid-template-columns:1fr;} .tc-card{flex:0 0 85%;height:260px;} }
+            .tc-layout { display: grid; grid-template-columns: 1fr 1.5fr; gap: 48px; align-items: center; }
+            .tc-stage { position: relative; height: 300px; overflow: hidden; perspective: 900px; display: flex; align-items: center; justify-content: center; }
+            .tc-cf-card { position: absolute; width: 55%; border-radius: 16px; overflow: hidden; height: 260px; cursor: pointer; will-change: transform, opacity; }
+            .tc-cf-card img { width:100%; height:100%; object-fit:cover; display:block; }
+            .tc-cf-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 55%); }
+            .tc-cf-text { position:absolute; bottom:0; left:0; right:0; padding:14px; text-align:center; }
+            .tc-cf-text h3 { font-family:Inter,sans-serif; font-size:0.9rem; font-weight:800; color:white; margin:0; text-shadow:0 2px 8px rgba(0,0,0,0.6); }
+            .tc-active-title { font-family:Inter,sans-serif; font-size:1.1rem; font-weight:800; color:#0369a1; margin:0 0 10px; animation: tcFadeUp 0.35s ease both; }
+            .tc-active-desc { font-family:Inter,sans-serif; font-size:0.92rem; color:#587089; line-height:1.7; margin:0 0 20px; animation: tcFadeUp 0.35s ease 0.05s both; }
+            @keyframes tcFadeUp { from{opacity:0;transform:translateY(7px)} to{opacity:1;transform:translateY(0)} }
+            .tc-nav-btn { width:46px; height:46px; border-radius:9999px; border:1.5px solid #d1d5db; background:white; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.08); transition:background 0.18s,border-color 0.18s,color 0.18s; color:#0c1f32; }
+            .tc-nav-btn:hover:not(:disabled) { background:#0c1f32; border-color:#0c1f32; color:white; }
+            .tc-nav-btn:disabled { opacity:0.35; cursor:not-allowed; }
+            @media(max-width:1024px) { .tc-layout{gap:28px;} }
+            @media(max-width:768px) { .tc-layout{grid-template-columns:1fr;} .tc-stage{height:240px;} .tc-cf-card{height:200px; width:65%;} }
           `}</style>
-          <TourCategoriesCarousel categories={tourCategories} />
+          <TourCategoriesCarousel categories={TOUR_CATEGORIES} />
         </div>
       </section>
 
@@ -900,8 +953,16 @@ const Home = () => {
       </section>
 
       {/* CTA BANNER — near footer */}
-      <section style={{ background: '#ffffff', padding: '72px 24px' }}>
-        <div style={{ maxWidth: '1152px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '36px', alignItems: 'center' }}>
+      <section style={{ background: '#ffffff', padding: 'clamp(40px,6vw,72px) 24px' }}>
+        <style>{`
+          .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; max-width: 1152px; margin: 0 auto; }
+          .cta-img { width:100%; display:block; border-radius:24px; object-fit:cover; object-position:center center; }
+          @media(max-width:768px){
+            .cta-grid { grid-template-columns: 1fr !important; gap: 28px !important; }
+            .cta-img { max-height: 240px; }
+          }
+        `}</style>
+        <div className="cta-grid">
           <div>
             <p style={{ fontFamily:'Inter,sans-serif', fontSize:'0.78rem', fontWeight:700, color:'#0ea5e9', letterSpacing:'0.12em', textTransform:'uppercase', marginBottom:'12px' }}>Start Your Journey</p>
             <h2 style={{ fontFamily:'Inter,sans-serif', fontSize:'clamp(2.2rem,3vw,3.2rem)', fontWeight:900, color:'#0c1f32', lineHeight:1.05, letterSpacing:'-0.02em', margin:'0 0 16px' }}>
@@ -922,7 +983,7 @@ const Home = () => {
           <img
             src="/images/pietro-de-grandi-T7K4aEPoGGk-unsplash.jpg"
             alt="Ready to explore"
-            style={{ width:'100%', display:'block', borderRadius:'24px', objectFit:'cover', objectPosition:'center center' }}
+            className="cta-img"
           />
         </div>
       </section>
