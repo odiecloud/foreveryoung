@@ -20,15 +20,21 @@ const ALLOWED_ORIGINS = [
   'http://localhost:3000',
   'http://localhost:5173',
   process.env.FRONTEND_URL,
+  'https://iforeveryoungtours.com',
+  'https://www.iforeveryoungtours.com',
 ].filter(Boolean) as string[];
 
 app.use((req, res, next) => {
   const origin = req.headers.origin || '';
-  const allowed = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
-  res.header('Access-Control-Allow-Origin', allowed);
+  const isAllowed = ALLOWED_ORIGINS.includes(origin) ||
+    /\.iforeveryoungtours\.com$/.test(origin) ||
+    /\.forveryoungtours\.pages\.dev$/.test(origin);
+  if (isAllowed) {
+    res.header('Access-Control-Allow-Origin', origin);
+    res.header('Access-Control-Allow-Credentials', 'true');
+  }
   res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
   res.header('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
-  res.header('Access-Control-Allow-Credentials', 'true');
   if (req.method === 'OPTIONS') return res.sendStatus(200);
   next();
 });
