@@ -37,7 +37,7 @@ const CONTINENT_DESCS = {
   'South America':   'Amazon rainforest, Machu Picchu, and Carnival in Rio.',
 }
 
-const Navbar = ({ topbarVisible }) => {
+const Navbar = ({ topbarVisible, onSearchOpen }) => {
   const location = useLocation()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
@@ -695,9 +695,10 @@ const Navbar = ({ topbarVisible }) => {
                 onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(14,165,233,0.25)' }}
               >Become a Member</Link>
               <button
-                aria-label="Globe"
-                title="Globe"
-                style={{ width: '34px', height: '34px', borderRadius: '8px', color: iconColor, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'color 0.2s, background 0.2s', border: 'none', background: 'transparent', cursor: 'default' }}
+                aria-label="Search destinations"
+                title="Search destinations"
+                onClick={onSearchOpen}
+                style={{ width: '34px', height: '34px', borderRadius: '8px', color: iconColor, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'color 0.2s, background 0.2s', border: 'none', background: 'transparent', cursor: 'pointer' }}
                 onMouseEnter={e => { e.currentTarget.style.color = hoverColor; e.currentTarget.style.background = hoverBg }}
                 onMouseLeave={e => { e.currentTarget.style.color = iconColor; e.currentTarget.style.background = 'transparent' }}
               >
@@ -725,9 +726,10 @@ const Navbar = ({ topbarVisible }) => {
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <div className="fyt-mobile-social-icons" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <button
-                  aria-label="Globe"
-                  title="Globe"
-                  style={{ width: '34px', height: '34px', borderRadius: '8px', color: iconColor, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'color 0.2s, background 0.2s', border: 'none', background: 'transparent', cursor: 'default' }}
+                  aria-label="Search destinations"
+                  title="Search destinations"
+                  onClick={onSearchOpen}
+                  style={{ width: '34px', height: '34px', borderRadius: '8px', color: iconColor, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'color 0.2s, background 0.2s', border: 'none', background: 'transparent', cursor: 'pointer' }}
                   onMouseEnter={e => { e.currentTarget.style.color = hoverColor; e.currentTarget.style.background = hoverBg }}
                   onMouseLeave={e => { e.currentTarget.style.color = iconColor; e.currentTarget.style.background = 'transparent' }}
                 >

@@ -93,7 +93,7 @@ import SouthAmerica from './pages/subdomains/south-america/SouthAmerica'
 import CentralAmerica from './pages/subdomains/central-america/CentralAmerica'
 import Oceania from './pages/subdomains/oceania/Oceania'
 import MiddleEast from './pages/subdomains/middle-east/MiddleEast'
-import { getSubdomainSlug } from './hooks/useConvex'
+import { getSubdomainSlug } from './utils/subdomain'
 
 // Africa Regions
 import EastAfrica from './pages/Subdomains/africa/regions/EastAfrica'

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef, forwardRef, useImperativeHandle } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { useCountries, useRegions } from '../hooks/useConvex'
+import { useCountries, useRegions } from '../hooks/useApi'
 import { Mountain, Users, Ship, Building2, Leaf, Trophy, Mic2, Bus, Train } from 'lucide-react'
 
 // ─── All destination entries ──────────────────────────────────────────────────

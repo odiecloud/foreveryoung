@@ -2,13 +2,24 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { MapPin, ArrowRight } from 'lucide-react'
 
+const getSafeImageSrc = (url) => {
+  if (!url || typeof url !== 'string') return null
+  if (url.startsWith('data:') || url.startsWith('http://') || url.startsWith('https://') || url.startsWith('/')) return url
+  if (url.length > 100) {
+    const clean = url.replace(/^data:[^,]+,/, '')
+    return `data:image/jpeg;base64,${clean}`
+  }
+  return null
+}
+
 const FeaturedDestination = ({ country }) => {
+  const imgSrc = getSafeImageSrc(country.imageUrl)
   return (
     <div className="card overflow-hidden hover:shadow-2xl transition-all duration-300 group h-full flex flex-col rounded-2xl" style={{ border: '2px solid rgba(14, 165, 233, 0.15)', background: 'white', boxShadow: '0 4px 15px rgba(14, 165, 233, 0.08)' }}>
-      {country.imageUrl ? (
+      {imgSrc ? (
         <div className="w-full h-80 bg-gray-300 overflow-hidden relative flex-shrink-0">
           <img
-            src={country.imageUrl}
+            src={imgSrc}
             alt={country.name}
             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
             onError={(e) => e.target.src = '/images/default-country.jpg'}

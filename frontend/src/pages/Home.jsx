@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import LoadingSpinner from '../components/LoadingSpinner'
-import { useFeaturedTours, useFeaturedCountries, useRegionsWithCountries, useCountries, useRegions } from '../hooks/useConvex'
+import { useFeaturedTours, useFeaturedCountries, useRegionsWithCountries, useCountries, useRegions } from '../hooks/useApi'
 import FeaturedDestination from '../components/FeaturedDestination'
 import SearchBar from '../components/SearchBar'
 import FeaturedOpportunities from '../components/FeaturedOpportunities'
@@ -139,7 +139,7 @@ const TourCategoriesCarousel = ({ categories }) => {
         <h2 style={{ fontFamily:'Inter,sans-serif', fontSize:'clamp(2rem,3vw,2.8rem)', fontWeight:900, color:'#0c1f32', lineHeight:1.1, letterSpacing:'-0.02em', marginBottom:'16px' }}>Tour Categories</h2>
         <p key={`t${activeIdx}`} className="tc-active-title">{activeCat.title}</p>
         <p key={`d${activeIdx}`} className="tc-active-desc">{activeCat.desc}</p>
-        <a href={`/tours?category=${activeCat.value}`} style={{ display:'inline-flex', alignItems:'center', gap:'6px', padding:'10px 22px', borderRadius:'9999px', background:'linear-gradient(135deg,#0ea5e9,#0369a1)', color:'white', fontFamily:'Inter,sans-serif', fontWeight:700, fontSize:'0.88rem', textDecoration:'none', boxShadow:'0 4px 16px rgba(14,165,233,0.28)', marginBottom:'28px' }}>
+        <a href={`/tours/all?category=${activeCat.value}`} style={{ display:'inline-flex', alignItems:'center', gap:'6px', padding:'10px 22px', borderRadius:'9999px', background:'linear-gradient(135deg,#0ea5e9,#0369a1)', color:'white', fontFamily:'Inter,sans-serif', fontWeight:700, fontSize:'0.88rem', textDecoration:'none', boxShadow:'0 4px 16px rgba(14,165,233,0.28)', marginBottom:'28px' }}>
           Explore {activeCat.title} <ArrowRight size={14} />
         </a>
         <div style={{ display:'flex', gap:'12px' }}>
@@ -156,7 +156,7 @@ const TourCategoriesCarousel = ({ categories }) => {
               className="tc-cf-card"
               style={getCardStyle(offset)}
               onClick={() => {
-                if (offset === 0) window.location.href = `/tours?category=${cat.value}`
+                if (offset === 0) window.location.href = `/tours/all?category=${cat.value}`
                 else if (offset > 0) next()
                 else prev()
               }}
@@ -184,7 +184,6 @@ const Home = () => {
   // Hero search
   const [heroTab, setHeroTab] = useState('search')
   const [heroSearch, setHeroSearch] = useState('')
-  const [heroDestType, setHeroDestType] = useState('')
   const [heroContinent, setHeroContinent] = useState('')
   const [heroCountry, setHeroCountry] = useState('')
   const [heroDate, setHeroDate] = useState('')
@@ -222,35 +221,76 @@ const Home = () => {
   const tourCatRef = useRef(null)
   const [searchHighlightCountry, setSearchHighlightCountry] = useState(null)
 
+  // Shared lookup maps (mirrors GlobalSearch)
+  const COUNTRY_PATH_MAP = {
+    'Rwanda': '/subdomains/country/visit-rw', 'Kenya': '/subdomains/country/visit-ke',
+    'Tanzania': '/subdomains/country/visit-tz', 'Ghana': '/subdomains/country/visit-gh',
+    'South Africa': '/subdomains/country/visit-za', 'Morocco': '/subdomains/country/visit-ma',
+    'Uganda': '/subdomains/country/visit-ug', 'Nigeria': '/subdomains/country/visit-ng',
+    'Egypt': '/subdomains/country/visit-eg', 'Canada': '/subdomains/country/visit-ca',
+    'United States': '/subdomains/country/visit-us',
+  }
+  const CONTINENT_PATH_MAP = {
+    'africa': '/discover/africa', 'asia': '/discover/asia', 'oceania': '/discover/oceania',
+    'caribbean': '/discover/caribbean', 'central-america': '/discover/central-america',
+    'europe': '/discover/europe', 'middle-east': '/discover/middle-east',
+    'north-america': '/discover/north-america', 'south-america': '/discover/south-america',
+  }
+  const CONTINENT_NAME_MAP = {
+    'Africa': 'africa', 'Asia': 'asia', 'Asia Pacific': 'oceania', 'Caribbean': 'caribbean',
+    'Central America': 'central-america', 'Europe': 'europe', 'Middle East': 'middle-east',
+    'North America': 'north-america', 'South America': 'south-america', 'Oceania': 'oceania',
+  }
+  const TOUR_TYPE_MAP = {
+    'adventure': 'adventure_tours', 'cultural': 'cultural_tours', 'city break': 'city_break_tours',
+    'agro': 'agro_tours', 'cruise': 'cruises_tours', 'cruises': 'cruises_tours',
+    'sports': 'sports_tours', 'conference': 'conference_tours', 'motorcoach': 'motorcoach_tours',
+    'rail': 'rail_tours',
+  }
+
   const handleHeroSearch = (e) => {
     e.preventDefault()
-    // Destination Type selected → scroll to Tour Categories
-    if (heroDestType) {
-      if (heroContinent) {
-        const region = CONTINENT_TO_REGION[heroContinent]
-        if (region) setSelectedRegion(region)
-        setSearchHighlightCountry(heroCountry || null)
-      }
-      setTimeout(() => {
-        tourCatRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }, 50)
-      return
+
+    // 1. Country dropdown selected
+    if (heroCountry) {
+      const path = COUNTRY_PATH_MAP[heroCountry]
+      if (path) { navigate(path); return }
+      const dest = ALL_HOME_DESTINATIONS.find(d => d.name.toLowerCase() === heroCountry.toLowerCase())
+      if (dest) { navigate(CONTINENT_PATH_MAP[dest.continent] || '/tours'); return }
     }
-    // Continent only → scroll to Featured Destinations
+
+    // 2. Continent dropdown selected
     if (heroContinent) {
-      const region = CONTINENT_TO_REGION[heroContinent]
-      if (region) setSelectedRegion(region)
-      setSearchHighlightCountry(heroCountry || null)
-      setTimeout(() => {
-        featuredDestRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }, 50)
+      navigate(`/discover/${heroContinent}`)
       return
     }
-    // Nothing specific → navigate to tours page
+
+    // 3. Free-text: resolve against known countries, continents, tour types
+    const q = heroSearch.trim()
+    if (q) {
+      const ql = q.toLowerCase()
+
+      // Exact country name match
+      const countryMatch = Object.keys(COUNTRY_PATH_MAP).find(k => k.toLowerCase() === ql)
+      if (countryMatch) { navigate(COUNTRY_PATH_MAP[countryMatch]); return }
+
+      // Partial country name match
+      const partialCountry = Object.keys(COUNTRY_PATH_MAP).find(k => k.toLowerCase().includes(ql) || ql.includes(k.toLowerCase()))
+      if (partialCountry) { navigate(COUNTRY_PATH_MAP[partialCountry]); return }
+
+      // Continent name match
+      const continentKey = Object.keys(CONTINENT_NAME_MAP).find(k => k.toLowerCase() === ql)
+      if (continentKey) { navigate(`/discover/${CONTINENT_NAME_MAP[continentKey]}`); return }
+
+      // Tour type keyword match
+      const tourTypeKey = Object.keys(TOUR_TYPE_MAP).find(k => ql.includes(k))
+      if (tourTypeKey) { navigate(`/tours/all?category=${TOUR_TYPE_MAP[tourTypeKey]}`); return }
+    }
+
+    // 4. Fallback → AllTours with search query
     const params = new URLSearchParams()
-    if (heroSearch)  params.set('q', heroSearch)
-    if (heroCountry) params.set('country', heroCountry)
-    navigate(`/tours?${params.toString()}`)
+    if (q) params.set('q', q)
+    navigate(`/tours/all?${params.toString()}`)
   }
   const [selectedRegion, setSelectedRegion] = useState('Africa')
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
@@ -369,9 +409,9 @@ const Home = () => {
         @keyframes spin { from{transform:rotate(34deg)} to{transform:rotate(394deg)} }
         @keyframes fadeInOut { 0%{opacity:0} 10%{opacity:1} 90%{opacity:1} 100%{opacity:0} }
         .home-hero-section { height:calc(100vh + 64px); min-height:764px; }
-        @media(max-width:1024px){.home-hero-section{height:calc(85vh + 64px)!important;min-height:664px!important;}}
-        @media(max-width:768px){.home-hero-section{height:calc(80vh + 64px)!important;min-height:614px!important;}}
-        @media(max-width:480px){.home-hero-section{height:calc(70vh + 64px)!important;min-height:544px!important;}}
+        @media(max-width:1024px){.home-hero-section{height:auto!important;min-height:664px!important;}}
+        @media(max-width:768px){.home-hero-section{height:auto!important;min-height:unset!important;}}
+        @media(max-width:480px){.home-hero-section{height:auto!important;min-height:unset!important;}}
         @media(max-width:640px){
           .hero-search-wrap { margin-top: 20px !important; }
           .hero-text-wrap { margin-bottom: 16px !important; }
@@ -413,7 +453,7 @@ const Home = () => {
       `}</style>
 
       {/* HERO */}
-      <section style={{ minHeight: '760px', position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'flex-end', marginTop: '-88px', paddingTop: '88px', borderRadius: '0 0 40px 40px', paddingBottom: 'clamp(24px, 5vw, 60px)' }}>
+      <section style={{ minHeight: '760px', position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'flex-end', marginTop: '-88px', paddingTop: '88px', paddingBottom: 'clamp(24px, 5vw, 60px)' }}>
         {/* Switching background images */}
         {heroImages.map((src, i) => (
           <div key={src} style={{ position: 'absolute', inset: 0, transition: 'opacity 1.2s ease-in-out', opacity: heroBgIdx === i ? 1 : 0, zIndex: 1 }}>
@@ -489,15 +529,8 @@ const Home = () => {
               <form onSubmit={handleHeroSearch}>
                 <div className="tours-search-row">
                   <div className="tours-search-field" style={{ flex: '1.4' }}>
-                    <label>Search</label>
-                    <input type="text" placeholder="Search destinations, cities..." value={heroSearch} onChange={e => setHeroSearch(e.target.value)} />
-                  </div>
-                  <div className="tours-search-field">
-                    <label>Destination Type</label>
-                    <select value={heroDestType} onChange={e => setHeroDestType(e.target.value)}>
-                      <option value="">All Types</option>
-                      {DEST_TYPES.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
-                    </select>
+                    <label>Where do you want to go?</label>
+                    <input type="text" placeholder="Search destinations, countries..." value={heroSearch} onChange={e => setHeroSearch(e.target.value)} />
                   </div>
                   <div className="tours-search-field">
                     <label>Continent</label>
@@ -771,7 +804,7 @@ const Home = () => {
                 { name: 'St. Lucia',       img: 'omar-eagle-bG_xVUDGiQw-unsplash.jpg', desc: 'Dramatic Piton peaks, lush rainforest, volcanic beaches, and world-class honeymoon resorts.', href: '/discover/caribbean' },
               ],
               Europe: [
-                { name: 'France',      img: '../images/paris.jpg', desc: 'From the Eiffel Tower to Provence lavender fields — romance, cuisine, and timeless elegance.', href: '/discover/europe' },
+                { name: 'France',      img: '/images/paris.jpg', desc: 'From the Eiffel Tower to Provence lavender fields — romance, cuisine, and timeless elegance.', href: '/discover/europe' },
                 { name: 'Italy',       img: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80', desc: 'The Colosseum, the Amalfi Coast, Venetian canals, and the finest cuisine in the world.', href: '/discover/europe' },
                 { name: 'Spain',       img: 'https://images.unsplash.com/photo-1543785734-4b6e564642f8?auto=format&fit=crop&w=800&q=80', desc: 'Flamenco, Gaudí, tapas culture, and sun-drenched beaches along the Costa del Sol.', href: '/discover/europe' },
                 { name: 'Greece',      img: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80', desc: 'Santorini sunsets, ancient Athens, turquoise Aegean waters, and 6,000 islands to discover.', href: '/discover/europe' },
@@ -786,10 +819,10 @@ const Home = () => {
                 { name: 'Indonesia', img: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80', desc: 'Bali\'s rice terraces and temples, Komodo dragons, and 17,000 islands of tropical paradise.', href: '/discover/asia' },
               ],
               'Middle East': [
-                { name: 'UAE',          img: '../images/UAE.jpg', desc: 'Dubai\'s futuristic skyline, Abu Dhabi\'s grand mosques, and luxury desert safari experiences.', href: '/discover/middle-east' },
+                { name: 'UAE',          img: '/images/UAE.jpg', desc: 'Dubai\'s futuristic skyline, Abu Dhabi\'s grand mosques, and luxury desert safari experiences.', href: '/discover/middle-east' },
                 { name: 'Jordan',       img: 'https://images.unsplash.com/photo-1578895101408-1a36b834405b?auto=format&fit=crop&w=800&q=80', desc: 'Petra\'s rose-red rock temples, Dead Sea float, Wadi Rum desert, and ancient biblical history.', href: '/discover/middle-east' },
-                { name: 'Oman',         img: '../images/oman.jpg', desc: 'Dramatic desert landscapes, pristine beaches, ancient forts, and authentic Arabian hospitality.', href: '/discover/middle-east' },
-                { name: 'Qatar',         img: '../images/qatar.jpg', desc: 'a wealthy, highly developed sovereign Arab state in West Asia, occupying a peninsula on the northeastern coast of the Arabian Peninsula.', href: '/discover/middle-east' },
+                { name: 'Oman',         img: '/images/oman.jpg', desc: 'Dramatic desert landscapes, pristine beaches, ancient forts, and authentic Arabian hospitality.', href: '/discover/middle-east' },
+                { name: 'Qatar',         img: '/images/qatar.jpg', desc: 'a wealthy, highly developed sovereign Arab state in West Asia, occupying a peninsula on the northeastern coast of the Arabian Peninsula.', href: '/discover/middle-east' },
                 { name: 'Saudi Arabia', img: 'middleeast.jpg', desc: 'AlUla\'s ancient tombs, Red Sea diving, modern Riyadh, and the birthplace of Islam opening to tourism.', href: '/discover/middle-east' },
               ],
               Americas: [
@@ -810,7 +843,7 @@ const Home = () => {
             const CardContent = ({ country, titleSize = '1.25rem', showFullDesc = false }) => (
               <>
                 <img
-                  src={country.img?.startsWith('http') ? country.img : `/images/${country.img}`}
+                  src={country.img?.startsWith('http') ? country.img : country.img?.startsWith('/') ? country.img : `/images/${country.img}`}
                   alt={country.name}
                   style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.7s ease' }}
                   onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'}

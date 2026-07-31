@@ -222,8 +222,8 @@ const Store = () => {
                   <td style={{ padding: '13px 14px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                       <div style={{ width: '40px', height: '40px', borderRadius: '9px', overflow: 'hidden', background: '#f1f5f9', flexShrink: 0 }}>
-                        {p.imageUrl
-                          ? <img src={p.imageUrl} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => e.currentTarget.style.display = 'none'} />
+                        {p.imageUrl && (p.imageUrl.startsWith('data:') || p.imageUrl.startsWith('http') || p.imageUrl.startsWith('/') || p.imageUrl.length > 100)
+                          ? <img src={p.imageUrl.startsWith('data:') || p.imageUrl.startsWith('http') || p.imageUrl.startsWith('/') ? p.imageUrl : `data:image/jpeg;base64,${p.imageUrl}`} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => e.currentTarget.style.display = 'none'} />
                           : <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Package size={16} style={{ color: '#94a3b8' }} /></div>}
                       </div>
                       <div>

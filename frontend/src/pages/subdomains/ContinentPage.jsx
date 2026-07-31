@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, MapPin, Clock, Users, Globe, ChevronRight, Star, Search } from 'lucide-react'
 import Footer from '../../components/Footer'
 import SubdomainNav from './SubdomainNav'
-import { useRegionBySlug, useCountriesByRegion, useToursByRegionWithFallback, useBackfillTourLinks } from '../../hooks/useConvex'
+import { useRegionBySlug, useCountriesByRegion, useToursByRegionWithFallback } from '../../hooks/useApi'
 import useReveal from '../../hooks/useReveal'
 
 const FONT = "'Inter', system-ui, sans-serif"
@@ -80,15 +80,7 @@ const ContinentPage = ({
   useReveal()
   const [activeCategory, setActiveCategory] = useState(null)
   const [searchTerm, setSearchTerm] = useState('')
-  const backfill = useBackfillTourLinks()
-
   useEffect(() => { document.title = `${regionName} Tours | Forever Young Tours` }, [regionName])
-
-  // One-time backfill: links tours to their countryId/regionId via destinationCountry text
-  useEffect(() => {
-    backfill().catch(() => {})
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
 
   const region = useRegionBySlug(regionSlug)
 

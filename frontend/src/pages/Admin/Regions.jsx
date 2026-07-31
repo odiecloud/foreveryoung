@@ -172,8 +172,10 @@ const Regions = () => {
 
                 {/* image / color header */}
                 <div style={{ height: '100px', background: rc.bg, position: 'relative', overflow: 'hidden' }}>
-                  {r.imageUrl
+                  {(r.imageUrl && (r.imageUrl.startsWith('data:') || r.imageUrl.startsWith('http') || r.imageUrl.startsWith('/')))
                     ? <img src={r.imageUrl} alt={r.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => e.currentTarget.style.display = 'none'} />
+                    : r.imageUrl && r.imageUrl.length > 100
+                    ? <img src={`data:image/jpeg;base64,${r.imageUrl}`} alt={r.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => e.currentTarget.style.display = 'none'} />
                     : <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><MapPin size={32} style={{ color: rc.color, opacity: 0.5 }} /></div>}
                   <div style={{ position: 'absolute', top: '10px', right: '10px' }}>
                     <span style={{ padding: '3px 10px', borderRadius: '20px', fontSize: '0.7rem', fontWeight: 700, background: r.status === 'active' ? '#dcfce7' : '#fee2e2', color: r.status === 'active' ? '#16a34a' : '#dc2626' }}>

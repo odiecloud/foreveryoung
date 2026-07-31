@@ -1,5 +1,13 @@
 import React, { useState, useMemo } from 'react'
 import { Globe, Search, Plus, Edit2, Trash2, X, Flag, CheckCircle, XCircle } from 'lucide-react'
+
+const getSafeImageSrc = (url) => {
+  if (!url || typeof url !== 'string') return null
+  if (url.startsWith('data:') || url.startsWith('http://') || url.startsWith('https://')) return url
+  if (url.startsWith('/') && /\.(jpe?g|png|gif|webp|svg)(\?.*)?$/i.test(url)) return url
+  if (url.length > 100) return `data:image/jpeg;base64,${url.replace(/^data:[^,]+,/, '')}`
+  return null
+}
 import { useCountries, useRegions, useCreateCountry, useUpdateCountry, useDeleteCountry } from '../../hooks/useConvex'
 import { toast } from 'react-toastify'
 
@@ -182,7 +190,7 @@ const Countries = () => {
                   <td style={{ padding: '14px 16px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                       <div style={{ width: '38px', height: '38px', borderRadius: '9px', overflow: 'hidden', flexShrink: 0, background: '#e0f2fe' }}>
-                        {c.imageUrl ? <img src={c.imageUrl} alt={c.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => e.currentTarget.style.display = 'none'} />
+                        {getSafeImageSrc(c.imageUrl) ? <img src={getSafeImageSrc(c.imageUrl)} alt={c.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => e.currentTarget.style.display = 'none'} />
                           : <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Flag size={16} style={{ color: '#0ea5e9' }} /></div>}
                       </div>
                       <span style={{ fontWeight: 700, fontSize: '0.9rem', color: '#0f172a' }}>{c.name}</span>

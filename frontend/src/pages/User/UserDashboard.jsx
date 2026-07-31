@@ -590,9 +590,10 @@ const UserDashboard = () => {
                 {tour.imageUrl && (
                   <div style={{ width: '100%', height: '200px', overflow: 'hidden', background: '#e0f2fe' }}>
                     <img
-                      src={tour.imageUrl}
+                      src={tour.imageUrl.startsWith('data:') || tour.imageUrl.startsWith('http') || tour.imageUrl.startsWith('/') ? tour.imageUrl : `data:image/jpeg;base64,${tour.imageUrl}`}
                       alt={tour.name}
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      onError={e => { e.currentTarget.style.display = 'none' }}
                     />
                   </div>
                 )}
@@ -724,9 +725,10 @@ const UserDashboard = () => {
                   {selectedTourForDetails.imageUrl && (
                     <div style={{ width: '100%', height: '250px', overflow: 'hidden', borderRadius: '16px', marginBottom: '20px', background: '#e0f2fe' }}>
                       <img
-                        src={selectedTourForDetails.imageUrl}
+                        src={selectedTourForDetails.imageUrl.startsWith('data:') || selectedTourForDetails.imageUrl.startsWith('http') || selectedTourForDetails.imageUrl.startsWith('/') ? selectedTourForDetails.imageUrl : `data:image/jpeg;base64,${selectedTourForDetails.imageUrl}`}
                         alt={selectedTourForDetails.name}
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                        onError={e => { e.currentTarget.style.display = 'none' }}
                       />
                     </div>
                   )}

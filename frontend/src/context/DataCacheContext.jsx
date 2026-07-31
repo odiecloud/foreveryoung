@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useCallback, useRef } from 'react'
-import { useTours, useUsers, useCountries, useRegions, useRecentBlogPosts, useBookings } from '../hooks/useConvex'
+import { useTours, useUsers, useCountries, useRegions, useRecentBlogPosts, useBookings } from '../hooks/useApi'
 
 export const DataCacheContext = createContext()
 

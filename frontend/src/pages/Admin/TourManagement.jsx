@@ -505,7 +505,7 @@ const TourManagement = memo(() => {
           return (
             <div key={t._id} style={{ background:'white', borderRadius:'14px', border:'1px solid #e2e8f0', padding:'16px 20px', display:'flex', alignItems:'center', gap:'14px', flexWrap:'wrap', boxShadow:'0 1px 4px rgba(0,0,0,0.04)' }}>
               {t.imageUrl ? (
-                <img src={t.imageUrl.startsWith('data:')||t.imageUrl.startsWith('http') ? t.imageUrl : `data:image/jpeg;base64,${t.imageUrl}`} alt={t.name} style={{ width:'60px', height:'46px', borderRadius:'8px', objectFit:'cover', flexShrink:0 }} onError={e=>{e.currentTarget.style.display='none'}} />
+                <img src={t.imageUrl.startsWith('data:') || t.imageUrl.startsWith('http') || t.imageUrl.startsWith('/') ? t.imageUrl : `data:image/jpeg;base64,${t.imageUrl}`} alt={t.name} style={{ width:'60px', height:'46px', borderRadius:'8px', objectFit:'cover', flexShrink:0 }} onError={e=>{e.currentTarget.style.display='none'}} />
               ) : (
                 <div style={{ width:'60px', height:'46px', borderRadius:'8px', background:'linear-gradient(135deg,#0c4a6e,#0ea5e9)', flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center' }}><Map size={18} style={{color:'white'}}/></div>
               )}
