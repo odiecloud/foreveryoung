@@ -28,6 +28,7 @@ app.use((req, res, next) => {
   const origin = req.headers.origin || '';
   const isAllowed = ALLOWED_ORIGINS.includes(origin) ||
     /\.iforeveryoungtours\.com$/.test(origin) ||
+    /\.iforeveryoung\.com$/.test(origin) ||
     /\.forveryoungtours\.pages\.dev$/.test(origin);
   if (isAllowed) {
     res.header('Access-Control-Allow-Origin', origin);
@@ -41,6 +42,14 @@ app.use((req, res, next) => {
 
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+app.get('/health', (_req, res) => {
+  res.status(200).json({ status: 'ok', service: 'Forever Young Tours API' });
+});
+
+app.get('/', (_req, res) => {
+  res.status(200).json({ status: 'ok', service: 'Forever Young Tours API' });
+});
 
 app.use("/api/tours", toursRouter);
 app.use("/api/countries", countriesRouter);

@@ -89,28 +89,41 @@ const AfricaRegionPage = ({ regionName, tagline, heroImage, countries, highlight
             <p style={{ color: '#587089', fontSize: '1.05rem', maxWidth: '500px', margin: '0 auto', lineHeight: 1.65 }}>Explore each country's unique culture, landscapes, and opportunities.</p>
           </div>
           <div className="ar-grid">
-            {countries.map((country, i) => (
-              <Link key={i} to={country.to} className="reveal-item ar-card">
-                <div style={{ height: '200px', position: 'relative', overflow: 'hidden' }}>
-                  {country.img
-                    ? <img src={country.img} alt={country.name} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.6s ease' }} onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'} onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} />
-                    : <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg, #0c1f32, #0369a1)' }} />
-                  }
-                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 55%)' }} />
-                  <div style={{ position: 'absolute', top: '12px', left: '12px', display: 'flex', alignItems: 'center', gap: '5px', background: 'rgba(0,0,0,0.38)', backdropFilter: 'blur(8px)', borderRadius: '9999px', padding: '4px 10px' }}>
-                    <MapPin size={10} style={{ color: '#7dd3fc' }} />
-                    <span style={{ color: 'white', fontSize: '0.68rem', fontWeight: 700 }}>{regionName}</span>
+            {countries.map((country, i) => {
+              const isExternalLink = typeof country.to === 'string' && /^https?:\/\//.test(country.to)
+              const cardContent = (
+                <>
+                  <div style={{ height: '200px', position: 'relative', overflow: 'hidden' }}>
+                    {country.img
+                      ? <img src={country.img} alt={country.name} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.6s ease' }} onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'} onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} />
+                      : <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg, #0c1f32, #0369a1)' }} />
+                    }
+                    <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 55%)' }} />
+                    <div style={{ position: 'absolute', top: '12px', left: '12px', display: 'flex', alignItems: 'center', gap: '5px', background: 'rgba(0,0,0,0.38)', backdropFilter: 'blur(8px)', borderRadius: '9999px', padding: '4px 10px' }}>
+                      <MapPin size={10} style={{ color: '#7dd3fc' }} />
+                      <span style={{ color: 'white', fontSize: '0.68rem', fontWeight: 700 }}>{regionName}</span>
+                    </div>
                   </div>
-                </div>
-                <div style={{ padding: '20px 24px' }}>
-                  <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0c1f32', marginBottom: '8px' }}>{country.name}</h3>
-                  {country.desc && <p style={{ fontSize: '0.875rem', color: '#587089', lineHeight: 1.62, marginBottom: '16px' }}>{country.desc}</p>}
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#0369a1', fontWeight: 700, fontSize: '0.82rem', padding: '6px 14px', borderRadius: '9999px', background: '#eff6ff', border: '1.5px solid #bfdbfe' }}>
-                    Explore {country.name} <ArrowRight size={13} />
+                  <div style={{ padding: '20px 24px' }}>
+                    <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0c1f32', marginBottom: '8px' }}>{country.name}</h3>
+                    {country.desc && <p style={{ fontSize: '0.875rem', color: '#587089', lineHeight: 1.62, marginBottom: '16px' }}>{country.desc}</p>}
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#0369a1', fontWeight: 700, fontSize: '0.82rem', padding: '6px 14px', borderRadius: '9999px', background: '#eff6ff', border: '1.5px solid #bfdbfe' }}>
+                      Explore {country.name} <ArrowRight size={13} />
+                    </div>
                   </div>
-                </div>
-              </Link>
-            ))}
+                </>
+              )
+
+              return isExternalLink ? (
+                <a key={i} href={country.to} className="reveal-item ar-card" style={{ textDecoration: 'none' }}>
+                  {cardContent}
+                </a>
+              ) : (
+                <Link key={i} to={country.to} className="reveal-item ar-card">
+                  {cardContent}
+                </Link>
+              )
+            })}
           </div>
         </div>
       </section>

@@ -42,11 +42,49 @@ const run = async () => {
 
     const inclusionDetails = tour.inclusionDetails ?? {};
 
-    // Resolve countryId and regionId from DB by slug
-    const countryRecord = await prisma.country.findFirst({
-      where: { slug: "visit-us" },
-      select: { id: true, regionId: true },
-    });
+    const normalizeText = (value: any) =>
+      typeof value === "string" ? value.trim().toLowerCase() : null;
+
+    let countryRecord = null;
+    if (tour.countryId) {
+      countryRecord = await prisma.country.findUnique({
+        where: { id: tour.countryId },
+        select: { id: true, regionId: true },
+      });
+    }
+
+    if (!countryRecord) {
+      const searchValues = [
+        tour.countryId,
+        tour.countrySlug,
+        tour.slug,
+        tour.destinationCountry,
+        tour.destination,
+        tour.country,
+      ]
+        .filter(Boolean)
+        .map(normalizeText)
+        .filter((v): v is string => v !== null && v !== undefined && v !== "");
+
+      const orClauses: any[] = [];
+      for (const value of searchValues) {
+        const base = value.replace(/^visit-/, "").replace(/[^a-z0-9-]/g, "");
+        orClauses.push({ slug: { equals: value, mode: "insensitive" } });
+        orClauses.push({ name: { equals: value, mode: "insensitive" } });
+        orClauses.push({ countryCode: { equals: value.toUpperCase(), mode: "insensitive" } });
+        if (base && base !== value) {
+          orClauses.push({ slug: { equals: base, mode: "insensitive" } });
+          orClauses.push({ name: { equals: base.replace(/-/g, " "), mode: "insensitive" } });
+        }
+      }
+
+      if (orClauses.length > 0) {
+        countryRecord = await prisma.country.findFirst({
+          where: { OR: orClauses },
+          select: { id: true, regionId: true },
+        });
+      }
+    }
 
     const data = {
       slug: tour.slug,

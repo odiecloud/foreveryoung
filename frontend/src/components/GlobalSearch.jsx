@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Search, X, MapPin, Globe, Compass, ArrowRight } from 'lucide-react'
 import api from '../utils/api'
+import { buildCountryPageUrl } from '../utils/subdomain'
 
 const FONT = "'Inter', system-ui, sans-serif"
 
@@ -15,17 +16,17 @@ const DESTINATIONS = [
   { type: 'continent', name: 'Middle East',      path: '/discover/middle-east',      img: '/images/abdulrhman-alkhnaifer-kUANvJwGN4M-unsplash.jpg' },
   { type: 'continent', name: 'North America',    path: '/discover/north-america',    img: '/images/sophia-simoes-caxORE4n3ic-unsplash.jpg' },
   { type: 'continent', name: 'South America',    path: '/discover/south-america',    img: '/images/lisanto-D-zjBZPoWGk-unsplash.jpg' },
-  { type: 'country', name: 'Rwanda',        continent: 'Africa',          path: '/subdomains/country/visit-rw', img: '/images/Rwanda.jpg' },
-  { type: 'country', name: 'Kenya',         continent: 'Africa',          path: '/subdomains/country/visit-ke', img: '/images/Kenya.jpg' },
-  { type: 'country', name: 'Tanzania',      continent: 'Africa',          path: '/subdomains/country/visit-tz', img: '/images/Tanzania.jpg' },
-  { type: 'country', name: 'Ghana',         continent: 'Africa',          path: '/subdomains/country/visit-gh', img: '/images/Ghana.jpg' },
-  { type: 'country', name: 'South Africa',  continent: 'Africa',          path: '/subdomains/country/visit-za', img: '/images/south africa.jpg' },
-  { type: 'country', name: 'Morocco',       continent: 'Africa',          path: '/subdomains/country/visit-ma', img: '/images/Morroco.jpg' },
-  { type: 'country', name: 'Uganda',        continent: 'Africa',          path: '/subdomains/country/visit-ug', img: '/images/uganda.jpg' },
-  { type: 'country', name: 'Nigeria',       continent: 'Africa',          path: '/subdomains/country/visit-ng', img: '/images/benin.jpg' },
-  { type: 'country', name: 'Egypt',         continent: 'Africa',          path: '/subdomains/country/visit-eg', img: '/images/egypt.jpg' },
-  { type: 'country', name: 'Canada',        continent: 'North America',   path: '/subdomains/country/visit-ca', img: '/images/canada.jpg' },
-  { type: 'country', name: 'United States', continent: 'North America',   path: '/subdomains/country/visit-us', img: '/images/united states.jpg' },
+  { type: 'country', name: 'Rwanda',        continent: 'Africa',          path: buildCountryPageUrl('visit-rw'), img: '/images/Rwanda.jpg' },
+  { type: 'country', name: 'Kenya',         continent: 'Africa',          path: buildCountryPageUrl('visit-ke'), img: '/images/Kenya.jpg' },
+  { type: 'country', name: 'Tanzania',      continent: 'Africa',          path: buildCountryPageUrl('visit-tz'), img: '/images/Tanzania.jpg' },
+  { type: 'country', name: 'Ghana',         continent: 'Africa',          path: buildCountryPageUrl('visit-gh'), img: '/images/Ghana.jpg' },
+  { type: 'country', name: 'South Africa',  continent: 'Africa',          path: buildCountryPageUrl('visit-za'), img: '/images/south africa.jpg' },
+  { type: 'country', name: 'Morocco',       continent: 'Africa',          path: buildCountryPageUrl('visit-ma'), img: '/images/Morroco.jpg' },
+  { type: 'country', name: 'Uganda',        continent: 'Africa',          path: buildCountryPageUrl('visit-ug'), img: '/images/uganda.jpg' },
+  { type: 'country', name: 'Nigeria',       continent: 'Africa',          path: buildCountryPageUrl('visit-ng'), img: '/images/benin.jpg' },
+  { type: 'country', name: 'Egypt',         continent: 'Africa',          path: buildCountryPageUrl('visit-eg'), img: '/images/egypt.jpg' },
+  { type: 'country', name: 'Canada',        continent: 'North America',   path: buildCountryPageUrl('visit-ca'), img: '/images/canada.jpg' },
+  { type: 'country', name: 'United States', continent: 'North America',   path: buildCountryPageUrl('visit-us'), img: '/images/united states.jpg' },
   { type: 'country', name: 'Jamaica',       continent: 'Caribbean',       path: '/discover/caribbean',          img: '/images/jamaica.jpg' },
   { type: 'country', name: 'France',        continent: 'Europe',          path: '/discover/europe',             img: '/images/paris.jpg' },
   { type: 'country', name: 'Japan',         continent: 'Asia',            path: '/discover/asia',               img: '/images/christian-joudrey-9bdt03k4ujw-unsplash.jpg' },
@@ -130,19 +131,19 @@ const GlobalSearch = ({ isOpen, onClose }) => {
   }, [query])
 
   const goToDestination = useCallback((dest) => {
-    navigate(dest.path)
+    window.location.assign(dest.path)
     onClose()
-  }, [navigate, onClose])
+  }, [onClose])
 
   const goToTourType = useCallback((tourType) => {
-    navigate(`/tours/all?category=${tourType.value}`)
+    window.location.assign(`/tours/all?category=${tourType.value}`)
     onClose()
-  }, [navigate, onClose])
+  }, [onClose])
 
   const goToTour = useCallback((tour) => {
-    navigate(`/tour/${tour._id || tour.id}`)
+    window.location.assign(`/tour/${tour._id || tour.id}`)
     onClose()
-  }, [navigate, onClose])
+  }, [onClose])
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -150,25 +151,25 @@ const GlobalSearch = ({ isOpen, onClose }) => {
     if (!q) return
     // Check exact tour type match first
     const typeMatch = TOUR_TYPES.find(t => t.name.toLowerCase() === q.toLowerCase())
-    if (typeMatch) { navigate(`/tours/all?category=${typeMatch.value}`); onClose(); return }
+    if (typeMatch) { window.location.assign(`/tours/all?category=${typeMatch.value}`); onClose(); return }
     // Check exact destination match
     const destMatch = DESTINATIONS.find(d => d.name.toLowerCase() === q.toLowerCase())
-    if (destMatch) { navigate(destMatch.path); onClose(); return }
+    if (destMatch) { window.location.assign(destMatch.path); onClose(); return }
     // Generic search → results page
-    navigate(`/tours/all?q=${encodeURIComponent(q)}`)
+    window.location.assign(`/tours/all?q=${encodeURIComponent(q)}`)
     onClose()
   }
 
   const handlePopular = (item) => {
     if (item.type === 'destination') {
       const dest = DESTINATIONS.find(d => d.name === item.label)
-      if (dest) { navigate(dest.path); onClose(); return }
+      if (dest) { window.location.assign(dest.path); onClose(); return }
     }
     if (item.type === 'tour_type') {
       const tt = TOUR_TYPES.find(t => t.name === item.label)
-      if (tt) { navigate(`/tours/all?category=${tt.value}`); onClose(); return }
+      if (tt) { window.location.assign(`/tours/all?category=${tt.value}`); onClose(); return }
     }
-    navigate(`/tours/all?q=${encodeURIComponent(item.label)}`)
+    window.location.assign(`/tours/all?q=${encodeURIComponent(item.label)}`)
     onClose()
   }
 

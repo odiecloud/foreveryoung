@@ -6,6 +6,7 @@ import SubdomainNav from '../SubdomainNav'
 import CountryOpportunities from '../../../components/CountryOpportunities'
 import { useCountryBySlug, useToursByCountry, useToursByDestinationCountry } from '../../../hooks/useConvex'
 import useReveal from '../../../hooks/useReveal'
+import { buildCountryTourUrl } from '../../../utils/subdomain'
 
 const FONT = "'Inter', system-ui, sans-serif"
 
@@ -946,11 +947,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
     return tours
   }, [allTours, activeCategory, tourSearchTerm, countrySlug, country?._id, countryName])
 
-  const getTourHref = (id) => {
-    const isLocalDev = typeof window !== 'undefined' &&
-      (window.location.hostname === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(window.location.hostname))
-    return isLocalDev ? `/subdomains/country/${countrySlug}/tour/${id}` : `/tour/${id}`
-  }
+  const getTourHref = (id) => buildCountryTourUrl(countrySlug, id)
 
   const regions = COUNTRY_REGIONS[countrySlug] || []
   const culture    = COUNTRY_CULTURE[countrySlug]      || null

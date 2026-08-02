@@ -1,6 +1,13 @@
 import axios from 'axios';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8787';
+const DEFAULT_API_URL = import.meta.env.PROD
+  ? 'https://api.iforeveryoungtours.com'
+  : 'http://localhost:8787';
+
+let API_URL = import.meta.env.VITE_API_URL || DEFAULT_API_URL;
+if (import.meta.env.PROD && API_URL.includes('foreveryoung-env.eba-')) {
+  API_URL = 'https://api.iforeveryoungtours.com';
+}
 
 const api = axios.create({
   baseURL: API_URL,

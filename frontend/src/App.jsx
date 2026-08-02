@@ -93,7 +93,14 @@ import SouthAmerica from './pages/subdomains/south-america/SouthAmerica'
 import CentralAmerica from './pages/subdomains/central-america/CentralAmerica'
 import Oceania from './pages/subdomains/oceania/Oceania'
 import MiddleEast from './pages/subdomains/middle-east/MiddleEast'
+import CountryPage from './pages/subdomains/africa/CountryPage'
 import { getSubdomainSlug } from './utils/subdomain'
+
+// Dev-only wrapper: renders CountryPage for any visit-xx slug
+const GenericCountryDev = () => {
+  const { countrySlug } = useParams()
+  return <CountryPage countrySlug={countrySlug} />
+}
 
 // Africa Regions
 import EastAfrica from './pages/Subdomains/africa/regions/EastAfrica'
@@ -331,6 +338,7 @@ function App() {
               {/* African country pages — path mirrors subdomain slug */}
               <Route path="/subdomains/africa/rwanda" element={<Rwanda />} />
               <Route path="/subdomains/africa/kenya" element={<Kenya />} />
+              {/* Dedicated country pages */}
               <Route path="/subdomains/country/visit-rw" element={<Rwanda />} />
               <Route path="/subdomains/country/visit-ke" element={<Kenya />} />
               <Route path="/subdomains/country/visit-tz" element={<Tanzania />} />
@@ -342,6 +350,9 @@ function App() {
               <Route path="/subdomains/country/visit-eg" element={<Egypt />} />
               <Route path="/subdomains/country/visit-ca" element={<Canada />} />
               <Route path="/subdomains/country/visit-us" element={<UnitedStates />} />
+              {/* Universal fallback for all other visit-xx country slugs (dev only) */}
+              <Route path="/subdomains/country/:countrySlug" element={<GenericCountryDev />} />
+              <Route path="/subdomains/country/:countrySlug/tour/:tourId" element={<SubdomainTourDetailDev />} />
 
               {/* Africa Sub-regions */}
               <Route path="/subdomains/africa/east-africa" element={<EastAfrica />} />

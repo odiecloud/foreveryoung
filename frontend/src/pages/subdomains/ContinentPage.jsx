@@ -367,13 +367,78 @@ const ContinentPage = ({
             <div className="cp-countries-grid">
               {displayCountries.map((country, i) => {
                 const img = country.img || (country.convexImg ? getImageSrc(country.convexImg) : null)
+                // Complete country → visit-xx subdomain map (matches DB slugs)
                 const SLUG_MAP = {
+                  // Africa – East
                   'Rwanda': 'visit-rw', 'Kenya': 'visit-ke', 'Tanzania': 'visit-tz',
-                  'Ghana': 'visit-gh', 'South Africa': 'visit-za', 'Morocco': 'visit-ma',
-                  'Uganda': 'visit-ug', 'Nigeria': 'visit-ng', 'Egypt': 'visit-eg',
-                  'Canada': 'visit-ca', 'United States': 'visit-us'
+                  'Uganda': 'visit-ug', 'Ethiopia': 'visit-et', 'Burundi': 'visit-bi',
+                  'Djibouti': 'visit-dj', 'Eritrea': 'visit-er', 'Somalia': 'visit-so',
+                  'South Sudan': 'visit-ss',
+                  // Africa – West
+                  'Nigeria': 'visit-ng', 'Ghana': 'visit-gh', 'Senegal': 'visit-sn',
+                  'Ivory Coast': 'visit-ci', 'Cameroon': 'visit-cm', 'Mali': 'visit-ml',
+                  'Burkina Faso': 'visit-bf', 'Guinea': 'visit-gn', 'Benin': 'visit-bj',
+                  'Togo': 'visit-tg', 'Sierra Leone': 'visit-sl', 'Gambia': 'visit-gm',
+                  'Cape Verde': 'visit-cv',
+                  // Africa – North
+                  'Egypt': 'visit-eg', 'Morocco': 'visit-ma', 'Tunisia': 'visit-tn',
+                  'Algeria': 'visit-dz', 'Libya': 'visit-ly', 'Sudan': 'visit-sd',
+                  // Africa – Southern
+                  'South Africa': 'visit-za', 'Zimbabwe': 'visit-zw', 'Zambia': 'visit-zm',
+                  'Mozambique': 'visit-mz', 'Botswana': 'visit-bw', 'Namibia': 'visit-na',
+                  'Madagascar': 'visit-mg', 'Malawi': 'visit-mw', 'Angola': 'visit-ao',
+                  'Lesotho': 'visit-ls', 'Eswatini': 'visit-sz', 'Mauritius': 'visit-mu',
+                  'Seychelles': 'visit-sc', 'Comoros': 'visit-km',
+                  // Africa – Central
+                  'DR Congo': 'visit-cd', 'Republic of Congo': 'visit-cg', 'Gabon': 'visit-ga',
+                  'Central African Republic': 'visit-cf', 'Equatorial Guinea': 'visit-gq',
+                  'São Tomé and Príncipe': 'visit-st',
+                  // Middle East
+                  'United Arab Emirates': 'visit-ae', 'Saudi Arabia': 'visit-sa',
+                  'Jordan': 'visit-jo', 'Oman': 'visit-om', 'Qatar': 'visit-qa',
+                  'Israel': 'visit-il', 'Lebanon': 'visit-lb',
+                  // South Asia
+                  'India': 'visit-in', 'Nepal': 'visit-np', 'Sri Lanka': 'visit-lk',
+                  'Maldives': 'visit-mv', 'Bhutan': 'visit-bt', 'Bangladesh': 'visit-bd',
+                  'Pakistan': 'visit-pk',
+                  // Southeast Asia
+                  'Thailand': 'visit-th', 'Vietnam': 'visit-vn', 'Indonesia': 'visit-id',
+                  'Philippines': 'visit-ph', 'Malaysia': 'visit-my', 'Cambodia': 'visit-kh',
+                  'Myanmar': 'visit-mm', 'Laos': 'visit-la', 'Singapore': 'visit-sg',
+                  // East Asia
+                  'Japan': 'visit-jp', 'China': 'visit-cn', 'South Korea': 'visit-kr',
+                  'Taiwan': 'visit-tw', 'Mongolia': 'visit-mn',
+                  // Oceania
+                  'Australia': 'visit-au', 'New Zealand': 'visit-nz', 'Fiji': 'visit-fj',
+                  'Papua New Guinea': 'visit-pg', 'Vanuatu': 'visit-vu', 'Samoa': 'visit-ws',
+                  // North America
+                  'United States': 'visit-us', 'Canada': 'visit-ca', 'Mexico': 'visit-mx',
+                  // Caribbean
+                  'Jamaica': 'visit-jm', 'Cuba': 'visit-cu', 'Trinidad and Tobago': 'visit-tt',
+                  'Barbados': 'visit-bb', 'Bahamas': 'visit-bs', 'Dominican Republic': 'visit-do',
+                  'Saint Lucia': 'visit-lc',
+                  // South America
+                  'Brazil': 'visit-br', 'Argentina': 'visit-ar', 'Peru': 'visit-pe',
+                  'Colombia': 'visit-co', 'Chile': 'visit-cl', 'Ecuador': 'visit-ec',
+                  'Bolivia': 'visit-bo',
+                  // Western Europe
+                  'France': 'visit-fr', 'Germany': 'visit-de', 'Italy': 'visit-it',
+                  'Spain': 'visit-es', 'Portugal': 'visit-pt', 'United Kingdom': 'visit-gb',
+                  'Netherlands': 'visit-nl', 'Belgium': 'visit-be', 'Switzerland': 'visit-ch',
+                  'Austria': 'visit-at', 'Ireland': 'visit-ie', 'Luxembourg': 'visit-lu',
+                  // Northern Europe
+                  'Norway': 'visit-no', 'Sweden': 'visit-se', 'Denmark': 'visit-dk',
+                  'Finland': 'visit-fi', 'Iceland': 'visit-is', 'Estonia': 'visit-ee',
+                  'Latvia': 'visit-lv', 'Lithuania': 'visit-lt',
+                  // Southern Europe
+                  'Greece': 'visit-gr', 'Turkey': 'visit-tr', 'Croatia': 'visit-hr',
+                  'Cyprus': 'visit-cy', 'Malta': 'visit-mt', 'Montenegro': 'visit-me',
+                  // Eastern Europe
+                  'Poland': 'visit-pl', 'Czech Republic': 'visit-cz', 'Hungary': 'visit-hu',
+                  'Romania': 'visit-ro', 'Bulgaria': 'visit-bg', 'Serbia': 'visit-rs',
+                  'Slovakia': 'visit-sk',
                 }
-                const countrySlug = SLUG_MAP[country.name] || country.name.toLowerCase().replace(/\s+/g, '-')
+                const countrySlug = SLUG_MAP[country.name] || `visit-${country.name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 4)}`
                 const host = typeof window !== 'undefined' ? window.location.hostname : ''
                 const isLocalDev = host === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(host)
                 const countryHref = isLocalDev

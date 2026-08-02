@@ -2,13 +2,14 @@ import React, { useState, useEffect, useMemo, useRef, forwardRef, useImperativeH
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useCountries, useRegions } from '../hooks/useApi'
 import { Mountain, Users, Ship, Building2, Leaf, Trophy, Mic2, Bus, Train } from 'lucide-react'
+import { buildCountryPageUrl } from '../utils/subdomain'
 
 // ─── All destination entries ──────────────────────────────────────────────────
 const ALL_DESTINATIONS = [
   // Live — clickable (have active tours)
-  { name: 'United States', region: 'North America', continent: 'north-america', img: '/images/united states.jpg',  path: '/subdomains/country/visit-us', live: true },
-  { name: 'Canada',        region: 'North America', continent: 'north-america', img: '/images/canada.jpg',          path: '/subdomains/country/visit-ca', live: true },
-  { name: 'Rwanda',        region: 'Africa',        continent: 'africa',        img: '/images/Rwanda.jpg',          path: '/subdomains/country/visit-rw', live: true },
+  { name: 'United States', region: 'North America', continent: 'north-america', img: '/images/united states.jpg',  path: buildCountryPageUrl('visit-us'), live: true },
+  { name: 'Canada',        region: 'North America', continent: 'north-america', img: '/images/canada.jpg',          path: buildCountryPageUrl('visit-ca'), live: true },
+  { name: 'Rwanda',        region: 'Africa',        continent: 'africa',        img: '/images/Rwanda.jpg',          path: buildCountryPageUrl('visit-rw'), live: true },
   // Coming soon
   { name: 'Kenya',         region: 'Africa',        continent: 'africa',        img: '/images/Kenya.jpg',           live: false },
   { name: 'Tanzania',      region: 'Africa',        continent: 'africa',        img: '/images/tanzania.jpg',        live: false },
