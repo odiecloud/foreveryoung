@@ -266,7 +266,7 @@ const Contact = () => {
             Browse our amazing tours or start planning your custom journey today.
           </p>
           <a
-            href="/tours"
+            href="/tours/all"
             className="inline-flex items-center gap-2 py-4 px-8 rounded-full text-white font-black text-lg transition-all hover:shadow-lg hover:-translate-y-0.5"
             style={{
               background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',

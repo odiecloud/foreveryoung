@@ -73,7 +73,7 @@ const Footer = () => {
 
             <div>
               <ColHeading>Quick Links</ColHeading>
-              <FooterLink to="/tours">Explore Tours</FooterLink>
+              <FooterLink to="/tours/all">Explore Tours</FooterLink>
               <FooterLink to="/solutions">Solutions</FooterLink>
               <FooterLink to="/travel">Travel Services</FooterLink>
               <FooterLink to="/calendar">Tour Calendar</FooterLink>
@@ -82,7 +82,7 @@ const Footer = () => {
 
             <div>
               <ColHeading>Services</ColHeading>
-              <FooterLink to="/tours">Group Travel & Tours</FooterLink>
+              <FooterLink to="/tours/all">Group Travel & Tours</FooterLink>
               <FooterLink to="/solutions/technology">Technology Services</FooterLink>
               <FooterLink to="/solutions/business-opportunities">Business Development</FooterLink>
               <FooterLink to="/solutions/investment">Investment Banking</FooterLink>
@@ -99,7 +99,7 @@ const Footer = () => {
             <div>
               <ColHeading>Actions</ColHeading>
               <FooterLink to="/membership">Become a Member</FooterLink>
-              <FooterLink to="/tours">Explore Tours</FooterLink>
+              <FooterLink to="/tours/all">Explore Tours</FooterLink>
               <FooterLink to="/solutions/partnerships">Join as a Partner</FooterLink>
               <FooterLink to="/about">About Us</FooterLink>
               <FooterLink to="/contact">Contact</FooterLink>

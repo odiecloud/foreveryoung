@@ -115,7 +115,7 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
     strip.scrollTo({ left: scrollLeft, behavior: 'smooth' })
   }, [activeImg])
 
-  const isValidId = typeof tourId === 'string' && tourId.length >= 10 && /^[a-zA-Z0-9_]+$/.test(tourId)
+  const isValidId = typeof tourId === 'string' && tourId.length >= 10 && /^[a-zA-Z0-9_-]+$/.test(tourId)
   const tour = useTourById(isValidId ? tourId : null)
   const reviews = useTourReviews(isValidId ? tourId : null, 'approved')
 
@@ -134,7 +134,7 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
         </div>
         <h2 style={{ fontSize: '1.5rem', fontWeight: 900, color: '#0c1f32', marginBottom: '12px', fontFamily: FONT }}>Tour Not Found</h2>
         <p style={{ color: '#587089', marginBottom: '24px', fontFamily: FONT }}>This tour may have been removed or the link is incorrect.</p>
-        <button onClick={() => onBrowseToursProp ? onBrowseToursProp() : navigate('/tours')} style={{ padding: '12px 28px', background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', color: 'white', border: 'none', borderRadius: '9999px', fontWeight: 700, cursor: 'pointer', fontFamily: FONT, fontSize: '0.95rem' }}>Browse All Tours</button>
+        <button onClick={() => onBrowseToursProp ? onBrowseToursProp() : navigate('/tours/all')} style={{ padding: '12px 28px', background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', color: 'white', border: 'none', borderRadius: '9999px', fontWeight: 700, cursor: 'pointer', fontFamily: FONT, fontSize: '0.95rem' }}>Browse All Tours</button>
       </div>
     </div>
   )
@@ -149,7 +149,7 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
           </div>
           <h2 style={{ fontSize: '1.5rem', fontWeight: 900, color: '#0c1f32', marginBottom: '12px', fontFamily: FONT }}>Tour Not Found</h2>
           <p style={{ color: '#587089', marginBottom: '24px', fontFamily: FONT }}>This tour may have been removed or the link is incorrect.</p>
-          <button onClick={() => onBrowseToursProp ? onBrowseToursProp() : navigate('/tours')} style={{ padding: '12px 28px', background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', color: 'white', border: 'none', borderRadius: '9999px', fontWeight: 700, cursor: 'pointer', fontFamily: FONT, fontSize: '0.95rem' }}>
+          <button onClick={() => onBrowseToursProp ? onBrowseToursProp() : navigate('/tours/all')} style={{ padding: '12px 28px', background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', color: 'white', border: 'none', borderRadius: '9999px', fontWeight: 700, cursor: 'pointer', fontFamily: FONT, fontSize: '0.95rem' }}>
             Browse All Tours
           </button>
         </div>
@@ -161,15 +161,39 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
   const avgRating = tour.averageRating || 0
   const reviewCount = tour.reviewCount || 0
   const itineraryDays = parseItinerary(tour.itinerary, tour.itineraryDaysJson)
-  const imgSrc = getImageSrc(tour.imageUrl)
-  const galleryImages = (() => {
-    if (!tour.gallery) return []
-    try {
-      const arr = JSON.parse(tour.gallery)
-      return Array.isArray(arr) ? arr.map(getImageSrc).filter(Boolean) : []
-    } catch {
-      return tour.gallery.split(',').map(s => getImageSrc(s.trim())).filter(Boolean)
+  const resolveTourImage = (value) => {
+    if (!value) return null
+    if (typeof value === 'string') return getImageSrc(value)
+    if (Array.isArray(value)) return value.map(item => resolveTourImage(item)).find(Boolean) || null
+    if (typeof value === 'object') {
+      return resolveTourImage(value.url || value.src || value.image || value.imageUrl || value.path) || null
     }
+    return null
+  }
+  const imgSrc = resolveTourImage(tour.imageUrl) || resolveTourImage(tour.coverimagae) || resolveTourImage(tour.coverImage) || resolveTourImage(tour.heroImage)
+  const galleryImages = (() => {
+    const rawSources = [tour.gallery, tour.tourImagesJson, tour.images, tour.heroGallery]
+    const items = []
+    for (const raw of rawSources) {
+      if (!raw) continue
+      try {
+        const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
+        const arr = Array.isArray(parsed) ? parsed : []
+        for (const entry of arr) {
+          const src = resolveTourImage(entry)
+          if (src) items.push(src)
+        }
+      } catch {
+        if (typeof raw === 'string') {
+          const arr = raw.split(',').map(s => s.trim()).filter(Boolean)
+          for (const item of arr) {
+            const src = resolveTourImage(item)
+            if (src) items.push(src)
+          }
+        }
+      }
+    }
+    return items.filter((src, idx, arr) => src && arr.indexOf(src) === idx)
   })()
   const images = [...(imgSrc ? [imgSrc] : []), ...galleryImages]
   const price = tour.price ?? tour.basePrice

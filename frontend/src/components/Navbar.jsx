@@ -107,9 +107,9 @@ const Navbar = ({ topbarVisible, onSearchOpen }) => {
     },
     
     {
-      label: 'Tours & Travel', to: '/tours', hasDropdown: true,
+      label: 'Tours & Travel', to: '/tours/all', hasDropdown: true,
       dropdownItems: [
-        { label: 'All Tours', to: '/tours', icon: <HiGlobe size={18} /> },
+        { label: 'All Tours', to: '/tours/all', icon: <HiGlobe size={18} /> },
         { label: 'By Category', to: '/tours/by-category', icon: <HiViewBoards size={18} /> },
         { label: 'By Country', to: '/tours/by-country', icon: <HiTag size={18} /> },
         { label: 'Corporate & MICE', to: '/tours/corporate-mice', icon: <HiCube size={18} /> },
@@ -644,13 +644,13 @@ const Navbar = ({ topbarVisible, onSearchOpen }) => {
                                       fontFamily: FONT, fontWeight: 600, fontSize: '0.88rem',
                                       textDecoration: 'none',
                                       background: hoveredContinent === sub.label ? '#f0f9ff' : 'transparent',
-                                      color: hoveredContinent === sub.label ? '#0369a1' : '#0c1f32',
+                                      color: '#111827',
                                       transition: 'background 0.15s, color 0.15s',
                                       whiteSpace: 'nowrap',
                                     }}
                                     onMouseEnter={() => setHoveredContinent(sub.label)}
                                   >
-                                    <span style={{ color: hoveredContinent === sub.label ? '#0369a1' : '#64748b', display: 'flex', flexShrink: 0 }}>{sub.icon}</span>
+                                    <span style={{ color: '#111827', display: 'flex', flexShrink: 0 }}>{sub.icon}</span>
                                     {sub.label}
                                   </Link>
                                 ))}

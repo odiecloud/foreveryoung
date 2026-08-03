@@ -317,7 +317,7 @@ const CalendarPage = () => {
                         </div>
                       </div>
                       <Link
-                        to="/tours"
+                        to="/tours/all"
                         className="inline-flex items-center gap-2 py-2.5 px-5 rounded-full text-white font-bold text-sm transition-all hover:shadow-lg flex-shrink-0"
                         style={{ background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)' }}
                       >
@@ -400,7 +400,7 @@ const CalendarPage = () => {
                             <div className="flex items-center gap-2"><Clock className="w-4 h-4 text-sky-500" />{tour.duration}</div>
                           </div>
                           <Link
-                            to="/tours"
+                            to="/tours/all"
                             className="inline-flex items-center gap-2 py-2 px-4 rounded-full text-white font-bold text-sm transition-all hover:shadow-md"
                             style={{ background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)' }}
                           >
@@ -428,7 +428,7 @@ const CalendarPage = () => {
             <Link to="/membership" className="inline-flex items-center gap-2 py-4 px-8 rounded-full text-sky-600 font-bold text-lg transition-all hover:shadow-lg hover:-translate-y-0.5 bg-white" style={{ boxShadow: '0 4px 15px rgba(0,0,0,0.2)' }}>
               Become a Member
             </Link>
-            <Link to="/tours" className="inline-flex items-center gap-2 py-4 px-8 rounded-full font-bold text-lg transition-all hover:shadow-lg hover:-translate-y-0.5 border-2 border-white text-white">
+            <Link to="/tours/all" className="inline-flex items-center gap-2 py-4 px-8 rounded-full font-bold text-lg transition-all hover:shadow-lg hover:-translate-y-0.5 border-2 border-white text-white">
               Browse Tours
             </Link>
           </div>

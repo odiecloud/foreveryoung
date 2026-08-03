@@ -175,7 +175,7 @@ const Membership = () => {
               <ArrowRight className="w-5 h-5" />
             </Link>
             <Link
-              to="/tours"
+              to="/tours/all"
               className="inline-flex items-center gap-2 py-4 px-8 rounded-full font-bold text-lg transition-all hover:shadow-lg hover:-translate-y-0.5 border-2 border-white text-white"
             >
               Browse All Tours

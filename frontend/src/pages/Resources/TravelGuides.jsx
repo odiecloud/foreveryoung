@@ -67,7 +67,7 @@ const TravelGuides = () => (
                   <HiClock size={13} style={{ color: '#0ea5e9' }} />
                   <span style={{ fontSize: '0.78rem', color: '#587089', fontWeight: 600 }}>Best time: {g.best}</span>
                 </div>
-                <Link to="/tours" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '8px 18px', borderRadius: '9999px', background: 'linear-gradient(135deg,#0ea5e9,#0369a1)', color: 'white', fontSize: '0.78rem', fontWeight: 700, textDecoration: 'none', boxShadow: '0 4px 12px rgba(14,165,233,0.3)' }}>
+                <Link to="/tours/all" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '8px 18px', borderRadius: '9999px', background: 'linear-gradient(135deg,#0ea5e9,#0369a1)', color: 'white', fontSize: '0.78rem', fontWeight: 700, textDecoration: 'none', boxShadow: '0 4px 12px rgba(14,165,233,0.3)' }}>
                   Read Guide <HiArrowRight size={12} />
                 </Link>
               </div>
@@ -99,7 +99,7 @@ const TravelGuides = () => (
           </div>
           <h3 style={{ fontSize: '1.3rem', fontWeight: 900, color: 'white', marginBottom: '12px', fontFamily: FONT }}>Expert Local Knowledge</h3>
           <p style={{ color: 'rgba(255,255,255,0.75)', lineHeight: 1.65, marginBottom: '24px', fontSize: '0.9rem' }}>Our guides are written by destination experts and updated regularly to ensure you have the most accurate and useful information.</p>
-          <Link to="/tours" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '11px 24px', borderRadius: '9999px', background: 'white', color: '#0369a1', fontWeight: 800, fontSize: '0.88rem', textDecoration: 'none', boxShadow: '0 4px 16px rgba(0,0,0,0.2)' }}>
+          <Link to="/tours/all" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '11px 24px', borderRadius: '9999px', background: 'white', color: '#0369a1', fontWeight: 800, fontSize: '0.88rem', textDecoration: 'none', boxShadow: '0 4px 16px rgba(0,0,0,0.2)' }}>
             Browse All Tours <HiArrowRight size={14} />
           </Link>
         </div>
@@ -112,7 +112,7 @@ const TravelGuides = () => (
         <h2 style={{ fontSize: 'clamp(1.6rem,4vw,2.6rem)', fontWeight: 900, color: 'white', marginBottom: '14px' }}>Start Planning Your Adventure</h2>
         <p style={{ color: 'rgba(255,255,255,0.78)', fontSize: '1.05rem', marginBottom: '36px', lineHeight: 1.65 }}>Select a destination and start planning your African adventure today.</p>
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link to="/tours" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '13px 30px', borderRadius: '9999px', background: 'white', color: '#0369a1', fontWeight: 800, fontSize: '0.95rem', textDecoration: 'none', boxShadow: '0 6px 28px rgba(0,0,0,0.28)' }}>
+          <Link to="/tours/all" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '13px 30px', borderRadius: '9999px', background: 'white', color: '#0369a1', fontWeight: 800, fontSize: '0.95rem', textDecoration: 'none', boxShadow: '0 6px 28px rgba(0,0,0,0.28)' }}>
             Browse Tours <HiArrowRight size={15} />
           </Link>
           <Link to="/membership" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '13px 30px', borderRadius: '9999px', border: '2px solid rgba(255,255,255,0.38)', color: 'white', fontWeight: 700, fontSize: '0.95rem', textDecoration: 'none' }}>

@@ -75,7 +75,7 @@ const GroupTravel = () => {
                 <p style={{ color: '#587089', fontSize: '0.8rem', fontFamily: FONT }}>{dep.dates} &middot; {dep.spots}</p>
               </div>
             ))}
-            <a href="/tours" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '10px 22px', borderRadius: '9999px', background: 'linear-gradient(135deg,#0ea5e9,#0369a1)', color: 'white', fontSize: '0.85rem', fontWeight: 700, textDecoration: 'none', boxShadow: '0 4px 12px rgba(14,165,233,0.3)', fontFamily: FONT }}>
+            <a href="/tours/all" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '10px 22px', borderRadius: '9999px', background: 'linear-gradient(135deg,#0ea5e9,#0369a1)', color: 'white', fontSize: '0.85rem', fontWeight: 700, textDecoration: 'none', boxShadow: '0 4px 12px rgba(14,165,233,0.3)', fontFamily: FONT }}>
               Browse All Group Tours <HiArrowRight size={14} />
             </a>
           </div>

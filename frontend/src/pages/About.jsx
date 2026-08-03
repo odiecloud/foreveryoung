@@ -133,7 +133,7 @@ const About = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              to="/tours"
+              to="/tours/all"
               className="inline-flex items-center justify-center py-4 px-8 rounded-full text-white font-black text-lg transition-all hover:shadow-lg hover:-translate-y-0.5"
               style={{
                 background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',

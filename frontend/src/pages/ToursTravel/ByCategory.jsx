@@ -6,14 +6,14 @@ import { GiFarmer } from "react-icons/gi";
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 const categories = [
-  { icon: HiSparkles,    title: 'Adventure',    desc: 'Mountain climbing, hiking, wildlife safari and adrenaline-fuelled experiences.',  link: '/tours?category=adventure_tours' },
-  { icon: HiCamera,      title: 'Cultural',     desc: 'Heritage sites, local communities, traditions and immersive cultural encounters.', link: '/tours?category=cultural_tours' },
-  { icon: HiGlobeAlt,    title: 'City Breaks',  desc: 'Urban escapes to Africa\'s most vibrant and dynamic capital cities.',              link: '/tours?category=city_break_tours' },
-  { icon: GiFarmer,      title: 'Agro-Tourism', desc: 'Farms, gardens, coffee plantations and authentic agricultural experiences.',       link: '/tours?category=agro_tours' },
-  { icon: HiMusicalNote, title: 'Cruises',      desc: 'Lake and ocean cruise experiences with stunning scenery and onboard luxury.',      link: '/tours?category=cruises_tours' },
-  { icon: HiTruck,       title: 'Rail Tours',   desc: 'Scenic train journeys through breathtaking landscapes across the continent.',      link: '/tours?category=rail_tours' },
-  { icon: HiStar,        title: 'Conferences',  desc: 'Professional conference travel with world-class venues and expert coordination.',  link: '/tours?category=conference_tours' },
-  { icon: HiSparkles,    title: 'Motorcoach',   desc: 'Comfortable group coach tours with expert guides and curated itineraries.',        link: '/tours?category=motorcoach_tours' },
+  { icon: HiSparkles,    title: 'Adventure',    desc: 'Mountain climbing, hiking, wildlife safari and adrenaline-fuelled experiences.',  link: '/tours/all?category=adventure_tours' },
+  { icon: HiCamera,      title: 'Cultural',     desc: 'Heritage sites, local communities, traditions and immersive cultural encounters.', link: '/tours/all?category=cultural_tours' },
+  { icon: HiGlobeAlt,    title: 'City Breaks',  desc: 'Urban escapes to Africa\'s most vibrant and dynamic capital cities.',              link: '/tours/all?category=city_break_tours' },
+  { icon: GiFarmer,      title: 'Agro-Tourism', desc: 'Farms, gardens, coffee plantations and authentic agricultural experiences.',       link: '/tours/all?category=agro_tours' },
+  { icon: HiMusicalNote, title: 'Cruises',      desc: 'Lake and ocean cruise experiences with stunning scenery and onboard luxury.',      link: '/tours/all?category=cruises_tours' },
+  { icon: HiTruck,       title: 'Rail Tours',   desc: 'Scenic train journeys through breathtaking landscapes across the continent.',      link: '/tours/all?category=rail_tours' },
+  { icon: HiStar,        title: 'Conferences',  desc: 'Professional conference travel with world-class venues and expert coordination.',  link: '/tours/all?category=conference_tours' },
+  { icon: HiSparkles,    title: 'Motorcoach',   desc: 'Comfortable group coach tours with expert guides and curated itineraries.',        link: '/tours/all?category=motorcoach_tours' },
 ]
 
 const ByCategory = () => (
@@ -77,7 +77,7 @@ const ByCategory = () => (
           Browse all available tours and book your next journey across Africa.
         </p>
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link to="/tours" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '13px 30px', borderRadius: '9999px', background: 'white', color: '#0369a1', fontWeight: 800, fontSize: '0.95rem', textDecoration: 'none', boxShadow: '0 6px 28px rgba(0,0,0,0.28)' }}>
+          <Link to="/tours/all" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '13px 30px', borderRadius: '9999px', background: 'white', color: '#0369a1', fontWeight: 800, fontSize: '0.95rem', textDecoration: 'none', boxShadow: '0 6px 28px rgba(0,0,0,0.28)' }}>
             Browse All Tours <HiArrowRight size={15} />
           </Link>
           <Link to="/membership" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '13px 30px', borderRadius: '9999px', border: '2px solid rgba(255,255,255,0.38)', color: 'white', fontWeight: 700, fontSize: '0.95rem', textDecoration: 'none' }}>

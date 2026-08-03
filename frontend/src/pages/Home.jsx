@@ -6,6 +6,11 @@ import FeaturedDestination from '../components/FeaturedDestination'
 import SearchBar from '../components/SearchBar'
 import FeaturedOpportunities from '../components/FeaturedOpportunities'
 import { CheckCircle, Zap, Globe, Star, ArrowRight, Briefcase, Lightbulb, Users, TrendingUp, MapPin, Clock, Search, Mountain, Ship, Building2, Leaf, Trophy, Mic2, Bus, Train, Calendar, ChevronLeft, ChevronRight } from 'lucide-react'
+import { HiMap, HiFlag, HiBuildingOffice2, HiSparkles, HiGlobeAlt, HiTicket, HiTrophy, HiMicrophone, HiPresentationChartLine, HiTruck, HiUserCircle, HiShieldCheck, HiPhone } from 'react-icons/hi2'
+import { GiJourney, GiEarthAfricaEurope } from 'react-icons/gi'
+import { IoIosBoat } from 'react-icons/io'
+import { PiFarmFill } from 'react-icons/pi'
+import { MdAgriculture, MdFamilyRestroom } from 'react-icons/md'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { EffectCoverflow, Navigation, Autoplay } from 'swiper/modules'
 import 'swiper/css'
@@ -53,7 +58,7 @@ const getDestinationHref = (name) => {
   if (countrySlug) return buildCountryPageUrl(countrySlug)
 
   const slug = SLUG_MAP[name]
-  if (!slug) return `/tours`
+  if (!slug) return `/tours/all`
   return `/discover/${slug}`
 }
 
@@ -116,71 +121,204 @@ const ALL_HOME_DESTINATIONS = [
   { name: 'Senegal',       continent: 'africa' },
 ]
 
-const TOUR_CATEGORIES = [
-  { title: 'Adventure Tours', value: 'adventure_tours', desc: 'Explore the world\'s most breathtaking landscapes through curated adventure experiences.', img: 'Adventure Tours.jpg' },
-  { title: 'Agro Tours', value: 'agro_tours', desc: 'Discover agricultural innovation, agribusiness opportunities, and sustainable practices.', img: 'agro.jpg' },
-  { title: 'City Breaks', value: 'city_break_tours', desc: 'Experience the energy of global cities through curated short-stay experiences.', img: 'city breaks.jpg' },
-  { title: 'Cultural Exchanges', value: 'cultural_tours', desc: 'Engage deeply with local communities, traditions, and heritage.', img: 'cultural exchange.jpg' },
-  { title: 'Sports Tourism', value: 'sports_tours', desc: 'Travel around global sporting events, training camps, and competitions.', img: 'sagar-kulkarni-2Pi3Tj8o7II-unsplash.jpg' },
-  { title: 'Conferences & Expos', value: 'conference_tours', desc: 'Participate in international trade shows, exhibitions, and business summits.', img: 'Conferences & Expos.jpg' },
-  { title: 'Cruises', value: 'cruises_tours', desc: 'Luxury and experiential journeys across oceans, rivers, and coastal regions.', img: 'Cruises.jpg' },
-  { title: 'Motorcoach Tours', value: 'motorcoach_tours', desc: 'Structured group travel across multiple destinations.', img: 'motorcoach tours (2).jpg' },
-  { title: 'Rail Tours', value: 'rail_tours', desc: 'Scenic and immersive journeys by rail.', img: 'Rail Tours.jpg' }
+const DESTINATION_TYPE_ITEMS = [
+  { title: 'Adventure', count: '1,200+ Destinations', value: 'adventure_tours', icon: 'GiJourney', accent: '#0369a1' },
+  { title: 'Agro-Tours', count: '800+ Destinations', value: 'agro_tours', icon: 'MdAgriculture', accent: '#16a34a' },
+  { title: 'City Breaks', count: '1,500+ Destinations', value: 'city_break_tours', icon: 'HiBuildingOffice2', accent: '#0f766e' },
+  { title: 'Cultural Exchanges', count: '1,800+ Destinations', value: 'cultural_tours', icon: 'PiFarmFill', accent: '#7c3aed' },
+  { title: 'Cruises', count: '600+ Destinations', value: 'cruises_tours', icon: 'IoIosBoat', accent: '#0284c7' },
+  { title: 'Heritage', count: '700+ Destinations', value: 'cultural_tours', icon: 'MdFamilyRestroom', accent: '#b45309' },
+  { title: 'Rail Tours', count: '450+ Destinations', value: 'rail_tours', icon: 'HiTicket', accent: '#f97316' },
+  { title: 'Sports Tours', count: '900+ Destinations', value: 'sports_tours', icon: 'HiTrophy', accent: '#dc2626' },
+  { title: 'Conferences', count: '300+ Destinations', value: 'conference_tours', icon: 'HiMicrophone', accent: '#4f46e5' },
+  { title: 'Expos', count: '150+ Destinations', value: 'conference_tours', icon: 'HiPresentationChartLine', accent: '#0891b2' },
+  { title: 'Motorcoach Tours', count: '500+ Destinations', value: 'motorcoach_tours', icon: 'HiTruck', accent: '#475569' },
 ]
 
-const TourCategoriesCarousel = ({ categories }) => {
-  const [activeIdx, setActiveIdx] = useState(0)
-  const n = categories.length
-  const activeCat = categories[activeIdx]
+const DESTINATION_ICON_MAP = {
+  GiJourney,
+  MdAgriculture,
+  HiBuildingOffice2,
+  PiFarmFill,
+  IoIosBoat,
+  MdFamilyRestroom,
+  HiTicket,
+  HiTrophy,
+  HiMicrophone,
+  HiPresentationChartLine,
+  HiTruck,
+}
 
-  const prev = () => setActiveIdx(i => Math.max(0, i - 1))
-  const next = () => setActiveIdx(i => Math.min(n - 1, i + 1))
+const DESTINATION_FEATURES = [
+  { title: 'Personalized Experiences', desc: 'We tailor every journey to your style, pace, and priorities.', icon: 'HiUserCircle' },
+  { title: 'Trusted Worldwide', desc: 'Verified partners in 195+ countries.', icon: 'GiEarthAfricaEurope' },
+  { title: 'Best Price Guarantee', desc: 'Competitive rates, real value, always.', icon: 'HiShieldCheck' },
+  { title: '24/7 Travel Support', desc: 'We are with you every step of the way.', icon: 'HiPhone' },
+]
 
-  const getCardStyle = (offset) => {
-    const abs = Math.abs(offset)
-    if (abs > 2) return { opacity: 0, pointerEvents: 'none', transform: `translateX(${offset > 0 ? 150 : -150}%) scale(0.4)`, zIndex: 0, transition: 'all 0.65s cubic-bezier(.25,.46,.45,.94)' }
-    if (abs === 0) return { opacity: 1, transform: 'translateX(0) scale(1) rotateY(0deg)', zIndex: 10, boxShadow: '0 20px 56px rgba(14,165,233,0.32), 0 0 0 2.5px #0ea5e9', transition: 'all 0.65s cubic-bezier(.25,.46,.45,.94)' }
-    if (abs === 1) return { opacity: 0.65, transform: `translateX(${offset * 62}%) scale(0.8) rotateY(${-offset * 25}deg)`, zIndex: 5, boxShadow: '0 8px 24px rgba(0,0,0,0.2)', transition: 'all 0.65s cubic-bezier(.25,.46,.45,.94)' }
-    return { opacity: 0.3, transform: `translateX(${offset * 78}%) scale(0.62) rotateY(${-offset * 38}deg)`, zIndex: 2, boxShadow: '0 4px 12px rgba(0,0,0,0.12)', transition: 'all 0.65s cubic-bezier(.25,.46,.45,.94)' }
-  }
+const DEST_TYPE_COUNTS = [120, 85, 150, 180, 60, 70, 45, 90, 30, 15, 50]
+
+const DestinationTypeSection = ({ navigate }) => {
+  const [destIdx, setDestIdx] = useState(0)
+  const [visibleCount, setVisibleCount] = useState(6)
+
+  useEffect(() => {
+    const update = () => {
+      if (window.innerWidth < 640) setVisibleCount(2)
+      else if (window.innerWidth < 1024) setVisibleCount(4)
+      else setVisibleCount(6)
+    }
+    update()
+    window.addEventListener('resize', update)
+    return () => window.removeEventListener('resize', update)
+  }, [])
+
+  const maxDestIdx = Math.max(0, DESTINATION_TYPE_ITEMS.length - visibleCount)
 
   return (
-    <div className="tc-layout">
-      <div>
-        <p style={{ fontFamily:'Inter,sans-serif', fontSize:'0.75rem', fontWeight:700, color:'#0ea5e9', letterSpacing:'0.12em', textTransform:'uppercase', marginBottom:'12px' }}>Experiences</p>
-        <h2 style={{ fontFamily:'Inter,sans-serif', fontSize:'clamp(2rem,3vw,2.8rem)', fontWeight:900, color:'#0c1f32', lineHeight:1.1, letterSpacing:'-0.02em', marginBottom:'16px' }}>Tour Categories</h2>
-        <p key={`t${activeIdx}`} className="tc-active-title">{activeCat.title}</p>
-        <p key={`d${activeIdx}`} className="tc-active-desc">{activeCat.desc}</p>
-        <a href={`/tours/all?category=${activeCat.value}`} style={{ display:'inline-flex', alignItems:'center', gap:'6px', padding:'10px 22px', borderRadius:'9999px', background:'linear-gradient(135deg,#0ea5e9,#0369a1)', color:'white', fontFamily:'Inter,sans-serif', fontWeight:700, fontSize:'0.88rem', textDecoration:'none', boxShadow:'0 4px 16px rgba(14,165,233,0.28)', marginBottom:'28px' }}>
-          Explore {activeCat.title} <ArrowRight size={14} />
-        </a>
-        <div style={{ display:'flex', gap:'12px' }}>
-          <button className="tc-nav-btn" onClick={prev} disabled={activeIdx === 0} aria-label="Previous"><ChevronLeft size={20} /></button>
-          <button className="tc-nav-btn" onClick={next} disabled={activeIdx === n - 1} aria-label="Next"><ChevronRight size={20} /></button>
+    <section style={{ background: '#f8fafc', padding: '36px 0 40px' }}>
+      <style>{`
+        .dest-type-header { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; margin-bottom: 20px; }
+        .dest-type-head-text { justify-self: center; min-width: 0; width: 100%; }
+        .dest-nav-control { display: flex; gap: 8px; justify-self: end; flex-shrink: 0; }
+        .dest-type-track { display: flex; gap: 12px; transition: transform 0.4s cubic-bezier(0.22,1,0.36,1); }
+        .dest-type-card {
+          flex: 0 0 calc((100% - 5 * 12px) / 6);
+          background: white;
+          border: 1px solid #e8edf2;
+          border-radius: 14px;
+          box-shadow: 0 1px 3px rgba(15,23,42,0.06), 0 4px 16px rgba(15,23,42,0.07);
+          padding: 16px 10px 14px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 8px;
+          text-align: center;
+          cursor: pointer;
+          transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .dest-type-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 8px 24px rgba(15,23,42,0.13), 0 2px 6px rgba(15,23,42,0.06);
+          border-color: #c8d4e0;
+        }
+        .dest-nav-icon-btn {
+          width: 36px; height: 36px;
+          border-radius: 9999px;
+          border: 1.5px solid #cbd5e1;
+          background: white;
+          display: flex; align-items: center; justify-content: center;
+          cursor: pointer;
+          color: #0c1f32;
+          box-shadow: 0 2px 8px rgba(15,23,42,0.08);
+          transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+          flex-shrink: 0;
+        }
+        .dest-nav-icon-btn:hover:not(:disabled) { background: #f0f9ff; border-color: #7dd3fc; box-shadow: 0 4px 12px rgba(14,165,233,0.15); }
+        .dest-nav-icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+        /* Center header text across the full container; position nav controls to the right on desktop */
+        .dest-type-header { position: relative; }
+        .dest-type-head-text { margin: 0 auto; max-width: 720px; text-align: center; padding: 0 48px; }
+        .dest-nav-control { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); display: flex; gap: 8px; }
+        @media (max-width: 640px) {
+          .dest-type-header { position: static; }
+          .dest-type-head-text { padding: 0 24px; }
+          .dest-nav-control { position: static; transform: none; justify-content: center; margin-top: 12px; }
+        }
+        @media (max-width: 1023px) { .dest-type-card { flex: 0 0 calc((100% - 3 * 12px) / 4) !important; } }
+        @media (max-width: 639px)  { .dest-type-card { flex: 0 0 calc((100% - 12px) / 2) !important; } }
+
+        /* Destination features grid and cards */
+        .dest-features-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 8px; }
+        .dest-feature-card { display: flex; align-items: center; gap: 12px; padding: 14px 12px; border: 1px solid #e2e8f0; border-radius: 16px; background: #ffffff; box-shadow: 0 8px 18px rgba(15,23,42,0.04); }
+        .dest-feature-card .icon { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; color: #0369a1; background: #e0f2fe; border-radius: 12px; }
+
+        @media (max-width: 1024px) {
+          .dest-features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 640px) {
+          .dest-features-grid { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+          .dest-feature-card { padding: 12px 10px; gap: 10px; }
+          .dest-feature-card .icon { width: 32px; height: 32px; }
+          /* Ensure header stacks and nav buttons center */
+          .dest-type-header { grid-template-columns: 1fr; text-align: center; }
+          .dest-nav-control { justify-self: center; margin-top: 12px; }
+        }
+      `}</style>
+      <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px' }}>
+        <div className="dest-type-header">
+          <div className="dest-type-head-text">
+            <h2 style={{ fontFamily: FONT, fontSize: 'clamp(1.4rem,2vw,2rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.02em', margin: '0 0 4px', textAlign: 'center' }}>Explore by Destination Type</h2>
+            <p style={{ fontFamily: FONT, fontSize: '0.88rem', color: '#64748b', margin: 0, textAlign: 'center' }}>Find your perfect travel style from our curated categories.</p>
+          </div>
+          <div className="dest-nav-control">
+            <button
+              className="dest-nav-icon-btn"
+              onClick={() => setDestIdx(i => Math.max(0, i - 1))}
+              disabled={destIdx === 0}
+              aria-label="Previous destination type"
+            ><ChevronLeft size={16} /></button>
+            <button
+              className="dest-nav-icon-btn"
+              onClick={() => setDestIdx(i => Math.min(maxDestIdx, i + 1))}
+              disabled={destIdx >= maxDestIdx}
+              aria-label="Next destination type"
+            ><ChevronRight size={16} /></button>
+          </div>
+        </div>
+
+        <div style={{ overflow: 'hidden', padding: '8px 4px 12px', margin: '0 -4px' }}>
+          <div
+            className="dest-type-track"
+            style={{ transform: `translateX(calc(-${destIdx} * (calc((100% - ${visibleCount - 1} * 12px) / ${visibleCount}) + 12px)))` }}
+          >
+            {DESTINATION_TYPE_ITEMS.map((item, index) => {
+              const Icon = DESTINATION_ICON_MAP[item.icon] || HiMap
+              return (
+                <button
+                  key={item.title}
+                  type="button"
+                  onClick={() => navigate(`/tours/all?category=${item.value}`)}
+                  className="dest-type-card"
+                >
+                  <div style={{
+                    width: '44px', height: '44px', borderRadius: '12px',
+                    background: '#f1f5f9',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    color: '#0f172a',
+                    border: '1px solid #e2e8f0',
+                    flexShrink: 0,
+                  }}>
+                    <Icon size={22} />
+                  </div>
+                  <div style={{ fontFamily: FONT, fontSize: '0.82rem', fontWeight: 800, color: '#0c1f32', lineHeight: 1.3 }}>{item.title}</div>
+                  <div style={{ fontFamily: FONT, fontSize: '0.65rem', fontWeight: 600, color: '#94a3b8', letterSpacing: '0.03em' }}>{DEST_TYPE_COUNTS[index]}+ destinations</div>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        <div className="dest-features-grid">
+          {DESTINATION_FEATURES.map((feature) => {
+            const featureIconMap = { HiUserCircle, HiGlobeAlt, HiShieldCheck, HiPhone, GiEarthAfricaEurope }
+            const Icon = featureIconMap[feature.icon] || HiMap
+            return (
+              <div key={feature.title} className="dest-feature-card">
+                <div className="icon">
+                  <Icon size={18} />
+                </div>
+                <div>
+                  <div style={{ fontFamily: FONT, fontSize: '0.92rem', fontWeight: 800, color: '#0c1f32', marginBottom: '2px' }}>{feature.title}</div>
+                  <div style={{ fontFamily: FONT, fontSize: '0.72rem', color: '#64748b', lineHeight: 1.5 }}>{feature.desc}</div>
+                </div>
+              </div>
+            )
+          })}
         </div>
       </div>
-      <div className="tc-stage">
-        {categories.map((cat, i) => {
-          const offset = i - activeIdx
-          return (
-            <div
-              key={cat.value}
-              className="tc-cf-card"
-              style={getCardStyle(offset)}
-              onClick={() => {
-                if (offset === 0) window.location.href = `/tours/all?category=${cat.value}`
-                else if (offset > 0) next()
-                else prev()
-              }}
-            >
-              <img src={`/images/${cat.img}`} alt={cat.title} />
-              <div className="tc-cf-overlay" />
-              <div className="tc-cf-text"><h3>{cat.title}</h3></div>
-            </div>
-          )
-        })}
-      </div>
-    </div>
+    </section>
   )
 }
 
@@ -273,7 +411,7 @@ const Home = () => {
       const path = COUNTRY_PATH_MAP[heroCountry]
       if (path) { window.location.assign(path); return }
       const dest = ALL_HOME_DESTINATIONS.find(d => d.name.toLowerCase() === heroCountry.toLowerCase())
-      if (dest) { window.location.assign(CONTINENT_PATH_MAP[dest.continent] || '/tours'); return }
+      if (dest) { window.location.assign(CONTINENT_PATH_MAP[dest.continent] || '/tours/all'); return }
     }
 
     // 2. Continent dropdown selected
@@ -477,7 +615,7 @@ const Home = () => {
             <img src={src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
         ))}
-        <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.52)', zIndex: 2 }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 2 }} />
         <div className="max-w-6xl w-full relative" style={{ padding: '0 24px', margin: '0 auto', zIndex: 3 }}>
           <div style={{ maxWidth: '760px', marginBottom: '32px' }} className="hero-text-wrap">
             <h1 className="font-black text-white mb-4" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(1.8rem, 3.5vw, 2.7rem)', lineHeight: 1.05, letterSpacing: '-0.02em', textShadow: '0 16px 36px rgba(15,23,42,0.28)' }}>
@@ -580,64 +718,81 @@ const Home = () => {
 
       {/* EXPLORE BY CONTINENT */}
       <section ref={contCarouselRef} className="px-6" style={{ padding: '36px 0 0', background: '#fff' }}>
-        <div className="max-w-6xl mx-auto" style={{ marginBottom: '20px' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '10px', marginBottom: '32px' }}>
-            <h2 style={{ fontSize: 'clamp(1.5rem,2vw,2.2rem)', fontWeight: 900, color: '#0c1f32', fontFamily: FONT, letterSpacing: '-0.02em', margin: 0 }}>Explore by Continent</h2>
-            <p style={{ maxWidth: '720px', color: '#475569', fontSize: '1rem', lineHeight: 1.7, margin: 0 }}>Browse curated continents and discover the regions that match your next adventure, all from one easy scroll.</p>
+        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px' }}>
+          <div className="cont-header">
+            <div className="cont-head-text">
+              <h2 style={{ fontSize: 'clamp(1.5rem,2vw,2.2rem)', fontWeight: 900, color: '#0c1f32', fontFamily: FONT, letterSpacing: '-0.02em', margin: 0, textAlign: 'center' }}>Explore by Continent</h2>
+              <p style={{ maxWidth: '720px', color: '#475569', fontSize: '1rem', lineHeight: 1.7, margin: '10px auto 0', textAlign: 'center' }}>Browse curated continents and discover the regions that match your next adventure, all from one easy scroll.</p>
+            </div>
+            <div className="cont-nav-control" style={{ display: 'flex', gap: '8px', justifySelf: 'end', flexShrink: 0 }}>
+              <button
+                className="cont-nav-btn"
+                onClick={handleContPrev}
+                disabled={contCarouselIdx === 0}
+                aria-label="Previous continent"
+              ><ChevronLeft size={16} /></button>
+              <button
+                className="cont-nav-btn"
+                onClick={handleContNext}
+                disabled={contCarouselIdx >= maxContIndex}
+                aria-label="Next continent"
+              ><ChevronRight size={16} /></button>
+            </div>
           </div>
         </div>
         <style>{`
+          .cont-header { position: relative; display: block; margin-bottom: 32px; }
+          .cont-head-text { margin: 0 auto; max-width: 720px; text-align: center; padding: 0 48px; }
+          .cont-nav-control { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); display: flex; gap: 8px; }
           .cont-track { display: flex; gap: 14px; transition: transform 0.4s cubic-bezier(0.22,1,0.36,1); }
           .cont-card { flex: 0 0 calc((100% - 4 * 14px) / 5); border-radius: 18px; overflow: hidden; position: relative; height: 160px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 18px rgba(0,0,0,0.14); }
           .cont-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.2); }
           .cont-nav { display: flex; justify-content: center; gap: 12px; margin-top: 24px; }
-          .cont-nav-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 9999px; border: 1px solid rgba(14,165,233,0.22); background: white; color: #0c1f32; font-weight: 700; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; box-shadow: 0 12px 28px rgba(15,23,42,0.08); }
-          .cont-nav-btn:hover:not(:disabled) { transform: translateY(-1px); background: #eff8ff; box-shadow: 0 14px 34px rgba(14,165,233,0.14); }
-          .cont-nav-btn:disabled { opacity: 0.45; cursor: not-allowed; background: #f8fafc; border-color: #e2e8f0; }
-          .cont-nav-btn svg { stroke: currentColor; }
-          @media (max-width: 1024px) {
-            .cont-card { height: 150px; }
-          }
-          @media (max-width: 768px) {
-            .cont-card { flex: 0 0 calc((100% - 2 * 14px) / 3) !important; height: 140px; }
-          }
-          @media (max-width: 480px) {
-            .cont-card { flex: 0 0 calc((100% - 14px) / 2) !important; height: 120px; }
+          .cont-nav-btn { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; border: 1.5px solid #cbd5e1; background: white; color: #0c1f32; cursor: pointer; transition: background 0.15s, border-color 0.15s, box-shadow 0.15s; box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
+          .cont-nav-btn:hover:not(:disabled) { background: #f0f9ff; border-color: #7dd3fc; box-shadow: 0 4px 12px rgba(14,165,233,0.15); }
+          .cont-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+          .cont-nav-btn svg { width: 16px; height: 16px; }
+          @media (max-width: 1024px) { .cont-card { height: 150px; } }
+          @media (max-width: 768px) { .cont-card { flex: 0 0 calc((100% - 2 * 14px) / 3) !important; height: 140px; } }
+          @media (max-width: 480px) { .cont-card { flex: 0 0 calc((100% - 14px) / 2) !important; height: 120px; } }
+          /* Strong mobile rules: stack header and center nav buttons */
+          @media (max-width: 640px) {
+            .cont-header { position: static !important; text-align: center !important; }
+            .cont-head-text { padding: 0 24px !important; }
+            .cont-nav-control, .cont-nav { position: static !important; transform: none !important; justify-self: center !important; margin-top: 12px !important; width: 100% !important; display: flex !important; justify-content: center !important; gap: 8px !important; }
+            .cont-nav-btn { margin: 0 6px !important; }
           }
         `}</style>
-        <div style={{ overflow: 'hidden', padding: '0 24px 24px' }}>
-          <div className="max-w-6xl mx-auto">
+        <div style={{ overflow: 'hidden', padding: '0 0 24px' }}>
+          <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px' }}>
             <div className="cont-track"
               style={{ transform: `translateX(calc(-${contCarouselIdx} * (calc((100% - ${(contVisible - 1)} * 14px) / ${contVisible}) + 14px)))` }}
             >
               {NAVBAR_CONTINENTS.map(cont => {
-              const img = CONTINENT_IMAGES[cont.slug]
-              return (
-                <div
-                  key={cont.slug}
-                  className="cont-card"
-                  onClick={() => navigate(`/discover/${cont.slug}`)}
-                >
-                  {img ? <img src={img} alt={cont.label} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg,#0c4a6e,#0ea5e9)' }} />}
-                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.12) 55%)' }} />
-                  <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '14px 14px 14px' }}>
-                    <p style={{ color: 'white', fontWeight: 900, fontSize: '1rem', fontFamily: FONT, margin: 0, textShadow: '0 1px 4px rgba(0,0,0,0.5)' }}>{cont.label}</p>
+                const img = CONTINENT_IMAGES[cont.slug]
+                return (
+                  <div
+                    key={cont.slug}
+                    className="cont-card"
+                    onClick={() => navigate(`/discover/${cont.slug}`)}
+                  >
+                    {img ? <img src={img} alt={cont.label} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg,#0c4a6e,#0ea5e9)' }} />}
+                    <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.12) 55%)' }} />
+                    <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '14px 14px 14px' }}>
+                      <p style={{ color: 'white', fontWeight: 900, fontSize: '1rem', fontFamily: FONT, margin: 0, textShadow: '0 1px 4px rgba(0,0,0,0.5)' }}>{cont.label}</p>
+                    </div>
                   </div>
-                </div>
-              )
-            })}
-          </div>
-          <div className="cont-nav">
-            <button type="button" onClick={handleContPrev} disabled={contCarouselIdx === 0} className="cont-nav-btn">
-              <ChevronLeft size={18} /> Previous
-            </button>
-            <button type="button" onClick={handleContNext} disabled={contCarouselIdx >= maxContIndex} className="cont-nav-btn">
-              Next <ChevronRight size={18} />
-            </button>
+                )
+              })}
+            </div>
           </div>
         </div>
-      </div>
       </section>
+
+
+
+      {/* EXPLORE BY DESTINATION TYPE */}
+      <DestinationTypeSection navigate={navigate} />
 
       {/* WHAT WE DO SECTION - SPLIT LAYOUT */}
       <section className="py-24 px-6 reveal-section" style={{ background: '#ffffff' }}>
@@ -681,29 +836,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* TOUR CATEGORIES — left text, right coverflow carousel */}
-      <section ref={tourCatRef} style={{ background: 'linear-gradient(160deg, #f0f9ff 0%, #dbeafe 100%)', padding: '80px 0', overflow: 'hidden' }}>
-        <div style={{ maxWidth: '1152px', margin: '0 auto', padding: '0 24px' }}>
-          <style>{`
-            .tc-layout { display: grid; grid-template-columns: 1fr 1.5fr; gap: 48px; align-items: center; }
-            .tc-stage { position: relative; height: 300px; overflow: hidden; perspective: 900px; display: flex; align-items: center; justify-content: center; }
-            .tc-cf-card { position: absolute; width: 55%; border-radius: 16px; overflow: hidden; height: 260px; cursor: pointer; will-change: transform, opacity; }
-            .tc-cf-card img { width:100%; height:100%; object-fit:cover; display:block; }
-            .tc-cf-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 55%); }
-            .tc-cf-text { position:absolute; bottom:0; left:0; right:0; padding:14px; text-align:center; }
-            .tc-cf-text h3 { font-family:Inter,sans-serif; font-size:0.9rem; font-weight:800; color:white; margin:0; text-shadow:0 2px 8px rgba(0,0,0,0.6); }
-            .tc-active-title { font-family:Inter,sans-serif; font-size:1.1rem; font-weight:800; color:#0369a1; margin:0 0 10px; animation: tcFadeUp 0.35s ease both; }
-            .tc-active-desc { font-family:Inter,sans-serif; font-size:0.92rem; color:#587089; line-height:1.7; margin:0 0 20px; animation: tcFadeUp 0.35s ease 0.05s both; }
-            @keyframes tcFadeUp { from{opacity:0;transform:translateY(7px)} to{opacity:1;transform:translateY(0)} }
-            .tc-nav-btn { width:46px; height:46px; border-radius:9999px; border:1.5px solid #d1d5db; background:white; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.08); transition:background 0.18s,border-color 0.18s,color 0.18s; color:#0c1f32; }
-            .tc-nav-btn:hover:not(:disabled) { background:#0c1f32; border-color:#0c1f32; color:white; }
-            .tc-nav-btn:disabled { opacity:0.35; cursor:not-allowed; }
-            @media(max-width:1024px) { .tc-layout{gap:28px;} }
-            @media(max-width:768px) { .tc-layout{grid-template-columns:1fr;} .tc-stage{height:240px;} .tc-cf-card{height:200px; width:65%;} }
-          `}</style>
-          <TourCategoriesCarousel categories={TOUR_CATEGORIES} />
-        </div>
-      </section>
+
 
       {/* WHY FOREVER YOUNG TOURS SECTION - UNIQUE SPLIT DESIGN */}
       <section className="py-24 px-6 reveal-section" style={{ background: 'linear-gradient(160deg, #f0fdf4 0%, #dcfce7 100%)' }}>
@@ -993,7 +1126,7 @@ const Home = () => {
 
               <div className="text-center">
                 <a
-                  href="/tours"
+                  href="/tours/all"
                   className="inline-flex items-center gap-2 py-4 px-8 rounded-full text-white font-bold text-lg transition-all hover:shadow-lg hover:-translate-y-0.5"
                   style={{
                     background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
@@ -1011,7 +1144,7 @@ const Home = () => {
                 No featured tours available at this time
               </p>
               <a
-                href="/tours"
+                href="/tours/all"
                 className="inline-flex items-center gap-2 py-3 px-6 rounded-full text-white font-bold transition-all hover:shadow-lg"
                 style={{
                   background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
@@ -1100,7 +1233,7 @@ const Home = () => {
               <a href="/membership" style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'14px 28px', borderRadius:'9999px', background:'linear-gradient(135deg,#0ea5e9,#0369a1)', color:'white', fontFamily:'Inter,sans-serif', fontWeight:800, fontSize:'0.95rem', textDecoration:'none', boxShadow:'0 8px 24px rgba(14,165,233,0.18)' }}>
                 Become a Member <ArrowRight size={16} />
               </a>
-              <a href="/tours" style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'14px 28px', borderRadius:'9999px', background:'#f8fafc', border:'1.5px solid #cbd5e1', color:'#0c1f32', fontFamily:'Inter,sans-serif', fontWeight:700, fontSize:'0.95rem', textDecoration:'none' }}>
+              <a href="/tours/all" style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'14px 28px', borderRadius:'9999px', background:'#f8fafc', border:'1.5px solid #cbd5e1', color:'#0c1f32', fontFamily:'Inter,sans-serif', fontWeight:700, fontSize:'0.95rem', textDecoration:'none' }}>
                 Explore Tours
               </a>
             </div>

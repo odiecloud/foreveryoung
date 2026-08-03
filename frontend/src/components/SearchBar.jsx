@@ -16,7 +16,7 @@ const SearchBar = () => {
     const params = new URLSearchParams()
     if (filters.destination) params.append('country', filters.destination)
     if (filters.experience) params.append('category', filters.experience)
-    navigate(`/tours?${params.toString()}`)
+    navigate(`/tours/all?${params.toString()}`)
   }
 
   return (

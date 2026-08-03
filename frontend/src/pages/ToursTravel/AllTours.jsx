@@ -1,21 +1,26 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react'
 import { Link, useSearchParams, useNavigate } from 'react-router-dom'
-import { Clock, Users, Globe, ArrowRight, Search, ChevronRight, Mountain, Landmark, Building2, Wheat, Ship, Trophy, Mic2, Bus, Train, SlidersHorizontal, X, Heart, AlertCircle } from 'lucide-react'
+import { Clock, Users, Globe, ArrowRight, Search, ChevronRight, SlidersHorizontal, X, Heart, AlertCircle } from 'lucide-react'
+import { HiMap, HiSparkles, HiBuildingOffice2, HiFlag, HiGlobeAlt, HiTicket, HiMicrophone, HiTrophy, HiTruck } from 'react-icons/hi2'
+import { GiJourney } from 'react-icons/gi'
+import { IoIosBoat } from 'react-icons/io'
+import { PiFarmFill } from 'react-icons/pi'
+import { MdAgriculture, MdFamilyRestroom } from 'react-icons/md'
 import { useTours } from '../../hooks/useApi'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 const CATEGORIES = [
-  { label: 'All Categories', value: '',                 icon: null,     emoji: '🌍' },
-  { label: 'Adventure',      value: 'adventure_tours',  icon: Mountain, emoji: '🏔️' },
-  { label: 'Cultural',       value: 'cultural_tours',   icon: Landmark, emoji: '🎭' },
-  { label: 'City Breaks',    value: 'city_break_tours', icon: Building2,emoji: '🏙️' },
-  { label: 'Agro Tours',     value: 'agro_tours',       icon: Wheat,    emoji: '🌾' },
-  { label: 'Cruises',        value: 'cruises_tours',    icon: Ship,     emoji: '🚢' },
-  { label: 'Rail Tours',     value: 'rail_tours',       icon: Train,    emoji: '🚂' },
-  { label: 'Conferences',    value: 'conference_tours', icon: Mic2,     emoji: '🎤' },
-  { label: 'Sports',         value: 'sports_tours',     icon: Trophy,   emoji: '🏆' },
-  { label: 'Motorcoach',     value: 'motorcoach_tours', icon: Bus,      emoji: '🚌' },
+  { label: 'All Categories', value: '', icon: HiMap },
+  { label: 'Adventure',      value: 'adventure_tours',  icon: GiJourney },
+  { label: 'Cultural',       value: 'cultural_tours',   icon: PiFarmFill },
+  { label: 'City Breaks',    value: 'city_break_tours', icon: HiBuildingOffice2 },
+  { label: 'Agro Tours',     value: 'agro_tours',       icon: MdAgriculture },
+  { label: 'Cruises',        value: 'cruises_tours',    icon: IoIosBoat },
+  { label: 'Rail Tours',     value: 'rail_tours',       icon: HiTicket },
+  { label: 'Conferences',    value: 'conference_tours', icon: HiMicrophone },
+  { label: 'Sports',         value: 'sports_tours',     icon: HiTrophy },
+  { label: 'Motorcoach',     value: 'motorcoach_tours', icon: HiTruck },
 ]
 
 const DURATIONS = [
@@ -46,37 +51,31 @@ const detectMime = (b64) => {
   return 'image/jpeg'
 }
 
-const normaliseUrl = (raw) => {
-  if (!raw || typeof raw !== 'string') return null
-  const s = raw.trim()
-  if (!s) return null
-  if (s.startsWith('data:'))                                   return s
-  if (s.startsWith('http://') || s.startsWith('https://'))    return s
-  if (s.startsWith('/'))                                       return s
-  const clean = s.replace(/^data:[^,]+,/, '')
-  if (clean.length > 64) return `data:${detectMime(clean)};base64,${clean}`
+const getImageSrc = (imageUrl) => {
+  if (!imageUrl || typeof imageUrl !== 'string') return null
+  if (imageUrl.startsWith('data:')) return imageUrl
+  if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) return imageUrl
+  if (imageUrl.startsWith('/') && /\.(jpe?g|png|gif|webp|svg|avif)(\?.*)?$/i.test(imageUrl)) return imageUrl
+  if (imageUrl.length > 100) {
+    const clean = imageUrl.replace(/^data:[^,]+,/, '')
+    const mime = detectMime(clean)
+    return `data:${mime};base64,${clean}`
+  }
   return null
 }
 
 const resolveImage = (tour) => {
   if (!tour) return null
-  const direct = normaliseUrl(tour.imageUrl)      ||
-                 normaliseUrl(tour.coverimagae)   ||   // intentional DB typo
-                 normaliseUrl(tour.coverImage)    ||
-                 normaliseUrl(tour.image)
-  if (direct) return direct
-  // Try tourImagesJson then gallery (DB field name)
-  for (const field of [tour.tourImagesJson, tour.gallery]) {
-    try {
-      const imgs = JSON.parse(field || '[]')
-      if (Array.isArray(imgs) && imgs.length > 0) {
-        const first = imgs[0]
-        const candidate = typeof first === 'string' ? first : first?.url || first?.src
-        const resolved = normaliseUrl(candidate)
-        if (resolved) return resolved
-      }
-    } catch { /* ignore */ }
-  }
+  const src = getImageSrc(tour.imageUrl) || getImageSrc(tour.coverimagae) || getImageSrc(tour.coverImage) || getImageSrc(tour.image)
+  if (src) return src
+  try {
+    const imgs = JSON.parse(tour.tourImagesJson || '[]')
+    if (Array.isArray(imgs) && imgs.length > 0) {
+      const first = imgs[0]
+      const candidate = typeof first === 'string' ? first : first?.url || first?.src
+      return getImageSrc(candidate) || null
+    }
+  } catch { /* ignore */ }
   return null
 }
 
@@ -111,6 +110,7 @@ const ImageWithFallback = ({ src, alt, category, style = {} }) => {
   const [failed, setFailed] = useState(false)
   const grad = catGradient(category)
   const cat = CATEGORIES.find(c => c.value === normaliseCat(category))
+  const CatIcon = cat?.icon
 
   if (!src || failed) {
     return (
@@ -120,11 +120,10 @@ const ImageWithFallback = ({ src, alt, category, style = {} }) => {
         display: 'flex', flexDirection: 'column',
         alignItems: 'center', justifyContent: 'center',
         gap: '8px',
+        position: 'absolute', inset: 0,
         ...style,
       }}>
-        <span style={{ fontSize: '2.4rem', filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.3))' }}>
-          {cat?.emoji || '✈️'}
-        </span>
+        {CatIcon ? <CatIcon size={30} color="rgba(255,255,255,0.9)" /> : <HiMap size={30} color="rgba(255,255,255,0.9)" />}
         <span style={{
           color: 'rgba(255,255,255,0.7)', fontSize: '0.68rem',
           fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase',
@@ -141,6 +140,7 @@ const ImageWithFallback = ({ src, alt, category, style = {} }) => {
       src={src}
       alt={alt}
       style={{
+        position: 'absolute', inset: 0,
         width: '100%', height: '100%',
         objectFit: 'cover', objectPosition: 'center',
         transition: 'transform 0.45s ease',
@@ -229,7 +229,7 @@ const FilterPanel = ({ category, setCategory, duration, setDuration, price, setP
             onMouseEnter={e => { if (category !== cat.value) e.currentTarget.style.background = '#f0f9ff' }}
             onMouseLeave={e => { if (category !== cat.value) e.currentTarget.style.background = 'transparent' }}
           >
-            <span style={{ fontSize: '1rem', width: '20px', textAlign: 'center' }}>{cat.emoji}</span>
+            {cat.icon && <cat.icon size={18} style={{ flexShrink: 0 }} />}
             {cat.label}
           </button>
         ))}
@@ -287,25 +287,29 @@ const FilterPanel = ({ category, setCategory, duration, setDuration, price, setP
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '12px' }}>
           {search && (
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '4px 10px', borderRadius: '9999px', background: '#dbeafe', color: '#1d4ed8', fontSize: '0.75rem', fontWeight: 600, fontFamily: FONT }}>
-              🔍 {search}
+              <Search size={10} /> {search}
               <button onClick={() => setSearch('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#1d4ed8', padding: 0, lineHeight: 1 }}>✕</button>
             </span>
           )}
-          {category && (
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '4px 10px', borderRadius: '9999px', background: '#dbeafe', color: '#1d4ed8', fontSize: '0.75rem', fontWeight: 600, fontFamily: FONT }}>
-              {CATEGORIES.find(c => c.value === category)?.emoji} {CATEGORIES.find(c => c.value === category)?.label}
-              <button onClick={() => setCategory('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#1d4ed8', padding: 0, lineHeight: 1 }}>✕</button>
-            </span>
-          )}
+          {category && (() => {
+            const selectedCat = CATEGORIES.find(c => c.value === category)
+            const SelectedIcon = selectedCat?.icon
+            return (
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '4px 10px', borderRadius: '9999px', background: '#dbeafe', color: '#1d4ed8', fontSize: '0.75rem', fontWeight: 600, fontFamily: FONT }}>
+                {SelectedIcon ? <SelectedIcon size={10} /> : <HiMap size={10} />} {selectedCat?.label}
+                <button onClick={() => setCategory('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#1d4ed8', padding: 0, lineHeight: 1 }}>✕</button>
+              </span>
+            )
+          })()}
           {duration && (
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '4px 10px', borderRadius: '9999px', background: '#dbeafe', color: '#1d4ed8', fontSize: '0.75rem', fontWeight: 600, fontFamily: FONT }}>
-              ⏱ {DURATIONS.find(d => d.value === duration)?.label}
+              <Clock size={10} /> {DURATIONS.find(d => d.value === duration)?.label}
               <button onClick={() => setDuration('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#1d4ed8', padding: 0, lineHeight: 1 }}>✕</button>
             </span>
           )}
           {price && (
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '4px 10px', borderRadius: '9999px', background: '#dbeafe', color: '#1d4ed8', fontSize: '0.75rem', fontWeight: 600, fontFamily: FONT }}>
-              💰 {PRICES.find(p => p.value === price)?.label}
+              <span style={{ fontSize: '0.65rem', fontWeight: 800 }}>$</span> {PRICES.find(p => p.value === price)?.label}
               <button onClick={() => setPrice('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#1d4ed8', padding: 0, lineHeight: 1 }}>✕</button>
             </span>
           )}
@@ -344,14 +348,16 @@ const AllTours = () => {
     if (search) return { type: 'query', value: search }
     if (category) {
       const cat = CATEGORIES.find(c => c.value === category)
-      return { type: 'category', value: cat?.label || category, emoji: cat?.emoji }
+      return { type: 'category', value: cat?.label || category }
     }
     return { type: 'default' }
   }, [search, category])
 
+  const heroBackground = '/images/shai-pal-2z41T7DXDkU-unsplash.jpg'
+
   const heroTitle = useMemo(() => {
     if (heroContext.type === 'query')    return `Results for "${heroContext.value}"`
-    if (heroContext.type === 'category') return `${heroContext.emoji} ${heroContext.value}`
+    if (heroContext.type === 'category') return heroContext.value
     return 'All Tours'
   }, [heroContext])
 
@@ -399,8 +405,8 @@ const AllTours = () => {
   }, [toursRaw, search, category, duration, price, sortOrder])
 
   const isLoading    = toursRaw === undefined
-  const isError      = toursRaw === null
-  const totalTours   = isError || isLoading ? 0 : (toursRaw?.length ?? 0)
+  const isError      = false // useApi returns [] on error; empty state handles it
+  const totalTours   = isLoading ? 0 : (toursRaw?.length ?? 0)
   const activeFilters = [search, category, duration, price].filter(Boolean).length
 
   const didYouMean = useMemo(() => {
@@ -468,10 +474,10 @@ const AllTours = () => {
       {/* ── HERO ── */}
       <section style={{
         paddingTop: 'calc(7rem + 48px)', paddingBottom: '72px', paddingLeft: '24px', paddingRight: '24px',
-        backgroundImage: 'url(/images/World%20Landmarks%20%26%20Travel%20Inspiration.jpg)',
+        backgroundImage: `url("${encodeURI(heroBackground)}")`,
         backgroundSize: 'cover', backgroundPosition: 'center', position: 'relative', overflow: 'hidden',
       }}>
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg,rgba(12,31,50,0.78) 0%,rgba(3,105,161,0.58) 100%)' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.48)' }} />
         <div style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center', position: 'relative', zIndex: 10 }}>
 
           {/* Breadcrumb */}
@@ -482,7 +488,7 @@ const AllTours = () => {
             >Home</button>
             <ChevronRight size={11} style={{ color: 'rgba(255,255,255,0.4)' }} />
             <button
-              onClick={() => navigate('/tours')}
+              onClick={() => navigate('/tours/all')}
               style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.65)', fontSize: '0.72rem', fontWeight: 600, fontFamily: FONT, padding: '2px 4px' }}
             >Tours</button>
             {heroContext.type !== 'default' && (
@@ -496,8 +502,8 @@ const AllTours = () => {
           </nav>
 
           {/* Badge */}
-          <span style={{ display: 'inline-block', padding: '5px 18px', borderRadius: '9999px', background: 'rgba(255,255,255,0.14)', border: '1px solid rgba(255,255,255,0.28)', color: 'rgba(255,255,255,0.9)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '18px' }}>
-            {heroContext.type === 'query' ? '🔍 Search Results' : heroContext.type === 'category' ? '🧭 Browse by Type' : 'Forever Young Tours'}
+          <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '5px 18px', borderRadius: '9999px', background: 'rgba(255,255,255,0.14)', border: '1px solid rgba(255,255,255,0.28)', color: 'rgba(255,255,255,0.9)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '18px' }}>
+            {heroContext.type === 'query' ? <><Search size={12} /> Search Results</> : heroContext.type === 'category' ? <><Globe size={12} /> Browse by Type</> : 'Forever Young Tours'}
           </span>
 
           {/* Title */}
@@ -519,12 +525,16 @@ const AllTours = () => {
                   <button onClick={() => setSearch('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.7)', padding: '0 0 0 2px', lineHeight: 1, fontSize: '0.9rem' }}>✕</button>
                 </span>
               )}
-              {category && (
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '5px 14px', borderRadius: '9999px', background: 'rgba(255,255,255,0.18)', border: '1px solid rgba(255,255,255,0.35)', color: 'white', fontSize: '0.78rem', fontWeight: 600, fontFamily: FONT }}>
-                  {CATEGORIES.find(c => c.value === category)?.emoji} {CATEGORIES.find(c => c.value === category)?.label}
-                  <button onClick={() => setCategory('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.7)', padding: '0 0 0 2px', lineHeight: 1, fontSize: '0.9rem' }}>✕</button>
-                </span>
-              )}
+              {category && (() => {
+                const selectedCat = CATEGORIES.find(c => c.value === category)
+                const SelectedIcon = selectedCat?.icon || HiMap
+                return (
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '5px 14px', borderRadius: '9999px', background: 'rgba(255,255,255,0.18)', border: '1px solid rgba(255,255,255,0.35)', color: 'white', fontSize: '0.78rem', fontWeight: 600, fontFamily: FONT }}>
+                    <SelectedIcon size={11} /> {selectedCat?.label}
+                    <button onClick={() => setCategory('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.7)', padding: '0 0 0 2px', lineHeight: 1, fontSize: '0.9rem' }}>✕</button>
+                  </span>
+                )
+              })()}
             </div>
           )}
         </div>
@@ -532,22 +542,21 @@ const AllTours = () => {
 
       {/* ── FILTER BAR ── */}
       <style>{`
-        .at-pill-row { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; }
-        .at-pill-row::-webkit-scrollbar { display:none; }
-        .at-pill { display:inline-flex; align-items:center; gap:5px; padding:7px 14px; border-radius:9999px; font-family:${FONT}; font-size:0.8rem; font-weight:600; white-space:nowrap; cursor:pointer; border:1.5px solid #e2e8f0; background:white; color:#374151; transition:all 0.15s; }
-        .at-pill:hover { border-color:#bae6fd; color:#0369a1; background:#f0f9ff; }
-        .at-pill.active { background:linear-gradient(135deg,#0ea5e9,#0369a1); border-color:transparent; color:white; box-shadow:0 4px 12px rgba(14,165,233,0.3); }
-        .at-search-input { width:100%; padding:9px 12px 9px 36px; border-radius:10px; font-family:${FONT}; font-size:0.83rem; font-weight:500; color:#374151; border:1.5px solid #e2e8f0; background:white; outline:none; box-sizing:border-box; transition:border-color 0.15s; }
-        .at-search-input:focus { border-color:#7dd3fc; }
+        .at-search-input { width:100%; padding:10px 14px 10px 38px; border-radius:10px; font-family:${FONT}; font-size:0.88rem; font-weight:500; color:#0f172a; border:2px solid #cbd5e1; background:white; outline:none; box-sizing:border-box; transition:border-color 0.15s, box-shadow 0.15s; }
+        .at-search-input::placeholder { color:#94a3b8; }
+        .at-search-input:focus { border-color:#0ea5e9; box-shadow:0 0 0 3px rgba(14,165,233,0.12); }
+        @media(max-width:639px){
+          .at-filterbar-row { flex-direction:column !important; }
+          .at-filterbar-row > * { width:100% !important; min-width:0 !important; }
+          .at-filterbar-selects { display:grid; grid-template-columns:1fr 1fr; gap:8px; width:100%; }
+        }
       `}</style>
 
-      <div style={{ background: 'white', borderBottom: '1px solid #e2e8f0', position: 'sticky', top: '64px', zIndex: 100, boxShadow: '0 2px 12px rgba(0,0,0,0.05)' }}>
-        <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '14px 24px 0' }}>
-
-          {/* Row 1 — Search + Duration + Price + Clear */}
-          <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap', marginBottom: '12px' }}>
-            <div style={{ position: 'relative', flex: '1', minWidth: '200px' }}>
-              <Search size={14} style={{ position: 'absolute', left: '11px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8', pointerEvents: 'none' }} />
+      <div style={{ background: 'white', borderBottom: '1px solid #e2e8f0', position: 'sticky', top: '64px', zIndex: 100, boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
+        <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '14px 24px' }}>
+          <div className="at-filterbar-row" style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ position: 'relative', flex: '1 1 220px', minWidth: '220px' }}>
+              <Search size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#64748b', pointerEvents: 'none' }} />
               <input
                 type="text"
                 placeholder="Search tours, destinations…"
@@ -556,37 +565,22 @@ const AllTours = () => {
                 className="at-search-input"
               />
             </div>
-
-            <select value={duration} onChange={e => setDuration(e.target.value)} style={sel}>
-              {DURATIONS.map(d => <option key={d.value} value={d.value}>{d.label}</option>)}
-            </select>
-
-            <select value={price} onChange={e => setPrice(e.target.value)} style={sel}>
-              {PRICES.map(p => <option key={p.value} value={p.value}>{p.label}</option>)}
-            </select>
-
-            {activeFilters > 0 && (
-              <button
-                onClick={clearAll}
-                style={{ padding: '9px 14px', borderRadius: '10px', fontSize: '0.8rem', fontWeight: 700, color: '#dc2626', border: '1.5px solid #fecaca', background: '#fff5f5', cursor: 'pointer', whiteSpace: 'nowrap', fontFamily: FONT }}
-              >
-                ✕ Clear ({activeFilters})
-              </button>
-            )}
-          </div>
-
-          {/* Row 2 — Category pills */}
-          <div className="at-pill-row" style={{ paddingBottom: '14px' }}>
-            {CATEGORIES.map(cat => (
-              <button
-                key={cat.value}
-                className={`at-pill${category === cat.value ? ' active' : ''}`}
-                onClick={() => setCategory(cat.value)}
-              >
-                <span>{cat.emoji}</span>
-                {cat.label}
-              </button>
-            ))}
+            <div className="at-filterbar-selects" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <select value={duration} onChange={e => setDuration(e.target.value)} style={{ ...sel, minWidth: '130px' }}>
+                {DURATIONS.map(d => <option key={d.value} value={d.value}>{d.label}</option>)}
+              </select>
+              <select value={price} onChange={e => setPrice(e.target.value)} style={{ ...sel, minWidth: '140px' }}>
+                {PRICES.map(p => <option key={p.value} value={p.value}>{p.label}</option>)}
+              </select>
+              {activeFilters > 0 && (
+                <button
+                  onClick={clearAll}
+                  style={{ padding: '9px 14px', borderRadius: '10px', fontSize: '0.8rem', fontWeight: 700, color: '#dc2626', border: '1.5px solid #fecaca', background: '#fff5f5', cursor: 'pointer', whiteSpace: 'nowrap', fontFamily: FONT }}
+                >
+                  ✕ Clear ({activeFilters})
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -603,10 +597,15 @@ const AllTours = () => {
         @media(min-width:640px) and (max-width:1023px){
           .at-sidebar-col{ display:none !important }
           .at-grid{ grid-template-columns: repeat(2,1fr) !important }
+          .at-main-wrap{ padding:24px 16px 60px !important }
         }
         @media(max-width:639px){
           .at-sidebar-col{ display:none !important }
           .at-grid{ grid-template-columns: 1fr !important }
+          .at-main-wrap{ padding:20px 12px 60px !important }
+          .at-results-header{ flex-direction:column !important; align-items:flex-start !important; }
+          .at-sort-row{ width:100% !important; justify-content:space-between !important; }
+          .at-sort-select{ flex:1 !important; min-width:0 !important; }
         }
         .at-list-card{ flex-direction:row !important }
         .at-list-card .at-card-thumb{ width:200px !important; height:auto !important; min-height:180px !important; flex-shrink:0 }
@@ -617,7 +616,7 @@ const AllTours = () => {
         }
       `}</style>
 
-      <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '40px 24px 80px', display: 'flex', gap: '32px', alignItems: 'flex-start' }}>
+      <div className="at-main-wrap" style={{ maxWidth: '1280px', margin: '0 auto', padding: '40px 24px 80px', display: 'flex', gap: '32px', alignItems: 'flex-start' }}>
 
         {/* ── DESKTOP SIDEBAR ── */}
         <aside className="at-sidebar-col" style={{ width: '248px', flexShrink: 0, position: 'sticky', top: '160px' }}>
@@ -639,7 +638,7 @@ const AllTours = () => {
 
           {/* ── RESULTS HEADER BAR ── */}
           {!isLoading && (
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginBottom: '24px', padding: '14px 18px', background: 'white', borderRadius: '14px', border: '1.5px solid #e2e8f0', boxShadow: '0 1px 6px rgba(0,0,0,0.04)' }}>
+            <div className="at-results-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginBottom: '24px', padding: '14px 18px', background: 'white', borderRadius: '14px', border: '1.5px solid #e2e8f0', boxShadow: '0 1px 6px rgba(0,0,0,0.04)' }}>
 
               {/* Left — count + active filter chips */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
@@ -653,36 +652,41 @@ const AllTours = () => {
                     <Search size={10} /> "{search}"
                   </span>
                 )}
-                {category && (
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '3px 10px', borderRadius: '9999px', background: '#f0fdf4', color: '#15803d', fontSize: '0.73rem', fontWeight: 700, fontFamily: FONT }}>
-                    {CATEGORIES.find(c => c.value === category)?.emoji} {CATEGORIES.find(c => c.value === category)?.label}
-                  </span>
-                )}
+                {category && (() => {
+                  const selectedCat = CATEGORIES.find(c => c.value === category)
+                  const SelectedIcon = selectedCat?.icon || HiMap
+                  return (
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '3px 10px', borderRadius: '9999px', background: '#f0fdf4', color: '#15803d', fontSize: '0.73rem', fontWeight: 700, fontFamily: FONT }}>
+                      <SelectedIcon size={11} /> {selectedCat?.label}
+                    </span>
+                  )
+                })()}
                 {duration && (
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '3px 10px', borderRadius: '9999px', background: '#fef3c7', color: '#92400e', fontSize: '0.73rem', fontWeight: 700, fontFamily: FONT }}>
-                    ⏱ {DURATIONS.find(d => d.value === duration)?.label}
+                    <Clock size={11} /> {DURATIONS.find(d => d.value === duration)?.label}
                   </span>
                 )}
                 {price && (
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '3px 10px', borderRadius: '9999px', background: '#fef3c7', color: '#92400e', fontSize: '0.73rem', fontWeight: 700, fontFamily: FONT }}>
-                    💰 {PRICES.find(p => p.value === price)?.label}
+                    <span style={{ fontSize: '0.6rem', fontWeight: 800, lineHeight: 1 }}>$</span> {PRICES.find(p => p.value === price)?.label}
                   </span>
                 )}
               </div>
 
               {/* Right — sort + view toggle */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div className="at-sort-row" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <span style={{ fontFamily: FONT, fontSize: '0.78rem', fontWeight: 600, color: '#94a3b8', whiteSpace: 'nowrap' }}>Sort by</span>
                 <select
                   value={sortOrder}
                   onChange={e => setSortOrder(e.target.value)}
+                  className="at-sort-select"
                   style={{ ...sel, minWidth: '170px', fontSize: '0.8rem', padding: '7px 28px 7px 10px' }}
                 >
-                  <option value="recommended">⭐ Recommended</option>
-                  <option value="price-asc">💲 Price: Low → High</option>
-                  <option value="price-desc">💲 Price: High → Low</option>
-                  <option value="duration">⏱ Duration: Shortest</option>
-                  <option value="newest">🆕 Newest First</option>
+                  <option value="recommended">Recommended</option>
+                  <option value="price-asc">Price: Low → High</option>
+                  <option value="price-desc">Price: High → Low</option>
+                  <option value="duration">Duration: Shortest</option>
+                  <option value="newest">Newest First</option>
                 </select>
                 <div style={{ display: 'flex', border: '1.5px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden' }}>
                   {[['grid', '⊞'], ['list', '☰']].map(([mode, icon]) => (
@@ -737,13 +741,13 @@ const AllTours = () => {
                     onMouseEnter={e => {
                       e.currentTarget.style.transform = 'translateY(-4px)'
                       e.currentTarget.style.boxShadow = '0 20px 48px rgba(14,165,233,0.18)'
-                      const img = e.currentTarget.querySelector('.at-card-img')
+                      const img = e.currentTarget.querySelector('.at-card-img-wrap img')
                       if (img) img.style.transform = 'scale(1.06)'
                     }}
                     onMouseLeave={e => {
                       e.currentTarget.style.transform = 'translateY(0)'
                       e.currentTarget.style.boxShadow = '0 4px 22px rgba(14,165,233,0.07)'
-                      const img = e.currentTarget.querySelector('.at-card-img')
+                      const img = e.currentTarget.querySelector('.at-card-img-wrap img')
                       if (img) img.style.transform = 'scale(1)'
                     }}
                   >
@@ -752,7 +756,7 @@ const AllTours = () => {
                       className="at-card-thumb"
                       style={{ height: '220px', position: 'relative', overflow: 'hidden', flexShrink: 0, background: grad }}
                     >
-                      <div className="at-card-img at-card-img-wrap" style={{ position: 'absolute', inset: 0, transition: 'transform 0.45s ease' }}>
+                      <div className="at-card-img-wrap" style={{ position: 'absolute', inset: 0 }}>
                         <ImageWithFallback src={imgSrc} alt={tour.name} category={nc} />
                       </div>
 
@@ -762,8 +766,9 @@ const AllTours = () => {
                       {/* Category badge — top left */}
                       {tour.category && (
                         <div style={{ position: 'absolute', top: '12px', left: '12px', background: 'rgba(0,0,0,0.42)', backdropFilter: 'blur(10px)', padding: '4px 11px', borderRadius: '9999px', border: '1px solid rgba(255,255,255,0.22)', zIndex: 2 }}>
-                          <span style={{ color: 'white', fontSize: '0.67rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.09em', fontFamily: FONT }}>
-                            {catMeta?.emoji} {catMeta?.label || nc.replace(/_/g, ' ')}
+                          <span style={{ color: 'white', fontSize: '0.67rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.09em', fontFamily: FONT, display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                            {(catMeta?.icon || HiMap) && React.createElement(catMeta?.icon || HiMap, { size: 11 })}
+                            {catMeta?.label || nc.replace(/_/g, ' ')}
                           </span>
                         </div>
                       )}
@@ -836,7 +841,7 @@ const AllTours = () => {
                         )}
                         {tour.maxParticipants && (
                           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '4px 10px', borderRadius: '9999px', background: '#f0fdf4', border: '1px solid #bbf7d0', fontSize: '0.72rem', fontWeight: 600, color: '#15803d', fontFamily: FONT }}>
-                            <Users size={10} /> {tour.maxParticipants} pax
+                            <Users size={10} /> {tour.maxParticipants} max
                           </span>
                         )}
                         {tour.availableSpots != null ? (

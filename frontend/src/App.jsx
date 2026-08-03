@@ -209,7 +209,7 @@ function App() {
                 <Route path="/solutions/partnerships" element={<Partnerships />} />
 
                 {/* Tours & Travel */}
-                <Route path="/tours" element={<Tours />} />
+                <Route path="/tours" element={<Navigate to="/tours/all" replace />} />
                 <Route path="/tour/:tourId" element={<TourDetail />} />
                 <Route path="/tours/all" element={<AllTours />} />
                 <Route path="/tours/signature-circuits" element={<SignatureCircuits />} />

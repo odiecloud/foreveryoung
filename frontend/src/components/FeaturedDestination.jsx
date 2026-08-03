@@ -42,7 +42,7 @@ const FeaturedDestination = ({ country }) => {
         </p>
 
         <Link
-          to={`/tours?country=${country.countryCode || country.id}`}
+          to={`/tours/all?country=${country.countryCode || country.id}`}
           className="inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full text-white font-black text-sm transition-all hover:shadow-lg hover:-translate-y-0.5 w-full"
           style={{
             background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',

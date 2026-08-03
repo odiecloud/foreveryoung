@@ -12,7 +12,7 @@ const COUNTRY_SLUGS = new Set(Object.values(SLUG_MAP))
 
 const getCountryHref = (name) => {
   const slug = SLUG_MAP[name]
-  if (!slug) return `/tours?country=${encodeURIComponent(name.toLowerCase())}`
+  if (!slug) return `/tours/all?country=${encodeURIComponent(name.toLowerCase())}`
   const isLocalDev = typeof window !== 'undefined' &&
     (window.location.hostname === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(window.location.hostname))
   if (isLocalDev) return `/subdomains/country/${slug}`
