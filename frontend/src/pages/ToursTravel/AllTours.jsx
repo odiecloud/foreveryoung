@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback, useEffect } from 'react'
+import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react'
 import { Link, useSearchParams, useNavigate } from 'react-router-dom'
 import { Clock, Users, Globe, ArrowRight, Search, ChevronRight, SlidersHorizontal, X, Heart, AlertCircle } from 'lucide-react'
 import { HiMap, HiSparkles, HiBuildingOffice2, HiFlag, HiGlobeAlt, HiTicket, HiMicrophone, HiTrophy, HiTruck } from 'react-icons/hi2'
@@ -338,6 +338,41 @@ const AllTours = () => {
   const [wishlist,    setWishlist]    = useState(new Set())
   const [viewMode,    setViewMode]    = useState('grid')
   const [page,        setPage]        = useState(1)
+  const [scrollThresholdPassed, setScrollThresholdPassed] = useState(false)
+  const [footerVisible, setFooterVisible] = useState(false)
+  const resultsHeaderRef = useRef(null)
+  const tourCardsRef = useRef(null)
+
+  const isLoading    = toursRaw === undefined
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    if (isLoading) return
+
+    const footer = document.querySelector('footer')
+    const tourCardsEl = tourCardsRef.current
+    if (!footer || !tourCardsEl) return
+
+    const footerObserver = new IntersectionObserver(([entry]) => {
+      setFooterVisible(entry.isIntersecting)
+    }, { root: null, threshold: 0 })
+
+    const updateScrollThreshold = () => {
+      const rect = tourCardsEl.getBoundingClientRect()
+      setScrollThresholdPassed(rect.top <= window.innerHeight - 140)
+    }
+
+    footerObserver.observe(footer)
+    updateScrollThreshold()
+    window.addEventListener('scroll', updateScrollThreshold, { passive: true })
+    window.addEventListener('resize', updateScrollThreshold)
+
+    return () => {
+      footerObserver.disconnect()
+      window.removeEventListener('scroll', updateScrollThreshold)
+      window.removeEventListener('resize', updateScrollThreshold)
+    }
+  }, [isLoading])
 
   const clearAll = useCallback(() => {
     setSearch(''); setCategory(''); setDuration(''); setPrice('')
@@ -404,7 +439,6 @@ const AllTours = () => {
     return [...filtered].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0))
   }, [toursRaw, search, category, duration, price, sortOrder])
 
-  const isLoading    = toursRaw === undefined
   const isError      = false // useApi returns [] on error; empty state handles it
   const totalTours   = isLoading ? 0 : (toursRaw?.length ?? 0)
   const activeFilters = [search, category, duration, price].filter(Boolean).length
@@ -542,30 +576,41 @@ const AllTours = () => {
 
       {/* ── FILTER BAR ── */}
       <style>{`
-        .at-search-input { width:100%; padding:10px 14px 10px 38px; border-radius:10px; font-family:${FONT}; font-size:0.88rem; font-weight:500; color:#0f172a; border:2px solid #cbd5e1; background:white; outline:none; box-sizing:border-box; transition:border-color 0.15s, box-shadow 0.15s; }
+        .at-search-input { width:100%; max-width:760px; height:44px; padding:10px 14px 10px 44px; border-radius:10px; font-family:${FONT}; font-size:0.88rem; font-weight:500; color:#0f172a; border:2px solid #cbd5e1; background:white; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:14px center; background-size:16px 16px; outline:none; box-sizing:border-box; transition:border-color 0.15s, box-shadow 0.15s; }
         .at-search-input::placeholder { color:#94a3b8; }
         .at-search-input:focus { border-color:#0ea5e9; box-shadow:0 0 0 3px rgba(14,165,233,0.12); }
+        .at-search-wrapper { width: 100%; }
+
         @media(max-width:639px){
-          .at-filterbar-row { flex-direction:column !important; }
+          .at-filterbar-row { display:grid !important; grid-template-columns: 1fr; gap: 10px !important; padding: 10px 12px 10px !important; align-items:stretch !important; }
           .at-filterbar-row > * { width:100% !important; min-width:0 !important; }
-          .at-filterbar-selects { display:grid; grid-template-columns:1fr 1fr; gap:8px; width:100%; }
+          .at-search-wrapper { max-width:none !important; }
+          .at-filterbar-selects { display:grid !important; grid-template-columns: 1fr; gap: 10px !important; width:100% !important; justify-items:stretch !important; }
+          .at-filterbar-selects select { min-width:0 !important; width:100% !important; min-height: 44px !important; }
+          .at-filterbar-row button { width:100% !important; }
+          .at-search-input { width:100% !important; height:44px !important; min-height:44px !important; padding:10px 14px 10px 44px !important; font-size:0.86rem !important; }
+        }
+
+        @media(max-width:479px){
+          .at-search-input { padding:9px 12px 9px 44px !important; }
+          .at-filterbar-selects { gap: 12px !important; }
         }
       `}</style>
 
       <div style={{ background: 'white', borderBottom: '1px solid #e2e8f0', position: 'sticky', top: '64px', zIndex: 100, boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
         <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '14px 24px' }}>
           <div className="at-filterbar-row" style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
-            <div style={{ position: 'relative', flex: '1 1 220px', minWidth: '220px' }}>
-              <Search size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#64748b', pointerEvents: 'none' }} />
+            <div className="at-search-wrapper" style={{ flex: '1 1 220px', minWidth: 0, width: '100%', maxWidth: '720px', margin: '0 auto' }}>
               <input
                 type="text"
                 placeholder="Search tours, destinations…"
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 className="at-search-input"
+                style={{ width: '100%', height: '44px', minHeight: '44px', padding: '9px 14px 9px 44px', boxSizing: 'border-box', borderRadius: '10px', fontFamily: FONT, fontSize: '0.88rem', fontWeight: 500, display: 'block' }}
               />
             </div>
-            <div className="at-filterbar-selects" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <div className="at-filterbar-selects" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
               <select value={duration} onChange={e => setDuration(e.target.value)} style={{ ...sel, minWidth: '130px' }}>
                 {DURATIONS.map(d => <option key={d.value} value={d.value}>{d.label}</option>)}
               </select>
@@ -580,6 +625,7 @@ const AllTours = () => {
                   ✕ Clear ({activeFilters})
                 </button>
               )}
+              {/* removed redundant mobile Filters button (we use the FAB) */}
             </div>
           </div>
         </div>
@@ -602,8 +648,10 @@ const AllTours = () => {
         @media(max-width:639px){
           .at-sidebar-col{ display:none !important }
           .at-grid{ grid-template-columns: 1fr !important }
-          .at-main-wrap{ padding:20px 12px 60px !important }
-          .at-results-header{ flex-direction:column !important; align-items:flex-start !important; }
+          .at-main-wrap{ padding:20px 12px 60px !important; flex-direction:column !important; gap:16px !important; align-items:stretch !important }
+          /* Make results header stack and center on very small screens */
+          .at-results-header{ flex-direction:column !important; align-items:center !important; text-align:center !important }
+          .at-results-header > div:first-child{ width:100%; display:flex; justify-content:center; }
           .at-sort-row{ width:100% !important; justify-content:space-between !important; }
           .at-sort-select{ flex:1 !important; min-width:0 !important; }
         }
@@ -638,7 +686,7 @@ const AllTours = () => {
 
           {/* ── RESULTS HEADER BAR ── */}
           {!isLoading && (
-            <div className="at-results-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginBottom: '24px', padding: '14px 18px', background: 'white', borderRadius: '14px', border: '1.5px solid #e2e8f0', boxShadow: '0 1px 6px rgba(0,0,0,0.04)' }}>
+            <div ref={resultsHeaderRef} className="at-results-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginBottom: '24px', padding: '14px 18px', background: 'white', borderRadius: '14px', border: '1.5px solid #e2e8f0', boxShadow: '0 1px 6px rgba(0,0,0,0.04)' }}>
 
               {/* Left — count + active filter chips */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
@@ -712,6 +760,7 @@ const AllTours = () => {
             <TourSkeleton />
           ) : tours.length > 0 ? (
             <div
+              ref={tourCardsRef}
               className={viewMode === 'grid' ? 'at-grid' : ''}
               style={{
                 display: viewMode === 'grid' ? 'grid' : 'flex',
@@ -1014,7 +1063,7 @@ const AllTours = () => {
       <button
         className="at-mobile-fab"
         onClick={() => setDrawerOpen(true)}
-        style={{ position: 'fixed', bottom: '24px', left: '50%', transform: 'translateX(-50%)', zIndex: 200, display: 'flex', alignItems: 'center', gap: '8px', padding: '13px 28px', borderRadius: '9999px', background: 'linear-gradient(135deg,#0ea5e9,#0369a1)', color: 'white', border: 'none', fontFamily: FONT, fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer', boxShadow: '0 8px 28px rgba(14,165,233,0.45)' }}
+        style={{ position: 'fixed', bottom: '24px', left: '50%', transform: 'translateX(-50%)', zIndex: 200, display: (scrollThresholdPassed && !footerVisible && !drawerOpen) ? 'flex' : 'none', alignItems: 'center', gap: '8px', padding: '12px 22px', borderRadius: '9999px', background: 'linear-gradient(135deg,#0ea5e9,#0369a1)', color: 'white', border: 'none', fontFamily: FONT, fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer', boxShadow: '0 8px 28px rgba(14,165,233,0.45)' }}
       >
         <SlidersHorizontal size={16} />
         Filters {activeFilters > 0 ? `(${activeFilters})` : ''}
