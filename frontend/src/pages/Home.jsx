@@ -1263,20 +1263,36 @@ const detectBase64MimeHome = (b64) => {
 
 const getImageSrcHome = (imageUrl) => {
   if (!imageUrl || typeof imageUrl !== 'string') return null
-  if (imageUrl.startsWith('data:')) return imageUrl
-  if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) return imageUrl
-  if (imageUrl.startsWith('/') && /\.(jpe?g|png|gif|webp|svg|avif)(\?.*)?$/i.test(imageUrl)) return imageUrl
-  if (imageUrl.length > 100) {
-    const clean = imageUrl.replace(/^data:[^,]+,/, '')
+  const s = imageUrl.trim()
+  if (s.startsWith('data:')) return s
+  if (s.startsWith('http://') || s.startsWith('https://')) return s
+  if (s.startsWith('/')) return s
+  if (s.length > 100) {
+    const clean = s.replace(/^data:[^,]+,/, '')
     const mime = detectBase64MimeHome(clean)
     return `data:${mime};base64,${clean}`
   }
+  // plain filename — serve from /images/
+  if (/\.(jpe?g|png|gif|webp|svg|avif)$/i.test(s)) return `/images/${s}`
+  return null
+}
+
+const resolveTourImageHome = (tour) => {
+  const src = getImageSrcHome(tour.imageUrl) || getImageSrcHome(tour.coverimagae) || getImageSrcHome(tour.coverImage)
+  if (src) return src
+  try {
+    const imgs = JSON.parse(tour.tourImagesJson || '[]')
+    if (Array.isArray(imgs) && imgs.length > 0) {
+      const first = imgs[0]
+      return getImageSrcHome(typeof first === 'string' ? first : first?.url || first?.src) || null
+    }
+  } catch { /* ignore */ }
   return null
 }
 
 const TourCardHome = ({ tour }) => {
   const navigate = useNavigate()
-  const imgSrc = getImageSrcHome(tour.imageUrl)
+  const imgSrc = resolveTourImageHome(tour)
 
   return (
     <div

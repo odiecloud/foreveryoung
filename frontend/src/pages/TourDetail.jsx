@@ -9,9 +9,11 @@ const FONT = "'Inter', system-ui, -apple-system, sans-serif"
 
 const getImageSrc = (imageUrl) => {
   if (!imageUrl || typeof imageUrl !== 'string') return null
-  if (imageUrl.startsWith('data:') || imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) return imageUrl
-  if (imageUrl.startsWith('/') && /\.(jpe?g|png|gif|webp|svg|avif)(\?.*)?$/i.test(imageUrl)) return imageUrl
-  if (imageUrl.length > 100) return `data:image/jpeg;base64,${imageUrl.replace(/^data:[^,]+,/, '')}`
+  const s = imageUrl.trim()
+  if (s.startsWith('data:') || s.startsWith('http://') || s.startsWith('https://')) return s
+  if (s.startsWith('/')) return s
+  if (s.length > 100) return `data:image/jpeg;base64,${s.replace(/^data:[^,]+,/, '')}`
+  if (/\.(jpe?g|png|gif|webp|svg|avif)$/i.test(s)) return `/images/${s}`
   return null
 }
 
@@ -125,6 +127,37 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
     challenging: { color: '#dc2626', bg: '#fee2e2', label: 'Challenging' },
     extreme:     { color: '#7c3aed', bg: '#f5f3ff', label: 'Extreme' },
   }
+
+  // Subscription gate — must be logged in to view tour details
+  if (!user) return (
+    <div style={{ minHeight: '100vh', background: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', paddingTop: '120px' }}>
+      <div style={{ maxWidth: '480px', width: '100%', textAlign: 'center' }}>
+        {/* Lock icon */}
+        <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'linear-gradient(135deg,#0ea5e9,#0369a1)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px', boxShadow: '0 8px 28px rgba(14,165,233,0.35)' }}>
+          <HiShieldCheck size={38} style={{ color: 'white' }} />
+        </div>
+        <h2 style={{ fontSize: '1.8rem', fontWeight: 900, color: '#0c1f32', fontFamily: FONT, marginBottom: '12px', lineHeight: 1.2 }}>Members Only</h2>
+        <p style={{ fontSize: '1rem', color: '#587089', fontFamily: FONT, lineHeight: 1.7, marginBottom: '28px' }}>
+          You need to be a member to view full tour details, pricing, and itineraries.
+          Join Forever Young Tours to unlock exclusive access.
+        </p>
+        <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <button
+            onClick={() => navigate('/register')}
+            style={{ padding: '13px 32px', background: 'linear-gradient(135deg,#0ea5e9,#0369a1)', color: 'white', border: 'none', borderRadius: '9999px', fontWeight: 800, fontSize: '0.95rem', cursor: 'pointer', fontFamily: FONT, boxShadow: '0 4px 16px rgba(14,165,233,0.35)' }}
+          >Join Now — It's Free</button>
+          <button
+            onClick={() => navigate('/login', { state: { from: `/tour/${tourId}` } })}
+            style={{ padding: '13px 32px', background: 'white', color: '#0369a1', border: '2px solid #bae6fd', borderRadius: '9999px', fontWeight: 700, fontSize: '0.95rem', cursor: 'pointer', fontFamily: FONT }}
+          >Sign In</button>
+        </div>
+        <button
+          onClick={() => navigate('/tours/all')}
+          style={{ marginTop: '20px', background: 'none', border: 'none', color: '#94a3b8', fontFamily: FONT, fontSize: '0.85rem', cursor: 'pointer', textDecoration: 'underline' }}
+        >← Back to all tours</button>
+      </div>
+    </div>
+  )
 
   if (!isValidId) return (
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f8fafc', paddingTop: '120px' }}>
