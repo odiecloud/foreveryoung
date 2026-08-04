@@ -285,7 +285,8 @@ const DestinationTypeSection = ({ navigate }) => {
 
         /* Destination features grid and cards */
         .dest-features-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 8px; }
-        .dest-feature-card { display: flex; align-items: center; gap: 12px; padding: 14px 12px; border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; background: rgba(255,255,255,0.08); box-shadow: 0 10px 24px rgba(0,0,0,0.08); color: #0c1f32; }
+        .dest-feature-card { display: flex; align-items: center; gap: 12px; padding: 14px 12px; border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; background: rgba(255,255,255,0.08); box-shadow: 0 10px 24px rgba(0,0,0,0.08); color: #0c1f32; transition: transform 180ms ease, box-shadow 180ms ease; }
+        .dest-feature-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(12,31,50,0.12); }
         .dest-feature-card .icon { width: 44px; height: 44px; min-width: 44px; min-height: 44px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; color: #0c1f32; background: rgba(255,255,255,0.9); border: 1px solid rgba(0,0,0,0.08); border-radius: 12px; flex-shrink: 0; }
         .dest-feature-card .icon svg { width: 20px; height: 20px; }
 
@@ -341,7 +342,7 @@ const DestinationTypeSection = ({ navigate }) => {
                     background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
                     color: 'white',
                     border: 'none',
-                    boxShadow: '0 10px 24px rgba(14,165,233,0.22)',
+                    boxShadow: '0 6px 18px rgba(12,31,50,0.06)',
                   }}
                 >
                   <div style={{
