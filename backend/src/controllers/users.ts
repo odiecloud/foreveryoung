@@ -4,28 +4,17 @@ import jwt from "jsonwebtoken";
 import crypto from "crypto";
 import { prisma } from "../lib/prisma";
 
-// Verify pbkdf2 hashes produced by the old Python/Werkzeug backend
-// Format: pbkdf2:<base64-salt>:<base64-hash>  (legacy Werkzeug simple format)
-// Format: pbkdf2:<method>$<iterations>$<salt>$<hash>  (Werkzeug modern format)
+// Verify pbkdf2 hashes produced by the Convex backend (Web Crypto API)
+// Format: pbkdf2:<base64-salt>:<base64-hash>  — 100000 iterations, SHA-256, 256 bits
 const verifyPbkdf2 = (password: string, stored: string): boolean => {
   try {
-    const withoutPrefix = stored.replace(/^pbkdf2:/, '');
-    const parts = withoutPrefix.split(':');
-    // Legacy format: <base64-salt>:<base64-hash>
-    if (parts.length === 2) {
-      const salt = Buffer.from(parts[0], 'base64');
-      const storedHash = Buffer.from(parts[1], 'base64');
-      const derived = crypto.pbkdf2Sync(password, salt, 260000, storedHash.length, 'sha256');
-      return crypto.timingSafeEqual(derived, storedHash);
-    }
-    // Modern format: <method>$<iterations>$<salt>$<hash>
-    if (parts[0].includes('$')) {
-      const [method, iterStr, salt, storedHash] = parts[0].split('$');
-      const iterations = parseInt(iterStr, 10);
-      const derived = crypto.pbkdf2Sync(password, salt, iterations, 32, method || 'sha256');
-      return derived.toString('hex') === storedHash;
-    }
-    return false;
+    const parts = stored.split(':');
+    // parts[0] = 'pbkdf2', parts[1] = base64 salt, parts[2] = base64 hash
+    if (parts.length !== 3 || parts[0] !== 'pbkdf2') return false;
+    const salt = Buffer.from(parts[1], 'base64');
+    const storedHash = Buffer.from(parts[2], 'base64');
+    const derived = crypto.pbkdf2Sync(password, salt, 100000, storedHash.length, 'sha256');
+    return crypto.timingSafeEqual(derived, storedHash);
   } catch {
     return false;
   }
