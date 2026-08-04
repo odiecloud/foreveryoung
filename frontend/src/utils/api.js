@@ -16,10 +16,45 @@ const api = axios.create({
   },
 });
 
+// Strip any large base64 blobs from a user object before storing
+const sanitizeUserForStorage = (userData) => {
+  if (!userData || typeof userData !== 'object') return userData
+  const safe = { ...userData }
+  // Remove any field that looks like a base64 image (not a plain http URL)
+  for (const key of ['profileImage', 'avatar', 'photo', 'image']) {
+    if (safe[key] && typeof safe[key] === 'string' && safe[key].length > 500 && !safe[key].startsWith('http')) {
+      delete safe[key]
+    }
+  }
+  return safe
+}
+
+// Clean up any bloated localStorage keys on startup
+const cleanLocalStorage = () => {
+  try {
+    for (const key of ['fyt_user', 'user']) {
+      const raw = localStorage.getItem(key)
+      if (!raw) continue
+      const parsed = JSON.parse(raw)
+      const cleaned = sanitizeUserForStorage(parsed)
+      if (JSON.stringify(cleaned) !== raw) {
+        localStorage.setItem(key, JSON.stringify(cleaned))
+      }
+    }
+    // If authToken is suspiciously large (>4KB) it's not a JWT — remove it
+    const token = localStorage.getItem('authToken')
+    if (token && token.length > 4096) {
+      localStorage.removeItem('authToken')
+    }
+  } catch { /* ignore */ }
+}
+cleanLocalStorage()
+
 // Add auth token to requests if available
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('authToken');
-  if (token) {
+  // Only attach if it looks like a real JWT (3 dot-separated segments, under 4KB)
+  if (token && token.length < 4096 && token.split('.').length === 3) {
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
@@ -91,7 +126,7 @@ export const authAPI = {
     const { data } = await api.post('/api/users/login', credentials);
     if (data.token) {
       localStorage.setItem('authToken', data.token);
-      localStorage.setItem('user', JSON.stringify(data.user));
+      localStorage.setItem('user', JSON.stringify(sanitizeUserForStorage(data.user)));
     }
     return data;
   },

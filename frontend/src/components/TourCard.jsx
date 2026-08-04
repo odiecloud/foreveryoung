@@ -7,8 +7,8 @@ const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
 
 const detectBase64Mime = (b64) => {
   try {
-    const head = atob(b64.slice(0, 16))
-    if (head.startsWith('\x89PNG')) return 'image/png'
+    const head = atob(b64.slice(0, 24)) // 24 chars = 18 bytes, multiple of 4
+    if (head.charCodeAt(0) === 0x89 && head.charCodeAt(1) === 0x50) return 'image/png' // \x89P
     if (head.startsWith('GIF8')) return 'image/gif'
     if (head.charCodeAt(0) === 0xFF && head.charCodeAt(1) === 0xD8) return 'image/jpeg'
   } catch { /* ignore */ }
@@ -17,14 +17,16 @@ const detectBase64Mime = (b64) => {
 
 const getImageSrc = (imageUrl) => {
   if (!imageUrl || typeof imageUrl !== 'string') return null
-  if (imageUrl.startsWith('data:')) return imageUrl
-  if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) return imageUrl
-  if (imageUrl.startsWith('/') && /\.(jpe?g|png|gif|webp|svg|avif)(\?.*)?$/i.test(imageUrl)) return imageUrl
-  if (imageUrl.length > 100) {
-    const clean = imageUrl.replace(/^data:[^,]+,/, '')
+  const s = imageUrl.trim()
+  if (s.startsWith('data:')) return s
+  if (s.startsWith('http://') || s.startsWith('https://')) return s
+  if (s.startsWith('/')) return s
+  if (s.length > 100) {
+    const clean = s.replace(/^data:[^,]+,/, '')
     const mime = detectBase64Mime(clean)
     return `data:${mime};base64,${clean}`
   }
+  if (/\.(jpe?g|png|gif|webp|svg|avif)$/i.test(s)) return `/images/${s}`
   return null
 }
 

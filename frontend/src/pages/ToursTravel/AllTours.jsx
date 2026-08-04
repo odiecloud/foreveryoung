@@ -31,37 +31,77 @@ const DURATIONS = [
   { label: '14+ Days',     value: '14+' },
 ]
 
-const PRICES = [
-  { label: 'Any Price',        value: '' },
-  { label: 'Under $500',       value: '0-500' },
-  { label: '$500 – $1,000',    value: '500-1000' },
-  { label: '$1,000 – $2,500',  value: '1000-2500' },
-  { label: '$2,500+',          value: '2500+' },
-]
-
 // ─── IMAGE RESOLUTION ENGINE ──────────────────────────────────────────────────
 const detectMime = (b64) => {
   try {
-    const h = atob(b64.slice(0, 16))
-    if (h.startsWith('\x89PNG'))                              return 'image/png'
-    if (h.startsWith('GIF8'))                                 return 'image/gif'
-    if (h.charCodeAt(0) === 0xFF && h.charCodeAt(1) === 0xD8) return 'image/jpeg'
-    if (h.startsWith('RIFF') && h.slice(8, 12) === 'WEBP')   return 'image/webp'
+    // slice must be multiple of 4 for atob to work cleanly
+    const h = atob(b64.slice(0, 24))
+    if (h.charCodeAt(0) === 0x89 && h.charCodeAt(1) === 0x50) return 'image/png'  // \x89P
+    if (h.startsWith('GIF8'))                                  return 'image/gif'
+    if (h.charCodeAt(0) === 0xFF && h.charCodeAt(1) === 0xD8)  return 'image/jpeg'
+    if (h.startsWith('RIFF') && h.slice(8, 12) === 'WEBP')    return 'image/webp'
   } catch { /* ignore */ }
   return 'image/jpeg'
 }
 
 const getImageSrc = (imageUrl) => {
   if (!imageUrl || typeof imageUrl !== 'string') return null
-  if (imageUrl.startsWith('data:')) return imageUrl
-  if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) return imageUrl
-  if (imageUrl.startsWith('/') && /\.(jpe?g|png|gif|webp|svg|avif)(\?.*)?$/i.test(imageUrl)) return imageUrl
-  if (imageUrl.length > 100) {
-    const clean = imageUrl.replace(/^data:[^,]+,/, '')
+  const s = imageUrl.trim()
+  if (s.startsWith('data:')) return s
+  if (s.startsWith('http://') || s.startsWith('https://')) return s
+  if (s.startsWith('/')) return s
+  if (s.length > 100) {
+    // raw base64 (no data: prefix) — strip any accidental prefix then wrap
+    const clean = s.replace(/^data:[^,]+,/, '')
     const mime = detectMime(clean)
     return `data:${mime};base64,${clean}`
   }
+  // plain filename — serve from /images/
+  if (/\.(jpe?g|png|gif|webp|svg|avif)$/i.test(s)) return `/images/${encodeURIComponent(s)}`
   return null
+}
+
+// ─── FALLBACK IMAGE BY COUNTRY / CATEGORY ────────────────────────────────────
+// Filenames with spaces must be percent-encoded so the browser can load them
+const COUNTRY_IMG = {
+  'Rwanda':        '/images/Rwanda.jpg',
+  'Kenya':         '/images/Kenya.jpg',
+  'Tanzania':      '/images/Tanzania.jpg',
+  'Ghana':         '/images/Ghana.jpg',
+  'South Africa':  '/images/Southafrica.jpg',
+  'Morocco':       '/images/Morroco.jpg',
+  'Uganda':        '/images/uganda.jpg',
+  'Nigeria':       '/images/nollywood.jpg',
+  'Egypt':         '/images/egypt.jpg',
+  'United States': '/images/united%20states.jpg',
+  'Canada':        '/images/canada.jpg',
+  'Jamaica':       '/images/jamaica.jpg',
+  'UAE':           '/images/UAE.jpg',
+  'Qatar':         '/images/qatar.jpg',
+  'Oman':          '/images/oman.jpg',
+  'France':        '/images/paris.jpg',
+  'Europe':        '/images/europe.jpg',
+  'Asia':          '/images/asia.jpg',
+  'Caribbean':     '/images/caribbean.jpg',
+}
+const CAT_IMG = {
+  adventure_tours:  '/images/Adventure%20Tours.jpg',
+  cultural_tours:   '/images/Cultural%20Exchanges.jpg',
+  city_break_tours: '/images/city%20breaks.jpg',
+  agro_tours:       '/images/agro%20tours.jpg',
+  cruises_tours:    '/images/Cruises.jpg',
+  rail_tours:       '/images/Rail%20Tours.jpg',
+  conference_tours: '/images/Conferences%20%26%20Expos.jpg',
+  sports_tours:     '/images/Sports%20Tourism.jpg',
+  motorcoach_tours: '/images/Motorcoach%20Tours.jpg',
+}
+const getFallbackImage = (tour) => {
+  const country = tour.destinationCountry || tour.destination || ''
+  for (const [key, img] of Object.entries(COUNTRY_IMG)) {
+    if (country.toLowerCase().includes(key.toLowerCase())) return img
+  }
+  const cat = normaliseCat(tour.category)
+  return CAT_IMG[cat] || '/images/shai-pal-2z41T7DXDkU-unsplash.jpg'
 }
 
 const resolveImage = (tour) => {
@@ -73,10 +113,11 @@ const resolveImage = (tour) => {
     if (Array.isArray(imgs) && imgs.length > 0) {
       const first = imgs[0]
       const candidate = typeof first === 'string' ? first : first?.url || first?.src
-      return getImageSrc(candidate) || null
+      const resolved = getImageSrc(candidate)
+      if (resolved) return resolved
     }
   } catch { /* ignore */ }
-  return null
+  return getFallbackImage(tour)
 }
 
 // ─── CATEGORY NORMALISER ──────────────────────────────────────────────────────
@@ -206,7 +247,7 @@ const sel = {
 }
 
 // ─── FILTER PANEL (module-level — prevents remount on parent re-render) ───────
-const FilterPanel = ({ category, setCategory, duration, setDuration, price, setPrice,
+const FilterPanel = ({ category, setCategory, duration, setDuration,
   setDrawerOpen, activeFilters, clearAll, search, setSearch }) => (
   <div style={{ fontFamily: FONT }}>
 
@@ -258,28 +299,6 @@ const FilterPanel = ({ category, setCategory, duration, setDuration, price, setP
       </div>
     </div>
 
-    {/* Price */}
-    <div style={{ marginBottom: '28px' }}>
-      <p style={{ fontSize: '0.7rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#94a3b8', marginBottom: '10px' }}>Price Range</p>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-        {PRICES.map(p => (
-          <button
-            key={p.value}
-            onClick={() => { setPrice(p.value); setDrawerOpen(false) }}
-            style={{
-              display: 'flex', alignItems: 'center', padding: '9px 12px',
-              borderRadius: '10px', border: 'none',
-              background: price === p.value ? '#f0f9ff' : 'transparent',
-              color: price === p.value ? '#0369a1' : '#374151',
-              fontFamily: FONT, fontSize: '0.85rem', fontWeight: price === p.value ? 700 : 500,
-              cursor: 'pointer', textAlign: 'left', transition: 'all 0.15s',
-              borderLeft: price === p.value ? '3px solid #0ea5e9' : '3px solid transparent',
-            }}
-          >{p.label}</button>
-        ))}
-      </div>
-    </div>
-
     {/* Active filter tags */}
     {activeFilters > 0 && (
       <div style={{ paddingTop: '16px', borderTop: '1px solid #f1f5f9' }}>
@@ -307,12 +326,6 @@ const FilterPanel = ({ category, setCategory, duration, setDuration, price, setP
               <button onClick={() => setDuration('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#1d4ed8', padding: 0, lineHeight: 1 }}>✕</button>
             </span>
           )}
-          {price && (
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '4px 10px', borderRadius: '9999px', background: '#dbeafe', color: '#1d4ed8', fontSize: '0.75rem', fontWeight: 600, fontFamily: FONT }}>
-              <span style={{ fontSize: '0.65rem', fontWeight: 800 }}>$</span> {PRICES.find(p => p.value === price)?.label}
-              <button onClick={() => setPrice('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#1d4ed8', padding: 0, lineHeight: 1 }}>✕</button>
-            </span>
-          )}
         </div>
         <button
           onClick={clearAll}
@@ -332,7 +345,6 @@ const AllTours = () => {
   const [search,      setSearch]      = useState(() => searchParams.get('q')        || '')
   const [category,    setCategory]    = useState(() => searchParams.get('category') || '')
   const [duration,    setDuration]    = useState(() => searchParams.get('duration') || '')
-  const [price,       setPrice]       = useState(() => searchParams.get('price')    || '')
   const [drawerOpen,  setDrawerOpen]  = useState(false)
   const [sortOrder,   setSortOrder]   = useState('recommended')
   const [wishlist,    setWishlist]    = useState(new Set())
@@ -375,7 +387,7 @@ const AllTours = () => {
   }, [isLoading])
 
   const clearAll = useCallback(() => {
-    setSearch(''); setCategory(''); setDuration(''); setPrice('')
+    setSearch(''); setCategory(''); setDuration('')
   }, [])
 
   // ─── HERO CONTEXT ────────────────────────────────────────────────────────────
@@ -423,13 +435,6 @@ const AllTours = () => {
         if (duration === '8-14' && !(d >= 8  && d <= 14)) return false
         if (duration === '14+'  && d <= 14)                return false
       }
-      if (price) {
-        const p = tour.price ?? tour.basePrice ?? 0
-        if (price === '0-500'     && !(p >= 0    && p < 500))  return false
-        if (price === '500-1000'  && !(p >= 500  && p < 1000)) return false
-        if (price === '1000-2500' && !(p >= 1000 && p < 2500)) return false
-        if (price === '2500+'     && p < 2500)                 return false
-      }
       return true
     })
     if (sortOrder === 'price-asc')  return [...filtered].sort((a, b) => (a.price ?? a.basePrice ?? 0) - (b.price ?? b.basePrice ?? 0))
@@ -437,11 +442,11 @@ const AllTours = () => {
     if (sortOrder === 'duration')   return [...filtered].sort((a, b) => (a.durationDays || 0) - (b.durationDays || 0))
     if (sortOrder === 'newest')     return [...filtered].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
     return [...filtered].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0))
-  }, [toursRaw, search, category, duration, price, sortOrder])
+  }, [toursRaw, search, category, duration, sortOrder])
 
   const isError      = false // useApi returns [] on error; empty state handles it
   const totalTours   = isLoading ? 0 : (toursRaw?.length ?? 0)
-  const activeFilters = [search, category, duration, price].filter(Boolean).length
+  const activeFilters = [search, category, duration].filter(Boolean).length
 
   const didYouMean = useMemo(() => {
     if (!search || !toursRaw?.length) return []
@@ -479,26 +484,24 @@ const AllTours = () => {
       if (search)   p.q        = search
       if (category) p.category = category
       if (duration) p.duration = duration
-      if (price)    p.price    = price
       setSearchParams(p, { replace: true })
     }, 300)
     return () => clearTimeout(t)
-  }, [search, category, duration, price, setSearchParams])
+  }, [search, category, duration, setSearchParams])
 
   // Sync URL → state on browser back/forward
   useEffect(() => {
     setSearch(searchParams.get('q')        || '')
     setCategory(searchParams.get('category') || '')
     setDuration(searchParams.get('duration') || '')
-    setPrice(searchParams.get('price')    || '')
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams.toString()])
 
   // Reset page on filter change
-  useEffect(() => { setPage(1) }, [search, category, duration, price, sortOrder])
+  useEffect(() => { setPage(1) }, [search, category, duration, sortOrder])
 
   const filterPanelProps = {
-    category, setCategory, duration, setDuration, price, setPrice,
+    category, setCategory, duration, setDuration,
     setDrawerOpen, activeFilters, clearAll, search, setSearch,
   }
 
@@ -614,9 +617,6 @@ const AllTours = () => {
               <select value={duration} onChange={e => setDuration(e.target.value)} style={{ ...sel, minWidth: '130px' }}>
                 {DURATIONS.map(d => <option key={d.value} value={d.value}>{d.label}</option>)}
               </select>
-              <select value={price} onChange={e => setPrice(e.target.value)} style={{ ...sel, minWidth: '140px' }}>
-                {PRICES.map(p => <option key={p.value} value={p.value}>{p.label}</option>)}
-              </select>
               {activeFilters > 0 && (
                 <button
                   onClick={clearAll}
@@ -712,11 +712,6 @@ const AllTours = () => {
                 {duration && (
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '3px 10px', borderRadius: '9999px', background: '#fef3c7', color: '#92400e', fontSize: '0.73rem', fontWeight: 700, fontFamily: FONT }}>
                     <Clock size={11} /> {DURATIONS.find(d => d.value === duration)?.label}
-                  </span>
-                )}
-                {price && (
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '3px 10px', borderRadius: '9999px', background: '#fef3c7', color: '#92400e', fontSize: '0.73rem', fontWeight: 700, fontFamily: FONT }}>
-                    <span style={{ fontSize: '0.6rem', fontWeight: 800, lineHeight: 1 }}>$</span> {PRICES.find(p => p.value === price)?.label}
                   </span>
                 )}
               </div>

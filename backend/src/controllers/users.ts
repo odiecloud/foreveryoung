@@ -1,7 +1,24 @@
 import { Request, Response } from "express";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import crypto from "crypto";
 import { prisma } from "../lib/prisma";
+
+// Verify pbkdf2 hashes produced by the Convex backend (Web Crypto API)
+// Format: pbkdf2:<base64-salt>:<base64-hash>  — 100000 iterations, SHA-256, 256 bits
+const verifyPbkdf2 = (password: string, stored: string): boolean => {
+  try {
+    const parts = stored.split(':');
+    // parts[0] = 'pbkdf2', parts[1] = base64 salt, parts[2] = base64 hash
+    if (parts.length !== 3 || parts[0] !== 'pbkdf2') return false;
+    const salt = Buffer.from(parts[1], 'base64');
+    const storedHash = Buffer.from(parts[2], 'base64');
+    const derived = crypto.pbkdf2Sync(password, salt, 100000, storedHash.length, 'sha256');
+    return crypto.timingSafeEqual(derived, storedHash);
+  } catch {
+    return false;
+  }
+};
 
 const getJwtSecret = () => process.env.JWT_SECRET || "your-secret-key";
 
@@ -98,7 +115,18 @@ export const loginUser = async (req: Request, res: Response) => {
     return res.status(401).json({ error: "Invalid email or password" });
   }
 
-  const isValid = await bcrypt.compare(password, user.password);
+  let isValid = false;
+  if (user.password.startsWith('pbkdf2:')) {
+    isValid = verifyPbkdf2(password, user.password);
+    if (isValid) {
+      // Migrate to bcrypt on successful login
+      const newHash = await bcrypt.hash(password, 10);
+      await prisma.user.update({ where: { id: user.id }, data: { password: newHash } });
+    }
+  } else {
+    isValid = await bcrypt.compare(password, user.password);
+  }
+
   if (!isValid) {
     return res.status(401).json({ error: "Invalid email or password" });
   }

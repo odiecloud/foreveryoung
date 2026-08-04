@@ -18,14 +18,16 @@ const detectBase64Mime = (b64) => {
 // Resolves any image value (URL or raw base64) to a valid img src
 const getImageSrc = (val) => {
   if (!val || typeof val !== 'string') return null
-  if (val.startsWith('data:')) return val
-  if (val.startsWith('http://') || val.startsWith('https://')) return val
-  if (val.startsWith('/') && /\.(jpe?g|png|gif|webp|svg|avif)(\?.*)?$/i.test(val)) return val
-  if (val.length > 100) {
-    const clean = val.replace(/^data:[^,]+,/, '')
+  const s = val.trim()
+  if (s.startsWith('data:')) return s
+  if (s.startsWith('http://') || s.startsWith('https://')) return s
+  if (s.startsWith('/')) return s
+  if (s.length > 100) {
+    const clean = s.replace(/^data:[^,]+,/, '')
     const mime = detectBase64Mime(clean)
     return `data:${mime};base64,${clean}`
   }
+  if (/\.(jpe?g|png|gif|webp|svg|avif)$/i.test(s)) return `/images/${s}`
   return null
 }
 
