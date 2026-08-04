@@ -1,7 +1,35 @@
 import { Request, Response } from "express";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import crypto from "crypto";
 import { prisma } from "../lib/prisma";
+
+// Verify pbkdf2 hashes produced by the old Python/Werkzeug backend
+// Format: pbkdf2:<base64-salt>:<base64-hash>  (legacy Werkzeug simple format)
+// Format: pbkdf2:<method>$<iterations>$<salt>$<hash>  (Werkzeug modern format)
+const verifyPbkdf2 = (password: string, stored: string): boolean => {
+  try {
+    const withoutPrefix = stored.replace(/^pbkdf2:/, '');
+    const parts = withoutPrefix.split(':');
+    // Legacy format: <base64-salt>:<base64-hash>
+    if (parts.length === 2) {
+      const salt = Buffer.from(parts[0], 'base64');
+      const storedHash = Buffer.from(parts[1], 'base64');
+      const derived = crypto.pbkdf2Sync(password, salt, 260000, storedHash.length, 'sha256');
+      return crypto.timingSafeEqual(derived, storedHash);
+    }
+    // Modern format: <method>$<iterations>$<salt>$<hash>
+    if (parts[0].includes('$')) {
+      const [method, iterStr, salt, storedHash] = parts[0].split('$');
+      const iterations = parseInt(iterStr, 10);
+      const derived = crypto.pbkdf2Sync(password, salt, iterations, 32, method || 'sha256');
+      return derived.toString('hex') === storedHash;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+};
 
 const getJwtSecret = () => process.env.JWT_SECRET || "your-secret-key";
 
@@ -98,7 +126,18 @@ export const loginUser = async (req: Request, res: Response) => {
     return res.status(401).json({ error: "Invalid email or password" });
   }
 
-  const isValid = await bcrypt.compare(password, user.password);
+  let isValid = false;
+  if (user.password.startsWith('pbkdf2:')) {
+    isValid = verifyPbkdf2(password, user.password);
+    if (isValid) {
+      // Migrate to bcrypt on successful login
+      const newHash = await bcrypt.hash(password, 10);
+      await prisma.user.update({ where: { id: user.id }, data: { password: newHash } });
+    }
+  } else {
+    isValid = await bcrypt.compare(password, user.password);
+  }
+
   if (!isValid) {
     return res.status(401).json({ error: "Invalid email or password" });
   }
