@@ -1,4 +1,5 @@
 import express from "express";
+import http from "http";
 import morgan from "morgan";
 import dotenv from "dotenv";
 import "express-async-errors";
@@ -63,6 +64,7 @@ app.use((err: any, req: express.Request, res: express.Response, next: express.Ne
   res.status(err.status || 500).json({ error: err.message || "Internal Server Error" });
 });
 
-app.listen(port, () => {
+const server = http.createServer({ maxHeaderSize: 32768 }, app);
+server.listen(port, () => {
   console.log(`Backend listening on http://localhost:${port}`);
 });

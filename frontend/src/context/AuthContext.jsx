@@ -2,6 +2,18 @@ import React, { createContext, useState, useEffect, useCallback, useRef } from '
 
 export const AuthContext = createContext()
 
+const sanitizeUser = (userData) => {
+  if (!userData || typeof userData !== 'object') return userData
+  const safe = { ...userData }
+  for (const key of ['profileImage', 'avatar', 'photo', 'image']) {
+    const val = safe[key]
+    if (val && typeof val === 'string' && val.length > 500 && !val.startsWith('http')) {
+      delete safe[key]
+    }
+  }
+  return safe
+}
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -22,12 +34,11 @@ export const AuthProvider = ({ children }) => {
         const userData = JSON.parse(userDataStr)
         // Ensure user data is valid
         if (userData && userData._id) {
-          // Strip large base64 profile images from stored user data to prevent 431 errors
-          if (userData.profileImage && userData.profileImage.length > 500 && !userData.profileImage.startsWith('http')) {
-            delete userData.profileImage
-            localStorage.setItem('fyt_user', JSON.stringify(userData))
+          const cleanData = sanitizeUser(userData)
+          if (JSON.stringify(cleanData) !== userDataStr) {
+            localStorage.setItem('fyt_user', JSON.stringify(cleanData))
           }
-          setUser(userData)
+          setUser(cleanData)
           setError(null)
         } else {
           localStorage.removeItem('fyt_user')
@@ -65,9 +76,10 @@ export const AuthProvider = ({ children }) => {
         throw new Error('Invalid user data')
       }
       
-      setUser(userData)
-      localStorage.setItem('fyt_user', JSON.stringify(userData))
-      localStorage.setItem('fyt_userId', userData.id || userData._id)
+      const cleanData = sanitizeUser(userData)
+      setUser(cleanData)
+      localStorage.setItem('fyt_user', JSON.stringify(cleanData))
+      localStorage.setItem('fyt_userId', cleanData.id || cleanData._id)
       
       return userData
     } catch (err) {
@@ -93,11 +105,7 @@ export const AuthProvider = ({ children }) => {
       console.error('Invalid user data for loginUser')
       return
     }
-    // Strip large base64 profileImage before storing to prevent 431 errors
-    const safeData = { ...userData }
-    if (safeData.profileImage && safeData.profileImage.length > 500 && !safeData.profileImage.startsWith('http')) {
-      delete safeData.profileImage
-    }
+    const safeData = sanitizeUser(userData)
     setUser(safeData)
     localStorage.setItem('fyt_user', JSON.stringify(safeData))
     localStorage.setItem('fyt_userId', safeData._id || safeData.id)
