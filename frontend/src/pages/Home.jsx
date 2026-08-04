@@ -272,11 +272,11 @@ const DestinationTypeSection = ({ navigate }) => {
         .dest-nav-icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
         /* Center header text across the full container; position nav controls to the right on desktop */
-        .dest-type-header { position: relative; }
+        .dest-type-header { position: relative; display: block; margin-bottom: 32px; }
         .dest-type-head-text { margin: 0 auto; max-width: 720px; text-align: center; padding: 0 48px; }
         .dest-nav-control { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); display: flex; gap: 8px; }
         @media (max-width: 640px) {
-          .dest-type-header { position: static; }
+          .dest-type-header { position: static; display: block; }
           .dest-type-head-text { padding: 0 24px; }
           .dest-nav-control { position: static; transform: none; justify-content: center; margin-top: 12px; }
         }
@@ -305,8 +305,8 @@ const DestinationTypeSection = ({ navigate }) => {
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px' }}>
         <div className="dest-type-header">
           <div className="dest-type-head-text">
-            <h2 style={{ fontFamily: FONT, fontSize: 'clamp(1.4rem,2vw,2rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.02em', margin: '0 0 4px', textAlign: 'center' }}>Explore by Destination Type</h2>
-            <p style={{ fontFamily: FONT, fontSize: '0.88rem', color: '#64748b', margin: 0, textAlign: 'center' }}>Find your perfect travel style from our curated categories.</p>
+            <h2 style={{ fontFamily: FONT, fontSize: 'clamp(1.5rem,2vw,2.2rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.02em', margin: 0, textAlign: 'center' }}>Explore by Destination Type</h2>
+            <p style={{ maxWidth: '720px', fontFamily: FONT, color: '#475569', fontSize: '1rem', lineHeight: 1.7, margin: '10px auto 0', textAlign: 'center' }}>Find your perfect travel style from our curated categories.</p>
           </div>
           <div className="dest-nav-control">
             <button
@@ -354,8 +354,8 @@ const DestinationTypeSection = ({ navigate }) => {
                   }}>
                     <Icon size={38} />
                   </div>
-                  <div style={{ fontFamily: FONT, fontSize: '0.82rem', fontWeight: 800, color: 'white', lineHeight: 1.3 }}>{item.title}</div>
-                  <div style={{ fontFamily: FONT, fontSize: '0.65rem', fontWeight: 600, color: 'rgba(255,255,255,0.9)', letterSpacing: '0.03em' }}>{DEST_TYPE_COUNTS[index]}+ destinations</div>
+                  <div style={{ fontFamily: FONT, fontSize: '0.95rem', fontWeight: 800, color: 'white', lineHeight: 1.3 }}>{item.title}</div>
+                  <div style={{ fontFamily: FONT, fontSize: '0.8rem', fontWeight: 600, color: 'rgba(255,255,255,0.95)', letterSpacing: '0.03em' }}>{DEST_TYPE_COUNTS[index]}+ destinations</div>
                 </button>
               )
             })}
@@ -378,8 +378,8 @@ const DestinationTypeSection = ({ navigate }) => {
                   <Icon size={20} />
                 </div>
                 <div>
-                  <div style={{ fontFamily: FONT, fontSize: '0.92rem', fontWeight: 800, color: '#0c1f32', marginBottom: '2px' }}>{feature.title}</div>
-                  <div style={{ fontFamily: FONT, fontSize: '0.72rem', color: 'rgba(12,31,50,0.85)', lineHeight: 1.5 }}>{feature.desc}</div>
+                  <div style={{ fontFamily: FONT, fontSize: '0.95rem', fontWeight: 800, color: '#0c1f32', marginBottom: '4px' }}>{feature.title}</div>
+                  <div style={{ fontFamily: FONT, fontSize: '0.82rem', color: 'rgba(12,31,50,0.85)', lineHeight: 1.6 }}>{feature.desc}</div>
                 </div>
               </div>
             )
