@@ -103,6 +103,13 @@ const run = async () => {
       durationDays: tour.durationDays ?? null,
       durationNights: tour.durationNights ?? null,
       maxParticipants: tour.maxParticipants ?? null,
+      imageUrl: tour.imageUrl ?? null,
+      coverimagae: tour.coverimagae ?? null,
+      tourImagesJson: tour.tourImagesJson
+        ? typeof tour.tourImagesJson === "string"
+          ? tour.tourImagesJson
+          : JSON.stringify(tour.tourImagesJson)
+        : null,
       status: tour.status ?? "active",
       featured: tour.featured ?? false,
       inclusions,

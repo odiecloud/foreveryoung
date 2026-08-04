@@ -1277,6 +1277,28 @@ const getImageSrcHome = (imageUrl) => {
   return null
 }
 
+const COUNTRY_IMG_HOME = {
+  'Rwanda': '/images/Rwanda.jpg', 'Kenya': '/images/Kenya.jpg',
+  'Tanzania': '/images/Tanzania.jpg', 'Ghana': '/images/Ghana.jpg',
+  'South Africa': '/images/Southafrica.jpg', 'Morocco': '/images/Morroco.jpg',
+  'Uganda': '/images/uganda.jpg', 'Nigeria': '/images/nollywood.jpg',
+  'Egypt': '/images/egypt.jpg', 'United States': '/images/united states.jpg',
+  'Canada': '/images/canada.jpg', 'Jamaica': '/images/jamaica.jpg',
+  'UAE': '/images/UAE.jpg', 'Qatar': '/images/qatar.jpg',
+  'Oman': '/images/oman.jpg', 'France': '/images/paris.jpg',
+}
+const CAT_IMG_HOME = {
+  adventure_tours:  '/images/Adventure Tours.jpg',
+  cultural_tours:   '/images/Cultural Exchanges.jpg',
+  city_break_tours: '/images/city breaks.jpg',
+  agro_tours:       '/images/agro tours.jpg',
+  cruises_tours:    '/images/Cruises.jpg',
+  rail_tours:       '/images/Rail Tours.jpg',
+  conference_tours: '/images/Conferences & Expos.jpg',
+  sports_tours:     '/images/Sports Tourism.jpg',
+  motorcoach_tours: '/images/Motorcoach Tours.jpg',
+}
+
 const resolveTourImageHome = (tour) => {
   const src = getImageSrcHome(tour.imageUrl) || getImageSrcHome(tour.coverimagae) || getImageSrcHome(tour.coverImage)
   if (src) return src
@@ -1284,10 +1306,17 @@ const resolveTourImageHome = (tour) => {
     const imgs = JSON.parse(tour.tourImagesJson || '[]')
     if (Array.isArray(imgs) && imgs.length > 0) {
       const first = imgs[0]
-      return getImageSrcHome(typeof first === 'string' ? first : first?.url || first?.src) || null
+      const resolved = getImageSrcHome(typeof first === 'string' ? first : first?.url || first?.src)
+      if (resolved) return resolved
     }
   } catch { /* ignore */ }
-  return null
+  // fallback by country then category
+  const country = tour.destinationCountry || tour.destination || ''
+  for (const [key, img] of Object.entries(COUNTRY_IMG_HOME)) {
+    if (country.toLowerCase().includes(key.toLowerCase())) return img
+  }
+  const cat = (tour.category || '').replace(/_tours$/, '') + '_tours'
+  return CAT_IMG_HOME[cat] || CAT_IMG_HOME[tour.category] || '/images/shai-pal-2z41T7DXDkU-unsplash.jpg'
 }
 
 const TourCardHome = ({ tour }) => {

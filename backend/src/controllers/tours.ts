@@ -3,6 +3,19 @@ import { prisma } from "../lib/prisma";
 
 const normalizeString = (value: string | undefined) => value?.toLowerCase() ?? "";
 
+// Strip raw base64 blobs from list responses — only keep URLs/data-URIs for cards
+const stripHeavyFields = (tour: any) => {
+  const t = { ...tour, _id: tour.id };
+  // If imageUrl is a raw base64 string (no data: prefix, very long), convert to data URI
+  if (t.imageUrl && !t.imageUrl.startsWith('http') && !t.imageUrl.startsWith('data:') && t.imageUrl.length > 200) {
+    t.imageUrl = `data:image/jpeg;base64,${t.imageUrl}`;
+  }
+  // tourImagesJson and coverimagae can be huge — omit from list, keep on detail
+  delete t.tourImagesJson;
+  delete t.coverimagae;
+  return t;
+};
+
 const allowedTourFields = new Set([
   'name', 'slug', 'description', 'shortDescription', 'longDescription', 'heroEyebrow',
   'heroTitle', 'heroDescription', 'itinerarySubtitle', 'destination', 'destinationCountry',
@@ -56,7 +69,7 @@ export const getTours = async (req: Request, res: Response) => {
       createdAt: "desc",
     },
   });
-  const mapped = tours.map(t => ({ ...t, _id: t.id }));
+  const mapped = tours.map(stripHeavyFields);
   res.json({ items: mapped, Count: mapped.length });
 };
 
@@ -85,8 +98,7 @@ export const getToursByCountry = async (req: Request, res: Response) => {
       createdAt: "desc",
     },
   });
-  const mapped = tours.map(t => ({ ...t, _id: t.id }));
-  res.json(mapped);
+  res.json(tours.map(stripHeavyFields));
 };
 
 export const getToursByRegion = async (req: Request, res: Response) => {
@@ -100,8 +112,7 @@ export const getToursByRegion = async (req: Request, res: Response) => {
       createdAt: "desc",
     },
   });
-  const mapped = tours.map(t => ({ ...t, _id: t.id }));
-  res.json(mapped);
+  res.json(tours.map(stripHeavyFields));
 };
 
 export const getToursByDestinationCountry = async (req: Request, res: Response) => {
@@ -116,8 +127,7 @@ export const getToursByDestinationCountry = async (req: Request, res: Response) 
     },
     take: 500,
   });
-  const mapped = tours.map(t => ({ ...t, _id: t.id }));
-  res.json(mapped);
+  res.json(tours.map(stripHeavyFields));
 };
 
 export const getToursByDestinationCountries = async (req: Request, res: Response) => {
@@ -139,8 +149,7 @@ export const getToursByDestinationCountries = async (req: Request, res: Response
     take: 500,
   });
 
-  const mapped = tours.map(t => ({ ...t, _id: t.id }));
-  res.json(mapped);
+  res.json(tours.map(stripHeavyFields));
 };
 
 export const getFeaturedTours = async (req: Request, res: Response) => {
@@ -149,7 +158,7 @@ export const getFeaturedTours = async (req: Request, res: Response) => {
     take: 50,
   });
 
-  const featuredTours = allTours.filter((tour) => tour.featured === true).map(t => ({ ...t, _id: t.id }));
+  const featuredTours = allTours.filter((tour) => tour.featured === true).map(stripHeavyFields);
   if (featuredTours.length > 0) {
     return res.json(featuredTours.slice(0, 12));
   }
@@ -157,7 +166,7 @@ export const getFeaturedTours = async (req: Request, res: Response) => {
   const fallback = allTours
     .sort((a, b) => (b.popularityScore ?? 0) - (a.popularityScore ?? 0))
     .slice(0, 12)
-    .map(t => ({ ...t, _id: t.id }));
+    .map(stripHeavyFields);
   res.json(fallback);
 };
 

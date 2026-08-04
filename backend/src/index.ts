@@ -64,7 +64,7 @@ app.use((err: any, req: express.Request, res: express.Response, next: express.Ne
   res.status(err.status || 500).json({ error: err.message || "Internal Server Error" });
 });
 
-const server = http.createServer({ maxHeaderSize: 32768 }, app);
+const server = http.createServer({ maxHeaderSize: 131072 }, app);
 server.listen(port, () => {
   console.log(`Backend listening on http://localhost:${port}`);
 });

@@ -34,11 +34,12 @@ const DURATIONS = [
 // ─── IMAGE RESOLUTION ENGINE ──────────────────────────────────────────────────
 const detectMime = (b64) => {
   try {
-    const h = atob(b64.slice(0, 16))
-    if (h.startsWith('\x89PNG'))                              return 'image/png'
-    if (h.startsWith('GIF8'))                                 return 'image/gif'
-    if (h.charCodeAt(0) === 0xFF && h.charCodeAt(1) === 0xD8) return 'image/jpeg'
-    if (h.startsWith('RIFF') && h.slice(8, 12) === 'WEBP')   return 'image/webp'
+    // slice must be multiple of 4 for atob to work cleanly
+    const h = atob(b64.slice(0, 24))
+    if (h.charCodeAt(0) === 0x89 && h.charCodeAt(1) === 0x50) return 'image/png'  // \x89P
+    if (h.startsWith('GIF8'))                                  return 'image/gif'
+    if (h.charCodeAt(0) === 0xFF && h.charCodeAt(1) === 0xD8)  return 'image/jpeg'
+    if (h.startsWith('RIFF') && h.slice(8, 12) === 'WEBP')    return 'image/webp'
   } catch { /* ignore */ }
   return 'image/jpeg'
 }
@@ -50,13 +51,57 @@ const getImageSrc = (imageUrl) => {
   if (s.startsWith('http://') || s.startsWith('https://')) return s
   if (s.startsWith('/')) return s
   if (s.length > 100) {
+    // raw base64 (no data: prefix) — strip any accidental prefix then wrap
     const clean = s.replace(/^data:[^,]+,/, '')
     const mime = detectMime(clean)
     return `data:${mime};base64,${clean}`
   }
   // plain filename — serve from /images/
-  if (/\.(jpe?g|png|gif|webp|svg|avif)$/i.test(s)) return `/images/${s}`
+  if (/\.(jpe?g|png|gif|webp|svg|avif)$/i.test(s)) return `/images/${encodeURIComponent(s)}`
   return null
+}
+
+// ─── FALLBACK IMAGE BY COUNTRY / CATEGORY ────────────────────────────────────
+// Filenames with spaces must be percent-encoded so the browser can load them
+const COUNTRY_IMG = {
+  'Rwanda':        '/images/Rwanda.jpg',
+  'Kenya':         '/images/Kenya.jpg',
+  'Tanzania':      '/images/Tanzania.jpg',
+  'Ghana':         '/images/Ghana.jpg',
+  'South Africa':  '/images/Southafrica.jpg',
+  'Morocco':       '/images/Morroco.jpg',
+  'Uganda':        '/images/uganda.jpg',
+  'Nigeria':       '/images/nollywood.jpg',
+  'Egypt':         '/images/egypt.jpg',
+  'United States': '/images/united%20states.jpg',
+  'Canada':        '/images/canada.jpg',
+  'Jamaica':       '/images/jamaica.jpg',
+  'UAE':           '/images/UAE.jpg',
+  'Qatar':         '/images/qatar.jpg',
+  'Oman':          '/images/oman.jpg',
+  'France':        '/images/paris.jpg',
+  'Europe':        '/images/europe.jpg',
+  'Asia':          '/images/asia.jpg',
+  'Caribbean':     '/images/caribbean.jpg',
+}
+const CAT_IMG = {
+  adventure_tours:  '/images/Adventure%20Tours.jpg',
+  cultural_tours:   '/images/Cultural%20Exchanges.jpg',
+  city_break_tours: '/images/city%20breaks.jpg',
+  agro_tours:       '/images/agro%20tours.jpg',
+  cruises_tours:    '/images/Cruises.jpg',
+  rail_tours:       '/images/Rail%20Tours.jpg',
+  conference_tours: '/images/Conferences%20%26%20Expos.jpg',
+  sports_tours:     '/images/Sports%20Tourism.jpg',
+  motorcoach_tours: '/images/Motorcoach%20Tours.jpg',
+}
+const getFallbackImage = (tour) => {
+  const country = tour.destinationCountry || tour.destination || ''
+  for (const [key, img] of Object.entries(COUNTRY_IMG)) {
+    if (country.toLowerCase().includes(key.toLowerCase())) return img
+  }
+  const cat = normaliseCat(tour.category)
+  return CAT_IMG[cat] || '/images/shai-pal-2z41T7DXDkU-unsplash.jpg'
 }
 
 const resolveImage = (tour) => {
@@ -68,10 +113,11 @@ const resolveImage = (tour) => {
     if (Array.isArray(imgs) && imgs.length > 0) {
       const first = imgs[0]
       const candidate = typeof first === 'string' ? first : first?.url || first?.src
-      return getImageSrc(candidate) || null
+      const resolved = getImageSrc(candidate)
+      if (resolved) return resolved
     }
   } catch { /* ignore */ }
-  return null
+  return getFallbackImage(tour)
 }
 
 // ─── CATEGORY NORMALISER ──────────────────────────────────────────────────────
