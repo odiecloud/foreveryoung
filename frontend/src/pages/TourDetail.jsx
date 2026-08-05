@@ -12,8 +12,13 @@ const getImageSrc = (imageUrl) => {
   if (!imageUrl || typeof imageUrl !== 'string') return null
   const s = imageUrl.trim()
   if (s.startsWith('data:') || s.startsWith('http://') || s.startsWith('https://')) return s
+  if (s.length > 100) {
+    const clean = s.replace(/^data:[^,]+,/, '')
+    if (/^[A-Za-z0-9+/=\r\n]+$/.test(clean)) {
+      return s.startsWith('data:') ? s : `data:image/jpeg;base64,${clean}`
+    }
+  }
   if (s.startsWith('/')) return s
-  if (s.length > 100) return `data:image/jpeg;base64,${s.replace(/^data:[^,]+,/, '')}`
   if (/\.(jpe?g|png|gif|webp|svg|avif)$/i.test(s)) return `/images/${s}`
   return null
 }
@@ -206,7 +211,7 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
   }
   const imgSrc = resolveTourImage(tour.imageUrl) || resolveTourImage(tour.coverimagae) || resolveTourImage(tour.coverImage) || resolveTourImage(tour.heroImage)
   const galleryImages = (() => {
-    const rawSources = [tour.gallery, tour.tourImagesJson, tour.images, tour.heroGallery]
+    const rawSources = [tour.gallery, tour.tourImagesJson, tour.images, tour.galleryImages, tour.heroGallery, tour.image]
     const items = []
     for (const raw of rawSources) {
       if (!raw) continue
