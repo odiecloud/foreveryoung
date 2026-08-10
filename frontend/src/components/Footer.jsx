@@ -1,7 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { HiPhone, HiMail, HiLocationMarker } from 'react-icons/hi'
-import { Facebook, Instagram, Linkedin, Twitter, Youtube } from 'lucide-react'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 const BG = '#0d1f2d'

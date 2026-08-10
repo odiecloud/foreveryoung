@@ -7,7 +7,7 @@ import { buildCountryPageUrl } from '../utils/subdomain'
 const FONT = "'Inter', system-ui, sans-serif"
 
 const DESTINATIONS = [
-  { type: 'continent', name: 'Africa',          path: '/discover/africa',          img: '/images/africa.jpg' },
+  { type: 'continent', name: 'Africa',          path: '/discover/africa',          img: '/images/damian-patkowski-T-LfvX-7IVg-unsplash.jpg' },
   { type: 'continent', name: 'Asia',             path: '/discover/asia',             img: '/images/christian-joudrey-9bdt03k4ujw-unsplash.jpg' },
   { type: 'continent', name: 'Asia Pacific',     path: '/discover/oceania',          img: '/images/philip-davis-D36S9FOHl-g-unsplash.jpg' },
   { type: 'continent', name: 'Caribbean',        path: '/discover/caribbean',        img: '/images/stlucia.jpg' },

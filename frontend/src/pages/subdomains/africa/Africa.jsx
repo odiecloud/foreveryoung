@@ -23,7 +23,7 @@ const Africa = () => (
     regionSlug="africa"
     regionName="Africa"
     tagline="The world's most extraordinary continent — ancient kingdoms, wild savannas, vibrant cities, and cultures that have shaped humanity for millennia."
-    heroImage="/images/africa.jpg"
+    heroImage="/images/damian-patkowski-T-LfvX-7IVg-unsplash.jpg"
     staticCountries={countries}
     whyItems={whyItems}
     countryNames={['Rwanda', 'Kenya', 'Tanzania', 'Ghana', 'South Africa', 'Morocco', 'Uganda', 'Nigeria', 'Egypt']}

@@ -26,46 +26,46 @@ const TOUR_CATEGORIES = [
 // ── PER-COUNTRY REGIONS ──────────────────────────────────────────
 const COUNTRY_REGIONS = {
   'visit-rw': [
-    { name: 'Kigali',    img: '/images/Rwanda.jpg',   desc: 'The vibrant capital — one of Africa\'s cleanest cities, with world-class restaurants, museums, and the powerful Kigali Genocide Memorial.' },
-    { name: 'Volcanoes', img: '/images/Rwanda.jpg',   desc: 'Home to Volcanoes National Park — the gateway to mountain gorilla trekking and the Virunga volcanic chain.' },
-    { name: 'Akagera',   img: '/images/Rwanda.jpg',   desc: 'Rwanda\'s only savanna park — Big Five safaris, hippo-filled lakes, and dramatic landscapes bordering Tanzania.' },
-    { name: 'Nyungwe',   img: '/images/Rwanda.jpg',   desc: 'Ancient montane rainforest — chimpanzee trekking, canopy walks, and over 300 bird species in pristine wilderness.' },
-    { name: 'Lake Kivu', img: '/images/Rwanda.jpg',   desc: 'Stunning freshwater lake on the Congo border — kayaking, island hopping, and lakeside resorts in a breathtaking setting.' },
+    { name: 'Kigali', img: '/images/Rwanda.jpg', desc: 'The vibrant capital — one of Africa\'s cleanest cities, with world-class restaurants, museums, and the powerful Kigali Genocide Memorial.' },
+    { name: 'Volcanoes', img: '/images/Rwanda.jpg', desc: 'Home to Volcanoes National Park — the gateway to mountain gorilla trekking and the Virunga volcanic chain.' },
+    { name: 'Akagera', img: '/images/Rwanda.jpg', desc: 'Rwanda\'s only savanna park — Big Five safaris, hippo-filled lakes, and dramatic landscapes bordering Tanzania.' },
+    { name: 'Nyungwe', img: '/images/Rwanda.jpg', desc: 'Ancient montane rainforest — chimpanzee trekking, canopy walks, and over 300 bird species in pristine wilderness.' },
+    { name: 'Lake Kivu', img: '/images/Rwanda.jpg', desc: 'Stunning freshwater lake on the Congo border — kayaking, island hopping, and lakeside resorts in a breathtaking setting.' },
   ],
   'visit-ke': [
-    { name: 'Nairobi',        img: '/images/Kenya.jpg', desc: 'The vibrant capital — safari gateway, world-class dining, and the only national park within a major city.' },
-    { name: 'Maasai Mara',   img: '/images/Kenya.jpg', desc: 'Kenya\'s most iconic reserve — home to the Great Migration and the Big Five year-round.' },
-    { name: 'Amboseli',      img: '/images/Kenya.jpg', desc: 'Iconic Kilimanjaro views framing vast elephant herds — one of Africa\'s most photographed landscapes.' },
-    { name: 'Diani Coast',   img: '/images/Kenya.jpg', desc: 'Pristine Indian Ocean beaches — snorkeling, diving, and luxury beach resorts south of Mombasa.' },
-    { name: 'Samburu',       img: '/images/Kenya.jpg', desc: 'Remote northern frontier — rare species like Grevy\'s zebra, reticulated giraffe, and Somali ostrich.' },
+    { name: 'Nairobi', img: '/images/Kenya.jpg', desc: 'The vibrant capital — safari gateway, world-class dining, and the only national park within a major city.' },
+    { name: 'Maasai Mara', img: '/images/Kenya.jpg', desc: 'Kenya\'s most iconic reserve — home to the Great Migration and the Big Five year-round.' },
+    { name: 'Amboseli', img: '/images/Kenya.jpg', desc: 'Iconic Kilimanjaro views framing vast elephant herds — one of Africa\'s most photographed landscapes.' },
+    { name: 'Diani Coast', img: '/images/Kenya.jpg', desc: 'Pristine Indian Ocean beaches — snorkeling, diving, and luxury beach resorts south of Mombasa.' },
+    { name: 'Samburu', img: '/images/Kenya.jpg', desc: 'Remote northern frontier — rare species like Grevy\'s zebra, reticulated giraffe, and Somali ostrich.' },
   ],
   'visit-tz': [
-    { name: 'Serengeti',     img: '/images/Tanzania.jpg', desc: 'The world\'s greatest wildlife spectacle — endless plains, the Big Five, and the annual Great Migration.' },
-    { name: 'Zanzibar',      img: '/images/Tanzania.jpg', desc: 'Spice island paradise — turquoise waters, coral reefs, and the UNESCO-listed Stone Town.' },
-    { name: 'Kilimanjaro',   img: '/images/Tanzania.jpg', desc: 'Africa\'s highest peak at 5,895m — a bucket-list climb through five distinct ecological zones.' },
-    { name: 'Ngorongoro',    img: '/images/Tanzania.jpg', desc: 'The world\'s largest intact volcanic caldera — a natural enclosure sheltering 30,000+ animals.' },
-    { name: 'Selous',        img: '/images/Tanzania.jpg', desc: 'Africa\'s largest game reserve — remote, wild, and home to more elephants than anywhere on the continent.' },
+    { name: 'Serengeti', img: '/images/Tanzania.jpg', desc: 'The world\'s greatest wildlife spectacle — endless plains, the Big Five, and the annual Great Migration.' },
+    { name: 'Zanzibar', img: '/images/Tanzania.jpg', desc: 'Spice island paradise — turquoise waters, coral reefs, and the UNESCO-listed Stone Town.' },
+    { name: 'Kilimanjaro', img: '/images/Tanzania.jpg', desc: 'Africa\'s highest peak at 5,895m — a bucket-list climb through five distinct ecological zones.' },
+    { name: 'Ngorongoro', img: '/images/Tanzania.jpg', desc: 'The world\'s largest intact volcanic caldera — a natural enclosure sheltering 30,000+ animals.' },
+    { name: 'Selous', img: '/images/Tanzania.jpg', desc: 'Africa\'s largest game reserve — remote, wild, and home to more elephants than anywhere on the continent.' },
   ],
   'visit-gh': [
-    { name: 'Accra',         img: '/images/Ghana.jpg', desc: 'Dynamic capital city — Afrobeats culture, vibrant markets, art galleries, and incredible street food.' },
-    { name: 'Cape Coast',    img: '/images/Ghana.jpg', desc: 'UNESCO Heritage coastline — historic slave castles, Kakum canopy walk, and pristine beaches.' },
-    { name: 'Kumasi',        img: '/images/Ghana.jpg', desc: 'Heart of the Ashanti Kingdom — traditional crafts, kente weaving, and the Kejetia Market.' },
-    { name: 'Volta Region',  img: '/images/Ghana.jpg', desc: 'Breathtaking landscapes — waterfalls, Lake Volta, and the Wli Falls, Ghana\'s highest waterfall.' },
-    { name: 'Northern Ghana',img: '/images/Ghana.jpg', desc: 'Mole National Park, mud-brick mosques, and the ancient Larabanga Mosque — Ghana\'s oldest.' },
+    { name: 'Accra', img: '/images/Ghana.jpg', desc: 'Dynamic capital city — Afrobeats culture, vibrant markets, art galleries, and incredible street food.' },
+    { name: 'Cape Coast', img: '/images/Ghana.jpg', desc: 'UNESCO Heritage coastline — historic slave castles, Kakum canopy walk, and pristine beaches.' },
+    { name: 'Kumasi', img: '/images/Ghana.jpg', desc: 'Heart of the Ashanti Kingdom — traditional crafts, kente weaving, and the Kejetia Market.' },
+    { name: 'Volta Region', img: '/images/Ghana.jpg', desc: 'Breathtaking landscapes — waterfalls, Lake Volta, and the Wli Falls, Ghana\'s highest waterfall.' },
+    { name: 'Northern Ghana', img: '/images/Ghana.jpg', desc: 'Mole National Park, mud-brick mosques, and the ancient Larabanga Mosque — Ghana\'s oldest.' },
   ],
   'visit-za': [
-    { name: 'Cape Town',     img: '/images/Southafrica.jpg', desc: 'One of the world\'s most beautiful cities — Table Mountain, Boulders Beach penguins, and the Cape Winelands.' },
-    { name: 'Kruger',        img: '/images/Southafrica.jpg', desc: 'Africa\'s premier safari destination — 20,000 sq km of Big Five wilderness.' },
-    { name: 'Garden Route',  img: '/images/Southafrica.jpg', desc: 'South Africa\'s most scenic coastal drive — forests, lagoons, whale watching, and charming towns.' },
-    { name: 'Johannesburg',  img: '/images/Southafrica.jpg', desc: 'The economic powerhouse — Soweto, Apartheid Museum, and a world-class food and arts scene.' },
-    { name: 'Drakensberg',   img: '/images/Southafrica.jpg', desc: 'The Dragon Mountains — spectacular hiking, ancient San rock art, and breathtaking amphitheatre views.' },
+    { name: 'Cape Town', img: '/images/Southafrica.jpg', desc: 'One of the world\'s most beautiful cities — Table Mountain, Boulders Beach penguins, and the Cape Winelands.' },
+    { name: 'Kruger', img: '/images/Southafrica.jpg', desc: 'Africa\'s premier safari destination — 20,000 sq km of Big Five wilderness.' },
+    { name: 'Garden Route', img: '/images/Southafrica.jpg', desc: 'South Africa\'s most scenic coastal drive — forests, lagoons, whale watching, and charming towns.' },
+    { name: 'Johannesburg', img: '/images/Southafrica.jpg', desc: 'The economic powerhouse — Soweto, Apartheid Museum, and a world-class food and arts scene.' },
+    { name: 'Drakensberg', img: '/images/Southafrica.jpg', desc: 'The Dragon Mountains — spectacular hiking, ancient San rock art, and breathtaking amphitheatre views.' },
   ],
   'visit-ma': [
-    { name: 'Marrakech',     img: '/images/Morroco.jpg', desc: 'The Red City — legendary Jemaa el-Fna square, labyrinthine souks, and stunning riads.' },
-    { name: 'Fes',           img: '/images/Morroco.jpg', desc: 'The world\'s largest car-free urban area — medieval alleyways, famous tanneries, and historic madrasas.' },
+    { name: 'Marrakech', img: '/images/Morroco.jpg', desc: 'The Red City — legendary Jemaa el-Fna square, labyrinthine souks, and stunning riads.' },
+    { name: 'Fes', img: '/images/Morroco.jpg', desc: 'The world\'s largest car-free urban area — medieval alleyways, famous tanneries, and historic madrasas.' },
     { name: 'Sahara Desert', img: '/images/Morroco.jpg', desc: 'Golden dunes of Erg Chebbi — camel treks, desert camps, and unforgettable Saharan sunrises.' },
-    { name: 'Chefchaouen',   img: '/images/Morroco.jpg', desc: 'The legendary Blue City — a dreamlike medina painted in shades of blue in the Rif Mountains.' },
-    { name: 'Essaouira',     img: '/images/Morroco.jpg', desc: 'Windswept Atlantic coastal city — Portuguese ramparts, vibrant arts scene, and fresh seafood.' },
+    { name: 'Chefchaouen', img: '/images/Morroco.jpg', desc: 'The legendary Blue City — a dreamlike medina painted in shades of blue in the Rif Mountains.' },
+    { name: 'Essaouira', img: '/images/Morroco.jpg', desc: 'Windswept Atlantic coastal city — Portuguese ramparts, vibrant arts scene, and fresh seafood.' },
   ],
   'visit-ca': [
     { name: 'Montreal', img: '/images/Montreal.jpg', desc: 'Canada\'s vibrant French-speaking metropolis — historic Old Montreal, world-class dining, and festivals year-round.' },
@@ -82,25 +82,25 @@ const COUNTRY_REGIONS = {
     { name: 'San Francisco', img: 'https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=800&q=80', desc: 'Golden Gate views, historic trams, vibrant neighborhoods, and Pacific coast road trip departures.' },
   ],
   'visit-ug': [
-    { name: 'Bwindi',        img: '/images/ajaaibu-91xw4_T51mE-unsplash.jpg', desc: 'Impenetrable Forest — home to almost half the world\'s remaining mountain gorillas.' },
-    { name: 'Jinja',         img: '/images/ajaaibu-91xw4_T51mE-unsplash.jpg', desc: 'Source of the Nile — world-class white-water rafting, kayaking, and bungee jumping.' },
-    { name: 'Queen Elizabeth',img: '/images/ajaaibu-91xw4_T51mE-unsplash.jpg', desc: 'Famous for tree-climbing lions and massive hippo pods along the Kazinga Channel.' },
+    { name: 'Bwindi', img: '/images/ajaaibu-91xw4_T51mE-unsplash.jpg', desc: 'Impenetrable Forest — home to almost half the world\'s remaining mountain gorillas.' },
+    { name: 'Jinja', img: '/images/ajaaibu-91xw4_T51mE-unsplash.jpg', desc: 'Source of the Nile — world-class white-water rafting, kayaking, and bungee jumping.' },
+    { name: 'Queen Elizabeth', img: '/images/ajaaibu-91xw4_T51mE-unsplash.jpg', desc: 'Famous for tree-climbing lions and massive hippo pods along the Kazinga Channel.' },
     { name: 'Kibale Forest', img: '/images/ajaaibu-91xw4_T51mE-unsplash.jpg', desc: 'The world\'s best place to trek chimpanzees — 13 primate species in tropical paradise.' },
-    { name: 'Kampala',       img: '/images/ajaaibu-91xw4_T51mE-unsplash.jpg', desc: 'Uganda\'s vibrant capital — seven hills, bustling markets, and a thriving food and nightlife scene.' },
+    { name: 'Kampala', img: '/images/ajaaibu-91xw4_T51mE-unsplash.jpg', desc: 'Uganda\'s vibrant capital — seven hills, bustling markets, and a thriving food and nightlife scene.' },
   ],
   'visit-ng': [
-    { name: 'Lagos',         img: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg', desc: 'Africa\'s largest city — relentless energy, world-class restaurants, beaches, art, and nightlife.' },
-    { name: 'Abuja',         img: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg', desc: 'The planned capital — striking modernist architecture, the National Mosque, and Aso Rock.' },
-    { name: 'Calabar',       img: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg', desc: 'Host of West Africa\'s biggest street party — the Calabar Festival every December.' },
-    { name: 'Yankari',       img: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg', desc: 'Nigeria\'s premier safari park — elephants, baboons, and warm natural spring pools.' },
-    { name: 'Benin City',    img: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg', desc: 'Ancient Benin Kingdom — world-famous bronze sculptures and a rich royal heritage.' },
+    { name: 'Lagos', img: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg', desc: 'Africa\'s largest city — relentless energy, world-class restaurants, beaches, art, and nightlife.' },
+    { name: 'Abuja', img: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg', desc: 'The planned capital — striking modernist architecture, the National Mosque, and Aso Rock.' },
+    { name: 'Calabar', img: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg', desc: 'Host of West Africa\'s biggest street party — the Calabar Festival every December.' },
+    { name: 'Yankari', img: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg', desc: 'Nigeria\'s premier safari park — elephants, baboons, and warm natural spring pools.' },
+    { name: 'Benin City', img: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg', desc: 'Ancient Benin Kingdom — world-famous bronze sculptures and a rich royal heritage.' },
   ],
   'visit-eg': [
-    { name: 'Cairo',         img: 'https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=800&q=80', desc: 'The City of a Thousand Minarets — the Pyramids of Giza, Egyptian Museum, and Khan el-Khalili bazaar.' },
-    { name: 'Luxor',         img: 'https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=800&q=80', desc: 'The world\'s greatest open-air museum — Karnak, Valley of the Kings, and Hatshepsut\'s temple.' },
-    { name: 'Aswan',         img: 'https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=800&q=80', desc: 'Nubian culture, Abu Simbel temples, and the High Dam on the banks of the Nile.' },
+    { name: 'Cairo', img: 'https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=800&q=80', desc: 'The City of a Thousand Minarets — the Pyramids of Giza, Egyptian Museum, and Khan el-Khalili bazaar.' },
+    { name: 'Luxor', img: 'https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=800&q=80', desc: 'The world\'s greatest open-air museum — Karnak, Valley of the Kings, and Hatshepsut\'s temple.' },
+    { name: 'Aswan', img: 'https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=800&q=80', desc: 'Nubian culture, Abu Simbel temples, and the High Dam on the banks of the Nile.' },
     { name: 'Red Sea Coast', img: 'https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=800&q=80', desc: 'Hurghada and Sharm el-Sheikh — world-class coral reefs, crystal waters, and luxury beach resorts.' },
-    { name: 'Alexandria',    img: 'https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=800&q=80', desc: 'The Mediterranean jewel — ancient library, Catacombs of Kom el Shoqafa, and Qaitbay Citadel.' },
+    { name: 'Alexandria', img: 'https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=800&q=80', desc: 'The Mediterranean jewel — ancient library, Catacombs of Kom el Shoqafa, and Qaitbay Citadel.' },
   ],
 }
 
@@ -287,7 +287,7 @@ const COUNTRY_FOOD = {
     ],
   },
   'visit-us': {
-    overview: 'American cuisine is a bold mash-up of regional classics — from Southern barbecue and Tex-Mex to New England seafood and West Coast fusion.' ,
+    overview: 'American cuisine is a bold mash-up of regional classics — from Southern barbecue and Tex-Mex to New England seafood and West Coast fusion.',
     dishes: [
       { emoji: '🍔', name: 'Classic Burger', desc: 'Juicy burgers with hand-cut fries — America\'s universally loved comfort food served in diners and fine restaurants alike.' },
       { emoji: '🥓', name: 'Barbecue', desc: 'Slow-smoked ribs, brisket, and pulled pork from Texas, Carolina, and Kansas City — each region has its own legendary style.' },
@@ -405,7 +405,7 @@ const COUNTRY_CLIMATE = {
     tip: 'Pack layers year-round — Quebec weather can change quickly. Winter visitors should bring warm boots, a parka, and waterproof gloves for outdoor walking tours.',
   },
   'visit-us': {
-    overview: 'The United States covers every climate from snowy Alaska to sunny Florida, but the best travel windows are spring and fall for cross-country exploration.' ,
+    overview: 'The United States covers every climate from snowy Alaska to sunny Florida, but the best travel windows are spring and fall for cross-country exploration.',
     seasons: [
       { name: 'Spring', months: 'Apr – Jun', emoji: '🌸', desc: 'Blossoms, comfortable temperatures, and ideal conditions for city sightseeing and national parks from California to the Northeast.' },
       { name: 'Summer', months: 'Jul – Aug', emoji: '☀️', desc: 'Peak travel season with warm beaches, busy cities, and perfect national park weather in the northern states.' },
@@ -449,81 +449,81 @@ const COUNTRY_CLIMATE = {
 // ── PER-COUNTRY TRAVEL INFO ─────────────────────────────────────────────────
 const COUNTRY_TRAVEL_INFO = {
   'visit-rw': {
-    visa:     { flag: '🛂', title: 'Visa', info: 'Visa on arrival available for most nationalities. E-visa available online at migration.gov.rw. East African citizens enter visa-free. Gorilla trekking permits must be booked separately in advance.' },
+    visa: { flag: '🛂', title: 'Visa', info: 'Visa on arrival available for most nationalities. E-visa available online at migration.gov.rw. East African citizens enter visa-free. Gorilla trekking permits must be booked separately in advance.' },
     currency: { flag: '💵', title: 'Currency', info: 'Rwandan Franc (RWF). USD widely accepted in hotels and lodges. ATMs available in Kigali and major towns. Credit cards accepted at upscale establishments. Carry cash for rural areas.' },
-    safety:   { flag: '🛡️', title: 'Safety', info: 'Rwanda is one of Africa\'s safest countries. Kigali consistently ranks as the cleanest and safest city on the continent. Low crime rate. Plastic bags are banned — do not bring them into the country.' },
+    safety: { flag: '🛡️', title: 'Safety', info: 'Rwanda is one of Africa\'s safest countries. Kigali consistently ranks as the cleanest and safest city on the continent. Low crime rate. Plastic bags are banned — do not bring them into the country.' },
     language: { flag: '🗣️', title: 'Language', info: 'Kinyarwanda is the national language. English and French are official languages. English is widely spoken in Kigali, hotels, and tourist areas. Basic Kinyarwanda phrases are warmly appreciated.' },
-    health:   { flag: '🏥', title: 'Health', info: 'Yellow fever vaccination required. Malaria prophylaxis recommended for all regions. Altitude sickness possible in Volcanoes National Park (2,400m+). Drink bottled water. Travel insurance strongly recommended.' },
+    health: { flag: '🏥', title: 'Health', info: 'Yellow fever vaccination required. Malaria prophylaxis recommended for all regions. Altitude sickness possible in Volcanoes National Park (2,400m+). Drink bottled water. Travel insurance strongly recommended.' },
   },
   'visit-ke': {
-    visa:     { flag: '🛂', title: 'Visa', info: 'Kenya operates an eTA (Electronic Travel Authorisation) system — apply online before travel at etakenya.go.ke. East African Community citizens enter visa-free. Most nationalities approved within 72 hours.' },
+    visa: { flag: '🛂', title: 'Visa', info: 'Kenya operates an eTA (Electronic Travel Authorisation) system — apply online before travel at etakenya.go.ke. East African Community citizens enter visa-free. Most nationalities approved within 72 hours.' },
     currency: { flag: '💵', title: 'Currency', info: 'Kenyan Shilling (KES). USD widely accepted in safari lodges and tourist areas. M-Pesa mobile money is ubiquitous. ATMs available in all major cities. Forex bureaus offer better rates than airport exchanges.' },
-    safety:   { flag: '🛡️', title: 'Safety', info: 'Nairobi requires standard urban precautions — avoid displaying valuables and use reputable taxis. Safari areas are very safe. Northern border regions near Somalia and Ethiopia require caution. Check travel advisories.' },
+    safety: { flag: '🛡️', title: 'Safety', info: 'Nairobi requires standard urban precautions — avoid displaying valuables and use reputable taxis. Safari areas are very safe. Northern border regions near Somalia and Ethiopia require caution. Check travel advisories.' },
     language: { flag: '🗣️', title: 'Language', info: 'Kiswahili and English are official languages. English is widely spoken in business, tourism, and education. Learning a few Swahili phrases (Jambo! Asante!) will earn you warm smiles everywhere.' },
-    health:   { flag: '🏥', title: 'Health', info: 'Yellow fever certificate required if arriving from endemic countries. Malaria prophylaxis essential for safari areas. Typhoid and hepatitis A vaccinations recommended. Drink bottled water. Comprehensive travel insurance required.' },
+    health: { flag: '🏥', title: 'Health', info: 'Yellow fever certificate required if arriving from endemic countries. Malaria prophylaxis essential for safari areas. Typhoid and hepatitis A vaccinations recommended. Drink bottled water. Comprehensive travel insurance required.' },
   },
   'visit-tz': {
-    visa:     { flag: '🛂', title: 'Visa', info: 'Tourist visa required for most nationalities — apply online at eservices.immigration.go.tz or on arrival at major entry points. Zanzibar uses the same visa as mainland Tanzania. East African citizens enter visa-free.' },
+    visa: { flag: '🛂', title: 'Visa', info: 'Tourist visa required for most nationalities — apply online at eservices.immigration.go.tz or on arrival at major entry points. Zanzibar uses the same visa as mainland Tanzania. East African citizens enter visa-free.' },
     currency: { flag: '💵', title: 'Currency', info: 'Tanzanian Shilling (TZS). USD widely accepted in tourist areas and for park fees. Zanzibar accepts USD freely. ATMs available in Dar es Salaam, Arusha, and Stone Town. Carry cash for remote areas.' },
-    safety:   { flag: '🛡️', title: 'Safety', info: 'Tanzania is generally safe for tourists. Zanzibar is very safe. Dar es Salaam requires standard city precautions. Petty theft can occur in busy markets. Safari areas are extremely safe. Avoid walking alone at night in cities.' },
+    safety: { flag: '🛡️', title: 'Safety', info: 'Tanzania is generally safe for tourists. Zanzibar is very safe. Dar es Salaam requires standard city precautions. Petty theft can occur in busy markets. Safari areas are extremely safe. Avoid walking alone at night in cities.' },
     language: { flag: '🗣️', title: 'Language', info: 'Kiswahili is the national language and one of Africa\'s great lingua francas. English is widely spoken in tourism and business. On Zanzibar, Arabic influence is strong. Learning basic Swahili is easy and rewarding.' },
-    health:   { flag: '🏥', title: 'Health', info: 'Yellow fever certificate required if arriving from endemic countries. Malaria prophylaxis essential — Tanzania is high-risk. Kilimanjaro climbers should acclimatise properly. Drink bottled water. Comprehensive travel insurance essential.' },
+    health: { flag: '🏥', title: 'Health', info: 'Yellow fever certificate required if arriving from endemic countries. Malaria prophylaxis essential — Tanzania is high-risk. Kilimanjaro climbers should acclimatise properly. Drink bottled water. Comprehensive travel insurance essential.' },
   },
   'visit-gh': {
-    visa:     { flag: '🛂', title: 'Visa', info: 'Visa on arrival available for most nationalities at Kotoka International Airport. ECOWAS citizens enter visa-free. Ghana Card required for Ghanaian diaspora. Apply for e-visa at ghanaimmigration.gov.gh before travel.' },
+    visa: { flag: '🛂', title: 'Visa', info: 'Visa on arrival available for most nationalities at Kotoka International Airport. ECOWAS citizens enter visa-free. Ghana Card required for Ghanaian diaspora. Apply for e-visa at ghanaimmigration.gov.gh before travel.' },
     currency: { flag: '💵', title: 'Currency', info: 'Ghanaian Cedi (GHS). USD and GBP can be exchanged at forex bureaus (better rates than banks). ATMs widely available in Accra and major cities. Mobile money (MTN MoMo) is widely used. Carry local currency for markets.' },
-    safety:   { flag: '🛡️', title: 'Safety', info: 'Ghana is one of West Africa\'s most stable and safe countries. Accra is generally safe with standard urban precautions. Avoid displaying expensive items. Northern regions near Burkina Faso border require caution. Check current advisories.' },
+    safety: { flag: '🛡️', title: 'Safety', info: 'Ghana is one of West Africa\'s most stable and safe countries. Accra is generally safe with standard urban precautions. Avoid displaying expensive items. Northern regions near Burkina Faso border require caution. Check current advisories.' },
     language: { flag: '🗣️', title: 'Language', info: 'English is the official language and widely spoken across the country. Over 80 local languages including Twi, Ga, Ewe, and Hausa. Twi is the most widely spoken local language — "Akwaaba" means welcome!' },
-    health:   { flag: '🏥', title: 'Health', info: 'Yellow fever vaccination required. Malaria prophylaxis essential — Ghana is high-risk. Typhoid and hepatitis A vaccinations recommended. Drink bottled water only. Comprehensive travel insurance strongly recommended.' },
+    health: { flag: '🏥', title: 'Health', info: 'Yellow fever vaccination required. Malaria prophylaxis essential — Ghana is high-risk. Typhoid and hepatitis A vaccinations recommended. Drink bottled water only. Comprehensive travel insurance strongly recommended.' },
   },
   'visit-za': {
-    visa:     { flag: '🛂', title: 'Visa', info: 'Visa-free entry for citizens of most Western countries, EU, and Commonwealth nations for up to 90 days. Apply for a visa at the nearest South African embassy if required. Passport must be valid for 30 days beyond departure.' },
+    visa: { flag: '🛂', title: 'Visa', info: 'Visa-free entry for citizens of most Western countries, EU, and Commonwealth nations for up to 90 days. Apply for a visa at the nearest South African embassy if required. Passport must be valid for 30 days beyond departure.' },
     currency: { flag: '💵', title: 'Currency', info: 'South African Rand (ZAR). Credit and debit cards widely accepted everywhere. ATMs abundant in cities and towns. USD and EUR easily exchanged. Tipping is customary — 10-15% in restaurants, R20-50 for guides and porters.' },
-    safety:   { flag: '🛡️', title: 'Safety', info: 'South Africa requires vigilance in cities — Johannesburg and Cape Town have areas to avoid. Use Uber rather than street taxis. Never leave valuables in cars. Safari areas and tourist zones are very safe. Always lock car doors while driving.' },
+    safety: { flag: '🛡️', title: 'Safety', info: 'South Africa requires vigilance in cities — Johannesburg and Cape Town have areas to avoid. Use Uber rather than street taxis. Never leave valuables in cars. Safari areas and tourist zones are very safe. Always lock car doors while driving.' },
     language: { flag: '🗣️', title: 'Language', info: 'South Africa has 11 official languages. English is the language of business and tourism and widely understood. Zulu, Xhosa, Afrikaans, and Sotho are the most widely spoken. "Howzit" is the universal South African greeting.' },
-    health:   { flag: '🏥', title: 'Health', info: 'Malaria risk in Kruger and Limpopo — prophylaxis recommended for safari areas. No yellow fever requirement unless arriving from endemic countries. Tap water is safe to drink in cities. Comprehensive travel insurance essential.' },
+    health: { flag: '🏥', title: 'Health', info: 'Malaria risk in Kruger and Limpopo — prophylaxis recommended for safari areas. No yellow fever requirement unless arriving from endemic countries. Tap water is safe to drink in cities. Comprehensive travel insurance essential.' },
   },
   'visit-ma': {
-    visa:     { flag: '🛂', title: 'Visa', info: 'Visa-free entry for citizens of EU, USA, UK, Canada, Australia, and most Western countries for up to 90 days. African Union passport holders may require a visa. Apply at the nearest Moroccan embassy if required.' },
+    visa: { flag: '🛂', title: 'Visa', info: 'Visa-free entry for citizens of EU, USA, UK, Canada, Australia, and most Western countries for up to 90 days. African Union passport holders may require a visa. Apply at the nearest Moroccan embassy if required.' },
     currency: { flag: '💵', title: 'Currency', info: 'Moroccan Dirham (MAD). Currency cannot be exported — exchange back before leaving. ATMs widely available. Credit cards accepted in hotels and restaurants. Cash essential for souks and medinas. Bargaining is expected in markets.' },
-    safety:   { flag: '🛡️', title: 'Safety', info: 'Morocco is generally safe for tourists. Medinas can be overwhelming — use a licensed guide for first visits. Beware of unofficial guides and commission-based touts. Solo female travellers should dress modestly. Sahara tours are very safe.' },
+    safety: { flag: '🛡️', title: 'Safety', info: 'Morocco is generally safe for tourists. Medinas can be overwhelming — use a licensed guide for first visits. Beware of unofficial guides and commission-based touts. Solo female travellers should dress modestly. Sahara tours are very safe.' },
     language: { flag: '🗣️', title: 'Language', info: 'Arabic (Darija dialect) and Tamazight (Berber) are official languages. French is widely spoken in business and tourism. Spanish is common in the north. English is increasingly spoken in tourist areas. Learning "Shukran" (thank you) goes a long way.' },
-    health:   { flag: '🏥', title: 'Health', info: 'No mandatory vaccinations for most travellers. Hepatitis A and typhoid recommended. Drink bottled water — tap water is not recommended for tourists. Food hygiene in medinas varies — eat at busy, reputable stalls. Travel insurance recommended.' },
+    health: { flag: '🏥', title: 'Health', info: 'No mandatory vaccinations for most travellers. Hepatitis A and typhoid recommended. Drink bottled water — tap water is not recommended for tourists. Food hygiene in medinas varies — eat at busy, reputable stalls. Travel insurance recommended.' },
   },
   'visit-ca': {
-    visa:     { flag: '🛂', title: 'Visa', info: 'Visa-free or eTA entry for many nationalities including the US, EU, UK, Australia and Japan. Check Canada.ca for the latest entry requirements and eTA rules.' },
+    visa: { flag: '🛂', title: 'Visa', info: 'Visa-free or eTA entry for many nationalities including the US, EU, UK, Australia and Japan. Check Canada.ca for the latest entry requirements and eTA rules.' },
     currency: { flag: '💵', title: 'Currency', info: 'Canadian Dollar (CAD). Credit cards accepted widely. Cash is useful for small markets, local snacks, and tips.' },
-    safety:   { flag: '🛡️', title: 'Safety', info: 'Quebec is safe and visitor-friendly. Standard city precautions apply, especially in busy tourist areas. Public transit and pedestrian streets are generally secure.' },
+    safety: { flag: '🛡️', title: 'Safety', info: 'Quebec is safe and visitor-friendly. Standard city precautions apply, especially in busy tourist areas. Public transit and pedestrian streets are generally secure.' },
     language: { flag: '🗣️', title: 'Language', info: 'French is the primary language in Quebec, with English commonly spoken in Montreal. Basic French phrases are appreciated and enhance the experience.' },
-    health:   { flag: '🏥', title: 'Health', info: 'No special vaccinations required for most travellers. Carry travel insurance for medical coverage. Tap water is safe and widely available.' },
+    health: { flag: '🏥', title: 'Health', info: 'No special vaccinations required for most travellers. Carry travel insurance for medical coverage. Tap water is safe and widely available.' },
   },
   'visit-us': {
-    visa:     { flag: '🛂', title: 'Visa', info: 'The U.S. requires most international visitors to apply for a visa or an ESTA travel authorization. Check travel.state.gov for the latest entry rules.' },
+    visa: { flag: '🛂', title: 'Visa', info: 'The U.S. requires most international visitors to apply for a visa or an ESTA travel authorization. Check travel.state.gov for the latest entry rules.' },
     currency: { flag: '💵', title: 'Currency', info: 'U.S. Dollar (USD). Credit cards are accepted almost everywhere. Cash is useful for tips, markets, and smaller vendors.' },
-    safety:   { flag: '🛡️', title: 'Safety', info: 'Safety varies by city and region. Use normal travel precautions in major cities, keep belongings secure, and be aware of weather hazards like hurricanes or wildfires during season.' },
+    safety: { flag: '🛡️', title: 'Safety', info: 'Safety varies by city and region. Use normal travel precautions in major cities, keep belongings secure, and be aware of weather hazards like hurricanes or wildfires during season.' },
     language: { flag: '🗣️', title: 'Language', info: 'English is the primary language. Spanish is widely spoken in many cities and states. Local signage and service are available in multiple languages in tourist areas.' },
-    health:   { flag: '🏥', title: 'Health', info: 'Travel insurance is strongly recommended due to high medical costs. Most states have safe drinking water. Check regional weather alerts and bring sun protection for outdoor activities.' },
+    health: { flag: '🏥', title: 'Health', info: 'Travel insurance is strongly recommended due to high medical costs. Most states have safe drinking water. Check regional weather alerts and bring sun protection for outdoor activities.' },
   },
   'visit-ug': {
-    visa:     { flag: '🛂', title: 'Visa', info: 'East Africa Tourist Visa covers Uganda, Kenya, and Rwanda — excellent value for multi-country trips. Single-entry Uganda visa available on arrival or online at visas.immigration.go.ug. Gorilla permits must be booked well in advance.' },
+    visa: { flag: '🛂', title: 'Visa', info: 'East Africa Tourist Visa covers Uganda, Kenya, and Rwanda — excellent value for multi-country trips. Single-entry Uganda visa available on arrival or online at visas.immigration.go.ug. Gorilla permits must be booked well in advance.' },
     currency: { flag: '💵', title: 'Currency', info: 'Ugandan Shilling (UGX). USD widely accepted in hotels and lodges. ATMs available in Kampala and major towns. Mobile money (MTN and Airtel) widely used. Carry cash for rural areas and national park fees.' },
-    safety:   { flag: '🛡️', title: 'Safety', info: 'Uganda is generally safe for tourists. Kampala requires standard urban precautions. Bwindi and safari areas are very safe. Avoid the DRC border regions. Check advisories for northern Uganda. Use reputable tour operators for all activities.' },
+    safety: { flag: '🛡️', title: 'Safety', info: 'Uganda is generally safe for tourists. Kampala requires standard urban precautions. Bwindi and safari areas are very safe. Avoid the DRC border regions. Check advisories for northern Uganda. Use reputable tour operators for all activities.' },
     language: { flag: '🗣️', title: 'Language', info: 'English and Kiswahili are official languages. Luganda is the most widely spoken local language in the south. Over 40 local languages spoken across the country. English is widely understood in Kampala and tourist areas.' },
-    health:   { flag: '🏥', title: 'Health', info: 'Yellow fever vaccination required. Malaria prophylaxis essential — Uganda is high-risk. Gorilla trekking requires a health check — do not trek if you have a cold or illness (to protect the gorillas). Drink bottled water. Comprehensive travel insurance essential.' },
+    health: { flag: '🏥', title: 'Health', info: 'Yellow fever vaccination required. Malaria prophylaxis essential — Uganda is high-risk. Gorilla trekking requires a health check — do not trek if you have a cold or illness (to protect the gorillas). Drink bottled water. Comprehensive travel insurance essential.' },
   },
   'visit-ng': {
-    visa:     { flag: '🛂', title: 'Visa', info: 'Visa required for most nationalities — apply online at immigration.gov.ng or at Nigerian embassies. ECOWAS citizens enter visa-free. Business visa available for commercial visits. Allow 2-4 weeks for processing. Yellow fever certificate required.' },
+    visa: { flag: '🛂', title: 'Visa', info: 'Visa required for most nationalities — apply online at immigration.gov.ng or at Nigerian embassies. ECOWAS citizens enter visa-free. Business visa available for commercial visits. Allow 2-4 weeks for processing. Yellow fever certificate required.' },
     currency: { flag: '💵', title: 'Currency', info: 'Nigerian Naira (NGN). USD widely accepted in Lagos and Abuja hotels. Bureau de change offers better rates than banks. ATMs available but can be unreliable — carry backup cash. Mobile money and bank transfers widely used.' },
-    safety:   { flag: '🛡️', title: 'Safety', info: 'Lagos and Abuja are manageable with standard precautions. Avoid displaying wealth. Use reputable drivers and avoid night travel. Northern states (Borno, Yobe, Zamfara) have active security concerns — avoid. Check current FCO/State Dept advisories before travel.' },
+    safety: { flag: '🛡️', title: 'Safety', info: 'Lagos and Abuja are manageable with standard precautions. Avoid displaying wealth. Use reputable drivers and avoid night travel. Northern states (Borno, Yobe, Zamfara) have active security concerns — avoid. Check current FCO/State Dept advisories before travel.' },
     language: { flag: '🗣️', title: 'Language', info: 'English is the official language and widely spoken. Over 500 local languages including Yoruba, Hausa, and Igbo. Pidgin English (Naija) is the informal lingua franca understood across the country. "How far?" is the universal Nigerian greeting.' },
-    health:   { flag: '🏥', title: 'Health', info: 'Yellow fever vaccination required — carry your certificate. Malaria prophylaxis essential. Typhoid and hepatitis A vaccinations recommended. Drink bottled water only. Comprehensive travel insurance with medical evacuation cover strongly recommended.' },
+    health: { flag: '🏥', title: 'Health', info: 'Yellow fever vaccination required — carry your certificate. Malaria prophylaxis essential. Typhoid and hepatitis A vaccinations recommended. Drink bottled water only. Comprehensive travel insurance with medical evacuation cover strongly recommended.' },
   },
   'visit-eg': {
-    visa:     { flag: '🛂', title: 'Visa', info: 'Visa on arrival available for most nationalities at Cairo, Luxor, and Hurghada airports. E-visa available online at visa2egypt.gov.eg. Sinai-only entry available for Red Sea resort visitors. Israeli passport holders may face restrictions.' },
+    visa: { flag: '🛂', title: 'Visa', info: 'Visa on arrival available for most nationalities at Cairo, Luxor, and Hurghada airports. E-visa available online at visa2egypt.gov.eg. Sinai-only entry available for Red Sea resort visitors. Israeli passport holders may face restrictions.' },
     currency: { flag: '💵', title: 'Currency', info: 'Egyptian Pound (EGP). USD and EUR widely accepted in tourist areas. ATMs abundant in cities and tourist sites. Bargaining expected in bazaars and markets. Tipping (baksheesh) is an important part of Egyptian culture — always carry small notes.' },
-    safety:   { flag: '🛡️', title: 'Safety', info: 'Major tourist sites (Cairo, Luxor, Aswan, Red Sea) are very safe with heavy security presence. Sinai Peninsula (outside Sharm el-Sheikh) requires caution. Western Desert border areas should be avoided. Petty scams target tourists in bazaars — stay alert.' },
+    safety: { flag: '🛡️', title: 'Safety', info: 'Major tourist sites (Cairo, Luxor, Aswan, Red Sea) are very safe with heavy security presence. Sinai Peninsula (outside Sharm el-Sheikh) requires caution. Western Desert border areas should be avoided. Petty scams target tourists in bazaars — stay alert.' },
     language: { flag: '🗣️', title: 'Language', info: 'Arabic is the official language. Egyptian Arabic dialect is widely understood across the Arab world. English is spoken in tourist areas, hotels, and by guides. French is understood by older Egyptians. Learning "Shukran" and "La shukran" (no thank you) is essential.' },
-    health:   { flag: '🏥', title: 'Health', info: 'No mandatory vaccinations for most travellers. Hepatitis A and typhoid recommended. Drink bottled water only — tap water is not safe. Heat exhaustion is a real risk in summer — stay hydrated. Comprehensive travel insurance with medical evacuation recommended.' },
+    health: { flag: '🏥', title: 'Health', info: 'No mandatory vaccinations for most travellers. Hepatitis A and typhoid recommended. Drink bottled water only — tap water is not safe. Heat exhaustion is a real risk in summer — stay hydrated. Comprehensive travel insurance with medical evacuation recommended.' },
   },
 }
 
@@ -696,7 +696,7 @@ const resolveTourImage = (tour) => {
 }
 
 const getContentCardImage = (countrySlug, section, title) => {
-  const heroImage = COUNTRY_DATA[countrySlug]?.heroImage || '/images/africa.jpg'
+  const heroImage = COUNTRY_DATA[countrySlug]?.heroImage || '/images/damian-patkowski-T-LfvX-7IVg-unsplash.jpg'
   const contentImageMap = {
     'visit-rw': {
       culture: {
@@ -871,7 +871,7 @@ const getContentCardImage = (countrySlug, section, title) => {
 
 const TourSkeleton = () => (
   <div className="cp-tours-grid">
-    {[1,2,3].map(i => (
+    {[1, 2, 3].map(i => (
       <div key={i} style={{ borderRadius: '18px', overflow: 'hidden', border: '2px solid rgba(14,165,233,0.1)', animation: 'skeleton-pulse 1.6s ease-in-out infinite', animationDelay: `${i * 0.15}s` }}>
         <div style={{ height: '175px', background: '#e2e8f0' }} />
         <div style={{ padding: '18px 20px' }}>
@@ -950,10 +950,10 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
   const getTourHref = (id) => buildCountryTourUrl(countrySlug, id)
 
   const regions = COUNTRY_REGIONS[countrySlug] || []
-  const culture    = COUNTRY_CULTURE[countrySlug]      || null
-  const food       = COUNTRY_FOOD[countrySlug]         || null
-  const climate    = COUNTRY_CLIMATE[countrySlug]      || null
-  const travelInfo = COUNTRY_TRAVEL_INFO[countrySlug]  || null
+  const culture = COUNTRY_CULTURE[countrySlug] || null
+  const food = COUNTRY_FOOD[countrySlug] || null
+  const climate = COUNTRY_CLIMATE[countrySlug] || null
+  const travelInfo = COUNTRY_TRAVEL_INFO[countrySlug] || null
 
   const gradient = 'linear-gradient(135deg, #0c1f32 0%, #0369a1 100%)'
 
@@ -1056,74 +1056,284 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
       <SubdomainNav label={countryName} showBackButton />
 
       {/* ── HERO ── */}
-      <section style={{ height: '100vh', minHeight: '580px', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <section
+        style={{
+          height: '100vh',
+          minHeight: '580px',
+          position: 'relative',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          overflow: 'hidden',
+        }}
+      >
+        {/* Background image */}
         {heroImage && (
           <div
             className="country-hero-bg"
-            style={{ backgroundImage: `url("${encodeURI(heroImage)}")` }}
+            style={{
+              backgroundImage: `url("${encodeURI(heroImage)}")`,
+            }}
           />
         )}
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, rgba(12,31,50,0.76) 0%, rgba(14,165,233,0.26) 100%)' }} />
-        <div style={{ position: 'relative', zIndex: 10, textAlign: 'center', padding: '0 20px', maxWidth: '780px', margin: '0 auto', width: '100%' }}>
-          <div style={{
-            display: 'inline-flex', alignItems: 'center', gap: '8px',
-            padding: '7px 18px', borderRadius: '9999px',
-            background: 'rgba(255,255,255,0.12)', backdropFilter: 'blur(10px)',
-            border: '1px solid rgba(255,255,255,0.25)', marginBottom: '22px',
-          }}>
-            <MapPin size={12} style={{ color: '#7dd3fc' }} />
-            <span style={{ color: 'rgba(255,255,255,0.9)', fontSize: 'clamp(0.6rem, 1.5vw, 0.72rem)', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', fontFamily: FONT }}>Forever Young Tours · {regionName}</span>
+
+        {/* Overlay */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background:
+              'linear-gradient(160deg, rgba(12,31,50,0.76) 0%, rgba(14,165,233,0.26) 100%)',
+          }}
+        />
+
+        {/* ============================================================
+      LARGE BACKGROUND COUNTRY NAME
+      Added effect — sits behind the main hero content
+      ============================================================ */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 2,
+            pointerEvents: 'none',
+            userSelect: 'none',
+            overflow: 'hidden',
+          }}
+        >
+          <div
+            style={{
+              position: 'relative',
+              width: '100%',
+              textAlign: 'center',
+              transform: 'translateY(-2%)',
+            }}
+          >
+            <span
+              style={{
+                display: 'block',
+                fontFamily: FONT,
+                fontSize: 'clamp(7rem, 22vw, 20rem)',
+                fontWeight: 900,
+                lineHeight: 0.78,
+                letterSpacing: '-0.075em',
+                textTransform: 'uppercase',
+                whiteSpace: 'nowrap',
+                color: 'rgba(255,255,255,0.105)',
+                textShadow: '0 6px 35px rgba(0,0,0,0.08)',
+                filter: 'blur(0.15px)',
+              }}
+            >
+              {countryName}
+            </span>
+
+            {/* Subtle fade for additional depth */}
+            <div
+              style={{
+                position: 'absolute',
+                left: '10%',
+                right: '10%',
+                bottom: '-20%',
+                height: '45%',
+                background:
+                  'linear-gradient(to bottom, rgba(255,255,255,0.025), transparent)',
+                filter: 'blur(18px)',
+              }}
+            />
           </div>
-          <h1 style={{
-            fontSize: 'clamp(2.4rem, 8vw, 5.5rem)', fontWeight: 900, color: 'white',
-            lineHeight: 0.98, letterSpacing: '-0.04em', marginBottom: '20px',
-            textShadow: '0 4px 20px rgba(0,0,0,0.4)', fontFamily: FONT,
-          }}>
-            <span style={{ fontWeight: 300, letterSpacing: '0.04em', fontFamily: "'Copperplate Light', 'Copperplate Gothic Light', 'Copperplate', sans-serif" }}>Discover</span>{' '}
-            <span style={{ whiteSpace: 'nowrap' }}>{countryName}</span>
+        </div>
+
+        {/* ============================================================
+      ORIGINAL CONTENT — KEPT THE SAME
+      ============================================================ */}
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 10,
+            textAlign: 'center',
+            padding: '0 20px',
+            maxWidth: '780px',
+            margin: '0 auto',
+            width: '100%',
+          }}
+        >
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '7px 18px',
+              borderRadius: '9999px',
+              background: 'rgba(255,255,255,0.12)',
+              backdropFilter: 'blur(10px)',
+              border: '1px solid rgba(255,255,255,0.25)',
+              marginBottom: '22px',
+            }}
+          >
+            <MapPin size={12} style={{ color: '#7dd3fc' }} />
+
+            <span
+              style={{
+                color: 'rgba(255,255,255,0.9)',
+                fontSize: 'clamp(0.6rem, 1.5vw, 0.72rem)',
+                fontWeight: 700,
+                letterSpacing: '0.16em',
+                textTransform: 'uppercase',
+                fontFamily: FONT,
+              }}
+            >
+              Forever Young Tours · {regionName}
+            </span>
+          </div>
+
+          <h1
+            style={{
+              fontSize: 'clamp(2.4rem, 8vw, 5.5rem)',
+              fontWeight: 900,
+              color: 'white',
+              lineHeight: 0.98,
+              letterSpacing: '-0.04em',
+              marginBottom: '20px',
+              textShadow: '0 4px 20px rgba(0,0,0,0.4)',
+              fontFamily: FONT,
+            }}
+          >
+            <span
+              style={{
+                fontWeight: 300,
+                letterSpacing: '0.04em',
+                fontFamily:
+                  "'Copperplate Light', 'Copperplate Gothic Light', 'Copperplate', sans-serif",
+              }}
+            >
+              Discover{' '}
+            </span>
+
+            <span style={{ whiteSpace: 'nowrap' }}>
+              {countryName}
+            </span>
           </h1>
-          <p style={{
-            fontSize: 'clamp(0.9rem, 2vw, 1.12rem)', color: 'rgba(255,255,255,0.88)',
-            lineHeight: 1.68, marginBottom: '36px', maxWidth: '560px',
-            margin: '0 auto 36px', fontFamily: FONT,
-          }}>
+
+          <p
+            style={{
+              fontSize: 'clamp(0.9rem, 2vw, 1.12rem)',
+              color: 'rgba(255,255,255,0.88)',
+              lineHeight: 1.68,
+              marginBottom: '36px',
+              maxWidth: '560px',
+              margin: '0 auto 36px',
+              fontFamily: FONT,
+            }}
+          >
             {description}
           </p>
-          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <a href="#tours" style={{
-              display: 'inline-flex', alignItems: 'center', gap: '8px',
-              padding: 'clamp(11px, 2vw, 14px) clamp(22px, 4vw, 32px)',
-              borderRadius: '9999px', background: 'white', color: '#0369a1',
-              fontWeight: 800, fontSize: 'clamp(0.84rem, 2vw, 0.96rem)',
-              textDecoration: 'none', boxShadow: '0 6px 28px rgba(0,0,0,0.28)',
-              transition: 'transform 0.2s',
+
+          <div
+            style={{
+              display: 'flex',
+              gap: '12px',
+              justifyContent: 'center',
+              flexWrap: 'wrap',
             }}
-              onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-2px)'}
-              onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}>
-              Explore {countryName} <ArrowRight size={15} />
+          >
+            <a
+              href="#tours"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: 'clamp(11px, 2vw, 14px) clamp(22px, 4vw, 32px)',
+                borderRadius: '9999px',
+                background: 'white',
+                color: '#0369a1',
+                fontWeight: 800,
+                fontSize: 'clamp(0.84rem, 2vw, 0.96rem)',
+                textDecoration: 'none',
+                boxShadow: '0 6px 28px rgba(0,0,0,0.28)',
+                transition: 'transform 0.2s',
+              }}
+              onMouseEnter={e =>
+                (e.currentTarget.style.transform = 'translateY(-2px)')
+              }
+              onMouseLeave={e =>
+                (e.currentTarget.style.transform = 'translateY(0)')
+              }
+            >
+              Explore {countryName}
             </a>
-            <a href="#highlights" style={{
-              display: 'inline-flex', alignItems: 'center', gap: '8px',
-              padding: 'clamp(11px, 2vw, 14px) clamp(22px, 4vw, 32px)',
-              borderRadius: '9999px', background: 'rgba(255,255,255,0.12)',
-              backdropFilter: 'blur(10px)', border: '2px solid rgba(255,255,255,0.38)',
-              color: 'white', fontWeight: 700,
-              fontSize: 'clamp(0.84rem, 2vw, 0.96rem)', textDecoration: 'none',
-              transition: 'transform 0.2s',
-            }}
-              onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-2px)'}
-              onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}>
+
+            <a
+              href="#highlights"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: 'clamp(11px, 2vw, 14px) clamp(22px, 4vw, 32px)',
+                borderRadius: '9999px',
+                background: 'rgba(255,255,255,0.12)',
+                backdropFilter: 'blur(10px)',
+                border: '2px solid rgba(255,255,255,0.38)',
+                color: 'white',
+                fontWeight: 700,
+                fontSize: 'clamp(0.84rem, 2vw, 0.96rem)',
+                textDecoration: 'none',
+                transition: 'transform 0.2s',
+              }}
+              onMouseEnter={e =>
+                (e.currentTarget.style.transform = 'translateY(-2px)')
+              }
+              onMouseLeave={e =>
+                (e.currentTarget.style.transform = 'translateY(0)')
+              }
+            >
               View Experiences
             </a>
           </div>
+
           {/* hero search removed per design request */}
         </div>
-        <div style={{ position: 'absolute', bottom: '28px', left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', opacity: 0.55 }}>
-          <span style={{ color: 'white', fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' }}>Scroll</span>
-          <div style={{ width: '1px', height: '36px', background: 'linear-gradient(to bottom, white, transparent)' }} />
+
+        {/* Scroll indicator */}
+        <div
+          style={{
+            position: 'absolute',
+            bottom: '28px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '6px',
+            opacity: 0.55,
+            zIndex: 10,
+          }}
+        >
+          <span
+            style={{
+              color: 'white',
+              fontSize: '0.62rem',
+              fontWeight: 700,
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+            }}
+          >
+            Scroll
+          </span>
+
+          <div
+            style={{
+              width: '1px',
+              height: '36px',
+              background:
+                'linear-gradient(to bottom, white, transparent)',
+            }}
+          />
         </div>
       </section>
-
 
 
       {/* ── CULTURE ── */}
@@ -1240,18 +1450,18 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
                   'Health': '/images/vaccinee.jpg',
                 }
                 return (
-                <div key={i} className="reveal-item cp-content-card">
-                  <img
-                    src={travelImgs[item.title] || COUNTRY_DATA[countrySlug]?.heroImage || '/images/africa.jpg'}
-                    alt={item.title}
-                    className="cp-content-card-img"
-                    loading="lazy"
-                  />
-                  <div className="cp-content-card-body">
-                    <h3 className="cp-content-card-title" style={{ fontFamily: FONT }}>{item.title}</h3>
-                    <p className="cp-content-card-text" style={{ fontFamily: FONT }}>{item.info}</p>
+                  <div key={i} className="reveal-item cp-content-card">
+                    <img
+                      src={travelImgs[item.title] || COUNTRY_DATA[countrySlug]?.heroImage || '/images/damian-patkowski-T-LfvX-7IVg-unsplash.jpg'}
+                      alt={item.title}
+                      className="cp-content-card-img"
+                      loading="lazy"
+                    />
+                    <div className="cp-content-card-body">
+                      <h3 className="cp-content-card-title" style={{ fontFamily: FONT }}>{item.title}</h3>
+                      <p className="cp-content-card-text" style={{ fontFamily: FONT }}>{item.info}</p>
+                    </div>
                   </div>
-                </div>
                 )
               })}
             </div>

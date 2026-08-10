@@ -14,7 +14,7 @@ const LeafArrow = ({ color = 'currentColor', className = '', style = {} }) => (
 )
 
 const CONTINENT_IMAGES = {
-  'Africa':          '/images/africa.jpg',
+  'Africa':          '/images/damian-patkowski-T-LfvX-7IVg-unsplash.jpg',
   'Asia':            '/images/christian-joudrey-9bdt03k4ujw-unsplash.jpg',
   'Asia Pacific':    '/images/philip-davis-D36S9FOHl-g-unsplash.jpg',
   'Caribbean':       '/images/stlucia.jpg',
@@ -659,7 +659,7 @@ const Navbar = ({ topbarVisible, onSearchOpen }) => {
                               <div style={{ flex: 1, borderRadius: '14px', overflow: 'hidden', position: 'relative', minHeight: '280px' }}>
                                 <img
                                   key={hoveredContinent}
-                                  src={CONTINENT_IMAGES[hoveredContinent] || '/images/africa.jpg'}
+                                  src={CONTINENT_IMAGES[hoveredContinent] || '/images/damian-patkowski-T-LfvX-7IVg-unsplash.jpg'}
                                   alt={hoveredContinent}
                                   style={{ width: '100%', height: '100%', objectFit: 'cover', animation: 'contImgFade 0.3s ease', display: 'block' }}
                                 />

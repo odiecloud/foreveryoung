@@ -31,21 +31,142 @@ const AfricaRegionPage = ({ regionName, tagline, heroImage, countries, highlight
 
       {/* HERO */}
       <section className="ar-hero">
-        <div className="ar-hero-bg" style={{ backgroundImage: `url(${heroImage})` }} />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, rgba(12,31,50,0.78) 0%, rgba(14,165,233,0.28) 100%)' }} />
-        <div style={{ position: 'relative', zIndex: 10, textAlign: 'center', padding: '0 20px', maxWidth: '780px' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 18px', borderRadius: '9999px', background: 'rgba(255,255,255,0.12)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.25)', marginBottom: '20px' }}>
+        <div
+          className="ar-hero-bg"
+          style={{ backgroundImage: `url(${heroImage})` }}
+        />
+
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background:
+              'linear-gradient(160deg, rgba(12,31,50,0.78) 0%, rgba(14,165,233,0.28) 100%)'
+          }}
+        />
+
+        {/* ── LARGE BACKGROUND REGION NAME ── */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 2,
+            pointerEvents: 'none',
+            overflow: 'hidden'
+          }}
+        >
+          <span
+            style={{
+              fontSize: 'clamp(7rem, 22vw, 20rem)',
+              fontWeight: 900,
+              lineHeight: 0.8,
+              letterSpacing: '-0.07em',
+              textTransform: 'uppercase',
+              whiteSpace: 'nowrap',
+              color: 'rgba(255,255,255,0.10)',
+              textShadow: '0 6px 35px rgba(0,0,0,0.08)'
+            }}
+          >
+            {regionName}
+          </span>
+        </div>
+
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 10,
+            textAlign: 'center',
+            padding: '0 20px',
+            maxWidth: '780px'
+          }}
+        >
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '6px 18px',
+              borderRadius: '9999px',
+              background: 'rgba(255,255,255,0.12)',
+              backdropFilter: 'blur(10px)',
+              border: '1px solid rgba(255,255,255,0.25)',
+              marginBottom: '20px'
+            }}
+          >
             <MapPin size={12} style={{ color: '#7dd3fc' }} />
-            <span style={{ color: 'rgba(255,255,255,0.9)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase' }}>Forever Young Tours · Africa</span>
+
+            <span
+              style={{
+                color: 'rgba(255,255,255,0.9)',
+                fontSize: '0.72rem',
+                fontWeight: 700,
+                letterSpacing: '0.16em',
+                textTransform: 'uppercase'
+              }}
+            >
+              Forever Young Tours · Africa
+            </span>
           </div>
-          <h1 style={{ fontSize: 'clamp(3rem, 7vw, 5.5rem)', fontWeight: 900, color: 'white', lineHeight: 1, letterSpacing: '-0.03em', marginBottom: '20px', textShadow: '0 4px 20px rgba(0,0,0,0.4)' }}>
-            <span style={{ fontWeight: 300, fontFamily: "'Copperplate Light', 'Copperplate Gothic Light', 'Copperplate', sans-serif", letterSpacing: '0.04em' }}>Discover</span>{' '}
-            <span style={{ whiteSpace: 'nowrap' }}>{regionName}</span>
+
+          <h1
+            style={{
+              fontSize: 'clamp(3rem, 7vw, 5.5rem)',
+              fontWeight: 900,
+              color: 'white',
+              lineHeight: 1,
+              letterSpacing: '-0.03em',
+              marginBottom: '20px',
+              textShadow: '0 4px 20px rgba(0,0,0,0.4)'
+            }}
+          >
+            <span
+              style={{
+                fontWeight: 300,
+                fontFamily:
+                  "'Copperplate Light', 'Copperplate Gothic Light', 'Copperplate', sans-serif",
+                letterSpacing: '0.04em'
+              }}
+            >
+              Discover
+            </span>{' '}
+
+            <span style={{ whiteSpace: 'nowrap' }}>
+              {regionName}
+            </span>
           </h1>
-          <p style={{ fontSize: 'clamp(0.9rem, 2vw, 1.1rem)', color: 'rgba(255,255,255,0.88)', lineHeight: 1.68, marginBottom: '32px', maxWidth: '560px', margin: '0 auto 32px' }}>
+
+          <p
+            style={{
+              fontSize: 'clamp(0.9rem, 2vw, 1.1rem)',
+              color: 'rgba(255,255,255,0.88)',
+              lineHeight: 1.68,
+              marginBottom: '32px',
+              maxWidth: '560px',
+              margin: '0 auto 32px'
+            }}
+          >
             {tagline}
           </p>
-          <a href="#countries" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 28px', borderRadius: '9999px', background: 'white', color: '#0369a1', fontWeight: 800, fontSize: '0.95rem', textDecoration: 'none', boxShadow: '0 6px 28px rgba(0,0,0,0.28)' }}>
+
+          <a
+            href="#countries"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '12px 28px',
+              borderRadius: '9999px',
+              background: 'white',
+              color: '#0369a1',
+              fontWeight: 800,
+              fontSize: '0.95rem',
+              textDecoration: 'none',
+              boxShadow: '0 6px 28px rgba(0,0,0,0.28)'
+            }}
+          >
             Explore Countries <ArrowRight size={15} />
           </a>
         </div>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Mail, Phone, MapPin, Send, Facebook, Linkedin, Instagram } from 'lucide-react'
+import { Mail, Phone, MapPin, Send } from 'lucide-react'
 import { useCreateContactMessage } from '../hooks/useConvex'
 
 const Contact = () => {
@@ -216,36 +216,6 @@ const Contact = () => {
                 </div>
               </div>
 
-              {/* SOCIAL MEDIA */}
-              <div className="card">
-                <h4 className="font-black text-gray-900 mb-4" style={{ fontFamily: 'Inter, sans-serif' }}>Follow Us</h4>
-                <div className="flex gap-3">
-                  <a
-                    href="https://facebook.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 rounded-lg bg-gradient-to-br from-blue-100 to-blue-50 hover:from-blue-200 hover:to-blue-100 transition-all hover:shadow-md"
-                  >
-                    <Facebook className="w-5 h-5 text-blue-600" />
-                  </a>
-                  <a
-                    href="https://linkedin.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 rounded-lg bg-gradient-to-br from-blue-100 to-blue-50 hover:from-blue-200 hover:to-blue-100 transition-all hover:shadow-md"
-                  >
-                    <Linkedin className="w-5 h-5 text-blue-600" />
-                  </a>
-                  <a
-                    href="https://instagram.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 rounded-lg bg-gradient-to-br from-pink-100 to-pink-50 hover:from-pink-200 hover:to-pink-100 transition-all hover:shadow-md"
-                  >
-                    <Instagram className="w-5 h-5 text-pink-600" />
-                  </a>
-                </div>
-              </div>
             </div>
           </div>
         </div>

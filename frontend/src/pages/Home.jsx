@@ -83,7 +83,7 @@ const SLUG_MAP = {
 const COUNTRY_SLUGS = new Set(['discover-rw','discover-ke','discover-gh','discover-ma','discover-tz','discover-za','discover-ug','discover-ng','discover-eg'])
 const FONT = "'Inter', system-ui, sans-serif"
 const CONTINENT_IMAGES = {
-  africa:          '/images/africa.jpg',
+  africa:          '/images/damian-patkowski-T-LfvX-7IVg-unsplash.jpg',
   asia:            '/images/christian-joudrey-9bdt03k4ujw-unsplash.jpg',
   oceania:         '/images/philip-davis-D36S9FOHl-g-unsplash.jpg',
   caribbean:       '/images/stlucia.jpg',
@@ -681,7 +681,7 @@ const Home = () => {
         {/* Switching background images */}
         {heroImages.map((src, i) => (
           <div key={src} style={{ position: 'absolute', inset: 0, transition: 'opacity 1.2s ease-in-out', opacity: heroBgIdx === i ? 1 : 0, zIndex: 1 }}>
-            <img src={src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <img src={src} alt="" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
         ))}
         <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 2 }} />
@@ -845,7 +845,7 @@ const Home = () => {
                     className="cont-card"
                     onClick={() => navigate(`/discover/${cont.slug}`)}
                   >
-                    {img ? <img src={img} alt={cont.label} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg,#0c4a6e,#0ea5e9)' }} />}
+                    {img ? <img src={img} alt={cont.label} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg,#0c4a6e,#0ea5e9)' }} />}
                     <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.12) 55%)' }} />
                     <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '14px 14px 14px' }}>
                       <p style={{ color: 'white', fontWeight: 900, fontSize: '1rem', fontFamily: FONT, margin: 0, textShadow: '0 1px 4px rgba(0,0,0,0.5)' }}>{cont.label}</p>
@@ -888,6 +888,8 @@ const Home = () => {
                     key={idx}
                     src={img}
                     alt={`Premium Travel Experience ${idx + 1}`}
+                    loading="lazy"
+                    decoding="async"
                     style={{
                       position: 'absolute',
                       width: '100%',
@@ -1064,6 +1066,8 @@ const Home = () => {
                 <img
                   src={country.img?.startsWith('http') ? country.img : country.img?.startsWith('/') ? country.img : `/images/${country.img}`}
                   alt={country.name}
+                  loading="lazy"
+                  decoding="async"
                   style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.7s ease' }}
                   onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'}
                   onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
@@ -1311,6 +1315,8 @@ const Home = () => {
             src="/images/pietro-de-grandi-T7K4aEPoGGk-unsplash.jpg"
             alt="Ready to explore"
             className="cta-img"
+            loading="lazy"
+            decoding="async"
           />
         </div>
       </section>
@@ -1402,7 +1408,7 @@ const TourCardHome = ({ tour }) => {
       {/* Image */}
       <div style={{ height: '185px', background: 'linear-gradient(135deg,#0c4a6e,#0ea5e9)', position: 'relative', overflow: 'hidden' }}>
         {imgSrc && (
-          <img src={imgSrc} alt={tour.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => e.currentTarget.style.display = 'none'} />
+          <img src={imgSrc} alt={tour.name} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => e.currentTarget.style.display = 'none'} />
         )}
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top,rgba(0,0,0,0.35) 0%,transparent 60%)' }} />
         {tour.category && (

@@ -254,7 +254,7 @@ const NAVBAR_CONTINENTS = [
 ]
 
 const CONTINENT_IMAGES = {
-  'africa':          '/images/africa.jpg',
+  'africa':          '/images/damian-patkowski-T-LfvX-7IVg-unsplash.jpg',
   'asia':            '/images/christian-joudrey-9bdt03k4ujw-unsplash.jpg',
   'oceania':         '/images/philip-davis-D36S9FOHl-g-unsplash.jpg',
   'caribbean':       '/images/stlucia.jpg',

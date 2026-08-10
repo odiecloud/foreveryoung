@@ -97,8 +97,8 @@ const ContinentPage = ({
     let tours = activeCategory ? allTours.filter(t => t.category === activeCategory) : allTours
     if (searchTerm.trim()) {
       const term = searchTerm.toLowerCase()
-      tours = tours.filter(t => 
-        t.name?.toLowerCase().includes(term) || 
+      tours = tours.filter(t =>
+        t.name?.toLowerCase().includes(term) ||
         t.description?.toLowerCase().includes(term)
       )
     }
@@ -108,9 +108,9 @@ const ContinentPage = ({
   // Merge static fallback with live Convex countries
   const baseCountries = staticCountries.length > 0
     ? staticCountries.map(sc => {
-        const cx = convexCountries.find(c => c.name?.toLowerCase() === sc.name.toLowerCase())
-        return { ...sc, convexImg: sc.img ? null : cx?.imageUrl }
-      })
+      const cx = convexCountries.find(c => c.name?.toLowerCase() === sc.name.toLowerCase())
+      return { ...sc, convexImg: sc.img ? null : cx?.imageUrl }
+    })
     : convexCountries.map(c => ({ name: c.name, img: c.imageUrl, desc: c.description || '', convexImg: null }))
 
   const displayCountries = useMemo(() => {
@@ -260,71 +260,224 @@ const ContinentPage = ({
       <SubdomainNav label={regionName} showBackButton />
 
       {/* ── HERO ── */}
-      <section className="cp-hero">
+      <section
+        className="cp-hero"
+        style={{
+          position: 'relative',
+          overflow: 'hidden',
+        }}
+      >
         {/* Background image */}
         <div
           className="cp-hero-bg"
           style={{
-            backgroundImage: `url(${heroImage || '/images/africa.jpg'})`,
+            backgroundImage: `url(${heroImage || '/images/damian-patkowski-T-LfvX-7IVg-unsplash.jpg'})`,
           }}
         />
+
         {/* Overlay */}
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, rgba(12,31,50,0.76) 0%, rgba(14,165,233,0.26) 100%)' }} />
-        {/* Content */}
-        <div style={{ position: 'relative', zIndex: 10, textAlign: 'center', padding: '0 20px', maxWidth: '820px', margin: '0 auto', width: '100%' }}>
-          <span style={{
-            display: 'inline-block', padding: '6px 18px', borderRadius: '9999px',
-            background: 'rgba(255,255,255,0.12)', backdropFilter: 'blur(10px)',
-            border: '1px solid rgba(255,255,255,0.25)', color: 'rgba(255,255,255,0.92)',
-            fontSize: 'clamp(0.62rem, 1.5vw, 0.72rem)', fontWeight: 700,
-            letterSpacing: '0.16em', textTransform: 'uppercase', marginBottom: '20px',
-            fontFamily: FONT,
-          }}>
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background:
+              'linear-gradient(160deg, rgba(12,31,50,0.76) 0%, rgba(14,165,233,0.26) 100%)',
+          }}
+        />
+
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 2,
+            pointerEvents: 'none',
+            userSelect: 'none',
+            overflow: 'hidden',
+          }}
+        >
+          <div
+            style={{
+              position: 'relative',
+              width: '100%',
+              textAlign: 'center',
+              transform: 'translateY(-2%)',
+            }}
+          >
+            {/* Main giant word */}
+            <span
+              style={{
+                display: 'block',
+                fontFamily: FONT,
+                fontSize: 'clamp(7rem, 22vw, 20rem)',
+                fontWeight: 900,
+                lineHeight: 0.78,
+                letterSpacing: '-0.075em',
+                textTransform: 'uppercase',
+                whiteSpace: 'nowrap',
+                color: 'rgba(255,255,255,0.105)',
+                textShadow: '0 6px 35px rgba(0,0,0,0.08)',
+                filter: 'blur(0.15px)',
+              }}
+            >
+              {regionName}
+            </span>
+            <div
+              style={{
+                position: 'absolute',
+                left: '10%',
+                right: '10%',
+                bottom: '-20%',
+                height: '45%',
+                background:
+                  'linear-gradient(to bottom, rgba(255,255,255,0.025), transparent)',
+                filter: 'blur(18px)',
+              }}
+            />
+          </div>
+        </div>
+
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 10,
+            textAlign: 'center',
+            padding: '0 20px',
+            maxWidth: '820px',
+            margin: '0 auto',
+            width: '100%',
+          }}
+        >
+          <span
+            style={{
+              display: 'inline-block',
+              padding: '6px 18px',
+              borderRadius: '9999px',
+              background: 'rgba(255,255,255,0.12)',
+              backdropFilter: 'blur(10px)',
+              border: '1px solid rgba(255,255,255,0.25)',
+              color: 'rgba(255,255,255,0.92)',
+              fontSize: 'clamp(0.62rem, 1.5vw, 0.72rem)',
+              fontWeight: 700,
+              letterSpacing: '0.16em',
+              textTransform: 'uppercase',
+              marginBottom: '20px',
+              fontFamily: FONT,
+            }}
+          >
             Forever Young Tours · {regionName}
           </span>
-          <h1 style={{
-            fontSize: 'clamp(3rem, 7vw, 5.5rem)', fontWeight: 900, color: 'white',
-            lineHeight: 0.98, letterSpacing: '-0.04em', marginBottom: '20px',
-            textShadow: '0 4px 20px rgba(0,0,0,0.4)', fontFamily: FONT,
-          }}>
-            <span style={{ fontWeight: 300, letterSpacing: '0.04em', fontFamily: "'Copperplate Light', 'Copperplate Gothic Light', 'Copperplate', sans-serif" }}>Discover</span>{' '}
+
+          <h1
+            style={{
+              fontSize: 'clamp(3rem, 7vw, 5.5rem)',
+              fontWeight: 900,
+              color: 'white',
+              lineHeight: 0.98,
+              letterSpacing: '-0.04em',
+              marginBottom: '20px',
+              textShadow: '0 4px 20px rgba(0,0,0,0.4)',
+              fontFamily: FONT,
+            }}
+          >
+            <span
+              style={{
+                fontWeight: 300,
+                letterSpacing: '0.04em',
+                fontFamily:
+                  "'Copperplate Light', 'Copperplate Gothic Light', 'Copperplate', sans-serif",
+              }}
+            >
+              Discover
+            </span>{' '}
             <span style={{ whiteSpace: 'nowrap' }}>{regionName}</span>
           </h1>
-          <p style={{
-            fontSize: 'clamp(0.92rem, 2.2vw, 1.15rem)', color: 'rgba(255,255,255,0.86)',
-            lineHeight: 1.68, marginBottom: '36px', maxWidth: '580px', margin: '0 auto 36px',
-            fontFamily: FONT,
-          }}>
+
+          <p
+            style={{
+              fontSize: 'clamp(0.92rem, 2.2vw, 1.15rem)',
+              color: 'rgba(255,255,255,0.86)',
+              lineHeight: 1.68,
+              marginBottom: '36px',
+              maxWidth: '580px',
+              margin: '0 auto 36px',
+              fontFamily: FONT,
+            }}
+          >
             {tagline}
           </p>
+
           <div className="cp-hero-btns">
             <a
               href={showDestinationsSection ? '#destinations' : '#regions'}
               className="cp-hero-btn-primary"
               style={{ color: accentTo }}
-              onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-2px)'}
-              onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}
+              onMouseEnter={e =>
+                (e.currentTarget.style.transform = 'translateY(-2px)')
+              }
+              onMouseLeave={e =>
+                (e.currentTarget.style.transform = 'translateY(0)')
+              }
             >
-              {showDestinationsSection ? 'Explore Destinations' : 'Explore Regions'} <ArrowRight size={15} />
+              {showDestinationsSection ? 'Explore Destinations' : 'Explore Regions'}{' '}
+              <ArrowRight size={15} />
             </a>
+
             <a
               href="#tours"
               className="cp-hero-btn-secondary"
-              onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-2px)'}
-              onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}
+              onMouseEnter={e =>
+                (e.currentTarget.style.transform = 'translateY(-2px)')
+              }
+              onMouseLeave={e =>
+                (e.currentTarget.style.transform = 'translateY(0)')
+              }
             >
               Browse Tours <ChevronRight size={15} />
             </a>
           </div>
+
           {/* hero search removed per design request */}
         </div>
+
         {/* Scroll indicator */}
-        <div style={{
-          position: 'absolute', bottom: '28px', left: '50%', transform: 'translateX(-50%)',
-          display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', opacity: 0.55,
-        }}>
-          <span style={{ color: 'white', fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' }}>Scroll</span>
-          <div style={{ width: '1px', height: '36px', background: 'linear-gradient(to bottom, white, transparent)' }} />
+        <div
+          style={{
+            position: 'absolute',
+            bottom: '28px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '6px',
+            opacity: 0.55,
+            zIndex: 10,
+          }}
+        >
+          <span
+            style={{
+              color: 'white',
+              fontSize: '0.62rem',
+              fontWeight: 700,
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+            }}
+          >
+            Scroll
+          </span>
+
+          <div
+            style={{
+              width: '1px',
+              height: '36px',
+              background:
+                'linear-gradient(to bottom, white, transparent)',
+            }}
+          />
         </div>
       </section>
 
@@ -453,8 +606,8 @@ const ContinentPage = ({
                     <div style={{ height: 'clamp(160px, 25vw, 210px)', overflow: 'hidden', position: 'relative' }}>
                       {img
                         ? <img src={img} alt={country.name} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.6s ease' }}
-                            onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'}
-                            onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} />
+                          onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'}
+                          onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} />
                         : <div style={{ width: '100%', height: '100%', background: gradient }} />
                       }
                       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 55%)' }} />
@@ -507,8 +660,8 @@ const ContinentPage = ({
                   <div style={{ height: 'clamp(140px, 20vw, 180px)', overflow: 'hidden', position: 'relative' }}>
                     {region.img
                       ? <img src={region.img} alt={region.name} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.6s ease' }}
-                          onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'}
-                          onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} />
+                        onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'}
+                        onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} />
                       : <div style={{ width: '100%', height: '100%', background: gradient }} />
                     }
                     <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 55%)' }} />
@@ -588,7 +741,7 @@ const ContinentPage = ({
 
           {isLoadingTours ? (
             <div className="cp-tours-grid">
-              {[1,2,3].map(i => (
+              {[1, 2, 3].map(i => (
                 <div key={i} style={{ borderRadius: '18px', overflow: 'hidden', border: '2px solid rgba(14,165,233,0.1)', animation: 'skeleton-pulse 1.6s ease-in-out infinite', animationDelay: `${i * 0.15}s` }}>
                   <div style={{ height: '175px', background: '#e2e8f0' }} />
                   <div style={{ padding: '18px 20px' }}>
