@@ -372,7 +372,7 @@ const DestinationTypeSection = ({ navigate }) => {
               HiPhone,
               GiEarthAfricaEurope,
             }
-            const Icon = featureIconMap[feature.icon] || HiMap
+            const Icon = featureIconMap[feature.icon] || H
             return (
               <div key={feature.title} className="dest-feature-card">
                 <div className="icon">
