@@ -22,7 +22,7 @@ const Europe = () => (
   <ContinentPage
     regionSlug="europe"
     regionName="Europe"
-    tagline="Timeless elegance — from the romantic streets of Paris to the ancient ruins of Rome, medieval castles, and sweeping Alpine vistas. History, culture, and beauty at every turn."
+    tagline="Romantic cities, ancient ruins, medieval castles, and sweeping Alpine vistas."
     heroImage="/images/joss-woodhead-3wFRlwS91yk-unsplash.jpg"
     accentFrom="#1e1b4b"
     accentTo="#4f46e5"

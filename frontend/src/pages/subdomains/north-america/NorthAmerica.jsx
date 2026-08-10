@@ -19,7 +19,7 @@ const NorthAmerica = () => (
   <ContinentPage
     regionSlug="north-america"
     regionName="North America"
-    tagline="Epic adventures from coast to coast — where skyscraper cities meet vast wilderness, ancient Mayan civilizations, Arctic splendour, and the world's most iconic road trips await."
+    tagline="Skyscraper cities, vast wilderness, ancient ruins, Arctic beauty, and iconic road trips."
     heroImage="/images/sophia-simoes-caxORE4n3ic-unsplash.jpg"
     accentFrom="#1c1917"
     accentTo="#b45309"

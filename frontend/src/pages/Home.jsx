@@ -585,11 +585,7 @@ const Home = () => {
   }, [maxContIndex])
 
   useEffect(() => {
-    const updateVisible = () => {
-      if (window.innerWidth < 480) setContVisible(2)
-      else if (window.innerWidth < 768) setContVisible(3)
-      else setContVisible(5)
-    }
+    const updateVisible = () => setContVisible(5)
     updateVisible()
     window.addEventListener('resize', updateVisible)
     return () => window.removeEventListener('resize', updateVisible)
@@ -785,6 +781,9 @@ const Home = () => {
         </div>
       </section>
 
+      {/* EXPLORE BY DESTINATION TYPE */}
+      <DestinationTypeSection navigate={navigate} />
+
       {/* EXPLORE BY CONTINENT */}
       <section ref={contCarouselRef} className="px-6" style={{ padding: '36px 0 0', background: '#fff' }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px' }}>
@@ -822,8 +821,8 @@ const Home = () => {
           .cont-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
           .cont-nav-btn svg { width: 16px; height: 16px; }
           @media (max-width: 1024px) { .cont-card { height: 150px; } }
-          @media (max-width: 768px) { .cont-card { flex: 0 0 calc((100% - 2 * 14px) / 3) !important; height: 140px; } }
-          @media (max-width: 480px) { .cont-card { flex: 0 0 calc((100% - 14px) / 2) !important; height: 120px; } }
+          @media (max-width: 768px) { .cont-card { height: 140px; } }
+          @media (max-width: 480px) { .cont-card { height: 120px; } }
           /* Strong mobile rules: stack header and center nav buttons */
           @media (max-width: 640px) {
             .cont-header { position: static !important; text-align: center !important; }
@@ -832,8 +831,8 @@ const Home = () => {
             .cont-nav-btn { margin: 0 6px !important; }
           }
         `}</style>
-        <div style={{ overflow: 'hidden', padding: '0 0 24px' }}>
-          <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px' }}>
+        <div style={{ padding: '0 0 24px' }}>
+          <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px', overflow: 'hidden', position: 'relative' }}>
             <div className="cont-track"
               style={{ transform: `translateX(calc(-${contCarouselIdx} * (calc((100% - ${(contVisible - 1)} * 14px) / ${contVisible}) + 14px)))` }}
             >
@@ -860,8 +859,7 @@ const Home = () => {
 
 
 
-      {/* EXPLORE BY DESTINATION TYPE */}
-      <DestinationTypeSection navigate={navigate} />
+      
 
       {/* WHAT WE DO SECTION - SPLIT LAYOUT */}
       <section className="py-24 px-6 reveal-section" style={{ background: '#ffffff' }}>

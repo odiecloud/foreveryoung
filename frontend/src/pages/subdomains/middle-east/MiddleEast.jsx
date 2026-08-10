@@ -20,7 +20,7 @@ const MiddleEast = () => (
   <ContinentPage
     regionSlug="middle-east"
     regionName="Middle East"
-    tagline="Where ancient history meets ultramodern luxury — from Petra's rose-red temples to Dubai's soaring towers, the Dead Sea to Arabian desert nights under endless stars."
+    tagline="Ancient history, ultramodern luxury, desert nights, and iconic Arabian landscapes."
     heroImage="/images/abdulrhman-alkhnaifer-kUANvJwGN4M-unsplash.jpg"
     accentFrom="#7c2d12"
     accentTo="#ea580c"

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, MapPin, Clock, Users, Globe, ChevronRight, Star, Search } from 'lucide-react'
 import Footer from '../../components/Footer'
 import SubdomainNav from './SubdomainNav'
@@ -16,6 +16,18 @@ const TOUR_CATEGORIES = [
   { label: 'Agro Tours', value: 'agro_tours' },
   { label: 'Rail Tours', value: 'rail_tours' },
   { label: 'Cruises', value: 'cruises_tours' },
+]
+
+const NAVBAR_CONTINENTS = [
+  { label: 'Africa', slug: 'africa' },
+  { label: 'Asia', slug: 'asia' },
+  { label: 'Asia Pacific', slug: 'oceania' },
+  { label: 'Caribbean', slug: 'caribbean' },
+  { label: 'Central America', slug: 'central-america' },
+  { label: 'Europe', slug: 'europe' },
+  { label: 'Middle East', slug: 'middle-east' },
+  { label: 'North America', slug: 'north-america' },
+  { label: 'South America', slug: 'south-america' },
 ]
 
 const detectBase64Mime = (b64) => {
@@ -78,8 +90,12 @@ const ContinentPage = ({
   showDestinationsSection = true,
 }) => {
   useReveal()
+  const navigate = useNavigate()
   const [activeCategory, setActiveCategory] = useState(null)
   const [searchTerm, setSearchTerm] = useState('')
+  const [heroSearch, setHeroSearch] = useState('')
+  const [heroContinent, setHeroContinent] = useState('')
+  const [heroCountry, setHeroCountry] = useState('')
   useEffect(() => { document.title = `${regionName} Tours | Forever Young Tours` }, [regionName])
 
   const region = useRegionBySlug(regionSlug)
@@ -88,6 +104,36 @@ const ContinentPage = ({
   const resolvedCountryNames = countryNames.length > 0
     ? countryNames
     : staticCountries.map(c => c.name)
+
+  const heroCountryList = useMemo(() => resolvedCountryNames, [resolvedCountryNames])
+
+  const handleHeroSearch = (e) => {
+    e.preventDefault()
+
+    if (heroCountry) {
+      const countrySlug = heroCountry.toLowerCase().replace(/[^a-z0-9]/g, '-')
+      const host = typeof window !== 'undefined' ? window.location.hostname : ''
+      const isLocalDev = host === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(host)
+      if (isLocalDev) {
+        navigate(`/subdomains/country/${countrySlug}`)
+      } else {
+        window.location.assign(`https://${countrySlug}.iforeveryoungtours.com`)
+      }
+      return
+    }
+
+    if (heroContinent) {
+      navigate(`/discover/${heroContinent}`)
+      return
+    }
+
+    const q = heroSearch.trim()
+    if (q) {
+      setSearchTerm(q)
+      const destSection = document.querySelector('#destinations')
+      if (destSection) destSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
 
   const convexCountries = useCountriesByRegion(region?._id) ?? []
   const rawTours = useToursByRegionWithFallback(region?._id, resolvedCountryNames)
@@ -373,7 +419,7 @@ const ContinentPage = ({
 
           <h1
             style={{
-              fontSize: 'clamp(3rem, 7vw, 5.5rem)',
+              fontSize: 'clamp(2.7rem, 6.3vw, 4.95rem)',
               fontWeight: 900,
               color: 'white',
               lineHeight: 0.98,
@@ -410,74 +456,92 @@ const ContinentPage = ({
             {tagline}
           </p>
 
-          <div className="cp-hero-btns">
-            <a
-              href={showDestinationsSection ? '#destinations' : '#regions'}
-              className="cp-hero-btn-primary"
-              style={{ color: accentTo }}
-              onMouseEnter={e =>
-                (e.currentTarget.style.transform = 'translateY(-2px)')
+          <div className="tours-hero-search hero-search-wrap" style={{ marginTop: '22px', marginLeft: 0 }}>
+            <style>{`
+              .tours-hero-search { max-width: 980px; margin: 0 auto; }
+              .tours-search-card { background: linear-gradient(135deg, rgba(255,255,255,0.96) 0%, rgba(236,249,255,0.88) 40%, rgba(217,235,255,0.8) 100%); border-radius: 24px; padding: 18px 20px; box-shadow: 0 28px 76px rgba(14,165,233,0.12); border: 1px solid rgba(190,219,255,0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); position: relative; overflow: hidden; }
+              .tours-search-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at top left, rgba(255,255,255,0.88), rgba(255,255,255,0) 42%), radial-gradient(circle at 85% 18%, rgba(56,189,248,0.12), rgba(56,189,248,0) 22%), linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0)); pointer-events: none; }
+              .tours-search-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; position: relative; z-index: 1; }
+              .tours-search-card * { position: relative; z-index: 1; }
+              .tours-search-field { flex: 1; min-width: 140px; }
+              .tours-search-field label { display: block; margin-bottom: 6px; font-size: 0.72rem; font-weight: 700; color: #334155; text-transform: uppercase; letter-spacing: 0.04em; font-family: Inter, sans-serif; }
+              .tours-search-field input,
+              .tours-search-field select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #d1d5db; font-size: 0.88rem; font-family: Inter, sans-serif; outline: none; background: white; box-shadow: inset 0 1px 2px rgba(15,23,42,0.05); }
+              .tours-search-field input::placeholder { color: #94a3b8; }
+              .tours-search-btn { flex-shrink: 0; padding: 10px 22px; border: none; border-radius: 12px; background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%); color: white; font-weight: 800; font-size: 0.92rem; font-family: Inter, sans-serif; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; white-space: nowrap; align-self: flex-end; }
+              .tours-search-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 22px rgba(14,165,233,0.22); }
+              .tours-search-summary { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+              .tours-search-stat { background: #f8fafc; border-radius: 12px; border: 1px solid rgba(226,232,240,0.85); padding: 10px 12px; text-align: center; flex: 1; min-width: 72px; }
+              .tours-search-stat strong { display: block; font-size: 1rem; color: #0f172a; margin-bottom: 3px; line-height: 1.05; }
+              .tours-search-stat span { display: block; color: #64748b; font-size: 0.74rem; line-height: 1.4; }
+              @media (max-width: 640px) {
+                .tours-search-summary { display: flex; gap: 6px; margin-top: 10px; }
+                .tailor-made-stat { display: none; }
+                .tours-search-stat { padding: 7px 4px; min-width: 0; }
+                .tours-search-stat strong { font-size: 0.82rem; }
+                .tours-search-stat span { font-size: 0.62rem; }
+                .tours-search-card { padding: 16px 14px; border-radius: 18px; animation: none; }
+                .tours-search-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end; }
+                .tours-search-btn { grid-column: 1 / -1; width: 100%; padding: 11px; font-size: 0.9rem; border-radius: 12px; }
+                .tours-search-field input, .tours-search-field select { padding: 9px 10px; font-size: 0.82rem; border-radius: 10px; }
+                .tours-search-field label { font-size: 0.65rem; margin-bottom: 4px; }
               }
-              onMouseLeave={e =>
-                (e.currentTarget.style.transform = 'translateY(0)')
+              @media (min-width: 641px) and (max-width: 1023px) {
+                .tours-search-card { padding: 18px 20px; border-radius: 20px; animation: none; }
+                .tours-search-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+                .tours-search-btn { grid-column: 1 / -1; width: 100%; padding: 11px; font-size: 0.9rem; border-radius: 12px; }
+                .tours-search-field input, .tours-search-field select { padding: 10px 12px; font-size: 0.88rem; border-radius: 12px; }
+                .tours-search-summary { gap: 8px; margin-top: 14px; }
+                .tours-search-stat { padding: 8px 6px; }
+                .tours-search-stat strong { font-size: 0.9rem; }
+                .tours-search-stat span { font-size: 0.68rem; }
               }
-            >
-              {showDestinationsSection ? 'Explore Destinations' : 'Explore Regions'}{' '}
-              <ArrowRight size={15} />
-            </a>
+              @media (max-width: 768px) {
+                .tours-search-card { padding: 18px 16px; border-radius: 20px; }
+                .tours-search-row { flex-direction: column; gap: 10px; }
+                .tours-search-field { min-width: 0; width: 100%; }
+                .tours-search-field input, .tours-search-field select { padding: 11px 12px; font-size: 0.88rem; border-radius: 12px; }
+                .tours-search-btn { width: 100%; padding: 12px; font-size: 0.9rem; border-radius: 12px; }
+                .tours-search-summary { gap: 8px; }
+                .tours-search-stat { padding: 10px 8px; min-width: 60px; }
+                .tours-search-stat strong { font-size: 0.95rem; }
+                .tours-search-stat span { font-size: 0.7rem; }
+              }
+            `}</style>
 
-            <a
-              href="#tours"
-              className="cp-hero-btn-secondary"
-              onMouseEnter={e =>
-                (e.currentTarget.style.transform = 'translateY(-2px)')
-              }
-              onMouseLeave={e =>
-                (e.currentTarget.style.transform = 'translateY(0)')
-              }
-            >
-              Browse Tours <ChevronRight size={15} />
-            </a>
+            <div className="tours-search-card" style={{ marginLeft: 0, maxWidth: '100%' }}>
+              <form onSubmit={handleHeroSearch}>
+                <div className="tours-search-row">
+                  <div className="tours-search-field" style={{ flex: '1.4' }}>
+                    <label>Where do you want to go?</label>
+                    <input type="text" placeholder="Search destinations, countries..." value={heroSearch} onChange={e => setHeroSearch(e.target.value)} />
+                  </div>
+                  <div className="tours-search-field">
+                    <label>Continent</label>
+                    <select value={heroContinent} onChange={e => { setHeroContinent(e.target.value); setHeroCountry('') }}>
+                      <option value="">All Continents</option>
+                      {NAVBAR_CONTINENTS.map(c => <option key={c.slug} value={c.slug}>{c.label}</option>)}
+                    </select>
+                  </div>
+                  <div className="tours-search-field">
+                    <label>Country</label>
+                    <select value={heroCountry} onChange={e => setHeroCountry(e.target.value)}>
+                      <option value="">All Countries</option>
+                      {heroCountryList.map(n => <option key={n} value={n}>{n}</option>)}
+                    </select>
+                  </div>
+                  <button type="submit" className="tours-search-btn">Search</button>
+                </div>
+              </form>
+              <div className="tours-search-summary">
+                <div className="tours-search-stat"><strong>10,000+</strong><span>Destinations</span></div>
+                <div className="tours-search-stat"><strong>195+</strong><span>Countries</span></div>
+                <div className="tours-search-stat"><strong>7</strong><span>Continents</span></div>
+                <div className="tours-search-stat"><strong>25+</strong><span>Destination Types</span></div>
+                <div className="tours-search-stat tailor-made-stat"><strong>Tailor Made</strong><span>Just for You</span></div>
+              </div>
+            </div>
           </div>
-
-          {/* hero search removed per design request */}
-        </div>
-
-        {/* Scroll indicator */}
-        <div
-          style={{
-            position: 'absolute',
-            bottom: '28px',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: '6px',
-            opacity: 0.55,
-            zIndex: 10,
-          }}
-        >
-          <span
-            style={{
-              color: 'white',
-              fontSize: '0.62rem',
-              fontWeight: 700,
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-            }}
-          >
-            Scroll
-          </span>
-
-          <div
-            style={{
-              width: '1px',
-              height: '36px',
-              background:
-                'linear-gradient(to bottom, white, transparent)',
-            }}
-          />
         </div>
       </section>
 

@@ -20,7 +20,7 @@ const Oceania = () => (
   <ContinentPage
     regionSlug="oceania"
     regionName="Oceania"
-    tagline="Where the Pacific meets paradise — coral seas, dramatic fjords, ancient Aboriginal dreamtime, Maori traditions, and the world's most extraordinary wildlife await your discovery."
+    tagline="Coral seas, dramatic fjords, Indigenous traditions, and extraordinary wildlife."
     heroImage="/images/philip-davis-D36S9FOHl-g-unsplash.jpg"
     accentFrom="#0c4a6e"
     accentTo="#0284c7"

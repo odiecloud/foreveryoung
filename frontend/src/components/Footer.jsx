@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { HiPhone, HiMail, HiLocationMarker } from 'react-icons/hi'
+import { Instagram, Linkedin } from 'lucide-react'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 const BG = '#0d1f2d'
@@ -122,6 +123,14 @@ const Footer = () => {
             <p style={{ color: TEXT_MUTED, fontSize: '0.85rem', margin: '3px 0 0', lineHeight: 1.5 }}>
               © Copyright The UnWilling Affiliate. All Rights Reserved.
             </p>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', minWidth: '180px' }}>
+            <a href="https://www.instagram.com/iforeveryoungtours/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '40px', height: '40px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.16)', color: 'white', background: 'rgba(255,255,255,0.06)', transition: 'background 0.2s, transform 0.2s' }} onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.12)'; e.currentTarget.style.transform = 'scale(1.05)' }} onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; e.currentTarget.style.transform = 'scale(1)' }}>
+              <Instagram size={18} />
+            </a>
+            <a href="https://www.linkedin.com/company/iforeveryoungtours/posts/?feedView=all" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '40px', height: '40px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.16)', color: 'white', background: 'rgba(255,255,255,0.06)', transition: 'background 0.2s, transform 0.2s' }} onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.12)'; e.currentTarget.style.transform = 'scale(1.05)' }} onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; e.currentTarget.style.transform = 'scale(1)' }}>
+              <Linkedin size={18} />
+            </a>
           </div>
           <div className="footer-logo-container" style={{ display: 'flex', gap: '20px', alignItems: 'center', justifyContent: 'center' }}>
             <div style={{ marginTop: '20px' }}>

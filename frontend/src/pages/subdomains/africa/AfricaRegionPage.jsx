@@ -1,6 +1,6 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowRight, MapPin } from 'lucide-react'
+import React, { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { ArrowRight, MapPin, Search } from 'lucide-react'
 import Footer from '../../../components/Footer'
 import SubdomainNav from '../SubdomainNav'
 import useReveal from '../../../hooks/useReveal'
@@ -9,6 +9,8 @@ const FONT = "'Inter', system-ui, sans-serif"
 
 const AfricaRegionPage = ({ regionName, tagline, heroImage, countries, highlights }) => {
   useReveal()
+  const [regionSearch, setRegionSearch] = useState('')
+  const navigate = useNavigate()
 
   return (
     <div style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: FONT }}>
@@ -113,7 +115,7 @@ const AfricaRegionPage = ({ regionName, tagline, heroImage, countries, highlight
 
           <h1
             style={{
-              fontSize: 'clamp(3rem, 7vw, 5.5rem)',
+              fontSize: 'clamp(2.7rem, 6.3vw, 4.95rem)',
               fontWeight: 900,
               color: 'white',
               lineHeight: 1,
@@ -150,6 +152,30 @@ const AfricaRegionPage = ({ regionName, tagline, heroImage, countries, highlight
           >
             {tagline}
           </p>
+
+          <form onSubmit={(e) => {
+            e.preventDefault()
+            const q = regionSearch.trim()
+            if (q) navigate(`/tours/all?q=${encodeURIComponent(q)}`)
+          }}>
+            <div style={{ maxWidth: '920px', margin: '0 auto 20px', background: 'rgba(255,255,255,0.95)', borderRadius: '22px', padding: '16px 18px', boxShadow: '0 24px 56px rgba(0,0,0,0.16)', border: '1px solid rgba(209,213,219,0.85)' }}>
+              <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
+                <div style={{ position: 'relative', flex: 1, minWidth: '220px' }}>
+                  <Search size={18} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: '#6b7280' }} />
+                  <input
+                    type="text"
+                    placeholder={`Search ${regionName} tours, safaris, and escapes...`}
+                    value={regionSearch}
+                    onChange={(e) => setRegionSearch(e.target.value)}
+                    style={{ width: '100%', padding: '14px 16px 14px 44px', borderRadius: '14px', border: '1px solid #d1d5db', fontSize: '0.95rem', outline: 'none', color: '#0f172a' }}
+                  />
+                </div>
+                <button type="submit" style={{ border: 'none', borderRadius: '14px', padding: '14px 26px', background: '#0ea5e9', color: 'white', fontWeight: 800, cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                  Search
+                </button>
+              </div>
+            </div>
+          </form>
 
           <a
             href="#countries"

@@ -26,6 +26,12 @@ export const getSubdomainSlug = () => {
   return sub
 }
 
+const normalizeHostSubdomain = (subdomain) => {
+  if (!subdomain) return subdomain
+  if (subdomain.startsWith('visit-')) return `discover-${subdomain.slice(6)}`
+  return subdomain
+}
+
 export const buildSubdomainUrl = (subdomain, pathname = '/', options = {}) => {
   if (!subdomain) return pathname || '/'
 
@@ -50,7 +56,8 @@ export const buildSubdomainUrl = (subdomain, pathname = '/', options = {}) => {
 
   const normalizedPath = pathname && pathname !== '/' ? pathname : '/'
   const portSuffix = port ? `:${port}` : ''
-  return `${protocol}//${subdomain}.${rootDomain}${portSuffix}${normalizedPath}`
+  const targetSubdomain = normalizeHostSubdomain(subdomain)
+  return `${protocol}//${targetSubdomain}.${rootDomain}${portSuffix}${normalizedPath}`
 }
 
 export const buildCountryPageUrl = (countrySlug) => buildSubdomainUrl(countrySlug, '/')

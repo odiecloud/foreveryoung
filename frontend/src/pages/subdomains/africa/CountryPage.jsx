@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowRight, Clock, Users, MapPin, Star, Globe, Camera, Sun, Heart, Flag, Map as MapIcon, Search } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
+import { ArrowRight, Clock, Users, MapPin, Star, Globe, Camera, Sun, Heart, Flag, Map as MapIcon, Search, ChevronLeft, ChevronRight } from 'lucide-react'
+import { HiMap, HiUserCircle, HiGlobeAlt, HiShieldCheck, HiPhone } from 'react-icons/hi2'
+import { GiEarthAfricaEurope } from 'react-icons/gi'
 import Footer from '../../../components/Footer'
 import SubdomainNav from '../SubdomainNav'
 import CountryOpportunities from '../../../components/CountryOpportunities'
@@ -23,7 +25,250 @@ const TOUR_CATEGORIES = [
   { label: 'Cruises', value: 'cruises_tours' },
 ]
 
+const DESTINATION_TYPE_ITEMS = [
+  { title: 'Adventure Tours', value: 'adventure_tours', icon: 'globe' },
+  { title: 'City Breaks', value: 'city_break_tours', icon: 'camera' },
+  { title: 'Cultural Exchanges', value: 'cultural_tours', icon: 'star' },
+  { title: 'Cruises', value: 'cruises_tours', icon: 'map' },
+  { title: 'Heritage', value: 'cultural_tours', icon: 'flag' },
+  { title: 'Rail Tours', value: 'rail_tours', icon: 'location' },
+  { title: 'Sports Tours', value: 'sports_tours', icon: 'heart' },
+  { title: 'Conferences', value: 'conference_tours', icon: 'globe' },
+  { title: 'Expos', value: 'conference_tours', icon: 'camera' },
+  { title: 'Motorcoach Tours', value: 'motorcoach_tours', icon: 'star' },
+]
+
+const DESTINATION_ICON_MAP = {
+  globe: Globe,
+  camera: Camera,
+  star: Star,
+  location: MapPin,
+  heart: Heart,
+  flag: Flag,
+  map: MapIcon,
+}
+
+const DESTINATION_FEATURES = [
+  { title: 'Personalized Experiences', desc: 'We tailor every journey to your style, pace, and priorities.', icon: HiUserCircle },
+  { title: 'Trusted Worldwide', desc: 'Verified partners in 195+ countries.', icon: GiEarthAfricaEurope },
+  { title: 'Best Price Guarantee', desc: 'Competitive rates, real value, always.', icon: HiShieldCheck },
+  { title: '24/7 Travel Support', desc: 'We are with you every step of the way.', icon: HiPhone },
+]
+
+const DEST_TYPE_COUNTS = [120, 85, 150, 180, 60, 70, 45, 90, 30, 15]
+
+const COUNTRY_HOTELS = [
+  { title: 'Luxury Beachfront Resorts', desc: 'Relax in premium oceanfront villas and unwind with spa, pool and seaside dining.', img: 'https://images.unsplash.com/photo-1501117716987-c8e4c8c7db0b?auto=format&fit=crop&w=900&q=80' },
+  { title: 'Boutique City Hotels', desc: 'Stay in stylish downtown properties near restaurants, museums, and nightlife.', img: 'https://images.unsplash.com/photo-1496412705862-e0088f16f791?auto=format&fit=crop&w=900&q=80' },
+  { title: 'Safari Lodges', desc: 'Sleep close to nature in elegant lodges with guided game drives and private balconies.', img: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80' },
+  { title: 'Mountain Retreats', desc: 'Experience scenic hillside escapes with fresh air, hiking access, and quiet luxury.', img: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80' },
+  { title: 'Historic Charms', desc: 'Stay in heritage riads and boutique properties that celebrate local culture.', img: 'https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80' },
+  { title: 'Wellness Hideaways', desc: 'Recharge with wellness programs, yoga, and curated spa experiences.', img: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80' },
+]
+
 // ── PER-COUNTRY REGIONS ──────────────────────────────────────────
+const DestinationTypeSection = ({ navigate }) => {
+  const [destIdx, setDestIdx] = useState(0)
+  const [visibleCount, setVisibleCount] = useState(6)
+
+  useEffect(() => {
+    const update = () => {
+      if (window.innerWidth < 640) setVisibleCount(2)
+      else if (window.innerWidth < 1024) setVisibleCount(4)
+      else setVisibleCount(6)
+    }
+    update()
+    window.addEventListener('resize', update)
+    return () => window.removeEventListener('resize', update)
+  }, [])
+
+  const maxDestIdx = Math.max(0, DESTINATION_TYPE_ITEMS.length - visibleCount)
+
+  return (
+    <section style={{ background: '#f8fafc', padding: '36px 0 40px' }}>
+      <style>{`
+        .dest-type-header { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; margin-bottom: 20px; }
+        .dest-type-head-text { justify-self: center; min-width: 0; width: 100%; }
+        .dest-nav-control { display: flex; gap: 8px; justify-self: end; flex-shrink: 0; }
+        .dest-type-track { display: flex; gap: 12px; transition: transform 0.4s cubic-bezier(0.22,1,0.36,1); }
+        .dest-type-card {
+          flex: 0 0 calc((100% - 5 * 12px) / 6);
+          background: white;
+          border: 1px solid #e8edf2;
+          border-radius: 14px;
+          box-shadow: 0 1px 3px rgba(15,23,42,0.06), 0 4px 16px rgba(15,23,42,0.07);
+          padding: 16px 10px 14px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 8px;
+          text-align: center;
+          cursor: pointer;
+          transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .dest-type-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 8px 24px rgba(15,23,42,0.13), 0 2px 6px rgba(15,23,42,0.06);
+          border-color: #c8d4e0;
+        }
+        .dest-nav-icon-btn {
+          width: 36px; height: 36px;
+          border-radius: 9999px;
+          border: 1.5px solid #cbd5e1;
+          background: white;
+          display: flex; align-items: center; justify-content: center;
+          cursor: pointer;
+          color: #0c1f32;
+          box-shadow: 0 2px 8px rgba(15,23,42,0.08);
+          transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+          flex-shrink: 0;
+        }
+        .dest-nav-icon-btn:hover:not(:disabled) { background: #f0f9ff; border-color: #7dd3fc; box-shadow: 0 4px 12px rgba(14,165,233,0.15); }
+        .dest-nav-icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+        /* Center header text across the full container; position nav controls to the right on desktop */
+        .dest-type-header { position: relative; display: block; margin-bottom: 32px; }
+        .dest-type-head-text { margin: 0 auto; max-width: 720px; text-align: center; padding: 0 48px; }
+        .dest-nav-control { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); display: flex; gap: 8px; }
+        @media (max-width: 640px) {
+          .dest-type-header { position: static; display: block; }
+          .dest-type-head-text { padding: 0 24px; }
+          .dest-nav-control { position: static; transform: none; justify-content: center; margin-top: 12px; }
+        }
+        @media (max-width: 1023px) { .dest-type-card { flex: 0 0 calc((100% - 3 * 12px) / 4) !important; } }
+        @media (max-width: 639px)  { .dest-type-card { flex: 0 0 calc((100% - 12px) / 2) !important; } }
+
+        /* Destination features grid and cards */
+        .dest-features-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 8px; }
+        .dest-feature-card { display: flex; align-items: center; gap: 12px; padding: 14px 12px; border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; background: rgba(255,255,255,0.08); box-shadow: 0 10px 24px rgba(0,0,0,0.08); color: #0c1f32; transition: transform 180ms ease, box-shadow 180ms ease; }
+        .dest-feature-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(12,31,50,0.12); }
+        .dest-feature-card .icon { width: 44px; height: 44px; min-width: 44px; min-height: 44px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; color: #0c1f32; background: rgba(255,255,255,0.9); border: 1px solid rgba(0,0,0,0.08); border-radius: 12px; flex-shrink: 0; }
+        .dest-feature-card .icon svg { width: 20px; height: 20px; }
+
+        @media (max-width: 1024px) {
+          .dest-features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 640px) {
+          .dest-features-grid { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+          .dest-feature-card { padding: 12px 10px; gap: 10px; }
+          .dest-feature-card .icon { width: 32px; height: 32px; min-width: 32px; min-height: 32px; aspect-ratio: 1 / 1; }
+
+          /* Ensure header stacks and nav buttons center */
+          .dest-type-header { grid-template-columns: 1fr; text-align: center; }
+          .dest-nav-control { justify-self: center; margin-top: 12px; }
+        }
+      `}</style>
+      <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px' }}>
+        <div className="dest-type-header">
+          <div className="dest-type-head-text">
+            <h2 style={{ fontFamily: FONT, fontSize: 'clamp(1.5rem,2vw,2.2rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.02em', margin: 0, textAlign: 'center' }}>Explore by Destination Type</h2>
+            <p style={{ maxWidth: '720px', fontFamily: FONT, color: '#475569', fontSize: '1rem', lineHeight: 1.7, margin: '10px auto 0', textAlign: 'center' }}>Find your perfect travel style from our curated categories.</p>
+          </div>
+          <div className="dest-nav-control">
+            <button
+              className="dest-nav-icon-btn"
+              onClick={() => setDestIdx(i => Math.max(0, i - 1))}
+              disabled={destIdx === 0}
+              aria-label="Previous destination type"
+            ><ChevronLeft size={16} /></button>
+            <button
+              className="dest-nav-icon-btn"
+              onClick={() => setDestIdx(i => Math.min(maxDestIdx, i + 1))}
+              disabled={destIdx >= maxDestIdx}
+              aria-label="Next destination type"
+            ><ChevronRight size={16} /></button>
+          </div>
+        </div>
+
+        <div style={{ overflow: 'hidden', padding: '8px 4px 12px', margin: '0 -4px' }}>
+          <div
+            className="dest-type-track"
+            style={{ transform: `translateX(calc(-${destIdx} * (calc((100% - ${visibleCount - 1} * 12px) / ${visibleCount}) + 12px)))` }}
+          >
+            {DESTINATION_TYPE_ITEMS.map((item, index) => {
+              const Icon = DESTINATION_ICON_MAP[item.icon] || HiMap
+              return (
+                <button
+                  key={item.title}
+                  type="button"
+                  onClick={() => navigate(`/tours/all?category=${item.value}`)}
+                  className="dest-type-card"
+                  style={{
+                    background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
+                    color: 'white',
+                    border: 'none',
+                    boxShadow: '0 6px 18px rgba(12,31,50,0.06)',
+                  }}
+                >
+                  <div style={{
+                    width: '72px', height: '72px', borderRadius: '18px',
+                    background: 'rgba(255,255,255,0.16)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    color: 'white',
+                    flexShrink: 0,
+                    border: '1px solid rgba(255,255,255,0.28)',
+                  }}>
+                    <Icon size={38} />
+                  </div>
+                  <div style={{ fontFamily: FONT, fontSize: '0.95rem', fontWeight: 800, color: 'white', lineHeight: 1.3 }}>{item.title}</div>
+                  <div style={{ fontFamily: FONT, fontSize: '0.8rem', fontWeight: 600, color: 'rgba(255,255,255,0.95)', letterSpacing: '0.03em' }}>{DEST_TYPE_COUNTS[index]}+ destinations</div>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        <div className="dest-features-grid">
+          {DESTINATION_FEATURES.map((feature) => {
+            const featureIconMap = {
+              HiUserCircle,
+              HiGlobeAlt,
+              HiShieldCheck,
+              HiPhone,
+              GiEarthAfricaEurope,
+            }
+            const Icon = featureIconMap[feature.icon] || HiMap
+            return (
+              <div key={feature.title} className="dest-feature-card">
+                <div className="icon">
+                  <Icon size={20} />
+                </div>
+                <div>
+                  <div style={{ fontFamily: FONT, fontSize: '0.95rem', fontWeight: 800, color: '#0c1f32', marginBottom: '4px' }}>{feature.title}</div>
+                  <div style={{ fontFamily: FONT, fontSize: '0.82rem', color: 'rgba(12,31,50,0.85)', lineHeight: 1.6 }}>{feature.desc}</div>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const HotelsSection = ({ countryName }) => (
+  <section className="reveal-section cp-section-pad" style={{ background: '#ffffff' }}>
+    <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+      <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(32px, 5vw, 48px)' }}>
+        <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#f8fafc', color: '#0c1f32', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px' }}>Hotels</span>
+        <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '16px', fontFamily: FONT }}>Hotels in {countryName}</h2>
+        <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '640px', margin: '0 auto', lineHeight: 1.72 }}>From luxury beachfront resorts to safari lodges, these stays make your {countryName} trip unforgettable.</p>
+      </div>
+      <div className="cp-content-cards">
+        {COUNTRY_HOTELS.map((hotel, index) => (
+          <div key={index} className="reveal-item cp-content-card">
+            <img src={hotel.img} alt={hotel.title} className="cp-content-card-img" loading="lazy" />
+            <div className="cp-content-card-body">
+              <h3 className="cp-content-card-title" style={{ fontFamily: FONT }}>{hotel.title}</h3>
+              <p className="cp-content-card-text" style={{ fontFamily: FONT }}>{hotel.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)
+
 const COUNTRY_REGIONS = {
   'visit-rw': [
     { name: 'Kigali', img: '/images/Rwanda.jpg', desc: 'The vibrant capital — one of Africa\'s cleanest cities, with world-class restaurants, museums, and the powerful Kigali Genocide Memorial.' },
@@ -891,6 +1136,7 @@ const COUNTRY_DB_SLUG_MAP = {
 
 const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
   useReveal()
+  const navigate = useNavigate()
   const [activeCategory, setActiveCategory] = useState(null)
   const [tourSearchTerm, setTourSearchTerm] = useState('')
 
@@ -1192,7 +1438,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
 
           <h1
             style={{
-              fontSize: 'clamp(2.4rem, 8vw, 5.5rem)',
+              fontSize: 'clamp(2.7rem, 6.3vw, 4.95rem)',
               fontWeight: 900,
               color: 'white',
               lineHeight: 0.98,
@@ -1232,69 +1478,38 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
             {description}
           </p>
 
-          <div
-            style={{
-              display: 'flex',
-              gap: '12px',
-              justifyContent: 'center',
-              flexWrap: 'wrap',
-            }}
-          >
-            <a
-              href="#tours"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: 'clamp(11px, 2vw, 14px) clamp(22px, 4vw, 32px)',
-                borderRadius: '9999px',
-                background: 'white',
-                color: '#0369a1',
-                fontWeight: 800,
-                fontSize: 'clamp(0.84rem, 2vw, 0.96rem)',
-                textDecoration: 'none',
-                boxShadow: '0 6px 28px rgba(0,0,0,0.28)',
-                transition: 'transform 0.2s',
-              }}
-              onMouseEnter={e =>
-                (e.currentTarget.style.transform = 'translateY(-2px)')
-              }
-              onMouseLeave={e =>
-                (e.currentTarget.style.transform = 'translateY(0)')
-              }
-            >
-              Explore {countryName}
-            </a>
-
-            <a
-              href="#highlights"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: 'clamp(11px, 2vw, 14px) clamp(22px, 4vw, 32px)',
-                borderRadius: '9999px',
-                background: 'rgba(255,255,255,0.12)',
-                backdropFilter: 'blur(10px)',
-                border: '2px solid rgba(255,255,255,0.38)',
-                color: 'white',
-                fontWeight: 700,
-                fontSize: 'clamp(0.84rem, 2vw, 0.96rem)',
-                textDecoration: 'none',
-                transition: 'transform 0.2s',
-              }}
-              onMouseEnter={e =>
-                (e.currentTarget.style.transform = 'translateY(-2px)')
-              }
-              onMouseLeave={e =>
-                (e.currentTarget.style.transform = 'translateY(0)')
-              }
-            >
-              View Experiences
-            </a>
+          <div className="country-hero-search hero-search-wrap" style={{ marginTop: '22px', marginLeft: 0 }}>
+            <style>{`
+              .country-hero-search { max-width: 920px; margin: 0 auto; }
+              .country-search-card { background: rgba(255,255,255,0.94); border-radius: 22px; padding: 16px 18px; box-shadow: 0 24px 56px rgba(0,0,0,0.16); border: 1px solid rgba(209,213,219,0.85); }
+              .country-search-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+              .country-search-field { flex: 1; min-width: 210px; }
+              .country-search-field input { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid #d1d5db; font-size: 0.95rem; font-family: Inter, sans-serif; outline: none; }
+              .country-search-field input::placeholder { color: #94a3b8; }
+              .country-search-btn { flex-shrink: 0; padding: 11px 20px; border-radius: 12px; border: none; background: #0ea5e9; color: white; font-weight: 800; font-size: 0.95rem; font-family: Inter, sans-serif; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
+              .country-search-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 22px rgba(14,165,233,0.22); }
+              @media (max-width: 640px) { .country-search-row { flex-direction: column; } .country-search-btn { width: 100%; } }
+            `}</style>
+            <div className="country-search-card">
+              <form onSubmit={(e) => {
+                e.preventDefault()
+                const destSection = document.querySelector('#tours')
+                if (destSection) destSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }}>
+                <div className="country-search-row">
+                  <div className="country-search-field">
+                    <input
+                      type="text"
+                      placeholder={`Search ${countryName} tours...`}
+                      value={tourSearchTerm}
+                      onChange={(e) => setTourSearchTerm(e.target.value)}
+                    />
+                  </div>
+                  <button type="submit" className="country-search-btn">Search</button>
+                </div>
+              </form>
+            </div>
           </div>
-
-          {/* hero search removed per design request */}
         </div>
 
         {/* Scroll indicator */}
@@ -1431,6 +1646,8 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
         </section>
       )}
 
+      <HotelsSection countryName={countryName} />
+
       {/* ── TRAVEL INFORMATION ── */}
       {travelInfo && (
         <section className="reveal-section cp-section-pad" style={{ background: '#ffffff' }}>
@@ -1469,115 +1686,60 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
         </section>
       )}
 
-      {/* ── TOURS ── */}
-      <section id="tours" className="reveal-section cp-section-pad" style={{ background: 'linear-gradient(180deg, #ecfeff 0%, #cffafe 100%)' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(24px, 4vw, 36px)' }}>
-            <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#cffafe', color: '#0369a1', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px' }}>Featured Tours</span>
-            <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '10px', fontFamily: FONT }}>{countryName} Travel Packages</h2>
-            <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '460px', margin: '0 auto', lineHeight: 1.65 }}>Premium curated tours including {countryName} in 7 Days, Signature Circuits, and custom itineraries.</p>
+      {/* ── DESTINATION TYPES ── */}
+      <section className="reveal-section cp-section-pad" style={{ background: '#f8fafc' }}>
+        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px' }}>
+          <div className="reveal-item" style={{ textAlign: 'center', marginBottom: '32px' }}>
+            <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '10px', fontFamily: FONT }}>Explore by Destination Type</h2>
+            <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '640px', margin: '0 auto', lineHeight: 1.65 }}>Find your perfect travel style from our curated categories.</p>
           </div>
-
-          {/* Tour Search Bar */}
-          <div className="reveal-item" style={{ maxWidth: '600px', margin: '0 auto 32px' }}>
-            <div style={{ position: 'relative' }}>
-              <Search size={20} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#6b7280', zIndex: 1 }} />
-              <input
-                type="text"
-                placeholder="Search tours..."
-                value={tourSearchTerm}
-                onChange={(e) => setTourSearchTerm(e.target.value)}
-                style={{
-                  width: '100%', padding: '14px 16px 14px 48px', borderRadius: '12px',
-                  border: '2px solid #e5e7eb', fontSize: '1rem', fontFamily: FONT,
-                  background: 'white', transition: 'border-color 0.2s', outline: 'none'
-                }}
-                onFocus={(e) => e.target.style.borderColor = '#0ea5e9'}
-                onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
-              />
-            </div>
-          </div>
-
-          {/* Category filter */}
-          <div className="reveal-item cp-filter-bar">
-            {TOUR_CATEGORIES.map(cat => {
-              const active = activeCategory === cat.value
-              return (
-                <button key={cat.label} onClick={() => setActiveCategory(cat.value)}
+          <div style={{ overflow: 'hidden', padding: '8px 4px 12px', margin: '0 -4px' }}>
+            <div style={{ display: 'flex', gap: '12px', transition: 'transform 0.4s cubic-bezier(0.22,1,0.36,1)', flexWrap: 'wrap' }}>
+              {DESTINATION_TYPE_ITEMS.map((item, index) => (
+                <Link
+                  key={item.title}
+                  to={`/tours/all?category=${item.value}`}
                   style={{
-                    padding: 'clamp(6px, 1.5vw, 8px) clamp(12px, 2.5vw, 20px)',
-                    borderRadius: '9999px', fontSize: 'clamp(0.72rem, 1.8vw, 0.82rem)',
-                    fontWeight: 600, cursor: 'pointer', fontFamily: FONT,
-                    border: active ? 'none' : '1.5px solid #cbd5e1',
-                    background: active ? 'linear-gradient(135deg, #0ea5e9, #0369a1)' : 'white',
-                    color: active ? 'white' : '#374151',
-                    boxShadow: active ? '0 4px 16px rgba(14,165,233,0.32)' : 'none',
-                    transition: 'all 0.2s',
-                    transform: active ? 'translateY(-1px)' : 'none',
-                  }}>
-                  {cat.label}
-                </button>
-              )
-            })}
-          </div>
-
-          {isLoadingTours ? <TourSkeleton /> : filteredTours.length > 0 ? (
-            <div className="cp-tours-grid">
-              {filteredTours.map(tour => (
-                <div key={tour._id} className="reveal-item"
-                  style={{ background: 'white', borderRadius: '18px', overflow: 'hidden', border: '2px solid rgba(14,165,233,0.1)', boxShadow: '0 4px 20px rgba(14,165,233,0.07)', transition: 'all 0.28s ease' }}
-                  onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-5px)'; e.currentTarget.style.boxShadow = '0 16px 40px rgba(14,165,233,0.15)' }}
-                  onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 20px rgba(14,165,233,0.07)' }}>
-                  <div style={{ height: '175px', background: gradient, position: 'relative', overflow: 'hidden' }}>
-                    <img
-                      src={resolveTourImage(tour) || heroImage}
-                      alt={tour.name}
-                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                      onError={e => { e.currentTarget.src = heroImage }}
-                    />
-                    <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.35) 0%, transparent 60%)' }} />
-                    {tour.category && (
-                      <div style={{ position: 'absolute', top: '10px', left: '10px', background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)', padding: '3px 9px', borderRadius: '9999px', border: '1px solid rgba(255,255,255,0.3)' }}>
-                        <span style={{ color: 'white', fontSize: '0.65rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>{tour.category.replace(/_/g, ' ')}</span>
-                      </div>
-                    )}
-                    {tour.featured && (
-                      <div style={{ position: 'absolute', top: '10px', right: '10px', background: 'rgba(245,158,11,0.95)', padding: '3px 9px', borderRadius: '9999px' }}>
-                        <span style={{ color: 'white', fontSize: '0.65rem', fontWeight: 700 }}>⭐ Featured</span>
-                      </div>
-                    )}
+                    flex: '0 0 calc((100% - 5 * 12px) / 6)',
+                    minWidth: '180px',
+                    background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
+                    color: 'white',
+                    borderRadius: '14px',
+                    padding: '18px 14px',
+                    textDecoration: 'none',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    gap: '10px',
+                    boxShadow: '0 6px 18px rgba(12,31,50,0.06)',
+                    transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+                  }}
+                >
+                  <div style={{ width: '72px', height: '72px', borderRadius: '18px', background: 'rgba(255,255,255,0.16)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', flexShrink: 0, border: '1px solid rgba(255,255,255,0.28)' }}>
+                    <Globe size={32} />
                   </div>
-                  <div style={{ padding: 'clamp(14px, 3vw, 20px)' }}>
-                    <h3 style={{ fontSize: 'clamp(0.9rem, 2vw, 1rem)', fontWeight: 800, color: '#0c1f32', marginBottom: '7px', lineHeight: 1.35, fontFamily: FONT }}>{tour.name}</h3>
-                    {tour.description && <p style={{ fontSize: '0.8rem', color: '#587089', lineHeight: 1.58, marginBottom: '10px', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{tour.description}</p>}
-                    <div style={{ display: 'flex', gap: '12px', marginBottom: '14px' }}>
-                      {tour.durationDays && <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.75rem', color: '#587089' }}><Clock size={11} style={{ color: '#0ea5e9' }} />{tour.durationDays} days</span>}
-                      {tour.maxParticipants && <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.75rem', color: '#587089' }}><Users size={11} style={{ color: '#0ea5e9' }} />Max {tour.maxParticipants}</span>}
-                    </div>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
-                      <Link to={getTourHref(tour._id)} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '7px 16px', borderRadius: '9999px', background: gradient, color: 'white', fontSize: '0.76rem', fontWeight: 700, textDecoration: 'none', boxShadow: '0 4px 12px rgba(14,165,233,0.3)' }}>
-                        View <ArrowRight size={11} />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
+                  <div style={{ fontFamily: FONT, fontSize: '0.95rem', fontWeight: 800, color: 'white', lineHeight: 1.3 }}>{item.title}</div>
+                </Link>
               ))}
             </div>
-          ) : (
-            <div className="reveal-item" style={{ textAlign: 'center', padding: 'clamp(40px, 7vw, 72px) 24px', background: 'white', borderRadius: '18px', border: '2px solid rgba(14,165,233,0.1)' }}>
-              <Globe size={48} style={{ color: '#bae6fd', marginBottom: '16px' }} />
-              <p style={{ color: '#587089', fontSize: 'clamp(0.88rem, 2vw, 1rem)', marginBottom: '22px', maxWidth: '380px', margin: '0 auto 22px' }}>
-                {activeCategory ? 'No tours in this category yet — check back soon.' : `Tours for ${countryName} are coming soon. Become a member for early access.`}
-              </p>
-              {!activeCategory && (
-                <Link to="/membership" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '11px 26px', borderRadius: '9999px', background: gradient, color: 'white', fontWeight: 700, textDecoration: 'none', fontSize: '0.9rem' }}>
-                  Become a Member <ArrowRight size={14} />
-                </Link>
-              )}
-            </div>
-          )}
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '18px', marginTop: '24px' }}>
+            {DESTINATION_FEATURES.map((feature) => (
+              <div key={feature.title} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 12px', borderRadius: '16px', background: 'rgba(255,255,255,0.9)', border: '1px solid rgba(226,232,240,0.9)', boxShadow: '0 8px 24px rgba(15,23,42,0.05)' }}>
+                <div style={{ width: '44px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '12px', background: '#eff6ff', color: '#0c1f32' }}>
+                  <feature.icon size={20} />
+                </div>
+                <div>
+                  <div style={{ fontFamily: FONT, fontSize: '0.95rem', fontWeight: 800, color: '#0c1f32', marginBottom: '4px' }}>{feature.title}</div>
+                  <div style={{ fontFamily: FONT, fontSize: '0.82rem', color: '#475569', lineHeight: 1.6 }}>{feature.desc}</div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
+
+      {/* Tours removed for country subdomains (show destination types instead) */}
 
       {/* ── CTA ── */}
       <section className="reveal-section cp-section-pad" style={{ background: gradient, textAlign: 'center', position: 'relative', overflow: 'hidden' }}>

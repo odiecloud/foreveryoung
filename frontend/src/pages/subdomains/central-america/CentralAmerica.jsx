@@ -23,7 +23,7 @@ const CentralAmerica = () => (
   <ContinentPage
     regionSlug="central-america"
     regionName="Central America"
-    tagline="Nature's paradise — cloud forests, pristine beaches, active volcanoes, ancient Mayan ruins, and some of the world's richest biodiversity compressed into a narrow tropical isthmus."
+    tagline="Cloud forests, tropical beaches, volcanoes, ancient ruins, and rich biodiversity in one place."
     heroImage="/images/costarica.jpg"
     accentFrom="#065f46"
     accentTo="#10b981"

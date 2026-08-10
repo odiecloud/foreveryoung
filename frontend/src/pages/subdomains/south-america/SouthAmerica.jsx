@@ -21,7 +21,7 @@ const SouthAmerica = () => (
   <ContinentPage
     regionSlug="south-america"
     regionName="South America"
-    tagline="Breathtaking landscapes where the Amazon breathes life into the world, Machu Picchu pierces the clouds, Iguazu thunders, and tango fills the Buenos Aires nights."
+    tagline="Amazon rainforests, Machu Picchu, Iguazu Falls, and tango-fueled city nights."
     heroImage="/images/lisanto-D-zjBZPoWGk-unsplash.jpg"
     accentFrom="#14532d"
     accentTo="#16a34a"
