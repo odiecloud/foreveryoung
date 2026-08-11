@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { HiMenu, HiX, HiGlobeAlt, HiMail, HiChevronDown, HiAnnotation, HiInboxIn, HiBriefcase, HiOfficeBuilding, HiCurrencyDollar, HiCog, HiUserGroup, HiGlobe, HiMap, HiTag, HiViewBoards, HiUsers, HiSparkles, HiCube, HiPaperAirplane, HiBookOpen, HiShieldCheck, HiHeart, HiQuestionMarkCircle, HiInformationCircle, HiLightningBolt, HiCheckCircle, HiScale, HiUserAdd } from 'react-icons/hi'
 import { Link, useLocation } from 'react-router-dom'
+import { useTranslation } from '../context/TranslationContext'
 import { GiSouthAmerica, GiAfrica, GiEarthAfricaEurope, GiEarthAsiaOceania, GiEarthAmerica } from "react-icons/gi"
 import { FaEarthOceania } from "react-icons/fa6"
 import { FaGlobeEurope, FaGlobeAsia } from "react-icons/fa";
@@ -37,12 +38,15 @@ const CONTINENT_DESCS = {
   'South America':   'Amazon rainforest, Machu Picchu, and Carnival in Rio.',
 }
 
-const Navbar = ({ topbarVisible, onSearchOpen }) => {
+const Navbar = ({ topbarVisible }) => {
   const location = useLocation()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [languageMenuOpen, setLanguageMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [hoveredContinent, setHoveredContinent] = useState('Africa')
   const [activeSubmenu, setActiveSubmenu] = useState(null)
+  const languageMenuRef = useRef(null)
+  const { language, setLanguage, supportedLanguages } = useTranslation()
 
   const DARK_HERO_PAGES = ['/', '/tours', '/travel', '/calendar', '/membership', '/blog', '/tours/all', '/tours/signature-circuits', '/tours/by-country', '/tours/by-category', '/tours/group-travel', '/tours/custom-tours', '/tours/corporate-mice', '/tours/travel-services']
   const forceOpaque = !DARK_HERO_PAGES.includes(location.pathname)
@@ -63,9 +67,29 @@ const Navbar = ({ topbarVisible, onSearchOpen }) => {
 
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? 'hidden' : ''
-    if (!mobileMenuOpen) setActiveSubmenu(null)
+    if (!mobileMenuOpen) {
+      setActiveSubmenu(null)
+      setLanguageMenuOpen(false)
+    }
     return () => { document.body.style.overflow = '' }
   }, [mobileMenuOpen])
+
+  useEffect(() => {
+    if (!languageMenuOpen) return
+    const handleClickOutside = (event) => {
+      const target = event.target
+      const languageButtons = document.querySelectorAll('.fyt-language-button')
+      if (
+        languageMenuRef.current?.contains(target) ||
+        Array.from(languageButtons).some(button => button.contains(target))
+      ) {
+        return
+      }
+      setLanguageMenuOpen(false)
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [languageMenuOpen])
 
   const navItems = [
     {
@@ -248,6 +272,81 @@ const Navbar = ({ topbarVisible, onSearchOpen }) => {
           transition: opacity 0.3s ease;
         }
         .fyt-overlay.open { opacity: 1; pointer-events: all; }
+
+        .fyt-language-menu {
+          position: fixed;
+          top: ${topbarVisible ? '96px' : '64px'};
+          right: 12px;
+          width: min(320px, calc(100vw - 24px));
+          max-height: calc(100vh - 120px);
+          z-index: 10005;
+          background: #ffffff;
+          border-radius: 18px;
+          border: 1px solid rgba(14,165,233,0.14);
+          box-shadow: 0 28px 68px rgba(15,23,42,0.18);
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          -webkit-overflow-scrolling: touch;
+          opacity: 0;
+          transform: translateY(-10px);
+          pointer-events: none;
+          transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .fyt-language-menu.open {
+          opacity: 1;
+          transform: translateY(0);
+          pointer-events: auto;
+        }
+        .fyt-language-menu-header {
+          padding: 16px 18px 0;
+          font-family: ${FONT};
+          font-weight: 800;
+          font-size: 0.9rem;
+          color: #0f172a;
+          letter-spacing: 0.02em;
+        }
+        .fyt-language-menu-list {
+          display: grid;
+          gap: 0;
+          padding: 12px;
+        }
+        .fyt-language-menu-item {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          width: 100%;
+          padding: 12px 14px;
+          border-radius: 12px;
+          border: 1px solid transparent;
+          background: transparent;
+          font-family: ${FONT};
+          font-size: 0.95rem;
+          font-weight: 600;
+          color: #0f172a;
+          cursor: pointer;
+          transition: background 0.2s ease, border-color 0.2s ease;
+        }
+        .fyt-language-menu-item:hover {
+          background: rgba(14,165,233,0.10);
+          border-color: rgba(14,165,233,0.18);
+        }
+        .fyt-language-menu-item.active {
+          background: rgba(14,165,233,0.14);
+          border-color: rgba(14,165,233,0.20);
+        }
+        .fyt-language-menu-item span {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+        }
+        .fyt-language-menu-footer {
+          padding: 12px 14px 14px;
+          font-family: ${FONT};
+          font-size: 0.82rem;
+          color: #64748b;
+          line-height: 1.5;
+        }
 
         /* ── DRAWER — attached to navbar bottom, floats as card ── */
         .fyt-drawer {
@@ -552,9 +651,14 @@ const Navbar = ({ topbarVisible, onSearchOpen }) => {
 
           <div className="fyt-drawer-social">
             <button
-              aria-label="Globe"
-              title="Globe"
-              style={{ width: '34px', height: '34px', borderRadius: '8px', color: '#64748b', display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none', background: '#f8fafc', cursor: 'default', marginRight: '10px' }}
+              type="button"
+              aria-label="Select language"
+              aria-expanded={languageMenuOpen}
+              aria-controls="fyt-language-menu"
+              title="Select language"
+              className="fyt-language-button"
+              onClick={(e) => { e.stopPropagation(); setLanguageMenuOpen(prev => !prev) }}
+              style={{ width: '34px', height: '34px', borderRadius: '8px', color: '#64748b', display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none', background: '#f8fafc', cursor: 'pointer', marginRight: '10px' }}
             >
               <HiGlobeAlt style={{ width: '20px', height: '20px' }} />
             </button>
@@ -695,9 +799,13 @@ const Navbar = ({ topbarVisible, onSearchOpen }) => {
                 onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(14,165,233,0.25)' }}
               >Become a Member</Link>
               <button
-                aria-label="Search destinations"
-                title="Search destinations"
-                onClick={onSearchOpen}
+                type="button"
+                aria-label="Select language"
+                aria-expanded={languageMenuOpen}
+                aria-controls="fyt-language-menu"
+                title="Select language"
+                className="fyt-language-button"
+                onClick={(e) => { e.stopPropagation(); setLanguageMenuOpen(prev => !prev) }}
                 style={{ width: '34px', height: '34px', borderRadius: '8px', color: iconColor, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'color 0.2s, background 0.2s', border: 'none', background: 'transparent', cursor: 'pointer' }}
                 onMouseEnter={e => { e.currentTarget.style.color = hoverColor; e.currentTarget.style.background = hoverBg }}
                 onMouseLeave={e => { e.currentTarget.style.color = iconColor; e.currentTarget.style.background = 'transparent' }}
@@ -726,9 +834,13 @@ const Navbar = ({ topbarVisible, onSearchOpen }) => {
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <div className="fyt-mobile-social-icons" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <button
-                  aria-label="Search destinations"
-                  title="Search destinations"
-                  onClick={onSearchOpen}
+                  type="button"
+                  aria-label="Select language"
+                  aria-expanded={languageMenuOpen}
+                  aria-controls="fyt-language-menu"
+                  title="Select language"
+                  className="fyt-language-button"
+                  onClick={(e) => { e.stopPropagation(); setLanguageMenuOpen(prev => !prev) }}
                   style={{ width: '34px', height: '34px', borderRadius: '8px', color: iconColor, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'color 0.2s, background 0.2s', border: 'none', background: 'transparent', cursor: 'pointer' }}
                   onMouseEnter={e => { e.currentTarget.style.color = hoverColor; e.currentTarget.style.background = hoverBg }}
                   onMouseLeave={e => { e.currentTarget.style.color = iconColor; e.currentTarget.style.background = 'transparent' }}
@@ -756,6 +868,35 @@ const Navbar = ({ topbarVisible, onSearchOpen }) => {
 
         </div>
       </header>
+      <div
+        id="fyt-language-menu"
+        ref={languageMenuRef}
+        className={`fyt-language-menu${languageMenuOpen ? ' open' : ''}`}
+        aria-hidden={!languageMenuOpen}
+        role="menu"
+      >
+        <div className="fyt-language-menu-header">Select a language</div>
+        <div className="fyt-language-menu-list">
+          {supportedLanguages.map(lang => (
+            <button
+              key={lang.code}
+              type="button"
+              className={`fyt-language-menu-item${language === lang.code ? ' active' : ''}`}
+              onClick={() => {
+                setLanguage(lang.code)
+                setLanguageMenuOpen(false)
+              }}
+            >
+              <span>
+                <span>{lang.flag}</span>
+                <span>{lang.native}</span>
+              </span>
+              <span style={{ opacity: 0.7, fontSize: '0.85rem' }}>{lang.code}</span>
+            </button>
+          ))}
+        </div>
+        <div className="fyt-language-menu-footer">The whole page will translate into the selected language.</div>
+      </div>
     </>
   )
 }
