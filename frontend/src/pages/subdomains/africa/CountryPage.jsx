@@ -307,29 +307,6 @@ const DestinationTypeSection = ({ navigate }) => {
   )
 }
 
-const HotelsSection = ({ countryName }) => (
-  <section className="reveal-section cp-section-pad" style={{ background: '#ffffff' }}>
-    <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-      <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(32px, 5vw, 48px)' }}>
-        <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#f8fafc', color: '#0c1f32', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px' }}>Hotels</span>
-        <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '16px', fontFamily: FONT }}>Hotels in {countryName}</h2>
-        <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '640px', margin: '0 auto', lineHeight: 1.72 }}>From luxury beachfront resorts to safari lodges, these stays make your {countryName} trip unforgettable.</p>
-      </div>
-      <div className="cp-content-cards">
-        {COUNTRY_HOTELS.map((hotel, index) => (
-          <div key={index} className="reveal-item cp-content-card">
-            <img src={hotel.img} alt={hotel.title} className="cp-content-card-img" loading="lazy" />
-            <div className="cp-content-card-body">
-              <h3 className="cp-content-card-title" style={{ fontFamily: FONT }}>{hotel.title}</h3>
-              <p className="cp-content-card-text" style={{ fontFamily: FONT }}>{hotel.desc}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-)
-
 const COUNTRY_REGIONS = {
   'visit-rw': [
     { name: 'Kigali', img: '/images/Rwanda.jpg', desc: 'The vibrant capital — one of Africa\'s cleanest cities, with world-class restaurants, museums, and the powerful Kigali Genocide Memorial.' },
@@ -1706,8 +1683,6 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
           </div>
         </section>
       )}
-
-      <HotelsSection countryName={countryName} />
 
       {/* ── TRAVEL INFORMATION ── */}
       {travelInfo && (
