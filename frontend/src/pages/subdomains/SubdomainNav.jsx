@@ -1,4 +1,6 @@
-import React from 'react'
+import React, { useState, useRef, useEffect } from 'react'
+import { HiGlobeAlt } from 'react-icons/hi'
+import { useTranslation } from '../../context/TranslationContext'
 
 const FONT = "'Inter', system-ui, sans-serif"
 
@@ -13,6 +15,22 @@ const getMainSiteUrl = (path = '') => {
 }
 
 const SubdomainNav = ({ label, showBackButton = false }) => {
+  const [languageMenuOpen, setLanguageMenuOpen] = useState(false)
+  const languageMenuRef = useRef(null)
+  const { language, setLanguage, supportedLanguages } = useTranslation()
+
+  useEffect(() => {
+    if (!languageMenuOpen) return
+    const handleClickOutside = (event) => {
+      if (languageMenuRef.current && !languageMenuRef.current.contains(event.target)) {
+        setLanguageMenuOpen(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [languageMenuOpen])
+
   const handleBack = (event) => {
     event.preventDefault()
     if (typeof window !== 'undefined') {
@@ -68,10 +86,96 @@ const SubdomainNav = ({ label, showBackButton = false }) => {
           transform: translateY(-1px);
           box-shadow: 0 6px 20px rgba(14,165,233,0.55);
         }
+        .sn-language-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 38px;
+          height: 38px;
+          border-radius: 9999px;
+          background: rgba(255,255,255,0.08);
+          border: 1.5px solid rgba(255,255,255,0.20);
+          color: white;
+          cursor: pointer;
+          transition: transform 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
+          position: relative;
+        }
+        .sn-language-btn:hover {
+          transform: translateY(-1px);
+          background: rgba(255,255,255,0.16);
+          border-color: rgba(255,255,255,0.38);
+          color: #bae6fd;
+        }
+        .sn-language-menu {
+          position: fixed;
+          top: 76px;
+          right: clamp(12px, 3vw, 28px);
+          width: min(310px, calc(100vw - 32px));
+          background: #ffffff;
+          border: 1px solid rgba(14,165,233,0.18);
+          border-radius: 18px;
+          box-shadow: 0 28px 68px rgba(15,23,42,0.18);
+          padding: 12px 12px 10px;
+          z-index: 1100;
+          display: none;
+        }
+        .sn-language-menu.open { display: block; }
+        .sn-language-menu-header {
+          color: #0f172a;
+          font-size: 0.72rem;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          padding: 6px 10px 10px;
+          font-weight: 700;
+          font-family: ${FONT};
+        }
+        .sn-language-menu-list {
+          display: grid;
+          gap: 6px;
+          max-height: 340px;
+          overflow: auto;
+        }
+        .sn-language-menu-item {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+          width: 100%;
+          background: transparent;
+          color: #0f172a;
+          border: 1px solid transparent;
+          border-radius: 10px;
+          padding: 10px 12px;
+          font-family: ${FONT};
+          cursor: pointer;
+          text-align: left;
+        }
+        .sn-language-menu-item:hover,
+        .sn-language-menu-item.active {
+          background: rgba(14,165,233,0.10);
+          border-color: rgba(14,165,233,0.18);
+        }
+        .sn-language-menu-item > span:first-child {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+        .sn-language-menu-item small {
+          opacity: 0.72;
+          color: #475569;
+        }
+        .sn-language-menu-footer {
+          color: #64748b;
+          font-size: 0.7rem;
+          line-height: 1.5;
+          padding: 10px 8px 2px;
+          font-family: ${FONT};
+        }
         .sn-logo { display: block; max-height: 56px; height: 56px; width: auto; }
         @media (max-width: 480px) {
           .sn-back-btn { padding: 7px 13px; font-size: 0.74rem; }
           .sn-book-btn { padding: 9px 18px; font-size: 0.8rem; }
+          .sn-language-btn { width: 34px; height: 34px; }
           .sn-logo { height: 44px; max-height: 44px; }
         }
       `}</style>
@@ -100,6 +204,42 @@ const SubdomainNav = ({ label, showBackButton = false }) => {
               ← Back
             </button>
           )}
+          <div ref={languageMenuRef} style={{ position: 'relative' }}>
+            <button
+              type="button"
+              className="sn-language-btn"
+              aria-label="Select language"
+              aria-expanded={languageMenuOpen}
+              onClick={() => setLanguageMenuOpen(prev => !prev)}
+              title="Select language"
+            >
+              <HiGlobeAlt size={18} />
+            </button>
+
+            <div className={`sn-language-menu${languageMenuOpen ? ' open' : ''}`} aria-hidden={!languageMenuOpen}>
+              <div className="sn-language-menu-header">Select a language</div>
+              <div className="sn-language-menu-list">
+                {supportedLanguages.map(lang => (
+                  <button
+                    key={lang.code}
+                    type="button"
+                    className={`sn-language-menu-item${language === lang.code ? ' active' : ''}`}
+                    onClick={() => {
+                      setLanguage(lang.code)
+                      setLanguageMenuOpen(false)
+                    }}
+                  >
+                    <span>
+                      <span>{lang.flag}</span>
+                      <span>{lang.native}</span>
+                    </span>
+                    <small>{lang.code}</small>
+                  </button>
+                ))}
+              </div>
+              <div className="sn-language-menu-footer">The whole page will translate into the selected language.</div>
+            </div>
+          </div>
           <a href={getMainSiteUrl('/membership')} className="sn-book-btn">
             Book Now
           </a>
