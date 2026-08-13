@@ -127,6 +127,228 @@ const COUNTRY_HOTELS = [
   { title: 'Wellness Hideaways', desc: 'Recharge with wellness programs, yoga, and curated spa experiences.', img: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80' },
 ]
 
+// ── COMPONENT: PLACES TO VISIT SECTION ──────────────────────────
+const PlacesToVisitSection = ({ places, countryName }) => {
+  return (
+    <section className="reveal-section cp-section-pad" style={{ background: '#ffffff' }}>
+      <style>{`
+        .places-visit-container { max-width: 1100px; margin: 0 auto; }
+        .places-visit-item { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 48px); align-items: center; margin-bottom: clamp(32px, 5vw, 56px); }
+        .places-visit-item:last-child { margin-bottom: 0; }
+        .places-visit-item.right { grid-template-columns: 1fr 1fr; }
+        .places-visit-item.right .places-visit-image { order: 2; }
+        .places-visit-item.right .places-visit-content { order: 1; }
+        .places-visit-image { overflow: hidden; border-radius: 20px; box-shadow: 0 12px 40px rgba(15,23,42,0.15); }
+        .places-visit-image img { width: 100%; height: 400px; object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+        .places-visit-item:hover .places-visit-image img { transform: scale(1.05); }
+        .places-visit-content { padding: clamp(16px, 3vw, 24px); }
+        .places-visit-title { font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 900; color: #0c1f32; margin-bottom: 16px; line-height: 1.2; font-family: 'Inter', system-ui, sans-serif; }
+        .places-visit-desc { font-size: clamp(0.9rem, 1.5vw, 1.05rem); color: #475569; line-height: 1.8; font-family: 'Inter', system-ui, sans-serif; }
+        @media (max-width: 768px) {
+          .places-visit-item { grid-template-columns: 1fr; gap: 20px; }
+          .places-visit-item.right .places-visit-image { order: 1; }
+          .places-visit-item.right .places-visit-content { order: 2; }
+          .places-visit-image img { height: 300px; }
+        }
+      `}</style>
+      <div className="places-visit-container">
+        <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(32px, 5vw, 48px)' }}>
+          <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#dbeafe', color: '#1d4ed8', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px', fontFamily: FONT }}>Explore & Discover</span>
+          <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '16px', fontFamily: FONT }}>Places to Visit in {countryName}</h2>
+          <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '640px', margin: '0 auto', lineHeight: 1.72, fontFamily: FONT }}>Discover {countryName}'s most iconic destinations.</p>
+        </div>
+
+        {places.map((place) => (
+          <div key={place.id} className={`reveal-item places-visit-item ${place.position === 'right' ? 'right' : ''}`}>
+            <div className="places-visit-image">
+              <img src={place.image} alt={place.name} loading="lazy" />
+            </div>
+            <div className="places-visit-content">
+              <h3 className="places-visit-title">{place.name}</h3>
+              <p className="places-visit-desc">{place.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+// ── COMPONENT: HOTELS & WHERE TO STAY SECTION ────────────────────
+const HotelsSection = ({ hotels, countryName }) => {
+  const [hotelIdx, setHotelIdx] = useState(0)
+  const itemsPerView = 3
+  const maxHotelIdx = Math.max(0, hotels.length - itemsPerView)
+
+  return (
+    <section className="reveal-section cp-section-pad" style={{ background: 'linear-gradient(160deg, #fef3c7 0%, #fde68a 100%)' }}>
+      <style>{`
+        .hotels-container { max-width: 1300px; margin: 0 auto; }
+        .hotels-header { text-align: center; margin-bottom: clamp(32px, 5vw, 48px); }
+        .hotel-nav-btn { 
+          width: 48px; height: 48px; border-radius: 9999px; border: 2px solid #b45309; 
+          background: white; color: #b45309; cursor: pointer; font-size: 18px; 
+          display: inline-flex; align-items: center; justify-content: center; 
+          transition: all 0.3s ease; font-weight: bold; margin-top: 16px;
+        }
+        .hotel-nav-btn:hover:not(:disabled) { background: #b45309; color: white; transform: scale(1.05); }
+        .hotel-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+        
+        .hotels-carousel-wrapper { overflow: hidden; position: relative; }
+        .hotels-carousel-track { 
+          display: grid; 
+          grid-template-columns: repeat(3, 1fr); 
+          gap: clamp(28px, 4vw, 40px); 
+          transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
+        }
+        
+        .hotel-item { position: relative; }
+        
+        /* Pattern: Item 0 (Left) - Image on top */
+        .hotel-item:nth-child(3n+1) { 
+          display: flex; 
+          flex-direction: column; 
+        }
+        .hotel-item:nth-child(3n+1) .hotel-img-wrap {
+          order: 1; 
+          margin-bottom: 20px;
+        }
+        .hotel-item:nth-child(3n+1) .hotel-text-wrap {
+          order: 2;
+        }
+        
+        /* Pattern: Item 1 (Middle) - Image below */
+        .hotel-item:nth-child(3n+2) { 
+          display: flex; 
+          flex-direction: column; 
+        }
+        .hotel-item:nth-child(3n+2) .hotel-text-wrap {
+          order: 1;
+          margin-bottom: 20px;
+        }
+        .hotel-item:nth-child(3n+2) .hotel-img-wrap {
+          order: 2;
+        }
+        
+        /* Pattern: Item 2 (Right) - Image above */
+        .hotel-item:nth-child(3n) { 
+          display: flex; 
+          flex-direction: column; 
+        }
+        .hotel-item:nth-child(3n) .hotel-img-wrap {
+          order: 1;
+          margin-bottom: 20px;
+        }
+        .hotel-item:nth-child(3n) .hotel-text-wrap {
+          order: 2;
+        }
+        
+        .hotel-img-wrap { 
+          overflow: hidden; 
+          border-radius: 20px; 
+          box-shadow: 0 10px 32px rgba(15,23,42,0.12);
+          flex-shrink: 0;
+        }
+        .hotel-img-wrap img { 
+          width: 100%; 
+          height: 280px; 
+          object-fit: cover; 
+          display: block; 
+          transition: transform 0.6s cubic-bezier(0.22,1,0.36,1); 
+        }
+        .hotel-item:hover .hotel-img-wrap img { 
+          transform: scale(1.08); 
+        }
+        
+        .hotel-text-wrap { 
+          padding: clamp(16px, 2vw, 20px); 
+        }
+        .hotel-title { 
+          font-size: 1.15rem; 
+          font-weight: 900; 
+          color: #0c1f32; 
+          margin: 0 0 10px 0; 
+          line-height: 1.3; 
+          font-family: 'Inter', system-ui, sans-serif; 
+        }
+        .hotel-desc { 
+          font-size: 0.92rem; 
+          color: #475569; 
+          line-height: 1.6; 
+          font-family: 'Inter', system-ui, sans-serif; 
+          margin: 0;
+        }
+        
+        @media (max-width: 1024px) {
+          .hotels-carousel-track { 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: clamp(24px, 3vw, 32px);
+          }
+        }
+        @media (max-width: 768px) {
+          .hotels-carousel-track { 
+            grid-template-columns: 1fr; 
+            gap: clamp(20px, 3vw, 28px);
+          }
+          .hotel-item { display: flex !important; flex-direction: column; }
+          .hotel-img-wrap { order: 1 !important; margin-bottom: 16px; }
+          .hotel-text-wrap { order: 2 !important; margin-bottom: 0 !important; }
+          .hotel-img-wrap img { height: 250px; }
+        }
+      `}</style>
+      
+      <div className="hotels-container">
+        <div className="hotels-header reveal-item">
+          <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#fef08a', color: '#b45309', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px', fontFamily: FONT }}>Luxury Accommodations</span>
+          <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '12px', fontFamily: FONT }}>Where to Stay in {countryName}</h2>
+          <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '600px', margin: '0 auto', lineHeight: 1.72, fontFamily: FONT }}>Experience world-class hospitality at the finest hotels and luxury retreats.</p>
+          
+          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', marginTop: '20px' }}>
+            <button
+              className="hotel-nav-btn"
+              onClick={() => setHotelIdx(i => Math.max(0, i - 1))}
+              disabled={hotelIdx === 0}
+              aria-label="Previous hotels"
+            >
+              ← Prev
+            </button>
+            <button
+              className="hotel-nav-btn"
+              onClick={() => setHotelIdx(i => Math.min(maxHotelIdx, i + 1))}
+              disabled={hotelIdx >= maxHotelIdx}
+              aria-label="Next hotels"
+            >
+              Next →
+            </button>
+          </div>
+        </div>
+
+        <div className="hotels-carousel-wrapper reveal-item" style={{ marginTop: 'clamp(32px, 5vw, 48px)' }}>
+          <div
+            className="hotels-carousel-track"
+            style={{ 
+              transform: `translateX(calc(-${hotelIdx} * (calc(33.333% + clamp(28px, 4vw, 40px) * 2 / 3))))`,
+              transformOrigin: '0 0'
+            }}
+          >
+            {hotels.map((hotel, idx) => (
+              <div key={hotel.id} className="hotel-item">
+                <div className="hotel-img-wrap">
+                  <img src={hotel.image} alt={hotel.name} loading="lazy" />
+                </div>
+                <div className="hotel-text-wrap">
+                  <h3 className="hotel-title">{hotel.name}</h3>
+                  <p className="hotel-desc">{hotel.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 // ── PER-COUNTRY REGIONS ──────────────────────────────────────────
 const DestinationTypeSection = ({ navigate }) => {
   const [destIdx, setDestIdx] = useState(0)
@@ -1682,6 +1904,83 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
             </div>
           </div>
         </section>
+      )}
+
+      {/* ── PLACES TO VISIT (RWANDA) ── */}
+      {countrySlug === 'visit-rw' && (
+        <PlacesToVisitSection 
+          places={[
+            {
+              id: 1,
+              name: 'Volcanoes National Park',
+              description: 'Home to nearly half of the world\'s remaining mountain gorillas, Volcanoes National Park is a sanctuary for one of Earth\'s most iconic and endangered species. Trek through misty montane forests, encounter these magnificent creatures in their natural habitat, and stand on the slopes of the Virunga volcanic chain. The park offers transformative wildlife encounters that will stay with you forever.',
+              image: '/images/max-christian-sMjVNtvYkD0-unsplash.jpg',
+              position: 'left',
+            },
+            {
+              id: 2,
+              name: 'Akagera National Park',
+              description: 'Rwanda\'s only savanna national park, Akagera offers a different side of the country\'s wildlife. Experience Big Five safaris across vast plains, spot massive hippo pods in papyrus-lined lakes, and drive along the Tanzania border through dramatic, wild landscapes. Akagera combines traditional safari adventure with Rwanda\'s unique conservation success story.',
+              image: '/images/emmy-shingiro-bfPerAo-hNc-unsplash.jpg',
+              position: 'right',
+            },
+            {
+              id: 3,
+              name: 'Nyungwe Forest',
+              description: 'One of Africa\'s oldest and most biodiverse rainforests, Nyungwe Forest is a sanctuary for chimpanzees, golden monkeys, and over 300 bird species. Walk the famous canopy trails suspended high above the forest floor, trek in search of chimpanzees, and explore pristine wilderness untouched by time. The dense green canopy and abundant wildlife make Nyungwe an unforgettable adventure.',
+              image: '/images/mike-arney-rJ5vHo8gr2U-unsplash.jpg',
+              position: 'left',
+            },
+            {
+              id: 4,
+              name: 'Lake Kivu',
+              description: 'A stunning freshwater lake nestled on the Congo border, Lake Kivu offers a serene escape with breathtaking views. Enjoy kayaking across turquoise waters, explore volcanic islands dotted along the shoreline, relax at lakeside resorts with panoramic views, and experience the tranquility of this remarkable freshwater body that is perfect for unwinding after adventure-filled days.',
+              image: '/images/serrah-galos-bVMnhNOfFCo-unsplash.jpg',
+              position: 'right',
+            },
+            {
+              id: 5,
+              name: 'City of Kigali',
+              description: 'Rwanda\'s vibrant capital city is one of Africa\'s cleanest, safest, and most developed urban centers. Explore world-class restaurants serving international and traditional Rwandan cuisine, visit the powerful Kigali Genocide Memorial for a profound historical experience, browse contemporary art galleries, and experience the energy of a nation building its future. Kigali perfectly blends culture, history, and modernity.',
+              image: '/images/mwc_africa_venue.avif',
+              position: 'left',
+            },
+          ]} 
+          countryName={countryName} 
+        />
+      )}
+
+      {/* ── WHERE TO STAY (RWANDA) ── */}
+      {countrySlug === 'visit-rw' && (
+        <HotelsSection 
+          hotels={[
+            {
+              id: 1,
+              name: 'Radisson Blu Hotel & Convention Centre, Kigali',
+              description: 'Kigali\'s premier luxury hotel offering world-class accommodation, fine dining restaurants, a state-of-the-art spa, and panoramic city views. The perfect base for exploring Rwanda\'s vibrant capital.',
+              image: '/images/Kigali-Convention-Centre-in-Rwanda-1100x675.jpg.webp',
+            },
+            {
+              id: 2,
+              name: 'Kigali Marriott Hotel',
+              description: 'An iconic luxury property in the heart of Kigali featuring elegant rooms, exceptional dining, a full-service spa, and perfect access to the city\'s best attractions, shopping, and nightlife.',
+              image: '/images/mariott.jpg',
+            },
+            {
+              id: 3,
+              name: 'One&Only Gorilla\'s Nest',
+              description: 'An ultra-luxury wilderness retreat near Volcanoes National Park, offering exclusive gorilla trekking experiences, world-class hospitality, gourmet dining, and unparalleled immersion in Rwanda\'s pristine nature.',
+              image: '/images/rwanda_leila_brewster_photography_0894-scaled.jpg',
+            },
+            {
+              id: 4,
+              name: 'Pinnacle',
+              description: 'A premium boutique lodge combining luxury accommodation with authentic Rwandan hospitality, offering stunning views, exceptional cuisine, and curated experiences that celebrate the country\'s rich culture and natural beauty.',
+              image: '/images/EXTERIOR-Landscape_1989.webp',
+            },
+          ]} 
+          countryName={countryName} 
+        />
       )}
 
       {/* ── TRAVEL INFORMATION ── */}
