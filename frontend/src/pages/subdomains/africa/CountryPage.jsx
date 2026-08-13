@@ -148,6 +148,7 @@ const PlacesToVisitSection = ({ places, countryName }) => {
           .places-visit-item { grid-template-columns: 1fr; gap: 20px; }
           .places-visit-item.right .places-visit-image { order: 1; }
           .places-visit-item.right .places-visit-content { order: 2; }
+          .places-visit-content { padding: 0; }
           .places-visit-image img { height: 300px; }
         }
       `}</style>
@@ -177,9 +178,26 @@ const PlacesToVisitSection = ({ places, countryName }) => {
 // ── COMPONENT: HOTELS & WHERE TO STAY SECTION ────────────────────
 const HotelsSection = ({ hotels, countryName }) => {
   const [hotelIdx, setHotelIdx] = useState(0)
-  const itemsPerView = 3
+  const [itemsPerView, setItemsPerView] = useState(3)
+
+  useEffect(() => {
+    const updateItemsPerView = () => {
+      if (window.innerWidth < 768) setItemsPerView(1)
+      else if (window.innerWidth < 1024) setItemsPerView(2)
+      else setItemsPerView(3)
+    }
+
+    updateItemsPerView()
+    window.addEventListener('resize', updateItemsPerView)
+    return () => window.removeEventListener('resize', updateItemsPerView)
+  }, [])
+
   const maxStartIndex = Math.max(0, hotels.length - itemsPerView)
   const visibleHotels = hotels.slice(hotelIdx, hotelIdx + itemsPerView)
+
+  useEffect(() => {
+    setHotelIdx(prev => Math.min(prev, maxStartIndex))
+  }, [maxStartIndex])
 
   const handlePrev = () => {
     setHotelIdx(prev => Math.max(0, prev - itemsPerView))
@@ -236,7 +254,7 @@ const HotelsSection = ({ hotels, countryName }) => {
           will-change: transform;
         }
         .hotel-item {
-          flex: 0 0 calc((100% - (clamp(22px, 3vw, 36px) * 2)) / 3);
+          flex: 0 0 calc((100% - (clamp(22px, 3vw, 36px) * (var(--items-per-view, 3) - 1))) / var(--items-per-view, 3));
           min-width: 0;
           display: flex;
           flex-direction: column;
@@ -277,10 +295,10 @@ const HotelsSection = ({ hotels, countryName }) => {
           margin: 0;
         }
         @media (max-width: 1024px) {
-          .hotel-item { flex-basis: calc((100% - 24px) / 2); }
+          .hotel-item { --items-per-view: 2; }
         }
-        @media (max-width: 768px) {
-          .hotel-item { flex-basis: 100%; }
+        @media (max-width: 767px) {
+          .hotel-item { --items-per-view: 1; }
           .hotel-img-wrap img { height: 250px; }
         }
       `}</style>
@@ -295,7 +313,7 @@ const HotelsSection = ({ hotels, countryName }) => {
         <div className="hotels-carousel-wrapper reveal-item" style={{ marginTop: 'clamp(32px, 5vw, 48px)' }}>
           <div className="hotels-carousel-track" style={{ transform: 'none' }}>
             {visibleHotels.map((hotel, idx) => {
-              const isMiddleCard = idx === 1
+              const isMiddleCard = itemsPerView > 1 && idx === Math.floor(itemsPerView / 2)
               return (
                 <div key={hotel.id} className="hotel-item" style={{ display: 'flex', flexDirection: 'column' }}>
                   <div

@@ -42,6 +42,11 @@ const SubdomainNav = ({ label, showBackButton = false }) => {
     }
   }
 
+  const handleLogoClick = (event) => {
+    event.preventDefault()
+    window.location.href = getMainSiteUrl('/')
+  }
+
   return (
     <>
       <style>{`
@@ -189,7 +194,7 @@ const SubdomainNav = ({ label, showBackButton = false }) => {
         backdropFilter: 'blur(4px)',
         WebkitBackdropFilter: 'blur(4px)',
       }}>
-        <a href={getMainSiteUrl('/')} style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none', minWidth: 0, flexShrink: 1 }}>
+        <a href={getMainSiteUrl('/')} onClick={handleLogoClick} style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none', minWidth: 0, flexShrink: 1 }}>
           <img
             src="/images/FYT_Logo.png"
             alt="Forever Young Tours"

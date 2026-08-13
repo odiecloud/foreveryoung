@@ -23,9 +23,14 @@ const MainLayout = () => {
   useEffect(() => {
     window.scrollTo(0, 0)
 
-    // Show popup on every new page navigation (1.2s delay feels natural)
+    // Show popup on every new page navigation except the home page.
     if (prevPathname.current !== location.pathname) {
       prevPathname.current = location.pathname
+
+      if (location.pathname === '/') {
+        return undefined
+      }
+
       const timer = setTimeout(() => {
         resetForNewPage()
       }, 1200)
