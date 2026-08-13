@@ -178,171 +178,162 @@ const PlacesToVisitSection = ({ places, countryName }) => {
 const HotelsSection = ({ hotels, countryName }) => {
   const [hotelIdx, setHotelIdx] = useState(0)
   const itemsPerView = 3
-  const maxHotelIdx = Math.max(0, hotels.length - itemsPerView)
+  const maxStartIndex = Math.max(0, hotels.length - itemsPerView)
+  const visibleHotels = hotels.slice(hotelIdx, hotelIdx + itemsPerView)
+
+  const handlePrev = () => {
+    setHotelIdx(prev => Math.max(0, prev - itemsPerView))
+  }
+
+  const handleNext = () => {
+    setHotelIdx(prev => Math.min(maxStartIndex, prev + itemsPerView))
+  }
 
   return (
     <section className="reveal-section cp-section-pad" style={{ background: 'linear-gradient(160deg, #fef3c7 0%, #fde68a 100%)' }}>
       <style>{`
         .hotels-container { max-width: 1300px; margin: 0 auto; }
         .hotels-header { text-align: center; margin-bottom: clamp(32px, 5vw, 48px); }
-        .hotel-nav-btn { 
-          width: 48px; height: 48px; border-radius: 9999px; border: 2px solid #b45309; 
-          background: white; color: #b45309; cursor: pointer; font-size: 18px; 
-          display: inline-flex; align-items: center; justify-content: center; 
-          transition: all 0.3s ease; font-weight: bold; margin-top: 16px;
+        .hotel-nav-control {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 12px;
+          margin-top: 26px;
+          margin-bottom: 0;
         }
-        .hotel-nav-btn:hover:not(:disabled) { background: #b45309; color: white; transform: scale(1.05); }
-        .hotel-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
-        
+        .hotel-nav-btn {
+          width: 38px;
+          height: 38px;
+          border-radius: 50%;
+          border: 2px solid #b45309;
+          background: rgba(255,255,255,0.88);
+          color: #b45309;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.22s ease;
+          box-shadow: 0 6px 18px rgba(180, 83, 9, 0.12);
+          padding: 0;
+        }
+        .hotel-nav-btn:hover:not(:disabled) {
+          background: #b45309;
+          color: white;
+          transform: translateY(-1px) scale(1.02);
+        }
+        .hotel-nav-btn:disabled {
+          opacity: 0.35;
+          cursor: not-allowed;
+          transform: none;
+        }
+
         .hotels-carousel-wrapper { overflow: hidden; position: relative; }
-        .hotels-carousel-track { 
-          display: grid; 
-          grid-template-columns: repeat(3, 1fr); 
-          gap: clamp(28px, 4vw, 40px); 
+        .hotels-carousel-track {
+          display: flex;
+          gap: clamp(22px, 3vw, 36px);
           transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
+          will-change: transform;
         }
-        
-        .hotel-item { position: relative; }
-        
-        /* Pattern: Item 0 (Left) - Image on top */
-        .hotel-item:nth-child(3n+1) { 
-          display: flex; 
-          flex-direction: column; 
+        .hotel-item {
+          flex: 0 0 calc((100% - (clamp(22px, 3vw, 36px) * 2)) / 3);
+          min-width: 0;
+          display: flex;
+          flex-direction: column;
+          transform: rotate(var(--card-tilt, 0deg));
+          transition: transform 0.3s ease;
         }
-        .hotel-item:nth-child(3n+1) .hotel-img-wrap {
-          order: 1; 
-          margin-bottom: 20px;
-        }
-        .hotel-item:nth-child(3n+1) .hotel-text-wrap {
-          order: 2;
-        }
-        
-        /* Pattern: Item 1 (Middle) - Image below */
-        .hotel-item:nth-child(3n+2) { 
-          display: flex; 
-          flex-direction: column; 
-        }
-        .hotel-item:nth-child(3n+2) .hotel-text-wrap {
-          order: 1;
-          margin-bottom: 20px;
-        }
-        .hotel-item:nth-child(3n+2) .hotel-img-wrap {
-          order: 2;
-        }
-        
-        /* Pattern: Item 2 (Right) - Image above */
-        .hotel-item:nth-child(3n) { 
-          display: flex; 
-          flex-direction: column; 
-        }
-        .hotel-item:nth-child(3n) .hotel-img-wrap {
-          order: 1;
-          margin-bottom: 20px;
-        }
-        .hotel-item:nth-child(3n) .hotel-text-wrap {
-          order: 2;
-        }
-        
-        .hotel-img-wrap { 
-          overflow: hidden; 
-          border-radius: 20px; 
+        .hotel-item:nth-child(odd) { --card-tilt: -2deg; }
+        .hotel-item:nth-child(even) { --card-tilt: 0deg; }
+        .hotel-item:nth-child(3n) { --card-tilt: 1.5deg; }
+        .hotel-img-wrap {
+          overflow: hidden;
+          border-radius: 20px;
           box-shadow: 0 10px 32px rgba(15,23,42,0.12);
           flex-shrink: 0;
         }
-        .hotel-img-wrap img { 
-          width: 100%; 
-          height: 280px; 
-          object-fit: cover; 
-          display: block; 
-          transition: transform 0.6s cubic-bezier(0.22,1,0.36,1); 
+        .hotel-img-wrap img {
+          width: 100%;
+          height: 280px;
+          object-fit: cover;
+          display: block;
+          transition: none;
         }
-        .hotel-item:hover .hotel-img-wrap img { 
-          transform: scale(1.08); 
+        .hotel-item:hover { transform: rotate(0deg) translateY(-2px); }
+        .hotel-text-wrap { padding: clamp(16px, 2vw, 20px); }
+        .hotel-title {
+          font-size: 1.15rem;
+          font-weight: 900;
+          color: #0c1f32;
+          margin: 0 0 10px 0;
+          line-height: 1.3;
+          font-family: 'Inter', system-ui, sans-serif;
         }
-        
-        .hotel-text-wrap { 
-          padding: clamp(16px, 2vw, 20px); 
-        }
-        .hotel-title { 
-          font-size: 1.15rem; 
-          font-weight: 900; 
-          color: #0c1f32; 
-          margin: 0 0 10px 0; 
-          line-height: 1.3; 
-          font-family: 'Inter', system-ui, sans-serif; 
-        }
-        .hotel-desc { 
-          font-size: 0.92rem; 
-          color: #475569; 
-          line-height: 1.6; 
-          font-family: 'Inter', system-ui, sans-serif; 
+        .hotel-desc {
+          font-size: 0.92rem;
+          color: #475569;
+          line-height: 1.6;
+          font-family: 'Inter', system-ui, sans-serif;
           margin: 0;
         }
-        
         @media (max-width: 1024px) {
-          .hotels-carousel-track { 
-            grid-template-columns: repeat(2, 1fr); 
-            gap: clamp(24px, 3vw, 32px);
-          }
+          .hotel-item { flex-basis: calc((100% - 24px) / 2); }
         }
         @media (max-width: 768px) {
-          .hotels-carousel-track { 
-            grid-template-columns: 1fr; 
-            gap: clamp(20px, 3vw, 28px);
-          }
-          .hotel-item { display: flex !important; flex-direction: column; }
-          .hotel-img-wrap { order: 1 !important; margin-bottom: 16px; }
-          .hotel-text-wrap { order: 2 !important; margin-bottom: 0 !important; }
+          .hotel-item { flex-basis: 100%; }
           .hotel-img-wrap img { height: 250px; }
         }
       `}</style>
-      
+
       <div className="hotels-container">
         <div className="hotels-header reveal-item">
           <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#fef08a', color: '#b45309', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px', fontFamily: FONT }}>Luxury Accommodations</span>
           <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '12px', fontFamily: FONT }}>Where to Stay in {countryName}</h2>
           <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '600px', margin: '0 auto', lineHeight: 1.72, fontFamily: FONT }}>Experience world-class hospitality at the finest hotels and luxury retreats.</p>
-          
-          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', marginTop: '20px' }}>
-            <button
-              className="hotel-nav-btn"
-              onClick={() => setHotelIdx(i => Math.max(0, i - 1))}
-              disabled={hotelIdx === 0}
-              aria-label="Previous hotels"
-            >
-              ← Prev
-            </button>
-            <button
-              className="hotel-nav-btn"
-              onClick={() => setHotelIdx(i => Math.min(maxHotelIdx, i + 1))}
-              disabled={hotelIdx >= maxHotelIdx}
-              aria-label="Next hotels"
-            >
-              Next →
-            </button>
-          </div>
         </div>
 
         <div className="hotels-carousel-wrapper reveal-item" style={{ marginTop: 'clamp(32px, 5vw, 48px)' }}>
-          <div
-            className="hotels-carousel-track"
-            style={{ 
-              transform: `translateX(calc(-${hotelIdx} * (calc(33.333% + clamp(28px, 4vw, 40px) * 2 / 3))))`,
-              transformOrigin: '0 0'
-            }}
-          >
-            {hotels.map((hotel, idx) => (
-              <div key={hotel.id} className="hotel-item">
-                <div className="hotel-img-wrap">
-                  <img src={hotel.image} alt={hotel.name} loading="lazy" />
+          <div className="hotels-carousel-track" style={{ transform: 'none' }}>
+            {visibleHotels.map((hotel, idx) => {
+              const isMiddleCard = idx === 1
+              return (
+                <div key={hotel.id} className="hotel-item" style={{ display: 'flex', flexDirection: 'column' }}>
+                  <div
+                    className="hotel-img-wrap"
+                    style={{ order: isMiddleCard ? 2 : 1, marginBottom: isMiddleCard ? '0' : '20px' }}
+                  >
+                    <img src={hotel.image} alt={hotel.name} loading="lazy" />
+                  </div>
+                  <div
+                    className="hotel-text-wrap"
+                    style={{ order: isMiddleCard ? 1 : 2, marginBottom: isMiddleCard ? '20px' : '0' }}
+                  >
+                    <h3 className="hotel-title">{hotel.name}</h3>
+                    <p className="hotel-desc">{hotel.description}</p>
+                  </div>
                 </div>
-                <div className="hotel-text-wrap">
-                  <h3 className="hotel-title">{hotel.name}</h3>
-                  <p className="hotel-desc">{hotel.description}</p>
-                </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
+        </div>
+
+        <div className="hotel-nav-control" style={{ marginTop: '28px' }}>
+          <button
+            className="hotel-nav-btn"
+            onClick={handlePrev}
+            aria-label="Previous hotels"
+            disabled={hotelIdx === 0}
+          >
+            <ChevronLeft size={16} strokeWidth={2.8} />
+          </button>
+          <button
+            className="hotel-nav-btn"
+            onClick={handleNext}
+            aria-label="Next hotels"
+            disabled={hotelIdx >= maxStartIndex}
+          >
+            <ChevronRight size={16} strokeWidth={2.8} />
+          </button>
         </div>
       </div>
     </section>
@@ -368,7 +359,7 @@ const DestinationTypeSection = ({ navigate }) => {
   const maxDestIdx = Math.max(0, DESTINATION_TYPE_ITEMS.length - visibleCount)
 
   return (
-    <section style={{ background: '#f8fafc', padding: '36px 0 40px' }}>
+    <section id="destination-type-section" style={{ background: '#f8fafc', padding: '36px 0 40px' }}>
       <style>{`
         .dest-type-header { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; margin-bottom: 20px; }
         .dest-type-head-text { justify-self: center; min-width: 0; width: 100%; }
@@ -1738,37 +1729,52 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
             {description}
           </p>
 
-          <div className="country-hero-search hero-search-wrap" style={{ marginTop: '22px', marginLeft: 0 }}>
-            <style>{`
-              .country-hero-search { max-width: 920px; margin: 0 auto; }
-              .country-search-card { background: rgba(255,255,255,0.94); border-radius: 22px; padding: 16px 18px; box-shadow: 0 24px 56px rgba(0,0,0,0.16); border: 1px solid rgba(209,213,219,0.85); }
-              .country-search-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-              .country-search-field { flex: 1; min-width: 210px; }
-              .country-search-field input { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid #d1d5db; font-size: 0.95rem; font-family: Inter, sans-serif; outline: none; }
-              .country-search-field input::placeholder { color: #94a3b8; }
-              .country-search-btn { flex-shrink: 0; padding: 11px 20px; border-radius: 12px; border: none; background: #0ea5e9; color: white; font-weight: 800; font-size: 0.95rem; font-family: Inter, sans-serif; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
-              .country-search-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 22px rgba(14,165,233,0.22); }
-              @media (max-width: 640px) { .country-search-row { flex-direction: column; } .country-search-btn { width: 100%; } }
-            `}</style>
-            <div className="country-search-card">
-              <form onSubmit={(e) => {
-                e.preventDefault()
-                const destSection = document.querySelector('#tours')
-                if (destSection) destSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
-              }}>
-                <div className="country-search-row">
-                  <div className="country-search-field">
-                    <input
-                      type="text"
-                      placeholder={`Search ${countryName} tours...`}
-                      value={tourSearchTerm}
-                      onChange={(e) => setTourSearchTerm(e.target.value)}
-                    />
-                  </div>
-                  <button type="submit" className="country-search-btn">Search</button>
-                </div>
-              </form>
-            </div>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap', marginTop: '28px' }}>
+            <button
+              type="button"
+              onClick={() => {
+                const section = document.getElementById('destination-type-section')
+                if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                padding: '12px 24px',
+                borderRadius: '9999px',
+                border: '1px solid rgba(255,255,255,0.5)',
+                background: 'rgba(255,255,255,0.14)',
+                color: 'white',
+                fontWeight: 800,
+                fontSize: '0.9rem',
+                textDecoration: 'none',
+                cursor: 'pointer',
+                backdropFilter: 'blur(8px)',
+              }}
+            >
+              Explore categories
+            </button>
+
+            <Link
+              to={`/tours/all?country=${encodeURIComponent(countryName)}`}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                padding: '12px 24px',
+                borderRadius: '9999px',
+                background: 'white',
+                color: '#0369a1',
+                fontWeight: 800,
+                fontSize: '0.9rem',
+                textDecoration: 'none',
+                boxShadow: '0 10px 30px rgba(0,0,0,0.18)',
+              }}
+            >
+              See {countryName} tours
+            </Link>
           </div>
         </div>
 
@@ -1955,29 +1961,72 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
         <HotelsSection 
           hotels={[
             {
-              id: 1,
-              name: 'Radisson Blu Hotel & Convention Centre, Kigali',
-              description: 'Kigali\'s premier luxury hotel offering world-class accommodation, fine dining restaurants, a state-of-the-art spa, and panoramic city views. The perfect base for exploring Rwanda\'s vibrant capital.',
-              image: '/images/Kigali-Convention-Centre-in-Rwanda-1100x675.jpg.webp',
-            },
-            {
               id: 2,
               name: 'Kigali Marriott Hotel',
               description: 'An iconic luxury property in the heart of Kigali featuring elegant rooms, exceptional dining, a full-service spa, and perfect access to the city\'s best attractions, shopping, and nightlife.',
               image: '/images/mariott.jpg',
             },
             {
-              id: 3,
+              id: 10,
               name: 'One&Only Gorilla\'s Nest',
               description: 'An ultra-luxury wilderness retreat near Volcanoes National Park, offering exclusive gorilla trekking experiences, world-class hospitality, gourmet dining, and unparalleled immersion in Rwanda\'s pristine nature.',
-              image: '/images/rwanda_leila_brewster_photography_0894-scaled.jpg',
+              image: '/images/One&Only Gorilla\'s Nest.jpg',
+            },
+            {
+              id: 11,
+              name: 'The Pinnacle Kigali',
+              description: 'A premium boutique lodge combining luxury accommodation with authentic Rwandan hospitality, offering stunning views, exceptional cuisine, and curated experiences that celebrate the country\'s rich culture and natural beauty.',
+              image: '/images/the pinnaclei.jpg',
+            },
+            {
+              id: 1,
+              name: 'Radisson Blu Hotel & Convention Centre, Kigali',
+              description: 'Kigali\'s premier luxury hotel offering world-class accommodation, fine dining restaurants, a state-of-the-art spa, and panoramic city views. The perfect base for exploring Rwanda\'s vibrant capital.',
+              image: '/images/radisson-blu-hotel-convention.jpg',
+            },
+            {
+              id: 9,
+              name: 'Hôtel des Mille Collines',
+              description: 'A landmark Kigali hotel known for its iconic history, refined hospitality, and elegant rooms that combine comfort with timeless character.',
+              image: '/images/swimming-pool-facade.jpg',
+            },
+            {
+              id: 3,
+              name: 'Kivu Cleo Hotel',
+              description: 'A refined lakeside stay offering peaceful views over Lake Kivu, relaxed luxury, and a calm atmosphere ideal for unwinding after days of adventure.',
+              image: '/images/cleo-lake-kivu-hotel.jpg',
             },
             {
               id: 4,
-              name: 'Pinnacle',
-              description: 'A premium boutique lodge combining luxury accommodation with authentic Rwandan hospitality, offering stunning views, exceptional cuisine, and curated experiences that celebrate the country\'s rich culture and natural beauty.',
-              image: '/images/EXTERIOR-Landscape_1989.webp',
+              name: 'Kivu Serena Hotel (Lake Kivu)',
+              description: 'A stylish lakeside retreat combining panoramic lake views, warm hospitality, and easy access to Rwanda\'s scenic western region and outdoor activities.',
+              image: '/images/kivu serena.jpg',
             },
+            {
+              id: 5,
+              name: 'Akagera Game Lodge',
+              description: 'A classic safari lodge with unforgettable views, comfortable suites, and a front-row seat to Rwanda\'s dramatic wildlife and savannah landscapes.',
+              image: '/images/Bisate-Lodge-1.jpeg',
+            },
+            {
+              id: 6,
+              name: 'Kigali Serena Hotel',
+              description: 'Luxury accommodation in the heart of the capital with elegant rooms, inspiring dining, and premium facilities for both business and leisure travelers.',
+              image: '/images/serena.jpg',
+            },
+            {
+              id: 7,
+              name: 'Onomo Hotel Kigali',
+              description: 'A modern, comfortably stylish stay offering excellent value, contemporary design, and a central location for exploring Kigali\'s business and cultural highlights.',
+              image: '/images/onomo-hotel-kigali.jpg',
+            },
+            {
+              id: 8,
+              name: 'Four Points by Sheraton Kigali',
+              description: 'A polished city retreat with intuitive service, comfortable rooms, and a convenient base for meetings, shopping, and cultural discovery.',
+              image: '/images/hotel-exterior-daytime.jpg',
+            },
+            
           ]} 
           countryName={countryName} 
         />

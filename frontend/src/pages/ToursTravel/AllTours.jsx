@@ -345,6 +345,7 @@ const AllTours = () => {
   const [search,      setSearch]      = useState(() => searchParams.get('q')        || '')
   const [category,    setCategory]    = useState(() => searchParams.get('category') || '')
   const [duration,    setDuration]    = useState(() => searchParams.get('duration') || '')
+  const [countryFilter, setCountryFilter] = useState(() => searchParams.get('country') || '')
   const [drawerOpen,  setDrawerOpen]  = useState(false)
   const [sortOrder,   setSortOrder]   = useState('recommended')
   const [wishlist,    setWishlist]    = useState(new Set())
@@ -387,29 +388,32 @@ const AllTours = () => {
   }, [isLoading])
 
   const clearAll = useCallback(() => {
-    setSearch(''); setCategory(''); setDuration('')
+    setSearch(''); setCategory(''); setDuration(''); setCountryFilter('')
   }, [])
 
   // ─── HERO CONTEXT ────────────────────────────────────────────────────────────
   const heroContext = useMemo(() => {
     if (search) return { type: 'query', value: search }
+    if (countryFilter) return { type: 'country', value: countryFilter }
     if (category) {
       const cat = CATEGORIES.find(c => c.value === category)
       return { type: 'category', value: cat?.label || category }
     }
     return { type: 'default' }
-  }, [search, category])
+  }, [search, category, countryFilter])
 
   const heroBackground = '/images/shai-pal-2z41T7DXDkU-unsplash.jpg'
 
   const heroTitle = useMemo(() => {
     if (heroContext.type === 'query')    return `Results for "${heroContext.value}"`
+    if (heroContext.type === 'country')  return `${heroContext.value} Tours`
     if (heroContext.type === 'category') return heroContext.value
     return 'All Tours'
   }, [heroContext])
 
   const heroSubtitle = useMemo(() => {
     if (heroContext.type === 'query')    return `Showing tours matching your search across all destinations.`
+    if (heroContext.type === 'country')  return `Browse only the best experiences available in ${heroContext.value}.`
     if (heroContext.type === 'category') return `Browse our curated ${heroContext.value.toLowerCase()} from around the world.`
     return 'Explore our complete collection of curated travel experiences across the world.'
   }, [heroContext])
@@ -427,6 +431,11 @@ const AllTours = () => {
           !tour.description?.toLowerCase().includes(q)
         ) return false
       }
+      if (countryFilter) {
+        const countryQuery = countryFilter.trim().toLowerCase()
+        const tourCountry = (tour.destinationCountry || tour.destination || '').trim().toLowerCase()
+        if (!tourCountry || !tourCountry.includes(countryQuery)) return false
+      }
       if (category && normaliseCat(tour.category) !== category) return false
       if (duration) {
         const d = tour.durationDays || 0
@@ -442,11 +451,11 @@ const AllTours = () => {
     if (sortOrder === 'duration')   return [...filtered].sort((a, b) => (a.durationDays || 0) - (b.durationDays || 0))
     if (sortOrder === 'newest')     return [...filtered].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
     return [...filtered].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0))
-  }, [toursRaw, search, category, duration, sortOrder])
+  }, [toursRaw, search, category, duration, countryFilter, sortOrder])
 
   const isError      = false // useApi returns [] on error; empty state handles it
   const totalTours   = isLoading ? 0 : (toursRaw?.length ?? 0)
-  const activeFilters = [search, category, duration].filter(Boolean).length
+  const activeFilters = [search, category, duration, countryFilter].filter(Boolean).length
 
   const didYouMean = useMemo(() => {
     if (!search || !toursRaw?.length) return []
@@ -484,21 +493,23 @@ const AllTours = () => {
       if (search)   p.q        = search
       if (category) p.category = category
       if (duration) p.duration = duration
+      if (countryFilter) p.country = countryFilter
       setSearchParams(p, { replace: true })
     }, 300)
     return () => clearTimeout(t)
-  }, [search, category, duration, setSearchParams])
+  }, [search, category, duration, countryFilter, setSearchParams])
 
   // Sync URL → state on browser back/forward
   useEffect(() => {
     setSearch(searchParams.get('q')        || '')
     setCategory(searchParams.get('category') || '')
     setDuration(searchParams.get('duration') || '')
+    setCountryFilter(searchParams.get('country') || '')
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams.toString()])
 
   // Reset page on filter change
-  useEffect(() => { setPage(1) }, [search, category, duration, sortOrder])
+  useEffect(() => { setPage(1) }, [search, category, duration, countryFilter, sortOrder])
 
   const filterPanelProps = {
     category, setCategory, duration, setDuration,

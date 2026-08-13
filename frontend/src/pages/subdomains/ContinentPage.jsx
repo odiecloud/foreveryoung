@@ -111,13 +111,19 @@ const ContinentPage = ({
     e.preventDefault()
 
     if (heroCountry) {
-      const countrySlug = heroCountry.toLowerCase().replace(/[^a-z0-9]/g, '-')
+      const canonicalSlugMap = {
+        'Rwanda': 'visit-rw', 'Kenya': 'visit-ke', 'Ghana': 'visit-gh', 'Morocco': 'visit-ma',
+        'Tanzania': 'visit-tz', 'South Africa': 'visit-za', 'Uganda': 'visit-ug', 'Nigeria': 'visit-ng',
+        'Egypt': 'visit-eg', 'United States': 'visit-us', 'Canada': 'visit-ca', 'Mexico': 'visit-mx',
+      }
+      const countrySlug = canonicalSlugMap[heroCountry] || `visit-${heroCountry.toLowerCase().replace(/[^a-z0-9]/g, '')}`
       const host = typeof window !== 'undefined' ? window.location.hostname : ''
       const isLocalDev = host === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(host)
       if (isLocalDev) {
         navigate(`/subdomains/country/${countrySlug}`)
       } else {
-        window.location.assign(`https://${countrySlug}.iforeveryoungtours.com`)
+        const publicHost = countrySlug.startsWith('visit-') ? `discover-${countrySlug.slice(6)}` : countrySlug
+        window.location.assign(`https://${publicHost}.iforeveryoungtours.com`)
       }
       return
     }
@@ -658,9 +664,10 @@ const ContinentPage = ({
                 const countrySlug = SLUG_MAP[country.name] || `visit-${country.name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 4)}`
                 const host = typeof window !== 'undefined' ? window.location.hostname : ''
                 const isLocalDev = host === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(host)
+                const publicHost = countrySlug.startsWith('visit-') ? `discover-${countrySlug.slice(6)}` : countrySlug
                 const countryHref = isLocalDev
                   ? `/subdomains/country/${countrySlug}`
-                  : `https://${countrySlug}.iforeveryoungtours.com`
+                  : `https://${publicHost}.iforeveryoungtours.com`
                 const CardTag = isLocalDev ? Link : 'a'
                 const cardProps = isLocalDev
                   ? { to: countryHref }

@@ -16,9 +16,10 @@ const getCountryHref = (name) => {
   const isLocalDev = typeof window !== 'undefined' &&
     (window.location.hostname === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(window.location.hostname))
   if (isLocalDev) return `/subdomains/country/${slug}`
+  const publicSubdomain = slug.startsWith('visit-') ? `discover-${slug.slice(6)}` : slug
   const parts = window.location.hostname.split('.')
   const base = parts.length >= 2 ? parts.slice(-2).join('.') : 'iforeveryoungtours.com'
-  return `https://${slug}.${base}`
+  return `https://${publicSubdomain}.${base}`
 }
 
 const ByCountry = () => {
