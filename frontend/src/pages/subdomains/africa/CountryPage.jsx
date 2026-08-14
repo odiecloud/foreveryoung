@@ -155,7 +155,7 @@ const PlacesToVisitSection = ({ places, countryName }) => {
       <div className="places-visit-container">
         <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(32px, 5vw, 48px)' }}>
           <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#dbeafe', color: '#1d4ed8', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px', fontFamily: FONT }}>Explore & Discover</span>
-          <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '16px', fontFamily: FONT }}>Places to Visit in {countryName}</h2>
+          <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '16px', fontFamily: FONT }}>Top Destinations in {countryName}</h2>
           <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '640px', margin: '0 auto', lineHeight: 1.72, fontFamily: FONT }}>Discover {countryName}'s most iconic destinations.</p>
         </div>
 
@@ -208,7 +208,7 @@ const HotelsSection = ({ hotels, countryName }) => {
   }
 
   return (
-    <section className="reveal-section cp-section-pad" style={{ background: 'linear-gradient(160deg, #fef3c7 0%, #fde68a 100%)' }}>
+    <section className="reveal-section cp-section-pad" style={{ background: '#FAF3F3' }}>
       <style>{`
         .hotels-container { max-width: 1300px; margin: 0 auto; }
         .hotels-header { text-align: center; margin-bottom: clamp(32px, 5vw, 48px); }
@@ -1398,6 +1398,142 @@ const TourSkeleton = () => (
   </div>
 )
 
+const PLACES_BY_COUNTRY = {
+  'visit-rw': [
+    { id: 1, name: 'Volcanoes National Park', description: 'Home to nearly half of the world\'s remaining mountain gorillas, Volcanoes National Park is a sanctuary for one of Earth\'s most iconic and endangered species. Trek through misty montane forests, encounter these magnificent creatures in their natural habitat, and stand on the slopes of the Virunga volcanic chain. The park offers transformative wildlife encounters that will stay with you forever.', image: '/images/nathalie-lays-746phvt-D9w-unsplash.jpg', position: 'left' },
+    { id: 2, name: 'Akagera National Park', description: 'Rwanda\'s only savanna national park, Akagera offers a different side of the country\'s wildlife. Experience Big Five safaris across vast plains, spot massive hippo pods in papyrus-lined lakes, and drive along the Tanzania border through dramatic, wild landscapes. Akagera combines traditional safari adventure with Rwanda\'s unique conservation success story.', image: '/images/emmy-shingiro-bfPerAo-hNc-unsplash.jpg', position: 'right' },
+    { id: 3, name: 'Nyungwe Forest', description: 'One of Africa\'s oldest and most biodiverse rainforests, Nyungwe Forest is a sanctuary for chimpanzees, golden monkeys, and over 300 bird species. Walk the famous canopy trails suspended high above the forest floor, trek in search of chimpanzees, and explore pristine wilderness untouched by time. The dense green canopy and abundant wildlife make Nyungwe an unforgettable adventure.', image: '/images/mike-arney-rJ5vHo8gr2U-unsplash.jpg', position: 'left' },
+    { id: 4, name: 'Lake Kivu', description: 'A stunning freshwater lake nestled on the Congo border, Lake Kivu offers a serene escape with breathtaking views. Enjoy kayaking across turquoise waters, explore volcanic islands dotted along the shoreline, relax at lakeside resorts with panoramic views, and experience the tranquility of this remarkable freshwater body that is perfect for unwinding after adventure-filled days.', image: '/images/serrah-galos-bVMnhNOfFCo-unsplash.jpg', position: 'right' },
+    { id: 5, name: 'City of Kigali', description: 'Rwanda\'s vibrant capital city is one of Africa\'s cleanest, safest, and most developed urban centers. Explore world-class restaurants serving international and traditional Rwandan cuisine, visit the powerful Kigali Genocide Memorial for a profound historical experience, browse contemporary art galleries, and experience the energy of a nation building its future. Kigali perfectly blends culture, history, and modernity.', image: '/images/Kigali - Pension Plaza & Kigali City Tower.jpg', position: 'left' },
+  ],
+  'visit-ke': [
+    { id: 1, name: 'Maasai Mara', description: 'Witness the Great Migration — over 1.5 million wildebeest crossing the Mara River in one of nature\'s greatest spectacles. Experience unforgettable safari moments and encounter the Big Five in their natural habitat.', image: '/images/Kenya.jpg', position: 'left' },
+    { id: 2, name: 'Mount Kenya', description: 'Africa\'s second highest peak offers world-class trekking through moorlands, glaciers, and alpine meadows. Spectacular views and diverse ecosystems await adventurous trekkers.', image: '/images/Kenya.jpg', position: 'right' },
+    { id: 3, name: 'Diani Beach', description: 'Pristine white sand beaches on the Indian Ocean coast — snorkeling, diving, and luxury beach resorts. Perfect for relaxation and water activities.', image: '/images/Kenya.jpg', position: 'left' },
+    { id: 4, name: 'Nairobi National Park', description: 'The world\'s only national park within a capital city — lions, rhinos, and giraffes against a city skyline. A unique African wildlife experience.', image: '/images/Kenya.jpg', position: 'right' },
+  ],
+  'visit-tz': [
+    { id: 1, name: 'Serengeti', description: 'Witness millions of wildebeest and zebra migrate across the endless golden plains in the greatest show on Earth. The ultimate safari experience.', image: '/images/tanzania.jpg', position: 'left' },
+    { id: 2, name: 'Mt. Kilimanjaro', description: 'Africa\'s highest peak at 5,895m — the world\'s tallest free-standing mountain and a bucket-list climb. Diverse ecosystems from jungle to alpine.', image: '/images/tanzania.jpg', position: 'right' },
+    { id: 3, name: 'Zanzibar', description: 'Turquoise waters, coral reefs, spice farms, and historic Stone Town on the Indian Ocean island paradise. A blend of history, culture, and relaxation.', image: '/images/tanzania.jpg', position: 'left' },
+    { id: 4, name: 'Ngorongoro Crater', description: 'The world\'s largest intact volcanic caldera — a natural enclosure sheltering 30,000+ animals including the Big Five. Incredible ecosystem and landscape.', image: '/images/tanzania.jpg', position: 'right' },
+  ],
+  'visit-gh': [
+    { id: 1, name: 'Cape Coast Castle', description: 'UNESCO World Heritage Site — a powerful testament to the transatlantic slave trade and African resilience. Important historical and cultural destination.', image: '/images/Ghana.jpg', position: 'left' },
+    { id: 2, name: 'Kumasi & Ashanti Kingdom', description: 'Home of the Ashanti Kingdom — explore traditional crafts, kente cloth weaving, and royal palaces. Rich cultural heritage.', image: '/images/Ghana.jpg', position: 'right' },
+    { id: 3, name: 'Mole National Park', description: 'Ghana\'s largest wildlife sanctuary — elephants, antelopes, baboons, and over 300 bird species. Premier safari destination.', image: '/images/Ghana.jpg', position: 'left' },
+    { id: 4, name: 'Accra', description: 'Vibrant capital city with world-class Afrobeats music scene, art galleries, and incredible street food. Pulsating urban energy.', image: '/images/Ghana.jpg', position: 'right' },
+  ],
+  'visit-za': [
+    { id: 1, name: 'Cape Town', description: 'One of the world\'s most beautiful cities — Table Mountain, Boulders Beach penguins, and Cape Winelands. Iconic destination.', image: '/images/Southafrica.jpg', position: 'left' },
+    { id: 2, name: 'Kruger National Park', description: 'Africa\'s premier safari destination — 20,000 sq km of wilderness with the Big Five and 500+ bird species. World-class game viewing.', image: '/images/Southafrica.jpg', position: 'right' },
+    { id: 3, name: 'Garden Route', description: 'South Africa\'s most scenic drive — dramatic coastline, ancient forests, whale watching, and charming towns. Stunning natural beauty.', image: '/images/Southafrica.jpg', position: 'left' },
+    { id: 4, name: 'Winelands', description: 'Stellenbosch, Franschhoek, and Paarl — world-class wine, gourmet food, and Cape Dutch architecture. Wine and culinary excellence.', image: '/images/Southafrica.jpg', position: 'right' },
+  ],
+  'visit-ma': [
+    { id: 1, name: 'Marrakech Medina', description: 'Lose yourself in the maze of souks, riads, and the legendary Jemaa el-Fna square — a UNESCO heritage site. Enchanting and vibrant.', image: '/images/Morroco.jpg', position: 'left' },
+    { id: 2, name: 'Sahara Desert', description: 'Camel trek into the golden dunes of Erg Chebbi at sunrise — the most iconic experience in all of Morocco. Pure desert magic.', image: '/images/Morroco.jpg', position: 'right' },
+    { id: 3, name: 'Chefchaouen', description: 'The legendary \'Blue City\' — a dreamlike medina painted in shades of blue nestled in the Rif Mountains. Fairytale-like.', image: '/images/Morroco.jpg', position: 'left' },
+    { id: 4, name: 'Atlas Mountains', description: 'Hike through Berber villages, dramatic gorges, and the highest peak in North Africa — Jebel Toubkal at 4,167m. Mountain adventure.', image: '/images/Morroco.jpg', position: 'right' },
+  ],
+  'visit-ca': [
+    { id: 1, name: 'Niagara Falls', description: 'One of the world\'s most spectacular natural wonders — thundering cascades of water between Canada and the USA. Iconic and breathtaking.', image: '/images/edward-koorey-Gcc3c6MfSM0-unsplash.jpg', position: 'left' },
+    { id: 2, name: 'Montreal', description: 'Vibrant cultural hub with French heritage, historic architecture, world-class dining, and vibrant neighborhoods. Sophisticated urban experience.', image: '/images/michael-descharles-NMkECjnU0IY-unsplash.jpg', position: 'right' },
+    { id: 3, name: 'Québec City', description: 'Charming historic streets, 17th-century fortifications, and the iconic Château Frontenac. European charm in North America.', image: '/images/nathan-feyssat-tKhphNkxK00-unsplash.jpg', position: 'left' },
+    { id: 4, name: 'Rocky Mountains', description: 'Banff and Lake Louise offer stunning alpine scenery, hiking, and natural beauty. Dramatic mountain landscapes.', image: '/images/matthew-fournier-ycv7guIlR9c-unsplash.jpg', position: 'right' },
+  ],
+  'visit-us': [
+    { id: 1, name: 'Grand Canyon', description: 'One of Earth\'s most awe-inspiring natural wonders — vast canyons, dramatic vistas, and world-class hiking. Unforgettable landscape.', image: '/images/leon-jl-_0aOFIW34rw-unsplash.jpg', position: 'left' },
+    { id: 2, name: 'New York City', description: 'The iconic American metropolis — Times Square, Broadway, world-class museums, and legendary dining. Energy and excitement.', image: '/images/jan-folwarczny-ZXBPMnNVtlE-unsplash.jpg', position: 'right' },
+    { id: 3, name: 'Yellowstone', description: 'America\'s first national park — geysers, hot springs, waterfalls, and abundant wildlife. Natural thermal wonders.', image: '/images/harrison-hargrave-Gj0jLzQLPrQ-unsplash.jpg', position: 'left' },
+    { id: 4, name: 'Las Vegas', description: 'The entertainment capital — world-class shows, casinos, restaurants, and nearby natural attractions. Vegas magic and excitement.', image: '/images/julian-paefgen-uxU_jyu9e7U-unsplash.jpg', position: 'right' },
+  ],
+  'visit-ug': [
+    { id: 1, name: 'Bwindi Forest', description: 'Home to almost half the world\'s remaining mountain gorillas — a once-in-a-lifetime trekking experience. Intimate wildlife encounter.', image: '/images/uganda.jpg', position: 'left' },
+    { id: 2, name: 'Source of the Nile', description: 'Witness the birth of the world\'s longest river at Jinja — home to world-class white-water rafting and kayaking. Adventure and history.', image: '/images/uganda.jpg', position: 'right' },
+    { id: 3, name: 'Queen Elizabeth Park', description: 'Famous for its tree-climbing lions and massive hippo pods along the Kazinga Channel. Unique safari experiences.', image: '/images/uganda.jpg', position: 'left' },
+    { id: 4, name: 'Kibale Forest', description: 'The world\'s best place to trek chimpanzees — a tropical paradise with 13 primate species. Primate paradise.', image: '/images/uganda.jpg', position: 'right' },
+  ],
+  'visit-ng': [
+    { id: 1, name: 'Lagos', description: 'Africa\'s largest city — a relentless energy hub with world-class restaurants, beaches, art, and nightlife. Dynamic and vibrant.', image: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg', position: 'left' },
+    { id: 2, name: 'Afrobeats Culture', description: 'The global epicentre of Afrobeats music — attend live shows, visit recording studios, and experience the music scene. Cultural powerhouse.', image: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg', position: 'right' },
+    { id: 3, name: 'Yankari Game Reserve', description: 'Nigeria\'s premier safari park — elephants, baboons, and warm spring pools in the northern savanna. Safari adventure.', image: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg', position: 'left' },
+    { id: 4, name: 'Calabar Festival', description: 'West Africa\'s biggest street party — a month-long celebration of culture, music, and masquerade in December. Festive celebration.', image: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg', position: 'right' },
+  ],
+  'visit-eg': [
+    { id: 1, name: 'Giza Pyramids', description: 'The last surviving Wonder of the Ancient World — the Great Pyramid, Sphinx, and Valley Temple await. Timeless monuments.', image: '/images/egypt.jpg', position: 'left' },
+    { id: 2, name: 'Luxor Temples', description: 'The world\'s greatest open-air museum — Karnak, Valley of the Kings, and Hatshepsut\'s mortuary temple. Ancient wonders.', image: '/images/egypt.jpg', position: 'right' },
+    { id: 3, name: 'Nile River Cruise', description: 'Sail between Luxor and Aswan on a traditional felucca or luxury cruise, passing ancient temples. Majestic river journey.', image: '/images/egypt.jpg', position: 'left' },
+    { id: 4, name: 'Red Sea Riviera', description: 'Hurghada and Sharm el-Sheikh — world-class coral reefs, crystal waters, and luxury beach resorts. Aquatic paradise.', image: '/images/egypt.jpg', position: 'right' },
+  ],
+}
+
+const HOTELS_BY_COUNTRY = {
+  'visit-rw': [
+    { id: 1, name: 'Radisson Blu Hotel & Convention Centre, Kigali', description: 'Kigali\'s premier luxury hotel offering world-class accommodation, fine dining restaurants, a state-of-the-art spa, and panoramic city views. The perfect base for exploring Rwanda\'s vibrant capital.', image: '/images/radisonn.webp' },
+    { id: 2, name: 'Kigali Marriott Hotel', description: 'An iconic luxury property in the heart of Kigali featuring elegant rooms, exceptional dining, a full-service spa, and perfect access to the city\'s best attractions, shopping, and nightlife.', image: '/images/mariott.jpg' },
+        { id: 11, name: 'The Pinnacle Kigali', description: 'A premium boutique lodge combining luxury accommodation with authentic Rwandan hospitality, offering stunning views, exceptional cuisine, and curated experiences that celebrate the country\'s rich culture and natural beauty.', image: '/images/the pinnaclei.jpg' },
+    { id: 10, name: 'One&Only Gorilla\'s Nest', description: 'An ultra-luxury wilderness retreat near Volcanoes National Park, offering exclusive gorilla trekking experiences, world-class hospitality, gourmet dining, and unparalleled immersion in Rwanda\'s pristine nature.', image: '/images/One&Only Gorilla\'s Nest.jpg' },
+    { id: 9, name: 'Hôtel des Mille Collines', description: 'A landmark Kigali hotel known for its iconic history, refined hospitality, and elegant rooms that combine comfort with timeless character.', image: '/images/swimming-pool-facade.jpg' },
+    { id: 3, name: 'Kivu Cleo Hotel', description: 'A refined lakeside stay offering peaceful views over Lake Kivu, relaxed luxury, and a calm atmosphere ideal for unwinding after days of adventure.', image: '/images/cleo-lake-kivu-hotel.jpg' },
+    { id: 4, name: 'Kivu Serena Hotel (Lake Kivu)', description: 'A stylish lakeside retreat combining panoramic lake views, warm hospitality, and easy access to Rwanda\'s scenic western region and outdoor activities.', image: '/images/kivu serena.jpg' },
+    { id: 5, name: 'Akagera Game Lodge', description: 'A classic safari lodge with unforgettable views, comfortable suites, and a front-row seat to Rwanda\'s dramatic wildlife and savannah landscapes.', image: '/images/Bisate-Lodge-1.jpeg' },
+    { id: 6, name: 'Kigali Serena Hotel', description: 'Luxury accommodation in the heart of the capital with elegant rooms, inspiring dining, and premium facilities for both business and leisure travelers.', image: '/images/serena.jpg' },
+    { id: 7, name: 'Onomo Hotel Kigali', description: 'A modern, comfortably stylish stay offering excellent value, contemporary design, and a central location for exploring Kigali\'s business and cultural highlights.', image: '/images/onomo-hotel-kigali.jpg' },
+    { id: 8, name: 'Four Points by Sheraton Kigali', description: 'A polished city retreat with intuitive service, comfortable rooms, and a convenient base for meetings, shopping, and cultural discovery.', image: '/images/hotel-exterior-daytime.jpg' },
+  ],
+  'visit-ke': [
+    { id: 1, name: 'The Serena Hotel Nairobi', description: 'A luxury oasis in the heart of Kenya\'s capital, featuring world-class amenities, fine dining, and stunning gardens for a perfect base to explore Nairobi.', image: '/images/Kenya.jpg' },
+    { id: 2, name: 'Fairmont The Norfolk', description: 'A historic luxury hotel with colonial charm, modern comfort, and excellent service. Perfect for experiencing Nairobi\'s sophisticated hospitality.', image: '/images/Kenya.jpg' },
+    { id: 3, name: 'Maasai Mara Safari Lodge', description: 'An exclusive lodge offering prime views of the Mara, exceptional service, and world-class game viewing experiences in the heart of the savanna.', image: '/images/Kenya.jpg' },
+  ],
+  'visit-tz': [
+    { id: 1, name: 'Four Seasons Safari Lodge Serengeti', description: 'Ultra-luxury lodge offering exceptional game viewing, gourmet dining, and personalized service in the heart of the Serengeti.', image: '/images/tanzania.jpg' },
+    { id: 2, name: 'Zanzibar Palace Hotel', description: 'A stunning beachfront resort offering turquoise ocean views, world-class diving, and authentic Swahili hospitality on pristine island shores.', image: '/images/tanzania.jpg' },
+    { id: 3, name: 'Kilimanjaro Hotel', description: 'Located at the base of Africa\'s highest peak, this hotel offers comfortable accommodation and is perfect for climbers preparing for their Kilimanjaro ascent.', image: '/images/tanzania.jpg' },
+  ],
+  'visit-gh': [
+    { id: 1, name: 'Movenpick Ambassador Hotel Accra', description: 'A luxury beachfront hotel in Accra with world-class facilities, spa services, and easy access to the capital\'s attractions.', image: '/images/Ghana.jpg' },
+    { id: 2, name: 'Cape Coast Castle Hotel', description: 'Historic hotel near the famous Cape Coast Castle, offering comfortable accommodation and proximity to important historical sites.', image: '/images/Ghana.jpg' },
+    { id: 3, name: 'Kumasi Ashanti Royal Hotel', description: 'Elegant hotel in Kumasi combining traditional Ashanti design with modern luxury, ideal for cultural immersion and exploration.', image: '/images/Ghana.jpg' },
+  ],
+  'visit-za': [
+    { id: 1, name: 'Twelve Apostles Hotel & Spa', description: 'Perched on the slopes of Table Mountain, this luxury hotel offers breathtaking views and world-class service in Cape Town.', image: '/images/Southafrica.jpg' },
+    { id: 2, name: 'Kruger Shalati - Train on the Bridge', description: 'Unique luxury accommodation in Kruger National Park, offering exclusive game viewing and unforgettable safari experiences.', image: '/images/Southafrica.jpg' },
+    { id: 3, name: 'Grande Roche Hotel', description: 'A boutique wine estate hotel in Paarl offering luxury accommodation, fine wines, and stunning vineyard views in the Winelands.', image: '/images/Southafrica.jpg' },
+  ],
+  'visit-ma': [
+    { id: 1, name: 'La Mamounia', description: 'A legendary luxury palace hotel in Marrakech with lush gardens, world-class dining, and authentic Moroccan elegance.', image: '/images/Morroco.jpg' },
+    { id: 2, name: 'Kasbah Tamdaght', description: 'A beautiful kasbah hotel in the Atlas Mountains offering traditional Moroccan hospitality and stunning mountain views.', image: '/images/Morroco.jpg' },
+    { id: 3, name: 'Riad Dar Anika', description: 'An intimate boutique riad in Fes medina offering authentic Moroccan charm, personalized service, and cultural immersion.', image: '/images/Morroco.jpg' },
+  ],
+  'visit-ca': [
+    { id: 1, name: 'Fairmont Banff Springs', description: 'A castle-like luxury hotel in Banff with stunning mountain views, world-class amenities, and access to the Canadian Rockies.', image: '/images/felipe-souza-LxqlBRpTBvc-unsplash.jpg' },
+    { id: 2, name: 'Le Méridien Versailles', description: 'A elegant hotel in Montreal offering French-Canadian luxury, exceptional service, and prime access to the city\'s culture and attractions.', image: '/images/sens-hotel-montreal-pic-1.jpg' },
+    { id: 3, name: 'Château Frontenac', description: 'An iconic historic hotel in Quebec City offering luxurious accommodation and commanding views of the St. Lawrence River.', image: '/images/clement-proust-mWcg6CsDS_g-unsplash.jpg' },
+  ],
+  'visit-us': [
+    { id: 1, name: 'The Plaza Hotel', description: 'A legendary luxury hotel on Fifth Avenue in New York City offering iconic views of Central Park and world-class hospitality.', image: '/images/jen-dries-xtuW2_Yj2ao-unsplash.jpg' },
+    { id: 2, name: 'Bellagio Las Vegas', description: 'A world-renowned luxury resort offering stunning fountains, fine dining, high-end shopping, and top entertainment on the Las Vegas Strip.', image: '/images/david-vives-4C30OtQ6gNQ-unsplash.jpg' },
+    { id: 3, name: 'Grand Canyon Village Hotel', description: 'Located at the South Rim of the Grand Canyon, offering comfortable accommodation and direct access to one of Earth\'s natural wonders.', image: '/images/the-grand-hotel-at-the.jpg' },
+  ],
+  'visit-ug': [
+    { id: 1, name: 'Bwindi Luxury Safari Lodge', description: 'An exclusive lodge near Bwindi Forest offering luxury accommodation, intimate gorilla trekking experiences, and world-class service.', image: '/images/uganda.jpg' },
+    { id: 2, name: 'Kampala Serena Hotel', description: 'A luxury hotel in Uganda\'s capital offering elegant rooms, fine dining, spa services, and convenient access to the city\'s attractions.', image: '/images/uganda.jpg' },
+    { id: 3, name: 'Kazinga Safari Lodge', description: 'A premium lodge on Lake Kazinga offering exceptional wildlife viewing, fine dining, and authentic safari experiences in Queen Elizabeth National Park.', image: '/images/uganda.jpg' },
+  ],
+  'visit-ng': [
+    { id: 1, name: 'Lakowe Hotels', description: 'A luxury resort in Lagos offering stunning architecture, world-class amenities, fine dining, and a perfect escape from the city hustle.', image: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg' },
+    { id: 2, name: 'Eko Hotels & Suites', description: 'A premium waterfront hotel in Lagos offering luxury accommodation, exceptional service, and commanding views of the Lagos lagoon.', image: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg' },
+    { id: 3, name: 'The Banquet Hall Calabar', description: 'A luxury hotel in Calabar offering elegant accommodation and easy access to cultural festivals and historical attractions.', image: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg' },
+  ],
+  'visit-eg': [
+    { id: 1, name: 'Oberoi Cairo', description: 'A luxury hotel on the Nile offering commanding views, world-class dining, and convenient access to Cairo\'s major attractions and museums.', image: '/images/egypt.jpg' },
+    { id: 2, name: 'Sofitel Luxor', description: 'A luxury resort in Luxor offering views of the Nile and nearby temples, perfect for exploring the world\'s greatest open-air museum.', image: '/images/egypt.jpg' },
+    { id: 3, name: 'Hilton Sharm Watania', description: 'A luxury beachfront resort in Sharm el-Sheikh offering world-class diving, snorkeling, and Red Sea water sports.', image: '/images/egypt.jpg' },
+  ],
+}
+
 const COUNTRY_DB_SLUG_MAP = {
   'visit-ca': 'visit-ca',
   'visit-us': 'visit-us',
@@ -1930,122 +2066,18 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
         </section>
       )}
 
-      {/* ── PLACES TO VISIT (RWANDA) ── */}
-      {countrySlug === 'visit-rw' && (
+      {/* ── TOP DESTINATIONS ── */}
+      {PLACES_BY_COUNTRY[countrySlug] && (
         <PlacesToVisitSection 
-          places={[
-            {
-              id: 1,
-              name: 'Volcanoes National Park',
-              description: 'Home to nearly half of the world\'s remaining mountain gorillas, Volcanoes National Park is a sanctuary for one of Earth\'s most iconic and endangered species. Trek through misty montane forests, encounter these magnificent creatures in their natural habitat, and stand on the slopes of the Virunga volcanic chain. The park offers transformative wildlife encounters that will stay with you forever.',
-              image: '/images/max-christian-sMjVNtvYkD0-unsplash.jpg',
-              position: 'left',
-            },
-            {
-              id: 2,
-              name: 'Akagera National Park',
-              description: 'Rwanda\'s only savanna national park, Akagera offers a different side of the country\'s wildlife. Experience Big Five safaris across vast plains, spot massive hippo pods in papyrus-lined lakes, and drive along the Tanzania border through dramatic, wild landscapes. Akagera combines traditional safari adventure with Rwanda\'s unique conservation success story.',
-              image: '/images/emmy-shingiro-bfPerAo-hNc-unsplash.jpg',
-              position: 'right',
-            },
-            {
-              id: 3,
-              name: 'Nyungwe Forest',
-              description: 'One of Africa\'s oldest and most biodiverse rainforests, Nyungwe Forest is a sanctuary for chimpanzees, golden monkeys, and over 300 bird species. Walk the famous canopy trails suspended high above the forest floor, trek in search of chimpanzees, and explore pristine wilderness untouched by time. The dense green canopy and abundant wildlife make Nyungwe an unforgettable adventure.',
-              image: '/images/mike-arney-rJ5vHo8gr2U-unsplash.jpg',
-              position: 'left',
-            },
-            {
-              id: 4,
-              name: 'Lake Kivu',
-              description: 'A stunning freshwater lake nestled on the Congo border, Lake Kivu offers a serene escape with breathtaking views. Enjoy kayaking across turquoise waters, explore volcanic islands dotted along the shoreline, relax at lakeside resorts with panoramic views, and experience the tranquility of this remarkable freshwater body that is perfect for unwinding after adventure-filled days.',
-              image: '/images/serrah-galos-bVMnhNOfFCo-unsplash.jpg',
-              position: 'right',
-            },
-            {
-              id: 5,
-              name: 'City of Kigali',
-              description: 'Rwanda\'s vibrant capital city is one of Africa\'s cleanest, safest, and most developed urban centers. Explore world-class restaurants serving international and traditional Rwandan cuisine, visit the powerful Kigali Genocide Memorial for a profound historical experience, browse contemporary art galleries, and experience the energy of a nation building its future. Kigali perfectly blends culture, history, and modernity.',
-              image: '/images/mwc_africa_venue.avif',
-              position: 'left',
-            },
-          ]} 
+          places={PLACES_BY_COUNTRY[countrySlug]}
           countryName={countryName} 
         />
       )}
 
-      {/* ── WHERE TO STAY (RWANDA) ── */}
-      {countrySlug === 'visit-rw' && (
+      {/* ── WHERE TO STAY ── */}
+      {HOTELS_BY_COUNTRY[countrySlug] && (
         <HotelsSection 
-          hotels={[
-            {
-              id: 2,
-              name: 'Kigali Marriott Hotel',
-              description: 'An iconic luxury property in the heart of Kigali featuring elegant rooms, exceptional dining, a full-service spa, and perfect access to the city\'s best attractions, shopping, and nightlife.',
-              image: '/images/mariott.jpg',
-            },
-            {
-              id: 10,
-              name: 'One&Only Gorilla\'s Nest',
-              description: 'An ultra-luxury wilderness retreat near Volcanoes National Park, offering exclusive gorilla trekking experiences, world-class hospitality, gourmet dining, and unparalleled immersion in Rwanda\'s pristine nature.',
-              image: '/images/One&Only Gorilla\'s Nest.jpg',
-            },
-            {
-              id: 11,
-              name: 'The Pinnacle Kigali',
-              description: 'A premium boutique lodge combining luxury accommodation with authentic Rwandan hospitality, offering stunning views, exceptional cuisine, and curated experiences that celebrate the country\'s rich culture and natural beauty.',
-              image: '/images/the pinnaclei.jpg',
-            },
-            {
-              id: 1,
-              name: 'Radisson Blu Hotel & Convention Centre, Kigali',
-              description: 'Kigali\'s premier luxury hotel offering world-class accommodation, fine dining restaurants, a state-of-the-art spa, and panoramic city views. The perfect base for exploring Rwanda\'s vibrant capital.',
-              image: '/images/radisson-blu-hotel-convention.jpg',
-            },
-            {
-              id: 9,
-              name: 'Hôtel des Mille Collines',
-              description: 'A landmark Kigali hotel known for its iconic history, refined hospitality, and elegant rooms that combine comfort with timeless character.',
-              image: '/images/swimming-pool-facade.jpg',
-            },
-            {
-              id: 3,
-              name: 'Kivu Cleo Hotel',
-              description: 'A refined lakeside stay offering peaceful views over Lake Kivu, relaxed luxury, and a calm atmosphere ideal for unwinding after days of adventure.',
-              image: '/images/cleo-lake-kivu-hotel.jpg',
-            },
-            {
-              id: 4,
-              name: 'Kivu Serena Hotel (Lake Kivu)',
-              description: 'A stylish lakeside retreat combining panoramic lake views, warm hospitality, and easy access to Rwanda\'s scenic western region and outdoor activities.',
-              image: '/images/kivu serena.jpg',
-            },
-            {
-              id: 5,
-              name: 'Akagera Game Lodge',
-              description: 'A classic safari lodge with unforgettable views, comfortable suites, and a front-row seat to Rwanda\'s dramatic wildlife and savannah landscapes.',
-              image: '/images/Bisate-Lodge-1.jpeg',
-            },
-            {
-              id: 6,
-              name: 'Kigali Serena Hotel',
-              description: 'Luxury accommodation in the heart of the capital with elegant rooms, inspiring dining, and premium facilities for both business and leisure travelers.',
-              image: '/images/serena.jpg',
-            },
-            {
-              id: 7,
-              name: 'Onomo Hotel Kigali',
-              description: 'A modern, comfortably stylish stay offering excellent value, contemporary design, and a central location for exploring Kigali\'s business and cultural highlights.',
-              image: '/images/onomo-hotel-kigali.jpg',
-            },
-            {
-              id: 8,
-              name: 'Four Points by Sheraton Kigali',
-              description: 'A polished city retreat with intuitive service, comfortable rooms, and a convenient base for meetings, shopping, and cultural discovery.',
-              image: '/images/hotel-exterior-daytime.jpg',
-            },
-            
-          ]} 
+          hotels={HOTELS_BY_COUNTRY[countrySlug]}
           countryName={countryName} 
         />
       )}

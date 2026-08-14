@@ -30,6 +30,8 @@ const NAVBAR_CONTINENTS = [
   { label: 'South America', slug: 'south-america' },
 ]
 
+const AVAILABLE_COUNTRIES = new Set(['Rwanda', 'United States', 'Canada'])
+
 const detectBase64Mime = (b64) => {
   try {
     const head = atob(b64.slice(0, 16))
@@ -292,6 +294,12 @@ const ContinentPage = ({
         .cp-card-country:hover {
           transform: translateY(-6px);
           box-shadow: 0 20px 44px rgba(14,165,233,0.18);
+        }
+        .cp-card-country:hover .cp-coming-soon-overlay {
+          background: rgba(0,0,0,0.45) !important;
+        }
+        .cp-card-country:hover .cp-coming-soon-text {
+          opacity: 1 !important;
         }
         .cp-filter-bar {
           display: flex;
@@ -661,6 +669,7 @@ const ContinentPage = ({
                   'Romania': 'visit-ro', 'Bulgaria': 'visit-bg', 'Serbia': 'visit-rs',
                   'Slovakia': 'visit-sk',
                 }
+                const isAvailable = AVAILABLE_COUNTRIES.has(country.name)
                 const countrySlug = SLUG_MAP[country.name] || `visit-${country.name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 4)}`
                 const host = typeof window !== 'undefined' ? window.location.hostname : ''
                 const isLocalDev = host === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(host)
@@ -668,12 +677,13 @@ const ContinentPage = ({
                 const countryHref = isLocalDev
                   ? `/subdomains/country/${countrySlug}`
                   : `https://${publicHost}.iforeveryoungtours.com`
-                const CardTag = isLocalDev ? Link : 'a'
-                const cardProps = isLocalDev
+                const CardTag = isAvailable && isLocalDev ? Link : isAvailable ? 'a' : 'div'
+                const cardProps = isAvailable && isLocalDev
                   ? { to: countryHref }
-                  : { href: countryHref }
+                  : isAvailable ? { href: countryHref }
+                  : {}
                 return (
-                  <CardTag key={i} {...cardProps} className="reveal-item cp-card-country" style={{ textDecoration: 'none', display: 'block' }}>
+                  <CardTag key={i} {...cardProps} className="reveal-item cp-card-country" style={{ textDecoration: 'none', display: 'block', position: 'relative', cursor: isAvailable ? 'pointer' : 'default' }}>
                     <div style={{ height: 'clamp(160px, 25vw, 210px)', overflow: 'hidden', position: 'relative' }}>
                       {img
                         ? <img src={img} alt={country.name} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.6s ease' }}
@@ -682,6 +692,19 @@ const ContinentPage = ({
                         : <div style={{ width: '100%', height: '100%', background: gradient }} />
                       }
                       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 55%)' }} />
+                      {!isAvailable && (
+                        <div style={{ position: 'absolute', top: '12px', right: '12px', background: 'rgba(0,0,0,0.65)', backdropFilter: 'blur(8px)', borderRadius: '9999px', padding: '5px 12px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                          <span style={{ color: 'white', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.05em', fontFamily: FONT }}>COMING SOON</span>
+                        </div>
+                      )}
+                      {!isAvailable && (
+                        <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0)', transition: 'background 0.3s ease', display: 'flex', alignItems: 'center', justifyContent: 'center' }} className="cp-coming-soon-overlay">
+                          <div style={{ textAlign: 'center', color: 'white', opacity: 0, transition: 'opacity 0.3s ease' }} className="cp-coming-soon-text">
+                            <div style={{ fontSize: '1.2rem', fontWeight: 900, fontFamily: FONT }}>Coming Soon</div>
+                            <div style={{ fontSize: '0.7rem', opacity: 0.85, fontFamily: FONT, marginTop: '3px' }}>Tours launching soon</div>
+                          </div>
+                        </div>
+                      )}
                       <div style={{
                         position: 'absolute', top: '12px', left: '12px',
                         display: 'flex', alignItems: 'center', gap: '5px',
@@ -697,11 +720,12 @@ const ContinentPage = ({
                       {country.desc && <p style={{ fontSize: 'clamp(0.8rem, 1.8vw, 0.88rem)', color: '#587089', lineHeight: 1.62, marginBottom: '16px' }}>{country.desc}</p>}
                       <div style={{
                         display: 'inline-flex', alignItems: 'center', gap: '6px',
-                        color: '#0369a1', fontWeight: 700, fontSize: '0.82rem',
+                        color: isAvailable ? '#0369a1' : '#999', fontWeight: 700, fontSize: '0.82rem',
                         padding: '6px 14px', borderRadius: '9999px',
-                        background: '#eff6ff', border: '1.5px solid #bfdbfe',
+                        background: isAvailable ? '#eff6ff' : '#f0f0f0', border: isAvailable ? '1.5px solid #bfdbfe' : '1.5px solid #ddd',
+                        pointerEvents: 'none',
                       }}>
-                        Explore {country.name} <ArrowRight size={13} />
+                        {isAvailable ? `Explore ${country.name}` : 'Coming Soon'} {isAvailable && <ArrowRight size={13} />}
                       </div>
                     </div>
                   </CardTag>

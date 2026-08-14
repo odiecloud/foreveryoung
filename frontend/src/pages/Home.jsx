@@ -81,6 +81,7 @@ const SLUG_MAP = {
   'Oceania': 'oceania',
 }
 const COUNTRY_SLUGS = new Set(['discover-rw','discover-ke','discover-gh','discover-ma','discover-tz','discover-za','discover-ug','discover-ng','discover-eg'])
+const AVAILABLE_COUNTRIES = new Set(['Rwanda', 'United States', 'Canada'])
 const FONT = "'Inter', system-ui, sans-serif"
 const CONTINENT_IMAGES = {
   africa:          '/images/damian-patkowski-T-LfvX-7IVg-unsplash.jpg',
@@ -1059,38 +1060,57 @@ const Home = () => {
 
             const countries = staticCountries[selectedRegion] || []
 
-            const CardContent = ({ country, titleSize = '1.25rem', showFullDesc = false }) => (
-              <>
-                <img
-                  src={country.img?.startsWith('http') ? country.img : country.img?.startsWith('/') ? country.img : `/images/${country.img}`}
-                  alt={country.name}
-                  loading="lazy"
-                  decoding="async"
-                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.7s ease' }}
-                  onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'}
-                  onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
-                />
-                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.12) 55%, transparent 100%)' }} />
-                <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '20px 22px' }}>
-                  <h3 style={{ fontSize: titleSize, fontWeight: 900, color: 'white', fontFamily: FONT, marginBottom: '6px', letterSpacing: '-0.02em', textShadow: '0 2px 8px rgba(0,0,0,0.4)' }}>
-                    {country.name}
-                  </h3>
-                  <p style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.88)', fontFamily: FONT, lineHeight: 1.5, marginBottom: '14px', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: showFullDesc ? 3 : 2, WebkitBoxOrient: 'vertical' }}>
-                    {country.desc}
-                  </p>
-                  <a
-                    href={country.href || getDestinationHref(country.name)}
-                    onClick={e => e.stopPropagation()}
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '7px 16px', borderRadius: '9999px', background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.35)', color: 'white', fontSize: '0.8rem', fontWeight: 700, fontFamily: FONT, textDecoration: 'none', transition: 'background 0.2s' }}
-                    onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.32)'}
-                    onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.18)'}
-                  >
-                    Explore
-                    <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>
-                  </a>
-                </div>
-              </>
-            )
+            const CardContent = ({ country, titleSize = '1.25rem', showFullDesc = false }) => {
+              const isAvailable = AVAILABLE_COUNTRIES.has(country.name)
+              return (
+                <>
+                  <img
+                    src={country.img?.startsWith('http') ? country.img : country.img?.startsWith('/') ? country.img : `/images/${country.img}`}
+                    alt={country.name}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.7s ease' }}
+                    onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'}
+                    onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
+                  />
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.12) 55%, transparent 100%)' }} />
+                  {!isAvailable && (
+                    <div style={{ position: 'absolute', top: '12px', right: '12px', background: 'rgba(0,0,0,0.65)', backdropFilter: 'blur(8px)', borderRadius: '9999px', padding: '5px 12px', display: 'flex', alignItems: 'center', gap: '4px', zIndex: 10 }}>
+                      <span style={{ color: 'white', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.05em', fontFamily: FONT }}>COMING SOON</span>
+                    </div>
+                  )}
+                  {!isAvailable && (
+                    <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0)', transition: 'background 0.3s ease', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 5 }} className="home-coming-soon-overlay">
+                      <div style={{ textAlign: 'center', color: 'white', opacity: 0, transition: 'opacity 0.3s ease' }} className="home-coming-soon-text">
+                        <div style={{ fontSize: '1.2rem', fontWeight: 900, fontFamily: FONT }}>Coming Soon</div>
+                        <div style={{ fontSize: '0.7rem', opacity: 0.85, fontFamily: FONT, marginTop: '3px' }}>Tours launching soon</div>
+                      </div>
+                    </div>
+                  )}
+                  <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '20px 22px' }}>
+                    <h3 style={{ fontSize: titleSize, fontWeight: 900, color: 'white', fontFamily: FONT, marginBottom: '6px', letterSpacing: '-0.02em', textShadow: '0 2px 8px rgba(0,0,0,0.4)' }}>
+                      {country.name}
+                    </h3>
+                    <p style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.88)', fontFamily: FONT, lineHeight: 1.5, marginBottom: '14px', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: showFullDesc ? 3 : 2, WebkitBoxOrient: 'vertical' }}>
+                      {country.desc}
+                    </p>
+                    <a
+                      href={isAvailable ? (country.href || getDestinationHref(country.name)) : undefined}
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        if (!isAvailable) e.preventDefault()
+                      }}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '7px 16px', borderRadius: '9999px', background: isAvailable ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.08)', backdropFilter: 'blur(10px)', border: isAvailable ? '1px solid rgba(255,255,255,0.35)' : '1px solid rgba(255,255,255,0.15)', color: isAvailable ? 'white' : '#ccc', fontSize: '0.8rem', fontWeight: 700, fontFamily: FONT, textDecoration: 'none', transition: 'background 0.2s', cursor: isAvailable ? 'pointer' : 'default', pointerEvents: isAvailable ? 'auto' : 'none' }}
+                      onMouseEnter={e => isAvailable && (e.currentTarget.style.background = 'rgba(255,255,255,0.32)')}
+                      onMouseLeave={e => isAvailable && (e.currentTarget.style.background = 'rgba(255,255,255,0.18)')}
+                    >
+                      {isAvailable ? 'Explore' : 'Coming Soon'}
+                      {isAvailable && <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>}
+                    </a>
+                  </div>
+                </>
+              )
+            }
 
             // If a specific country was searched, show only that card full-width
             if (searchHighlightCountry) {
@@ -1141,6 +1161,10 @@ const Home = () => {
                   .region-right { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
                   .region-featured { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 32px rgba(0,0,0,0.14); grid-row: span 2; min-height: 540px; cursor: pointer; }
                   .region-small { position: relative; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.12); height: 260px; cursor: pointer; }
+                  .region-featured:hover .home-coming-soon-overlay { background: rgba(0,0,0,0.45) !important; }
+                  .region-featured:hover .home-coming-soon-text { opacity: 1 !important; }
+                  .region-small:hover .home-coming-soon-overlay { background: rgba(0,0,0,0.45) !important; }
+                  .region-small:hover .home-coming-soon-text { opacity: 1 !important; }
                   @media (max-width: 640px) {
                     .region-grid { grid-template-columns: 1fr !important; }
                     .region-right { grid-template-columns: 1fr !important; }
@@ -1154,12 +1178,20 @@ const Home = () => {
                   }
                 `}</style>
                 <div className="region-grid">
-                  <div className="region-featured reveal-item group" onClick={() => featured.href && (window.location.href = featured.href)}>
+                  <div className="region-featured reveal-item group" onClick={() => {
+                    if (AVAILABLE_COUNTRIES.has(featured.name) && featured.href) {
+                      window.location.href = featured.href
+                    }
+                  }}>
                     <CardContent country={featured} titleSize="2rem" showFullDesc />
                   </div>
                   <div className="region-right">
                     {rest.slice(0, 4).map((country) => (
-                      <div key={country.name} className="region-small reveal-item group" onClick={() => country.href && (window.location.href = country.href)}>
+                      <div key={country.name} className="region-small reveal-item group" onClick={() => {
+                        if (AVAILABLE_COUNTRIES.has(country.name) && country.href) {
+                          window.location.href = country.href
+                        }
+                      }}>
                         <CardContent country={country} titleSize="1.1rem" />
                       </div>
                     ))}
