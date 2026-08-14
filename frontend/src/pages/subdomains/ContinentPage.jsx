@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowRight, MapPin, Clock, Users, Globe, ChevronRight, Star, Search } from 'lucide-react'
+import { ArrowRight, Clock, Users, Globe, ChevronRight, Star, Search } from 'lucide-react'
 import Footer from '../../components/Footer'
 import SubdomainNav from './SubdomainNav'
 import { useRegionBySlug, useCountriesByRegion, useToursByRegionWithFallback } from '../../hooks/useApi'
@@ -31,6 +31,27 @@ const NAVBAR_CONTINENTS = [
 ]
 
 const AVAILABLE_COUNTRIES = new Set(['Rwanda', 'United States', 'Canada'])
+
+const SUBREGION_COUNTRIES = {
+  'East Africa': ['Rwanda', 'Kenya', 'Tanzania', 'Uganda'],
+  'West Africa': ['Ghana', 'Nigeria', 'Senegal'],
+  'Southern Africa': ['South Africa', 'Zimbabwe', 'Botswana'],
+  'North Africa': ['Morocco', 'Egypt', 'Tunisia'],
+  'Central Africa': ['DRC', 'Cameroon', 'Gabon'],
+  'South America': ['Brazil', 'Peru', 'Argentina', 'Colombia', 'Chile'],
+  'Central America': ['Costa Rica', 'Panama', 'Belize'],
+  'North America': ['United States', 'Canada', 'Mexico'],
+  'Caribbean': ['Jamaica', 'Barbados', 'Bahamas', 'Cuba'],
+  'Europe': ['France', 'Italy', 'Spain', 'Germany', 'Switzerland'],
+  'Asia': ['Thailand', 'Japan', 'Vietnam', 'India'],
+  'Middle East': ['UAE', 'Jordan', 'Oman'],
+  'Oceania': ['Australia', 'New Zealand', 'Fiji'],
+}
+
+const isSubregionAvailable = (subregionName) => {
+  const countries = SUBREGION_COUNTRIES[subregionName] || []
+  return countries.some(country => AVAILABLE_COUNTRIES.has(country))
+}
 
 const detectBase64Mime = (b64) => {
   try {
@@ -705,15 +726,6 @@ const ContinentPage = ({
                           </div>
                         </div>
                       )}
-                      <div style={{
-                        position: 'absolute', top: '12px', left: '12px',
-                        display: 'flex', alignItems: 'center', gap: '5px',
-                        background: 'rgba(0,0,0,0.38)', backdropFilter: 'blur(8px)',
-                        borderRadius: '9999px', padding: '4px 10px',
-                      }}>
-                        <MapPin size={10} style={{ color: '#7dd3fc' }} />
-                        <span style={{ color: 'white', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.06em' }}>{regionName}</span>
-                      </div>
                     </div>
                     <div style={{ padding: 'clamp(16px, 3vw, 24px)' }}>
                       <h3 style={{ fontSize: 'clamp(1.05rem, 2.5vw, 1.25rem)', fontWeight: 800, color: '#0c1f32', marginBottom: '8px', letterSpacing: '-0.025em', fontFamily: FONT }}>{country.name}</h3>
@@ -749,27 +761,69 @@ const ContinentPage = ({
                 Explore {regionName} by region to discover the unique character of each area.
               </p>
             </div>
+            <style>{`
+              .sr-coming-soon-overlay {
+                position: absolute;
+                inset: 0;
+                background: rgba(0,0,0,0);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: background 0.3s ease;
+                zIndex: 5;
+              }
+              .sr-coming-soon-card:hover .sr-coming-soon-overlay {
+                background: rgba(0,0,0,0.45);
+              }
+              .sr-coming-soon-text {
+                color: white;
+                text-align: center;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+                font-size: 1.2rem;
+                font-weight: 900;
+              }
+              .sr-coming-soon-card:hover .sr-coming-soon-text {
+                opacity: 1;
+              }
+            `}</style>
             <div className="cp-countries-grid">
-              {subRegions.map((region, i) => (
-                <Link key={i} to={region.to} className="reveal-item cp-card-country" style={{ textDecoration: 'none', display: 'block' }}>
-                  <div style={{ height: 'clamp(140px, 20vw, 180px)', overflow: 'hidden', position: 'relative' }}>
-                    {region.img
-                      ? <img src={region.img} alt={region.name} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.6s ease' }}
-                        onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'}
-                        onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} />
-                      : <div style={{ width: '100%', height: '100%', background: gradient }} />
-                    }
-                    <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 55%)' }} />
-                  </div>
-                  <div style={{ padding: 'clamp(16px, 3vw, 24px)' }}>
-                    <h3 style={{ fontSize: 'clamp(1.05rem, 2.5vw, 1.2rem)', fontWeight: 800, color: '#0c1f32', marginBottom: '8px', fontFamily: FONT }}>{region.name}</h3>
-                    {region.desc && <p style={{ fontSize: 'clamp(0.8rem, 1.8vw, 0.88rem)', color: '#587089', lineHeight: 1.62, marginBottom: '16px' }}>{region.desc}</p>}
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#0369a1', fontWeight: 700, fontSize: '0.82rem', padding: '6px 14px', borderRadius: '9999px', background: '#fef3c7', border: '1.5px solid #fde68a' }}>
-                      Explore {region.name} <ArrowRight size={13} />
+              {subRegions.map((region, i) => {
+                const isAvailable = isSubregionAvailable(region.name)
+                const CardTag = isAvailable ? Link : 'div'
+                const cardProps = isAvailable ? { to: region.to } : {}
+                
+                return (
+                  <CardTag key={i} {...cardProps} className={`reveal-item cp-card-country ${!isAvailable ? 'sr-coming-soon-card' : ''}`} style={{ textDecoration: 'none', display: 'block', position: 'relative', cursor: isAvailable ? 'pointer' : 'default' }}>
+                    <div style={{ height: 'clamp(140px, 20vw, 180px)', overflow: 'hidden', position: 'relative' }}>
+                      {region.img
+                        ? <img src={region.img} alt={region.name} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: isAvailable ? 'transform 0.6s ease' : 'none' }}
+                          onMouseEnter={e => isAvailable && (e.currentTarget.style.transform = 'scale(1.07)')}
+                          onMouseLeave={e => isAvailable && (e.currentTarget.style.transform = 'scale(1)')} />
+                        : <div style={{ width: '100%', height: '100%', background: gradient }} />
+                      }
+                      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 55%)' }} />
+                      {!isAvailable && (
+                        <>
+                          <div style={{ position: 'absolute', top: '12px', right: '12px', background: 'rgba(0,0,0,0.65)', backdropFilter: 'blur(8px)', borderRadius: '9999px', padding: '5px 12px', display: 'flex', alignItems: 'center', gap: '4px', zIndex: 10 }}>
+                            <span style={{ color: 'white', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.05em', fontFamily: FONT }}>COMING SOON</span>
+                          </div>
+                          <div className="sr-coming-soon-overlay">
+                            <div className="sr-coming-soon-text">Coming Soon</div>
+                          </div>
+                        </>
+                      )}
                     </div>
-                  </div>
-                </Link>
-              ))}
+                    <div style={{ padding: 'clamp(16px, 3vw, 24px)' }}>
+                      <h3 style={{ fontSize: 'clamp(1.05rem, 2.5vw, 1.2rem)', fontWeight: 800, color: '#0c1f32', marginBottom: '8px', fontFamily: FONT }}>{region.name}</h3>
+                      {region.desc && <p style={{ fontSize: 'clamp(0.8rem, 1.8vw, 0.88rem)', color: '#587089', lineHeight: 1.62, marginBottom: '16px' }}>{region.desc}</p>}
+                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: isAvailable ? '#0369a1' : '#999', fontWeight: 700, fontSize: '0.82rem', padding: '6px 14px', borderRadius: '9999px', background: isAvailable ? '#fef3c7' : '#f0f0f0', border: isAvailable ? '1.5px solid #fde68a' : '1.5px solid #ddd', pointerEvents: 'none' }}>
+                        {isAvailable ? `Explore ${region.name}` : 'Coming Soon'} {isAvailable && <ArrowRight size={13} />}
+                      </div>
+                    </div>
+                  </CardTag>
+                )
+              })}
             </div>
           </div>
         </section>

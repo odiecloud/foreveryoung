@@ -7,6 +7,8 @@ import useReveal from '../../../hooks/useReveal'
 
 const FONT = "'Inter', system-ui, sans-serif"
 
+const AVAILABLE_COUNTRIES = new Set(['Rwanda', 'United States', 'Canada'])
+
 const AfricaRegionPage = ({ regionName, tagline, heroImage, countries, highlights }) => {
   useReveal()
   const [regionSearch, setRegionSearch] = useState('')
@@ -235,40 +237,75 @@ const AfricaRegionPage = ({ regionName, tagline, heroImage, countries, highlight
             <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', marginBottom: '12px' }}>{regionName} Countries</h2>
             <p style={{ color: '#587089', fontSize: '1.05rem', maxWidth: '500px', margin: '0 auto', lineHeight: 1.65 }}>Explore each country's unique culture, landscapes, and opportunities.</p>
           </div>
+          <style>{`
+            .ar-country-card-coming-soon-overlay {
+              position: absolute;
+              inset: 0;
+              background: rgba(0,0,0,0);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              transition: background 0.3s ease;
+              zIndex: 5;
+            }
+            .ar-country-coming-soon:hover .ar-country-card-coming-soon-overlay {
+              background: rgba(0,0,0,0.45);
+            }
+            .ar-country-card-coming-soon-text {
+              color: white;
+              text-align: center;
+              opacity: 0;
+              transition: opacity 0.3s ease;
+              font-size: 1.2rem;
+              font-weight: 900;
+            }
+            .ar-country-coming-soon:hover .ar-country-card-coming-soon-text {
+              opacity: 1;
+            }
+          `}</style>
           <div className="ar-grid">
             {countries.map((country, i) => {
+              const isAvailable = AVAILABLE_COUNTRIES.has(country.name)
               const isExternalLink = typeof country.to === 'string' && /^https?:\/\//.test(country.to)
+              const CardTag = isAvailable && !isExternalLink ? Link : isAvailable ? 'a' : 'div'
+              const cardProps = isAvailable && !isExternalLink
+                ? { to: country.to }
+                : isAvailable ? { href: country.to }
+                : {}
+              
               const cardContent = (
                 <>
                   <div style={{ height: '200px', position: 'relative', overflow: 'hidden' }}>
                     {country.img
-                      ? <img src={country.img} alt={country.name} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.6s ease' }} onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.07)'} onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} />
+                      ? <img src={country.img} alt={country.name} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: isAvailable ? 'transform 0.6s ease' : 'none' }} onMouseEnter={e => isAvailable && (e.currentTarget.style.transform = 'scale(1.07)')} onMouseLeave={e => isAvailable && (e.currentTarget.style.transform = 'scale(1)')} />
                       : <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg, #0c1f32, #0369a1)' }} />
                     }
                     <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 55%)' }} />
-                    <div style={{ position: 'absolute', top: '12px', left: '12px', display: 'flex', alignItems: 'center', gap: '5px', background: 'rgba(0,0,0,0.38)', backdropFilter: 'blur(8px)', borderRadius: '9999px', padding: '4px 10px' }}>
-                      <MapPin size={10} style={{ color: '#7dd3fc' }} />
-                      <span style={{ color: 'white', fontSize: '0.68rem', fontWeight: 700 }}>{regionName}</span>
-                    </div>
+                    {!isAvailable && (
+                      <>
+                        <div style={{ position: 'absolute', top: '12px', right: '12px', background: 'rgba(0,0,0,0.65)', backdropFilter: 'blur(8px)', borderRadius: '9999px', padding: '5px 12px', display: 'flex', alignItems: 'center', gap: '4px', zIndex: 10 }}>
+                          <span style={{ color: 'white', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.05em' }}>COMING SOON</span>
+                        </div>
+                        <div className="ar-country-card-coming-soon-overlay">
+                          <div className="ar-country-card-coming-soon-text">Coming Soon</div>
+                        </div>
+                      </>
+                    )}
                   </div>
                   <div style={{ padding: '20px 24px' }}>
                     <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0c1f32', marginBottom: '8px' }}>{country.name}</h3>
                     {country.desc && <p style={{ fontSize: '0.875rem', color: '#587089', lineHeight: 1.62, marginBottom: '16px' }}>{country.desc}</p>}
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#0369a1', fontWeight: 700, fontSize: '0.82rem', padding: '6px 14px', borderRadius: '9999px', background: '#eff6ff', border: '1.5px solid #bfdbfe' }}>
-                      Explore {country.name} <ArrowRight size={13} />
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: isAvailable ? '#0369a1' : '#999', fontWeight: 700, fontSize: '0.82rem', padding: '6px 14px', borderRadius: '9999px', background: isAvailable ? '#eff6ff' : '#f0f0f0', border: isAvailable ? '1.5px solid #bfdbfe' : '1.5px solid #ddd', pointerEvents: 'none' }}>
+                      {isAvailable ? `Explore ${country.name}` : 'Coming Soon'} {isAvailable && <ArrowRight size={13} />}
                     </div>
                   </div>
                 </>
               )
 
-              return isExternalLink ? (
-                <a key={i} href={country.to} className="reveal-item ar-card" style={{ textDecoration: 'none' }}>
+              return (
+                <CardTag key={i} {...cardProps} className={`reveal-item ar-card ${!isAvailable ? 'ar-country-coming-soon' : ''}`} style={{ textDecoration: 'none', cursor: isAvailable ? 'pointer' : 'default' }}>
                   {cardContent}
-                </a>
-              ) : (
-                <Link key={i} to={country.to} className="reveal-item ar-card">
-                  {cardContent}
-                </Link>
+                </CardTag>
               )
             })}
           </div>
