@@ -1565,8 +1565,10 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
   const [activeCategory, setActiveCategory] = useState(null)
   const [tourSearchTerm, setTourSearchTerm] = useState('')
 
-  const data = COUNTRY_DATA[countrySlug] || {}
-  const queryCountrySlug = COUNTRY_DB_SLUG_MAP[countrySlug] || countrySlug
+  // Public subdomain slugs are discover-*; data/DB keys are visit-* — translate for lookups
+  const dataSlug = countrySlug.startsWith('discover-') ? `visit-${countrySlug.slice('discover-'.length)}` : countrySlug
+  const data = COUNTRY_DATA[dataSlug] || {}
+  const queryCountrySlug = COUNTRY_DB_SLUG_MAP[dataSlug] || dataSlug
   const country = useCountryBySlug(queryCountrySlug)
   const countryName = country?.name || data.name || countrySlug
   const heroImage = data.heroImage || ''
@@ -1604,7 +1606,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
 
   const filteredTours = useMemo(() => {
     let tours = allTours.filter(t => t._id && typeof t._id === 'string')
-    if (countrySlug === 'visit-ca' || countrySlug === 'visit-us') {
+    if (dataSlug === 'visit-ca' || dataSlug === 'visit-us') {
       tours = tours.filter(isTourForCountry)
     }
     if (activeCategory) tours = tours.filter(t => t.category === activeCategory)
@@ -1620,11 +1622,11 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
 
   const getTourHref = (id) => buildCountryTourUrl(countrySlug, id)
 
-  const regions = COUNTRY_REGIONS[countrySlug] || []
-  const culture = COUNTRY_CULTURE[countrySlug] || null
-  const food = COUNTRY_FOOD[countrySlug] || null
-  const climate = COUNTRY_CLIMATE[countrySlug] || null
-  const travelInfo = COUNTRY_TRAVEL_INFO[countrySlug] || null
+  const regions = COUNTRY_REGIONS[dataSlug] || []
+  const culture = COUNTRY_CULTURE[dataSlug] || null
+  const food = COUNTRY_FOOD[dataSlug] || null
+  const climate = COUNTRY_CLIMATE[dataSlug] || null
+  const travelInfo = COUNTRY_TRAVEL_INFO[dataSlug] || null
 
   const gradient = 'linear-gradient(135deg, #0c1f32 0%, #0369a1 100%)'
 
@@ -2004,7 +2006,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
               {culture.items.map((item, i) => (
                 <div key={i} className="reveal-item cp-content-card">
                   <img
-                    src={getContentCardImage(countrySlug, 'culture', item.title)}
+                    src={getContentCardImage(dataSlug, 'culture', item.title)}
                     alt={item.title}
                     className="cp-content-card-img"
                     loading="lazy"
@@ -2033,7 +2035,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
               {food.dishes.map((dish, i) => (
                 <div key={i} className="reveal-item cp-content-card">
                   <img
-                    src={getContentCardImage(countrySlug, 'food', dish.name)}
+                    src={getContentCardImage(dataSlug, 'food', dish.name)}
                     alt={dish.name}
                     className="cp-content-card-img"
                     loading="lazy"
@@ -2087,17 +2089,17 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
       )}
 
       {/* ── TOP DESTINATIONS ── */}
-      {PLACES_BY_COUNTRY[countrySlug] && (
+      {PLACES_BY_COUNTRY[dataSlug] && (
         <PlacesToVisitSection 
-          places={PLACES_BY_COUNTRY[countrySlug]}
+          places={PLACES_BY_COUNTRY[dataSlug]}
           countryName={countryName} 
         />
       )}
 
       {/* ── WHERE TO STAY ── */}
-      {HOTELS_BY_COUNTRY[countrySlug] && (
+      {HOTELS_BY_COUNTRY[dataSlug] && (
         <HotelsSection 
-          hotels={HOTELS_BY_COUNTRY[countrySlug]}
+          hotels={HOTELS_BY_COUNTRY[dataSlug]}
           countryName={countryName} 
         />
       )}
@@ -2123,7 +2125,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
                 return (
                   <div key={i} className="reveal-item cp-content-card">
                     <img
-                      src={travelImgs[item.title] || COUNTRY_DATA[countrySlug]?.heroImage || '/images/damian-patkowski-T-LfvX-7IVg-unsplash.jpg'}
+                      src={travelImgs[item.title] || COUNTRY_DATA[dataSlug]?.heroImage || '/images/damian-patkowski-T-LfvX-7IVg-unsplash.jpg'}
                       alt={item.title}
                       className="cp-content-card-img"
                       loading="lazy"

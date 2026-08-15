@@ -25,7 +25,7 @@ const getJwtSecret = () => process.env.JWT_SECRET || "your-secret-key";
 const sanitizeUser = (user: any) => {
   if (!user) return null;
   const { password, ...safeUser } = user;
-  return safeUser;
+  return { ...safeUser, _id: user.id };
 };
 
 export const getUsers = async (req: Request, res: Response) => {
@@ -51,7 +51,7 @@ export const getUserById = async (req: Request, res: Response) => {
     where: { id: req.params.id },
   });
   if (!user) return res.status(404).json({ error: "User not found" });
-  res.json(user);
+  res.json(sanitizeUser(user));
 };
 
 export const getUserByEmail = async (req: Request, res: Response) => {
@@ -101,6 +101,72 @@ export const registerUser = async (req: Request, res: Response) => {
   });
 
   res.json({ token, user: sanitizeUser(user) });
+};
+
+export const createUser = async (req: Request, res: Response) => {
+  const { email, password, firstName, lastName, role, status, country, phone, city } = req.body;
+
+  if (!email) {
+    return res.status(400).json({ error: "Email is required" });
+  }
+
+  const existing = await prisma.user.findUnique({ where: { email } });
+  if (existing) {
+    return res.status(409).json({ error: "Email already registered" });
+  }
+
+  const hashedPassword = password ? await bcrypt.hash(password, 10) : null;
+  const now = new Date();
+
+  const user = await prisma.user.create({
+    data: {
+      email,
+      password: hashedPassword,
+      firstName,
+      lastName,
+      role: role || "user",
+      status: status || "active",
+      country,
+      phone,
+      city,
+      createdAt: now,
+      updatedAt: now,
+    },
+  });
+
+  res.json(sanitizeUser(user));
+};
+
+export const updateUser = async (req: Request, res: Response) => {
+  const allowedFields = [
+    "firstName",
+    "lastName",
+    "phone",
+    "country",
+    "city",
+    "bio",
+    "role",
+    "status",
+    "profileImage",
+    "isEmailVerified",
+  ];
+
+  const data: any = { updatedAt: new Date() };
+  for (const key of allowedFields) {
+    if (req.body[key] !== undefined) data[key] = req.body[key];
+  }
+
+  const user = await prisma.user.update({
+    where: { id: req.params.id },
+    data,
+  });
+
+  res.json(sanitizeUser(user));
+};
+
+export const deleteUser = async (req: Request, res: Response) => {
+  await prisma.user.delete({ where: { id: req.params.id } });
+  res.json({ success: true });
 };
 
 export const loginUser = async (req: Request, res: Response) => {

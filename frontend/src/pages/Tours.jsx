@@ -7,9 +7,9 @@ import { buildCountryPageUrl } from '../utils/subdomain'
 // ─── All destination entries ──────────────────────────────────────────────────
 const ALL_DESTINATIONS = [
   // Live — clickable (have active tours)
-  { name: 'United States', region: 'North America', continent: 'north-america', img: '/images/united states.jpg',  path: buildCountryPageUrl('visit-us'), live: true },
-  { name: 'Canada',        region: 'North America', continent: 'north-america', img: '/images/canada.jpg',          path: buildCountryPageUrl('visit-ca'), live: true },
-  { name: 'Rwanda',        region: 'Africa',        continent: 'africa',        img: '/images/Rwanda.jpg',          path: buildCountryPageUrl('visit-rw'), live: true },
+  { name: 'United States', region: 'North America', continent: 'north-america', img: '/images/united states.jpg',  path: buildCountryPageUrl('discover-us'), live: true },
+  { name: 'Canada',        region: 'North America', continent: 'north-america', img: '/images/canada.jpg',          path: buildCountryPageUrl('discover-ca'), live: true },
+  { name: 'Rwanda',        region: 'Africa',        continent: 'africa',        img: '/images/Rwanda.jpg',          path: buildCountryPageUrl('discover-rw'), live: true },
   // Coming soon
   { name: 'Kenya',         region: 'Africa',        continent: 'africa',        img: '/images/Kenya.jpg',           live: false },
   { name: 'Tanzania',      region: 'Africa',        continent: 'africa',        img: '/images/tanzania.jpg',        live: false },

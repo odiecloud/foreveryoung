@@ -1,6 +1,6 @@
 import React from 'react'
 import CountryPage from '../CountryPage'
 
-const Ghana = () => <CountryPage countrySlug="visit-gh" />
+const Ghana = () => <CountryPage countrySlug="discover-gh" />
 
 export default Ghana

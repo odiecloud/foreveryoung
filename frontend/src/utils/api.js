@@ -2,7 +2,7 @@ import axios from 'axios';
 
 const DEFAULT_API_URL = import.meta.env.PROD
   ? 'https://api.iforeveryoungtours.com'
-  : 'http://localhost:8787';
+  : ''; // dev: same origin — Vite proxies /api to the backend (see vite.config.js)
 
 let API_URL = import.meta.env.VITE_API_URL || DEFAULT_API_URL;
 if (import.meta.env.PROD && API_URL.includes('foreveryoung-env.eba-')) {

@@ -22,21 +22,21 @@ export const getBookings = async (req: Request, res: Response) => {
     },
   });
 
-  res.json(bookings);
+  res.json(bookings.map((b) => ({ ...b, _id: b.id })));
 };
 
 export const getBookingById = async (req: Request, res: Response) => {
   const booking = await prisma.booking.findUnique({
     where: { id: req.params.id },
   });
-  res.json(booking || null);
+  res.json(booking ? { ...booking, _id: booking.id } : null);
 };
 
 export const getBookingByReference = async (req: Request, res: Response) => {
   const booking = await prisma.booking.findFirst({
     where: { bookingReference: req.params.bookingReference },
   });
-  res.json(booking || null);
+  res.json(booking ? { ...booking, _id: booking.id } : null);
 };
 
 export const getBookingsByUser = async (req: Request, res: Response) => {
@@ -44,7 +44,7 @@ export const getBookingsByUser = async (req: Request, res: Response) => {
     where: { userId: req.params.userId },
     orderBy: { bookingDate: "desc" },
   });
-  res.json(bookings);
+  res.json(bookings.map((b) => ({ ...b, _id: b.id })));
 };
 
 export const getBookingsByAdvisor = async (req: Request, res: Response) => {
@@ -53,7 +53,7 @@ export const getBookingsByAdvisor = async (req: Request, res: Response) => {
     take: 100,
     orderBy: { bookingDate: "desc" },
   });
-  res.json(bookings);
+  res.json(bookings.map((b) => ({ ...b, _id: b.id })));
 };
 
 export const getBookingsByTour = async (req: Request, res: Response) => {
@@ -64,7 +64,7 @@ export const getBookingsByTour = async (req: Request, res: Response) => {
     },
     orderBy: { bookingDate: "desc" },
   });
-  res.json(bookings);
+  res.json(bookings.map((b) => ({ ...b, _id: b.id })));
 };
 
 export const createBooking = async (req: Request, res: Response) => {
@@ -114,7 +114,7 @@ export const createBooking = async (req: Request, res: Response) => {
     }
   }
 
-  res.json(booking);
+  res.json({ ...booking, _id: booking.id });
 };
 
 export const updateBooking = async (req: Request, res: Response) => {
@@ -132,7 +132,7 @@ export const updateBooking = async (req: Request, res: Response) => {
     data: updates,
   });
 
-  res.json(booking);
+  res.json({ ...booking, _id: booking.id });
 };
 
 export const updatePaymentStatus = async (req: Request, res: Response) => {
@@ -145,7 +145,7 @@ export const updatePaymentStatus = async (req: Request, res: Response) => {
       updatedAt: new Date(),
     },
   });
-  res.json(booking);
+  res.json({ ...booking, _id: booking.id });
 };
 
 export const cancelBooking = async (req: Request, res: Response) => {
@@ -159,5 +159,5 @@ export const cancelBooking = async (req: Request, res: Response) => {
       updatedAt: new Date(),
     },
   });
-  res.json(booking);
+  res.json({ ...booking, _id: booking.id });
 };

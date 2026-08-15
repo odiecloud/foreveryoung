@@ -45,13 +45,13 @@ export const buildSubdomainUrl = (subdomain, pathname = '/', options = {}) => {
 
   if (isLocalHost(host)) {
     const normalizedPath = pathname && pathname !== '/' ? pathname : ''
-    return `/subdomains/country/${subdomain}${normalizedPath}`
+    return `/subdomains/country/${normalizeHostSubdomain(subdomain)}${normalizedPath}`
   }
 
   const rootDomain = getRootDomain(host)
   if (!rootDomain) {
     const normalizedPath = pathname && pathname !== '/' ? pathname : ''
-    return `/subdomains/country/${subdomain}${normalizedPath}`
+    return `/subdomains/country/${normalizeHostSubdomain(subdomain)}${normalizedPath}`
   }
 
   const normalizedPath = pathname && pathname !== '/' ? pathname : '/'

@@ -99,3 +99,56 @@ export const getRegionsWithCountries = async (req: Request, res: Response) => {
 
   res.json(payload);
 };
+
+const REGION_FIELDS = [
+  "name",
+  "slug",
+  "code",
+  "aboutText",
+  "bestTimeToVisit",
+  "currency",
+  "description",
+  "featured",
+  "languagesSpoken",
+  "popularActivities",
+  "tourismHighlights",
+  "imageUrl",
+  "status",
+];
+
+const pickRegionPayload = (body: any) => {
+  const data: any = {};
+  for (const key of REGION_FIELDS) {
+    if (body[key] === undefined) continue;
+    if (key === "featured") {
+      data[key] = body[key] === true || body[key] === "true" || body[key] === 1;
+    } else {
+      data[key] = body[key];
+    }
+  }
+  return data;
+};
+
+export const createRegion = async (req: Request, res: Response) => {
+  const data = pickRegionPayload(req.body);
+  if (!data.name) return res.status(400).json({ error: "name is required" });
+
+  const region = await prisma.region.create({
+    data: { ...data, createdAt: new Date(), updatedAt: new Date() },
+  });
+  res.json({ ...region, _id: region.id });
+};
+
+export const updateRegion = async (req: Request, res: Response) => {
+  const data = pickRegionPayload(req.body);
+  const region = await prisma.region.update({
+    where: { id: req.params.id },
+    data: { ...data, updatedAt: new Date() },
+  });
+  res.json({ ...region, _id: region.id });
+};
+
+export const deleteRegion = async (req: Request, res: Response) => {
+  await prisma.region.delete({ where: { id: req.params.id } });
+  res.json({ success: true });
+};

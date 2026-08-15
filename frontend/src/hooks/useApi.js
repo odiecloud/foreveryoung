@@ -106,13 +106,36 @@ export const useRegionsWithCountries = (status = 'active') =>
 export const useFeaturedRegions = () =>
   useApi(() => api.get('/api/regions/featured').then(r => r.data), [], { isArray: true })
 
+// Admin pages call these with a single payload object ({ id, ...fields }) while
+// other pages pass (id, data) — accept both forms.
+const splitIdAndPayload = (id, data) => {
+  if (data !== undefined) return { id, data }
+  if (id && typeof id === 'object' && id !== null) {
+    const { id: realId, ...rest } = id
+    return { id: realId, data: rest }
+  }
+  return { id, data: {} }
+}
+
 export const useCreateRegion = () => async (data) => api.post('/api/regions', data).then(r => r.data)
-export const useUpdateRegion = () => async (id, data) => api.put(`/api/regions/${encodeURIComponent(id)}`, data).then(r => r.data)
-export const useDeleteRegion = () => async (id) => api.delete(`/api/regions/${encodeURIComponent(id)}`).then(r => r.data)
+export const useUpdateRegion = () => async (id, data) => {
+  const { id: realId, data: payload } = splitIdAndPayload(id, data)
+  return api.put(`/api/regions/${encodeURIComponent(realId)}`, payload).then(r => r.data)
+}
+export const useDeleteRegion = () => async (id) => {
+  const { id: realId } = splitIdAndPayload(id)
+  return api.delete(`/api/regions/${encodeURIComponent(realId)}`).then(r => r.data)
+}
 
 export const useCreateCountry = () => async (data) => api.post('/api/countries', data).then(r => r.data)
-export const useUpdateCountry = () => async (id, data) => api.put(`/api/countries/${encodeURIComponent(id)}`, data).then(r => r.data)
-export const useDeleteCountry = () => async (id) => api.delete(`/api/countries/${encodeURIComponent(id)}`).then(r => r.data)
+export const useUpdateCountry = () => async (id, data) => {
+  const { id: realId, data: payload } = splitIdAndPayload(id, data)
+  return api.put(`/api/countries/${encodeURIComponent(realId)}`, payload).then(r => r.data)
+}
+export const useDeleteCountry = () => async (id) => {
+  const { id: realId } = splitIdAndPayload(id)
+  return api.delete(`/api/countries/${encodeURIComponent(realId)}`).then(r => r.data)
+}
 
 // ===== BOOKINGS =====
 export const useBookings = (status) =>
@@ -148,8 +171,14 @@ export const useUsers = (role = undefined, status = undefined) =>
 export const useAdvisors = () => useUsers('advisor')
 
 export const useCreateUser = () => async (data) => api.post('/api/users', data).then(r => r.data)
-export const useUpdateUser = () => async (id, data) => api.put(`/api/users/${encodeURIComponent(id)}`, data).then(r => r.data)
-export const useDeleteUser = () => async (id) => api.delete(`/api/users/${encodeURIComponent(id)}`).then(r => r.data)
+export const useUpdateUser = () => async (id, data) => {
+  const { id: realId, data: payload } = splitIdAndPayload(id, data)
+  return api.put(`/api/users/${encodeURIComponent(realId)}`, payload).then(r => r.data)
+}
+export const useDeleteUser = () => async (id) => {
+  const { id: realId } = splitIdAndPayload(id)
+  return api.delete(`/api/users/${encodeURIComponent(realId)}`).then(r => r.data)
+}
 
 export const useRegister = () => async (data) => authAPI.register(data)
 export const useLogin = () => async (creds) => authAPI.login(creds)
@@ -166,7 +195,11 @@ export const useCreateSubscriptionLead = () => async (data) => api.post('/api/su
 export const useSubscriptionLeads = () =>
   useApi(() => api.get('/api/subscription-leads').then(r => r.data), [], { isArray: true })
 
-export const useSetRecommendedTour = () => async (tourId) => api.post('/api/system-settings/recommended-tour', { tourId }).then(r => r.data)
+export const useSetRecommendedTour = () => async (tourId) => {
+  // Admin page passes { tourId: '...' } — normalize to a bare id (or null to clear)
+  const id = tourId && typeof tourId === 'object' && tourId !== null ? tourId.tourId : tourId
+  return api.post('/api/system-settings/recommended-tour', { tourId: id ?? null }).then(r => r.data)
+}
 
 // ===== REVIEWS =====
 export const useTourReviews = (tourId, status) => []
@@ -205,8 +238,14 @@ export const useStoreProducts = () =>
   useApi(() => api.get('/api/store/products').then(r => r.data), [], { isArray: true })
 
 export const useCreateStoreProduct = () => async (data) => api.post('/api/store/products', data).then(r => r.data)
-export const useUpdateStoreProduct = () => async (id, data) => api.put(`/api/store/products/${encodeURIComponent(id)}`, data).then(r => r.data)
-export const useDeleteStoreProduct = () => async (id) => api.delete(`/api/store/products/${encodeURIComponent(id)}`).then(r => r.data)
+export const useUpdateStoreProduct = () => async (id, data) => {
+  const { id: realId, data: payload } = splitIdAndPayload(id, data)
+  return api.put(`/api/store/products/${encodeURIComponent(realId)}`, payload).then(r => r.data)
+}
+export const useDeleteStoreProduct = () => async (id) => {
+  const { id: realId } = splitIdAndPayload(id)
+  return api.delete(`/api/store/products/${encodeURIComponent(realId)}`).then(r => r.data)
+}
 
 // ===== BACKFILL (no-op — was Convex-specific, not needed with Node backend) =====
 export const useBackfillTourLinks = () => async () => {}

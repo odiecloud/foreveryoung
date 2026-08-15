@@ -98,7 +98,7 @@ import MiddleEast from './pages/subdomains/middle-east/MiddleEast'
 import CountryPage from './pages/subdomains/africa/CountryPage'
 import { getSubdomainSlug } from './utils/subdomain'
 
-// Dev-only wrapper: renders CountryPage for any visit-xx slug
+// Dev-only wrapper: renders CountryPage for any discover-xx slug
 const GenericCountryDev = () => {
   const { countrySlug } = useParams()
   return <CountryPage countrySlug={countrySlug} />
@@ -162,7 +162,7 @@ function App() {
   const subdomain = getSubdomainSlug()
 
   // ── Production subdomain mode ───────────────────────────────────
-  // e.g. africa.iforeveryoungtours.com  or  visit-rw.iforeveryoungtours.com
+  // e.g. africa.iforeveryoungtours.com  or  discover-rw.iforeveryoungtours.com
   if (subdomain) {
     return (
       <AuthProvider>
@@ -345,18 +345,18 @@ function App() {
               <Route path="/subdomains/africa/rwanda" element={<Rwanda />} />
               <Route path="/subdomains/africa/kenya" element={<Kenya />} />
               {/* Dedicated country pages */}
-              <Route path="/subdomains/country/visit-rw" element={<Rwanda />} />
-              <Route path="/subdomains/country/visit-ke" element={<Kenya />} />
-              <Route path="/subdomains/country/visit-tz" element={<Tanzania />} />
-              <Route path="/subdomains/country/visit-gh" element={<Ghana />} />
-              <Route path="/subdomains/country/visit-za" element={<SouthAfrica />} />
-              <Route path="/subdomains/country/visit-ma" element={<Morocco />} />
-              <Route path="/subdomains/country/visit-ug" element={<Uganda />} />
-              <Route path="/subdomains/country/visit-ng" element={<Nigeria />} />
-              <Route path="/subdomains/country/visit-eg" element={<Egypt />} />
-              <Route path="/subdomains/country/visit-ca" element={<Canada />} />
-              <Route path="/subdomains/country/visit-us" element={<UnitedStates />} />
-              {/* Universal fallback for all other visit-xx country slugs (dev only) */}
+              <Route path="/subdomains/country/discover-rw" element={<Rwanda />} />
+              <Route path="/subdomains/country/discover-ke" element={<Kenya />} />
+              <Route path="/subdomains/country/discover-tz" element={<Tanzania />} />
+              <Route path="/subdomains/country/discover-gh" element={<Ghana />} />
+              <Route path="/subdomains/country/discover-za" element={<SouthAfrica />} />
+              <Route path="/subdomains/country/discover-ma" element={<Morocco />} />
+              <Route path="/subdomains/country/discover-ug" element={<Uganda />} />
+              <Route path="/subdomains/country/discover-ng" element={<Nigeria />} />
+              <Route path="/subdomains/country/discover-eg" element={<Egypt />} />
+              <Route path="/subdomains/country/discover-ca" element={<Canada />} />
+              <Route path="/subdomains/country/discover-us" element={<UnitedStates />} />
+              {/* Universal fallback for all other discover-xx country slugs (dev only) */}
               <Route path="/subdomains/country/:countrySlug" element={<GenericCountryDev />} />
               <Route path="/subdomains/country/:countrySlug/tour/:tourId" element={<SubdomainTourDetailDev />} />
 

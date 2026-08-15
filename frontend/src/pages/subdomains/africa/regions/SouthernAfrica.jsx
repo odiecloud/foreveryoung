@@ -3,7 +3,7 @@ import AfricaRegionPage from '../AfricaRegionPage'
 import { buildCountryPageUrl } from '../../../../utils/subdomain'
 
 const countries = [
-  { name: 'South Africa', to: buildCountryPageUrl('visit-za'), img: '/images/Southafrica.jpg', desc: 'The Rainbow Nation — Cape Town, Kruger, and world-class wine country.' },
+  { name: 'South Africa', to: buildCountryPageUrl('discover-za'), img: '/images/Southafrica.jpg', desc: 'The Rainbow Nation — Cape Town, Kruger, and world-class wine country.' },
   { name: 'Zimbabwe', to: '/discover/africa', img: '/images/zimbabwe.jpg', desc: 'Victoria Falls, Great Zimbabwe ruins, and Hwange\'s elephant herds.' },
   { name: 'Botswana', to: '/discover/africa', img: '/images/botswana.jpg', desc: 'The Okavango Delta — one of the world\'s greatest wildlife sanctuaries.' },
   { name: 'Zambia', to: '/discover/africa', img: '/images/zambia.jpg', desc: 'The real Africa — Victoria Falls, walking safaris, and the Luangwa Valley.' },
