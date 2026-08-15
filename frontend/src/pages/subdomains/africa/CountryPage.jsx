@@ -14,6 +14,19 @@ import { buildCountryTourUrl } from '../../../utils/subdomain'
 
 const FONT = "'Inter', system-ui, sans-serif"
 
+const getMainSiteToursCategoryUrl = (value) => {
+  const baseUrl = typeof window !== 'undefined' ? window.location.hostname : ''
+  const isLocal = !baseUrl || baseUrl === 'localhost' || baseUrl === '127.0.0.1' || baseUrl === '::1' || /^\d+\.\d+\.\d+\.\d+$/.test(baseUrl)
+
+  if (isLocal) {
+    return value ? `/tours/all?category=${encodeURIComponent(value)}` : '/tours/all'
+  }
+
+  const url = new URL('https://iforeveryoungtours.com/tours/all')
+  if (value) url.searchParams.set('category', value)
+  return url.toString()
+}
+
 const SvgAdventure = ({ size = 28, color = 'white' }) => (
   <svg width={size}
     height={size}
@@ -483,7 +496,14 @@ const DestinationTypeSection = ({ navigate }) => {
                 <button
                   key={item.title}
                   type="button"
-                  onClick={() => navigate(`/tours/all?category=${item.value}`)}
+                  onClick={() => {
+                    const targetUrl = getMainSiteToursCategoryUrl(item.value)
+                    if (typeof window !== 'undefined') {
+                      window.location.assign(targetUrl)
+                    } else {
+                      navigate(targetUrl)
+                    }
+                  }}
                   className="dest-type-card"
                   style={{
                     background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
