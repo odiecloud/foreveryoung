@@ -97,17 +97,17 @@ const CONTINENT_IMAGES = {
 
 const getDestinationHref = (name) => {
   const countrySlug = {
-    Rwanda: 'visit-rw',
-    Kenya: 'visit-ke',
-    Ghana: 'visit-gh',
-    Morocco: 'visit-ma',
-    Tanzania: 'visit-tz',
-    'South Africa': 'visit-za',
-    Uganda: 'visit-ug',
-    Nigeria: 'visit-ng',
-    Egypt: 'visit-eg',
-    Canada: 'visit-ca',
-    'United States': 'visit-us',
+    Rwanda: 'discover-rw',
+    Kenya: 'discover-ke',
+    Ghana: 'discover-gh',
+    Morocco: 'discover-ma',
+    Tanzania: 'discover-tz',
+    'South Africa': 'discover-za',
+    Uganda: 'discover-ug',
+    Nigeria: 'discover-ng',
+    Egypt: 'discover-eg',
+    Canada: 'discover-ca',
+    'United States': 'discover-us',
   }[name]
 
   if (countrySlug) return buildCountryPageUrl(countrySlug)
@@ -443,17 +443,17 @@ const Home = () => {
 
   // Shared lookup maps (mirrors GlobalSearch)
   const COUNTRY_PATH_MAP = {
-    Rwanda: buildCountryPageUrl('visit-rw'),
-    Kenya: buildCountryPageUrl('visit-ke'),
-    Tanzania: buildCountryPageUrl('visit-tz'),
-    Ghana: buildCountryPageUrl('visit-gh'),
-    'South Africa': buildCountryPageUrl('visit-za'),
-    Morocco: buildCountryPageUrl('visit-ma'),
-    Uganda: buildCountryPageUrl('visit-ug'),
-    Nigeria: buildCountryPageUrl('visit-ng'),
-    Egypt: buildCountryPageUrl('visit-eg'),
-    Canada: buildCountryPageUrl('visit-ca'),
-    'United States': buildCountryPageUrl('visit-us'),
+    Rwanda: buildCountryPageUrl('discover-rw'),
+    Kenya: buildCountryPageUrl('discover-ke'),
+    Tanzania: buildCountryPageUrl('discover-tz'),
+    Ghana: buildCountryPageUrl('discover-gh'),
+    'South Africa': buildCountryPageUrl('discover-za'),
+    Morocco: buildCountryPageUrl('discover-ma'),
+    Uganda: buildCountryPageUrl('discover-ug'),
+    Nigeria: buildCountryPageUrl('discover-ng'),
+    Egypt: buildCountryPageUrl('discover-eg'),
+    Canada: buildCountryPageUrl('discover-ca'),
+    'United States': buildCountryPageUrl('discover-us'),
   }
   const CONTINENT_PATH_MAP = {
     'africa': '/discover/africa', 'asia': '/discover/asia', 'oceania': '/discover/oceania',
@@ -1009,11 +1009,11 @@ const Home = () => {
           {(() => {
             const staticCountries = {
               Africa: [
-                { name: 'Rwanda',       img: 'Rwanda.jpg',      desc: 'Land of a thousand hills — gorillas, culture, and breathtaking landscapes.', href: buildCountryPageUrl('visit-rw') },
-                { name: 'Kenya',        img: 'Kenya.jpg',       desc: 'Safari capital of the world — the Maasai Mara and coastal paradise.', href: buildCountryPageUrl('visit-ke') },
-                { name: 'Ghana',        img: 'Ghana.jpg',       desc: 'Gateway to West Africa — rich history, vibrant culture, warm hospitality.', href: buildCountryPageUrl('visit-gh') },
-                { name: 'Morocco',      img: 'Morroco.jpg',     desc: 'Where the Sahara meets the Atlantic — ancient medinas and golden dunes.', href: buildCountryPageUrl('visit-ma') },
-                { name: 'Tanzania',     img: 'tanzania.jpg',    desc: 'Serengeti, Kilimanjaro, and Zanzibar — Africa\'s crown jewel.', href: buildCountryPageUrl('visit-tz') },
+                { name: 'Rwanda',       img: 'Rwanda.jpg',      desc: 'Land of a thousand hills — gorillas, culture, and breathtaking landscapes.', href: buildCountryPageUrl('discover-rw') },
+                { name: 'Kenya',        img: 'Kenya.jpg',       desc: 'Safari capital of the world — the Maasai Mara and coastal paradise.', href: buildCountryPageUrl('discover-ke') },
+                { name: 'Ghana',        img: 'Ghana.jpg',       desc: 'Gateway to West Africa — rich history, vibrant culture, warm hospitality.', href: buildCountryPageUrl('discover-gh') },
+                { name: 'Morocco',      img: 'Morroco.jpg',     desc: 'Where the Sahara meets the Atlantic — ancient medinas and golden dunes.', href: buildCountryPageUrl('discover-ma') },
+                { name: 'Tanzania',     img: 'tanzania.jpg',    desc: 'Serengeti, Kilimanjaro, and Zanzibar — Africa\'s crown jewel.', href: buildCountryPageUrl('discover-tz') },
               ],
               Caribbean: [
                 { name: 'Jamaica',         img: 'jamaica.jpg',         desc: 'Reggae rhythms, Blue Mountains, and white-sand beaches at Negril and Montego Bay.', href: '/discover/caribbean' },

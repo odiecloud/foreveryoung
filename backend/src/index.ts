@@ -9,6 +9,10 @@ import regionsRouter from "./routes/regions";
 import usersRouter from "./routes/users";
 import bookingsRouter from "./routes/bookings";
 import systemSettingsRouter from "./routes/systemSettings";
+import subscriptionLeadsRouter from "./routes/subscriptionLeads";
+import notificationsRouter from "./routes/notifications";
+import contactMessagesRouter from "./routes/contactMessages";
+import storeRouter from "./routes/storeProducts";
 
 dotenv.config();
 
@@ -58,6 +62,10 @@ app.use("/api/regions", regionsRouter);
 app.use("/api/users", usersRouter);
 app.use("/api/bookings", bookingsRouter);
 app.use("/api/system-settings", systemSettingsRouter);
+app.use("/api/subscription-leads", subscriptionLeadsRouter);
+app.use("/api/notifications", notificationsRouter);
+app.use("/api/contact-messages", contactMessagesRouter);
+app.use("/api/store", storeRouter);
 
 app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
   console.error(err);

@@ -3,10 +3,10 @@ import AfricaRegionPage from '../AfricaRegionPage'
 import { buildCountryPageUrl } from '../../../../utils/subdomain'
 
 const countries = [
-  { name: 'Rwanda', to: buildCountryPageUrl('visit-rw'), img: '/images/Rwanda.jpg', desc: 'Land of a thousand hills — gorillas, culture, and breathtaking landscapes.' },
-  { name: 'Kenya', to: buildCountryPageUrl('visit-ke'), img: '/images/Kenya.jpg', desc: 'Safari capital of the world — the Maasai Mara, Amboseli, and coastal paradise.' },
-  { name: 'Tanzania', to: buildCountryPageUrl('visit-tz'), img: '/images/tanzania.jpg', desc: 'Serengeti, Kilimanjaro, and Zanzibar — Africa\'s crown jewel.' },
-  { name: 'Uganda', to: buildCountryPageUrl('visit-ug'), img: '/images/uganda.jpg', desc: 'The Pearl of Africa — mountain gorillas, the Nile, and extraordinary biodiversity.' },
+  { name: 'Rwanda', to: buildCountryPageUrl('discover-rw'), img: '/images/Rwanda.jpg', desc: 'Land of a thousand hills — gorillas, culture, and breathtaking landscapes.' },
+  { name: 'Kenya', to: buildCountryPageUrl('discover-ke'), img: '/images/Kenya.jpg', desc: 'Safari capital of the world — the Maasai Mara, Amboseli, and coastal paradise.' },
+  { name: 'Tanzania', to: buildCountryPageUrl('discover-tz'), img: '/images/tanzania.jpg', desc: 'Serengeti, Kilimanjaro, and Zanzibar — Africa\'s crown jewel.' },
+  { name: 'Uganda', to: buildCountryPageUrl('discover-ug'), img: '/images/uganda.jpg', desc: 'The Pearl of Africa — mountain gorillas, the Nile, and extraordinary biodiversity.' },
   { name: 'Ethiopia', to: '/discover/africa', img: '/images/ethiopia.jpg', desc: 'Ancient civilizations, rock-hewn churches, and the birthplace of coffee.' },
   { name: 'Burundi', to: '/discover/africa', img: '/images/burundi.jpg', desc: 'The Heart of Africa — Lake Tanganyika, drumming traditions, and lush highlands.' },
 ]

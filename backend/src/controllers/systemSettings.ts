@@ -9,8 +9,12 @@ export const getRecommendedTour = async (req: Request, res: Response) => {
 };
 
 export const setRecommendedTour = async (req: Request, res: Response) => {
-  const { tourId } = req.body as { tourId?: string };
-  if (!tourId) return res.status(400).json({ error: "tourId required" });
+  let { tourId } = req.body as { tourId?: string | null };
+  // Tolerate the frontend passing { tourId: { tourId: '...' } }
+  if (tourId && typeof tourId === "object") {
+    tourId = (tourId as any).tourId ?? null;
+  }
+  if (tourId === undefined) return res.status(400).json({ error: "tourId required" });
 
   const upsert = await prisma.systemSetting.upsert({
     where: { settingKey: RECOMMENDED_KEY },

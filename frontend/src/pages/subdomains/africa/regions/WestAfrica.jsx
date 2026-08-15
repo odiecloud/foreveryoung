@@ -3,8 +3,8 @@ import AfricaRegionPage from '../AfricaRegionPage'
 import { buildCountryPageUrl } from '../../../../utils/subdomain'
 
 const countries = [
-  { name: 'Ghana', to: buildCountryPageUrl('visit-gh'), img: '/images/Ghana.jpg', desc: 'Gateway to West Africa — rich history, vibrant culture, and warm hospitality.' },
-  { name: 'Nigeria', to: buildCountryPageUrl('visit-ng'), img: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg', desc: 'Africa\'s largest economy — Afrobeats, Lagos energy, and extraordinary diversity.' },
+  { name: 'Ghana', to: buildCountryPageUrl('discover-gh'), img: '/images/Ghana.jpg', desc: 'Gateway to West Africa — rich history, vibrant culture, and warm hospitality.' },
+  { name: 'Nigeria', to: buildCountryPageUrl('discover-ng'), img: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg', desc: 'Africa\'s largest economy — Afrobeats, Lagos energy, and extraordinary diversity.' },
   { name: 'Senegal', to: '/discover/africa', img: '/images/senegal.jpg', desc: 'The Gateway to Africa — Dakar\'s culture, Goree Island, and the Sahel.' },
   { name: 'Ivory Coast', to: '/discover/africa', img: '/images/ivory coast.jpg', desc: 'Economic powerhouse of West Africa with vibrant cities and cocoa country.' },
   { name: 'Benin', to: '/discover/africa', img: '/images/benin.jpg', desc: 'Birthplace of Voodoo — ancient kingdoms, royal palaces, and Atlantic coast.' },

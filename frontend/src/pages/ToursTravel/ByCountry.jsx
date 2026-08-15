@@ -4,9 +4,9 @@ import { HiArrowRight, HiCalendar } from 'react-icons/hi2'
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 const SLUG_MAP = {
-  'Rwanda': 'visit-rw', 'Kenya': 'visit-ke', 'Ghana': 'visit-gh',
-  'Morocco': 'visit-ma', 'Tanzania': 'visit-tz', 'South Africa': 'visit-za',
-  'Uganda': 'visit-ug', 'Nigeria': 'visit-ng', 'Egypt': 'visit-eg',
+  'Rwanda': 'discover-rw', 'Kenya': 'discover-ke', 'Ghana': 'discover-gh',
+  'Morocco': 'discover-ma', 'Tanzania': 'discover-tz', 'South Africa': 'discover-za',
+  'Uganda': 'discover-ug', 'Nigeria': 'discover-ng', 'Egypt': 'discover-eg',
 }
 const COUNTRY_SLUGS = new Set(Object.values(SLUG_MAP))
 

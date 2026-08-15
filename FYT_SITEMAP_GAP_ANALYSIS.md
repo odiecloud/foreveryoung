@@ -2,7 +2,7 @@
 # Gap Analysis & Implementation Status
 
 **Document Type:** Gap Analysis  
-**Codebase:** iforeveryoungtours.com (React + Vite + Convex)  
+**Codebase:** iforeveryoungtours.com (React + Vite + Node/Express + PostgreSQL)  
 **Spec:** FYT Global Site Map 2.0  
 **Date:** 2025
 
@@ -63,7 +63,7 @@ Using Rwanda as the example model:
 | Climate | ❌ | Not implemented |
 | Travel Information (Visa, Currency, Safety, Language, Health) | ❌ | VisaRequirements page exists globally but not per-country |
 | Experiences (Gorillas, Safaris, Chimpanzees, Coffee, Luxury) | ⚠️ | Tours listed but not experience-type sub-sections |
-| Tours (Rwanda In 7 Days, Luxury Rwanda, Gorilla Expedition) | ✅ | Tours load from Convex DB per country |
+| Tours (Rwanda In 7 Days, Luxury Rwanda, Gorilla Expedition) | ✅ | Tours load from the backend API per country |
 | Business Opportunities (ODIXA + ODIEXA connected) | ❌ | Not on country pages |
 | Investment Opportunities (ODIXA + ODIEXA connected) | ❌ | Not on country pages |
 | Trade Opportunities (ODIEXA connected) | ❌ | Not on country pages |

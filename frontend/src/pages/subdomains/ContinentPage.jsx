@@ -135,11 +135,11 @@ const ContinentPage = ({
 
     if (heroCountry) {
       const canonicalSlugMap = {
-        'Rwanda': 'visit-rw', 'Kenya': 'visit-ke', 'Ghana': 'visit-gh', 'Morocco': 'visit-ma',
-        'Tanzania': 'visit-tz', 'South Africa': 'visit-za', 'Uganda': 'visit-ug', 'Nigeria': 'visit-ng',
-        'Egypt': 'visit-eg', 'United States': 'visit-us', 'Canada': 'visit-ca', 'Mexico': 'visit-mx',
+        'Rwanda': 'discover-rw', 'Kenya': 'discover-ke', 'Ghana': 'discover-gh', 'Morocco': 'discover-ma',
+        'Tanzania': 'discover-tz', 'South Africa': 'discover-za', 'Uganda': 'discover-ug', 'Nigeria': 'discover-ng',
+        'Egypt': 'discover-eg', 'United States': 'discover-us', 'Canada': 'discover-ca', 'Mexico': 'discover-mx',
       }
-      const countrySlug = canonicalSlugMap[heroCountry] || `visit-${heroCountry.toLowerCase().replace(/[^a-z0-9]/g, '')}`
+      const countrySlug = canonicalSlugMap[heroCountry] || `discover-${heroCountry.toLowerCase().replace(/[^a-z0-9]/g, '')}`
       const host = typeof window !== 'undefined' ? window.location.hostname : ''
       const isLocalDev = host === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(host)
       if (isLocalDev) {
@@ -619,79 +619,79 @@ const ContinentPage = ({
             <div className="cp-countries-grid">
               {displayCountries.map((country, i) => {
                 const img = country.img || (country.convexImg ? getImageSrc(country.convexImg) : null)
-                // Complete country → visit-xx subdomain map (matches DB slugs)
+                // Complete country → discover-xx subdomain map (public slugs)
                 const SLUG_MAP = {
                   // Africa – East
-                  'Rwanda': 'visit-rw', 'Kenya': 'visit-ke', 'Tanzania': 'visit-tz',
-                  'Uganda': 'visit-ug', 'Ethiopia': 'visit-et', 'Burundi': 'visit-bi',
-                  'Djibouti': 'visit-dj', 'Eritrea': 'visit-er', 'Somalia': 'visit-so',
-                  'South Sudan': 'visit-ss',
+                  'Rwanda': 'discover-rw', 'Kenya': 'discover-ke', 'Tanzania': 'discover-tz',
+                  'Uganda': 'discover-ug', 'Ethiopia': 'discover-et', 'Burundi': 'discover-bi',
+                  'Djibouti': 'discover-dj', 'Eritrea': 'discover-er', 'Somalia': 'discover-so',
+                  'South Sudan': 'discover-ss',
                   // Africa – West
-                  'Nigeria': 'visit-ng', 'Ghana': 'visit-gh', 'Senegal': 'visit-sn',
-                  'Ivory Coast': 'visit-ci', 'Cameroon': 'visit-cm', 'Mali': 'visit-ml',
-                  'Burkina Faso': 'visit-bf', 'Guinea': 'visit-gn', 'Benin': 'visit-bj',
-                  'Togo': 'visit-tg', 'Sierra Leone': 'visit-sl', 'Gambia': 'visit-gm',
-                  'Cape Verde': 'visit-cv',
+                  'Nigeria': 'discover-ng', 'Ghana': 'discover-gh', 'Senegal': 'discover-sn',
+                  'Ivory Coast': 'discover-ci', 'Cameroon': 'discover-cm', 'Mali': 'discover-ml',
+                  'Burkina Faso': 'discover-bf', 'Guinea': 'discover-gn', 'Benin': 'discover-bj',
+                  'Togo': 'discover-tg', 'Sierra Leone': 'discover-sl', 'Gambia': 'discover-gm',
+                  'Cape Verde': 'discover-cv',
                   // Africa – North
-                  'Egypt': 'visit-eg', 'Morocco': 'visit-ma', 'Tunisia': 'visit-tn',
-                  'Algeria': 'visit-dz', 'Libya': 'visit-ly', 'Sudan': 'visit-sd',
+                  'Egypt': 'discover-eg', 'Morocco': 'discover-ma', 'Tunisia': 'discover-tn',
+                  'Algeria': 'discover-dz', 'Libya': 'discover-ly', 'Sudan': 'discover-sd',
                   // Africa – Southern
-                  'South Africa': 'visit-za', 'Zimbabwe': 'visit-zw', 'Zambia': 'visit-zm',
-                  'Mozambique': 'visit-mz', 'Botswana': 'visit-bw', 'Namibia': 'visit-na',
-                  'Madagascar': 'visit-mg', 'Malawi': 'visit-mw', 'Angola': 'visit-ao',
-                  'Lesotho': 'visit-ls', 'Eswatini': 'visit-sz', 'Mauritius': 'visit-mu',
-                  'Seychelles': 'visit-sc', 'Comoros': 'visit-km',
+                  'South Africa': 'discover-za', 'Zimbabwe': 'discover-zw', 'Zambia': 'discover-zm',
+                  'Mozambique': 'discover-mz', 'Botswana': 'discover-bw', 'Namibia': 'discover-na',
+                  'Madagascar': 'discover-mg', 'Malawi': 'discover-mw', 'Angola': 'discover-ao',
+                  'Lesotho': 'discover-ls', 'Eswatini': 'discover-sz', 'Mauritius': 'discover-mu',
+                  'Seychelles': 'discover-sc', 'Comoros': 'discover-km',
                   // Africa – Central
-                  'DR Congo': 'visit-cd', 'Republic of Congo': 'visit-cg', 'Gabon': 'visit-ga',
-                  'Central African Republic': 'visit-cf', 'Equatorial Guinea': 'visit-gq',
-                  'São Tomé and Príncipe': 'visit-st',
+                  'DR Congo': 'discover-cd', 'Republic of Congo': 'discover-cg', 'Gabon': 'discover-ga',
+                  'Central African Republic': 'discover-cf', 'Equatorial Guinea': 'discover-gq',
+                  'São Tomé and Príncipe': 'discover-st',
                   // Middle East
-                  'United Arab Emirates': 'visit-ae', 'Saudi Arabia': 'visit-sa',
-                  'Jordan': 'visit-jo', 'Oman': 'visit-om', 'Qatar': 'visit-qa',
-                  'Israel': 'visit-il', 'Lebanon': 'visit-lb',
+                  'United Arab Emirates': 'discover-ae', 'Saudi Arabia': 'discover-sa',
+                  'Jordan': 'discover-jo', 'Oman': 'discover-om', 'Qatar': 'discover-qa',
+                  'Israel': 'discover-il', 'Lebanon': 'discover-lb',
                   // South Asia
-                  'India': 'visit-in', 'Nepal': 'visit-np', 'Sri Lanka': 'visit-lk',
-                  'Maldives': 'visit-mv', 'Bhutan': 'visit-bt', 'Bangladesh': 'visit-bd',
-                  'Pakistan': 'visit-pk',
+                  'India': 'discover-in', 'Nepal': 'discover-np', 'Sri Lanka': 'discover-lk',
+                  'Maldives': 'discover-mv', 'Bhutan': 'discover-bt', 'Bangladesh': 'discover-bd',
+                  'Pakistan': 'discover-pk',
                   // Southeast Asia
-                  'Thailand': 'visit-th', 'Vietnam': 'visit-vn', 'Indonesia': 'visit-id',
-                  'Philippines': 'visit-ph', 'Malaysia': 'visit-my', 'Cambodia': 'visit-kh',
-                  'Myanmar': 'visit-mm', 'Laos': 'visit-la', 'Singapore': 'visit-sg',
+                  'Thailand': 'discover-th', 'Vietnam': 'discover-vn', 'Indonesia': 'discover-id',
+                  'Philippines': 'discover-ph', 'Malaysia': 'discover-my', 'Cambodia': 'discover-kh',
+                  'Myanmar': 'discover-mm', 'Laos': 'discover-la', 'Singapore': 'discover-sg',
                   // East Asia
-                  'Japan': 'visit-jp', 'China': 'visit-cn', 'South Korea': 'visit-kr',
-                  'Taiwan': 'visit-tw', 'Mongolia': 'visit-mn',
+                  'Japan': 'discover-jp', 'China': 'discover-cn', 'South Korea': 'discover-kr',
+                  'Taiwan': 'discover-tw', 'Mongolia': 'discover-mn',
                   // Oceania
-                  'Australia': 'visit-au', 'New Zealand': 'visit-nz', 'Fiji': 'visit-fj',
-                  'Papua New Guinea': 'visit-pg', 'Vanuatu': 'visit-vu', 'Samoa': 'visit-ws',
+                  'Australia': 'discover-au', 'New Zealand': 'discover-nz', 'Fiji': 'discover-fj',
+                  'Papua New Guinea': 'discover-pg', 'Vanuatu': 'discover-vu', 'Samoa': 'discover-ws',
                   // North America
-                  'United States': 'visit-us', 'Canada': 'visit-ca', 'Mexico': 'visit-mx',
+                  'United States': 'discover-us', 'Canada': 'discover-ca', 'Mexico': 'discover-mx',
                   // Caribbean
-                  'Jamaica': 'visit-jm', 'Cuba': 'visit-cu', 'Trinidad and Tobago': 'visit-tt',
-                  'Barbados': 'visit-bb', 'Bahamas': 'visit-bs', 'Dominican Republic': 'visit-do',
-                  'Saint Lucia': 'visit-lc',
+                  'Jamaica': 'discover-jm', 'Cuba': 'discover-cu', 'Trinidad and Tobago': 'discover-tt',
+                  'Barbados': 'discover-bb', 'Bahamas': 'discover-bs', 'Dominican Republic': 'discover-do',
+                  'Saint Lucia': 'discover-lc',
                   // South America
-                  'Brazil': 'visit-br', 'Argentina': 'visit-ar', 'Peru': 'visit-pe',
-                  'Colombia': 'visit-co', 'Chile': 'visit-cl', 'Ecuador': 'visit-ec',
-                  'Bolivia': 'visit-bo',
+                  'Brazil': 'discover-br', 'Argentina': 'discover-ar', 'Peru': 'discover-pe',
+                  'Colombia': 'discover-co', 'Chile': 'discover-cl', 'Ecuador': 'discover-ec',
+                  'Bolivia': 'discover-bo',
                   // Western Europe
-                  'France': 'visit-fr', 'Germany': 'visit-de', 'Italy': 'visit-it',
-                  'Spain': 'visit-es', 'Portugal': 'visit-pt', 'United Kingdom': 'visit-gb',
-                  'Netherlands': 'visit-nl', 'Belgium': 'visit-be', 'Switzerland': 'visit-ch',
-                  'Austria': 'visit-at', 'Ireland': 'visit-ie', 'Luxembourg': 'visit-lu',
+                  'France': 'discover-fr', 'Germany': 'discover-de', 'Italy': 'discover-it',
+                  'Spain': 'discover-es', 'Portugal': 'discover-pt', 'United Kingdom': 'discover-gb',
+                  'Netherlands': 'discover-nl', 'Belgium': 'discover-be', 'Switzerland': 'discover-ch',
+                  'Austria': 'discover-at', 'Ireland': 'discover-ie', 'Luxembourg': 'discover-lu',
                   // Northern Europe
-                  'Norway': 'visit-no', 'Sweden': 'visit-se', 'Denmark': 'visit-dk',
-                  'Finland': 'visit-fi', 'Iceland': 'visit-is', 'Estonia': 'visit-ee',
-                  'Latvia': 'visit-lv', 'Lithuania': 'visit-lt',
+                  'Norway': 'discover-no', 'Sweden': 'discover-se', 'Denmark': 'discover-dk',
+                  'Finland': 'discover-fi', 'Iceland': 'discover-is', 'Estonia': 'discover-ee',
+                  'Latvia': 'discover-lv', 'Lithuania': 'discover-lt',
                   // Southern Europe
-                  'Greece': 'visit-gr', 'Turkey': 'visit-tr', 'Croatia': 'visit-hr',
-                  'Cyprus': 'visit-cy', 'Malta': 'visit-mt', 'Montenegro': 'visit-me',
+                  'Greece': 'discover-gr', 'Turkey': 'discover-tr', 'Croatia': 'discover-hr',
+                  'Cyprus': 'discover-cy', 'Malta': 'discover-mt', 'Montenegro': 'discover-me',
                   // Eastern Europe
-                  'Poland': 'visit-pl', 'Czech Republic': 'visit-cz', 'Hungary': 'visit-hu',
-                  'Romania': 'visit-ro', 'Bulgaria': 'visit-bg', 'Serbia': 'visit-rs',
-                  'Slovakia': 'visit-sk',
+                  'Poland': 'discover-pl', 'Czech Republic': 'discover-cz', 'Hungary': 'discover-hu',
+                  'Romania': 'discover-ro', 'Bulgaria': 'discover-bg', 'Serbia': 'discover-rs',
+                  'Slovakia': 'discover-sk',
                 }
                 const isAvailable = AVAILABLE_COUNTRIES.has(country.name)
-                const countrySlug = SLUG_MAP[country.name] || `visit-${country.name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 4)}`
+                const countrySlug = SLUG_MAP[country.name] || `discover-${country.name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 4)}`
                 const host = typeof window !== 'undefined' ? window.location.hostname : ''
                 const isLocalDev = host === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(host)
                 const publicHost = countrySlug.startsWith('visit-') ? `discover-${countrySlug.slice(6)}` : countrySlug
