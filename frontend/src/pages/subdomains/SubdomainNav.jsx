@@ -5,13 +5,12 @@ import { useTranslation } from '../../context/TranslationContext'
 const FONT = "'Inter', system-ui, sans-serif"
 
 const getMainSiteUrl = (path = '') => {
-  if (typeof window === 'undefined') return `https://www.iforeveryoungtours.com${path}`
+  if (typeof window === 'undefined') return `https://iforeveryoungtours.com${path}`
   const host = window.location.hostname
+  // Local dev stays on the dev server
   if (host === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(host)) return path || '/'
-  // Always redirect to www. to avoid 403 on bare domain
-  const parts = host.split('.')
-  const baseDomain = parts.length >= 2 ? parts.slice(-2).join('.') : 'iforeveryoungtours.com'
-  return `https://www.${baseDomain}${path}`
+  // All subdomains (visit-*, discover-*, www, …) lead back to the bare main site
+  return `https://iforeveryoungtours.com${path}`
 }
 
 const SubdomainNav = ({ label, showBackButton = false }) => {

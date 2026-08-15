@@ -6,7 +6,6 @@ import { AuthProvider } from './context/AuthContext'
 import { DataCacheProvider } from './context/DataCacheContext'
 import { SubscribeProvider } from './context/SubscribeContext'
 import { TranslationProvider } from './context/TranslationContext'
-import Header from './components/Header'
 import MainLayout from './layouts/MainLayout'
 import ProtectedRoute from './components/ProtectedRoute'
 
@@ -171,7 +170,7 @@ function App() {
             <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
               <TranslationProvider>
                 <ToastContainer position="top-right" autoClose={4000} hideProgressBar={false} newestOnTop closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover theme="light" />
-                <Header />
+                {/* Subdomains use their own SubdomainNav — NOT the main site Header */}
                 <SubdomainRouter subdomain={subdomain} />
               </TranslationProvider>
             </BrowserRouter>
