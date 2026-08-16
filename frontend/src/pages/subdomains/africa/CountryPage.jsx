@@ -116,7 +116,14 @@ const DESTINATION_FEATURES = [
   { title: '24/7 Travel Support', desc: 'We are with you every step of the way.', icon: 'HiPhone' },
 ]
 
-const DEST_TYPE_COUNTS = [120, 85, 150, 180, 60, 70, 45, 90, 30, 15, 50]
+// Category values are stored as suffixed slugs ('adventure_tours'); tolerate bare slugs ('adventure')
+const DEST_TYPE_CATEGORY_VALUES = DESTINATION_TYPE_ITEMS.map(i => i.value)
+const normaliseDestCat = (raw) => {
+  if (!raw) return ''
+  if (DEST_TYPE_CATEGORY_VALUES.includes(raw)) return raw
+  const suffixed = raw + '_tours'
+  return DEST_TYPE_CATEGORY_VALUES.includes(suffixed) ? suffixed : raw
+}
 
 const COUNTRY_HOTELS = [
   { title: 'Luxury Beachfront Resorts', desc: 'Relax in premium oceanfront villas and unwind with spa, pool and seaside dining.', img: 'https://images.unsplash.com/photo-1501117716987-c8e4c8c7db0b?auto=format&fit=crop&w=900&q=80' },
@@ -359,9 +366,41 @@ const HotelsSection = ({ hotels, countryName }) => {
 }
 
 // ── PER-COUNTRY REGIONS ──────────────────────────────────────────
-const DestinationTypeSection = ({ navigate }) => {
+const DestinationTypeSection = ({ navigate, countryName, tours, isLoading }) => {
   const [destIdx, setDestIdx] = useState(0)
   const [visibleCount, setVisibleCount] = useState(6)
+
+  // Real per-category tour counts for this country — recomputed whenever the tour data
+  // changes, so the numbers grow automatically as tours are added.
+  const destCounts = useMemo(() => {
+    const counts = {}
+    DESTINATION_TYPE_ITEMS.forEach(item => { counts[item.value] = 0 })
+    const countryQuery = (countryName || '').trim().toLowerCase()
+    ;(tours || []).forEach(tour => {
+      if (!tour) return
+      if (countryQuery) {
+        const tourCountry = (tour.destinationCountry || tour.destination || '').trim().toLowerCase()
+        if (!tourCountry || !tourCountry.includes(countryQuery)) return
+      }
+      const cat = normaliseDestCat(tour.category)
+      if (cat && cat in counts) counts[cat] += 1
+    })
+    return counts
+  }, [tours, countryName])
+
+  // Subdomains have no /tours/all route — send users to the main site's tour listing,
+  // pre-filtered to this country + category (local dev keeps the SPA navigation).
+  const goToCategoryTours = (value) => {
+    const params = new URLSearchParams({ category: value })
+    if (countryName) params.set('country', countryName)
+    const query = params.toString()
+    const host = typeof window !== 'undefined' ? window.location.hostname : ''
+    if (host === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(host)) {
+      navigate(`/tours/all?${query}`)
+    } else {
+      window.location.href = `https://iforeveryoungtours.com/tours/all?${query}`
+    }
+  }
 
   useEffect(() => {
     const update = () => {
@@ -483,7 +522,7 @@ const DestinationTypeSection = ({ navigate }) => {
                 <button
                   key={item.title}
                   type="button"
-                  onClick={() => navigate(`/tours/all?category=${item.value}`)}
+                  onClick={() => goToCategoryTours(item.value)}
                   className="dest-type-card"
                   style={{
                     background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
@@ -503,7 +542,9 @@ const DestinationTypeSection = ({ navigate }) => {
                     <Icon size={38} />
                   </div>
                   <div style={{ fontFamily: FONT, fontSize: '0.95rem', fontWeight: 800, color: 'white', lineHeight: 1.3 }}>{item.title}</div>
-                  <div style={{ fontFamily: FONT, fontSize: '0.8rem', fontWeight: 600, color: 'rgba(255,255,255,0.95)', letterSpacing: '0.03em' }}>{DEST_TYPE_COUNTS[index]}+ destinations</div>
+                  <div style={{ fontFamily: FONT, fontSize: '0.8rem', fontWeight: 600, color: 'rgba(255,255,255,0.95)', letterSpacing: '0.03em' }}>
+                  {isLoading ? '…' : `${destCounts[item.value] || 0} ${destCounts[item.value] === 1 ? 'tour' : 'tours'}`}
+                </div>
                 </button>
               )
             })}
@@ -2123,7 +2164,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
       )}
 
       {/* ── DESTINATION TYPES ── */}
-      <DestinationTypeSection navigate={navigate} />
+      <DestinationTypeSection navigate={navigate} countryName={countryName} tours={allTours} isLoading={isLoadingTours} />
 
       {/* Tours removed for country subdomains (show destination types instead) */}
 

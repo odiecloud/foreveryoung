@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import LoadingSpinner from '../components/LoadingSpinner'
-import { useFeaturedTours, useFeaturedCountries, useRegionsWithCountries, useCountries, useRegions } from '../hooks/useApi'
+import { useFeaturedTours, useFeaturedCountries, useRegionsWithCountries, useCountries, useRegions, useTours } from '../hooks/useApi'
 import FeaturedDestination from '../components/FeaturedDestination'
 import SearchBar from '../components/SearchBar'
 import FeaturedOpportunities from '../components/FeaturedOpportunities'
@@ -211,11 +211,33 @@ const DESTINATION_FEATURES = [
   { title: '24/7 Travel Support', desc: 'We are with you every step of the way.', icon: 'HiPhone' },
 ]
 
-const DEST_TYPE_COUNTS = [120, 85, 150, 180, 60, 70, 45, 90, 30, 15, 50]
+// Category values are stored as suffixed slugs ('adventure_tours'); tolerate bare slugs ('adventure')
+const DEST_TYPE_CATEGORY_VALUES = DESTINATION_TYPE_ITEMS.map(i => i.value)
+const normaliseDestCat = (raw) => {
+  if (!raw) return ''
+  if (DEST_TYPE_CATEGORY_VALUES.includes(raw)) return raw
+  const suffixed = raw + '_tours'
+  return DEST_TYPE_CATEGORY_VALUES.includes(suffixed) ? suffixed : raw
+}
 
 const DestinationTypeSection = ({ navigate }) => {
   const [destIdx, setDestIdx] = useState(0)
   const [visibleCount, setVisibleCount] = useState(6)
+  const toursRaw = useTours('active')
+  const isLoading = toursRaw === undefined
+
+  // Real per-category tour counts from the live API — recomputed whenever the tour data
+  // changes, so the numbers grow automatically as tours are added.
+  const destCounts = useMemo(() => {
+    const counts = {}
+    DESTINATION_TYPE_ITEMS.forEach(item => { counts[item.value] = 0 })
+    ;(toursRaw || []).forEach(tour => {
+      if (!tour) return
+      const cat = normaliseDestCat(tour.category)
+      if (cat && cat in counts) counts[cat] += 1
+    })
+    return counts
+  }, [toursRaw])
 
   useEffect(() => {
     const update = () => {
@@ -357,7 +379,9 @@ const DestinationTypeSection = ({ navigate }) => {
                     <Icon size={38} />
                   </div>
                   <div style={{ fontFamily: FONT, fontSize: '0.95rem', fontWeight: 800, color: 'white', lineHeight: 1.3 }}>{item.title}</div>
-                  <div style={{ fontFamily: FONT, fontSize: '0.8rem', fontWeight: 600, color: 'rgba(255,255,255,0.95)', letterSpacing: '0.03em' }}>{DEST_TYPE_COUNTS[index]}+ destinations</div>
+                  <div style={{ fontFamily: FONT, fontSize: '0.8rem', fontWeight: 600, color: 'rgba(255,255,255,0.95)', letterSpacing: '0.03em' }}>
+                  {isLoading ? '…' : `${destCounts[item.value] || 0} ${destCounts[item.value] === 1 ? 'tour' : 'tours'}`}
+                </div>
                 </button>
               )
             })}
