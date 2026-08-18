@@ -95,13 +95,17 @@ import SouthAmerica from './pages/subdomains/south-america/SouthAmerica'
 import CentralAmerica from './pages/subdomains/central-america/CentralAmerica'
 import Oceania from './pages/subdomains/oceania/Oceania'
 import MiddleEast from './pages/subdomains/middle-east/MiddleEast'
-import CountryPage from './pages/subdomains/africa/CountryPage'
+import CountryPage, { CountryTabPage } from './pages/subdomains/africa/CountryPage'
 import { getSubdomainSlug } from './utils/subdomain'
 
 // Dev-only wrapper: renders CountryPage for any discover-xx slug
 const GenericCountryDev = () => {
   const { countrySlug } = useParams()
-  return <CountryPage countrySlug={countrySlug} />
+  const location = useLocation()
+  const tab = location.pathname.endsWith('/accommodations') ? 'accommodations' : location.pathname.endsWith('/venues') ? 'venues' : 'destinations'
+  return location.pathname.endsWith('/destinations') || location.pathname.endsWith('/accommodations') || location.pathname.endsWith('/venues')
+    ? <CountryTabPage countrySlug={countrySlug} tab={tab} />
+    : <CountryPage countrySlug={countrySlug} />
 }
 
 // Africa Regions
@@ -358,6 +362,9 @@ function App() {
               <Route path="/subdomains/country/discover-us" element={<UnitedStates />} />
               {/* Universal fallback for all other discover-xx country slugs (dev only) */}
               <Route path="/subdomains/country/:countrySlug" element={<GenericCountryDev />} />
+              <Route path="/subdomains/country/:countrySlug/destinations" element={<GenericCountryDev />} />
+              <Route path="/subdomains/country/:countrySlug/accommodations" element={<GenericCountryDev />} />
+              <Route path="/subdomains/country/:countrySlug/venues" element={<GenericCountryDev />} />
               <Route path="/subdomains/country/:countrySlug/tour/:tourId" element={<SubdomainTourDetailDev />} />
 
               {/* Africa Sub-regions */}

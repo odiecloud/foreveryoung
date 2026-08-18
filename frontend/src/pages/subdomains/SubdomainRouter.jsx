@@ -5,7 +5,7 @@ import ProtectedRoute from '../../components/ProtectedRoute'
 import Login from '../Login'
 import Register from '../Register'
 import UserDashboard from '../UserDashboard'
-import CountryPage from './africa/CountryPage'
+import CountryPage, { CountryTabPage } from './africa/CountryPage'
 
 // ── Country slug → display name (all 133 DB countries) ────────────
 const COUNTRY_NAME_MAP = {
@@ -170,6 +170,9 @@ const SubdomainRouter = ({ subdomain }) => {
   return (
     <Routes>
       <Route path="/" element={PageElement} />
+      <Route path="/destinations" element={<CountryTabPage countrySlug={normalized} tab="destinations" />} />
+      <Route path="/accommodations" element={<CountryTabPage countrySlug={normalized} tab="accommodations" />} />
+      <Route path="/venues" element={<CountryTabPage countrySlug={normalized} tab="venues" />} />
       <Route path="/tour/:tourId" element={
         <Suspense fallback={<Loader />}><SubdomainTourDetail subdomain={normalized} /></Suspense>
       } />

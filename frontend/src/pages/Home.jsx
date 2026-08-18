@@ -1262,57 +1262,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* TESTIMONIALS SECTION — editorial, no cards */}
-      <section className="py-24 px-6 reveal-section" style={{ background: '#ffffff', overflow: 'hidden' }}>
-        <div className="max-w-6xl mx-auto">
-          <div className="reveal-item" style={{ marginBottom: '64px' }}>
-            <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#f0f9ff', color: '#0369a1', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '16px' }}>Traveler Reviews</span>
-            <h2 style={{ fontSize: 'clamp(2rem, 3vw, 3rem)', fontWeight: 900, color: '#0c1f32', lineHeight: 1.04, letterSpacing: '-0.04em', fontFamily: 'Inter, sans-serif', marginBottom: '0', maxWidth: '520px' }}>
-              Voices from the Journey
-            </h2>
-          </div>
-
-          <style>{`
-            .testimonial-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; }
-            .testimonial-item { padding: 0 40px 0 0; border-right: 1px solid #e5e7eb; }
-            .testimonial-item:last-child { border-right: none; padding-right: 0; padding-left: 40px; }
-            .testimonial-item:nth-child(2) { padding: 0 40px; }
-            @media (max-width: 768px) {
-              .testimonial-row { grid-template-columns: 1fr; gap: 48px; }
-              .testimonial-item { border-right: none !important; border-bottom: 1px solid #e5e7eb; padding: 0 0 48px 0 !important; }
-              .testimonial-item:last-child { border-bottom: none; padding-bottom: 0 !important; }
-            }
-          `}</style>
-
-          <div className="testimonial-row reveal-section">
-            {testimonials.map((t, i) => (
-              <div key={i} className="testimonial-item reveal-item">
-                {/* Stars */}
-                <div style={{ display: 'flex', gap: '3px', marginBottom: '20px' }}>
-                  {[...Array(t.rating)].map((_, j) => (
-                    <Star key={j} size={14} style={{ color: '#f59e0b', fill: '#f59e0b' }} />
-                  ))}
-                </div>
-                {/* Quote mark */}
-                <div style={{ fontSize: '4rem', lineHeight: 0.8, color: '#bae6fd', fontFamily: 'Georgia, serif', marginBottom: '16px', userSelect: 'none' }}>&ldquo;</div>
-                {/* Quote text */}
-                <p style={{ fontSize: 'clamp(0.95rem, 1.8vw, 1.05rem)', color: '#1e293b', lineHeight: 1.78, fontFamily: 'Inter, sans-serif', fontWeight: 400, marginBottom: '28px', fontStyle: 'italic' }}>
-                  {t.quote}
-                </p>
-                {/* Divider */}
-                <div style={{ width: '32px', height: '2px', background: 'linear-gradient(90deg, #0ea5e9, #0369a1)', borderRadius: '9999px', marginBottom: '16px' }} />
-                {/* Author */}
-                <div>
-                  <p style={{ fontFamily: 'Inter, sans-serif', fontWeight: 800, fontSize: '0.95rem', color: '#0c1f32', marginBottom: '2px' }}>{t.name}</p>
-                  <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.78rem', color: '#0369a1', fontWeight: 600, marginBottom: '2px' }}>{t.trip}</p>
-                  <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.75rem', color: '#94a3b8', fontWeight: 500 }}>{t.country}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* CTA BANNER — near footer */}
       <section style={{ background: '#ffffff', padding: 'clamp(40px,6vw,72px) 24px' }}>
         <style>{`

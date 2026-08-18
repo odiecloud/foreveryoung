@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react'
-import { HiGlobeAlt } from 'react-icons/hi'
+import { HiGlobeAlt, HiMap, HiHome, HiOfficeBuilding } from 'react-icons/hi'
 import { useTranslation } from '../../context/TranslationContext'
+import { useLocation, Link } from 'react-router-dom'
 
 const FONT = "'Inter', system-ui, sans-serif"
 
@@ -14,10 +15,24 @@ const getMainSiteUrl = (path = '') => {
   return `https://www.${baseDomain}${path}`
 }
 
-const SubdomainNav = ({ label, showBackButton = false }) => {
+const SubdomainNav = ({ label, showBackButton = false, showCountryTabs = false, activeTab = '', countrySlug = '' }) => {
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false)
   const languageMenuRef = useRef(null)
   const { language, setLanguage, supportedLanguages } = useTranslation()
+  const location = useLocation()
+  
+  const countryTabs = [
+    { label: 'Destinations', path: '/destinations', icon: <HiMap size={15} /> },
+    { label: 'Accommodations', path: '/accommodations', icon: <HiHome size={15} /> },
+    { label: 'Venues', path: '/venues', icon: <HiOfficeBuilding size={15} /> },
+  ]
+
+  const getTabPath = (path) => {
+    if (!countrySlug) return path
+    const host = typeof window !== 'undefined' ? window.location.hostname : ''
+    const isLocal = !host || host === 'localhost' || host === '127.0.0.1' || host === '::1' || /^\d+\.\d+\.\d+\.\d+$/.test(host)
+    return isLocal ? `/subdomains/country/${countrySlug}${path}` : path
+  }
 
   useEffect(() => {
     if (!languageMenuOpen) return
@@ -177,6 +192,52 @@ const SubdomainNav = ({ label, showBackButton = false }) => {
           font-family: ${FONT};
         }
         .sn-logo { display: block; max-height: 56px; height: 56px; width: auto; }
+        .sn-country-tabs {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          background: rgba(255,255,255,0.08);
+          border: 1.5px solid rgba(255,255,255,0.18);
+          border-radius: 9999px;
+          padding: 4px;
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+        }
+        .sn-country-tab {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 8px 18px;
+          border-radius: 9999px;
+          font-size: 0.82rem;
+          font-weight: 700;
+          font-family: ${FONT};
+          color: rgba(255,255,255,0.85);
+          text-decoration: none;
+          border: none;
+          background: transparent;
+          cursor: pointer;
+          white-space: nowrap;
+          transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+        }
+        .sn-country-tab:hover {
+          background: rgba(255,255,255,0.12);
+          color: white;
+        }
+        .sn-country-tab.active {
+          background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);
+          color: white;
+          box-shadow: 0 4px 14px rgba(14,165,233,0.4);
+        }
+        @media (min-width: 1025px) and (max-width: 1200px) {
+          .sn-country-tab { padding: 7px 12px; font-size: 0.78rem; gap: 4px; }
+        }
+        @media (max-width: 768px) {
+          .sn-country-tab { padding: 7px 12px; font-size: 0.76rem; gap: 4px; }
+        }
+        @media (max-width: 600px) {
+          .sn-country-tabs { display: none; }
+        }
         @media (max-width: 480px) {
           .sn-back-btn { padding: 7px 13px; font-size: 0.74rem; }
           .sn-book-btn { padding: 9px 18px; font-size: 0.8rem; }
@@ -202,6 +263,24 @@ const SubdomainNav = ({ label, showBackButton = false }) => {
             style={{ width: 'auto', objectFit: 'contain', flexShrink: 0 }}
           />
         </a>
+
+        {showCountryTabs && (
+          <div className="sn-country-tabs" style={{ flexShrink: 0, marginLeft: '10px' }}>
+            {countryTabs.map(tab => {
+              const isActive = activeTab === tab.path || location.pathname.endsWith(tab.path) || location.pathname === tab.path
+              return (
+                <Link
+                  key={tab.path}
+                  to={getTabPath(tab.path)}
+                  className={`sn-country-tab${isActive ? ' active' : ''}`}
+                >
+                  {tab.icon}
+                  {tab.label}
+                </Link>
+              )
+            })}
+          </div>
+        )}
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0, marginLeft: '10px' }}>
           {showBackButton && (

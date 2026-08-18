@@ -137,7 +137,8 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
   }
 
   // Subscription gate — must be logged in OR subscribed to view tour details
-  if (!hasAccess) return (
+  // TEMPORARILY DISABLED: Removed restriction to view tour details
+  /* if (!hasAccess) return (
     <div style={{ minHeight: '100vh', background: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', paddingTop: '120px' }}>
       <div style={{ maxWidth: '480px', width: '100%', textAlign: 'center' }}>
         <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'linear-gradient(135deg,#0ea5e9,#0369a1)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px', boxShadow: '0 8px 28px rgba(14,165,233,0.35)' }}>
@@ -163,7 +164,7 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
         >← Back to all tours</button>
       </div>
     </div>
-  )
+  ) */
 
   if (!isValidId) return (
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f8fafc', paddingTop: '120px' }}>
@@ -330,25 +331,6 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
         </div>
         </div>
 
-      {/* HIGHLIGHTS STRIP */}
-      {highlights.length > 0 && (
-        <div style={{ background: 'white', borderBottom: '1px solid #e2e8f0', padding: '0 24px' }}>
-          <div style={{ maxWidth: '1160px', margin: '0 auto', display: 'flex', overflowX: 'auto', gap: '0' }}>
-            {highlights.map((h, i) => (
-              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '14px 20px', borderRight: i < highlights.length - 1 ? '1px solid #f1f5f9' : 'none', flexShrink: 0 }}>
-                <div style={{ width: '36px', height: '36px', borderRadius: '9px', background: '#f0f9ff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <h.icon size={18} style={{ color: '#0369a1' }} />
-                </div>
-                <div>
-                  <p style={{ fontSize: '0.85rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, margin: 0 }}>{h.label}</p>
-                  <p style={{ fontSize: '0.72rem', color: '#94a3b8', fontFamily: FONT, margin: 0 }}>{h.sub}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
       {/* MAIN CONTENT */}
       <div style={{ maxWidth: '1160px', margin: '0 auto', padding: isMobile ? '16px' : '32px 24px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 360px', gap: isMobile ? '16px' : '32px', alignItems: 'start' }}>
@@ -388,7 +370,7 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
             {/* ABOUT THIS TOUR */}
             {tour.description && (
               <div style={{ background: 'white', borderRadius: '14px', border: '1px solid #e2e8f0', padding: '24px', marginBottom: '16px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-                <h2 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '12px', paddingBottom: '10px', borderBottom: '2px solid #f1f5f9' }}>About This Tour</h2>
+                <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '12px', paddingBottom: '10px', borderBottom: '2px solid #f1f5f9' }}>About This Tour</h2>
                 <p style={{ color: '#374151', lineHeight: 1.8, fontSize: '0.95rem', fontFamily: FONT, margin: 0 }}>{tour.description}</p>
               </div>
             )}
@@ -396,13 +378,13 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
             {/* DAY BY DAY ITINERARY */}
             {itineraryDays.length > 0 && (
               <div style={{ background: 'white', borderRadius: '14px', border: '1px solid #e2e8f0', padding: '24px', marginBottom: '16px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-                <h2 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '16px', paddingBottom: '10px', borderBottom: '2px solid #f1f5f9' }}>Day by Day Itinerary</h2>
+                <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '16px', paddingBottom: '10px', borderBottom: '2px solid #f1f5f9' }}>Day by Day Itinerary</h2>
                 {itineraryDays.map((day, i) => <DayCard key={i} day={day} index={i} />)}
               </div>
             )}
             {tour.itinerary && itineraryDays.length === 0 && (
               <div style={{ background: 'white', borderRadius: '14px', border: '1px solid #e2e8f0', padding: '24px', marginBottom: '16px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-                <h2 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '12px', paddingBottom: '10px', borderBottom: '2px solid #f1f5f9' }}>Itinerary</h2>
+                <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '12px', paddingBottom: '10px', borderBottom: '2px solid #f1f5f9' }}>Itinerary</h2>
                 <p style={{ fontSize: '0.9rem', color: '#374151', fontFamily: FONT, lineHeight: 1.75, whiteSpace: 'pre-line', margin: 0 }}>{tour.itinerary}</p>
               </div>
             )}
@@ -412,12 +394,12 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
               <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
                 {tour.inclusions && (
                   <div style={{ background: 'white', borderRadius: '14px', border: '1px solid #e2e8f0', padding: '20px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-                    <h2 style={{ fontSize: '1rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '14px', paddingBottom: '10px', borderBottom: '2px solid #dcfce7', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <HiCheckCircle size={18} style={{ color: '#16a34a' }} /> Included
+                    <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '14px', paddingBottom: '10px', borderBottom: '2px solid #dcfce7' }}>
+                      Included
                     </h2>
                     {parseList(tour.inclusions).map((item, i) => (
-                      <div key={i} style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', marginBottom: '8px', padding: '8px 10px', background: '#f0fdf4', borderRadius: '8px', border: '1px solid #bbf7d0' }}>
-                        <HiCheckCircle size={14} style={{ color: '#16a34a', flexShrink: 0, marginTop: '3px' }} />
+                      <div key={i} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', marginBottom: '10px' }}>
+                        <span style={{ fontSize: '1.2rem', color: '#16a34a', flexShrink: 0, marginTop: '-2px' }}>•</span>
                         <span style={{ fontSize: '0.85rem', color: '#374151', fontFamily: FONT, lineHeight: 1.5 }}>{item}</span>
                       </div>
                     ))}
@@ -425,40 +407,17 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
                 )}
                 {tour.exclusions && (
                   <div style={{ background: 'white', borderRadius: '14px', border: '1px solid #e2e8f0', padding: '20px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-                    <h2 style={{ fontSize: '1rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '14px', paddingBottom: '10px', borderBottom: '2px solid #fee2e2', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <HiXCircle size={18} style={{ color: '#dc2626' }} /> Excluded
+                    <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '14px', paddingBottom: '10px', borderBottom: '2px solid #fee2e2' }}>
+                      Excluded
                     </h2>
                     {parseList(tour.exclusions).map((item, i) => (
-                      <div key={i} style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', marginBottom: '8px', padding: '8px 10px', background: '#fff5f5', borderRadius: '8px', border: '1px solid #fecaca' }}>
-                        <HiXCircle size={14} style={{ color: '#dc2626', flexShrink: 0, marginTop: '3px' }} />
+                      <div key={i} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', marginBottom: '10px' }}>
+                        <span style={{ fontSize: '1.2rem', color: '#dc2626', flexShrink: 0, marginTop: '-2px' }}>•</span>
                         <span style={{ fontSize: '0.85rem', color: '#374151', fontFamily: FONT, lineHeight: 1.5 }}>{item}</span>
                       </div>
                     ))}
                   </div>
                 )}
-              </div>
-            )}
-
-            {/* TRANSPORT / MEALS / PERMITS */}
-            {(tour.transport || tour.meals || tour.permits || tour.experiences) && (
-              <div style={{ background: 'white', borderRadius: '14px', border: '1px solid #e2e8f0', padding: '24px', marginBottom: '16px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-                <h2 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '14px', paddingBottom: '10px', borderBottom: '2px solid #f1f5f9' }}>Inclusions Detail</h2>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '12px' }}>
-                  {tour.transport && <div style={{ padding: '14px', background: '#f0f9ff', borderRadius: '10px', border: '1px solid #bae6fd' }}><div style={{ display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '6px' }}><HiTruck size={15} style={{ color: '#0369a1' }} /><span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0369a1', fontFamily: FONT, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Transport</span></div><p style={{ fontSize: '0.83rem', color: '#374151', fontFamily: FONT, margin: 0 }}>{tour.transport}</p></div>}
-                  {tour.meals && <div style={{ padding: '14px', background: '#fff7ed', borderRadius: '10px', border: '1px solid #fed7aa' }}><div style={{ display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '6px' }}><HiCake size={15} style={{ color: '#c2410c' }} /><span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#c2410c', fontFamily: FONT, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Meals</span></div><p style={{ fontSize: '0.83rem', color: '#374151', fontFamily: FONT, margin: 0 }}>{tour.meals}</p></div>}
-                  {tour.permits && <div style={{ padding: '14px', background: '#faf5ff', borderRadius: '10px', border: '1px solid #e9d5ff' }}><div style={{ display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '6px' }}><HiTicket size={15} style={{ color: '#7c3aed' }} /><span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#7c3aed', fontFamily: FONT, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Permits</span></div><p style={{ fontSize: '0.83rem', color: '#374151', fontFamily: FONT, margin: 0 }}>{tour.permits}</p></div>}
-                  {tour.experiences && <div style={{ padding: '14px', background: '#f0fdf4', borderRadius: '10px', border: '1px solid #bbf7d0' }}><div style={{ display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '6px' }}><HiSparkles size={15} style={{ color: '#16a34a' }} /><span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#16a34a', fontFamily: FONT, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Experiences</span></div><p style={{ fontSize: '0.83rem', color: '#374151', fontFamily: FONT, margin: 0 }}>{tour.experiences}</p></div>}
-                </div>
-              </div>
-            )}
-
-            {/* AVAILABLE DATES */}
-            {tour.availableDates && (
-              <div style={{ background: '#f0f9ff', borderRadius: '14px', border: '1px solid #bae6fd', padding: '20px 24px', marginBottom: '16px' }}>
-                <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <HiCalendar size={18} style={{ color: '#0ea5e9' }} /> Available Dates
-                </h3>
-                <p style={{ fontSize: '0.875rem', color: '#374151', fontFamily: FONT, lineHeight: 1.7, margin: 0 }}>{tour.availableDates}</p>
               </div>
             )}
 
@@ -473,6 +432,15 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
           {/* ── RIGHT COLUMN — desktop only ── */}
           {!isMobile && (
             <div style={{ position: 'sticky', top: '100px' }}>
+              {/* AVAILABLE DATES */}
+              {tour.availableDates && (
+                <div style={{ background: '#f0f9ff', borderRadius: '14px', border: '1px solid #bae6fd', padding: '20px 24px', marginBottom: '20px' }}>
+                  <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <HiCalendar size={18} style={{ color: '#0ea5e9' }} /> Available Dates
+                  </h3>
+                  <p style={{ fontSize: '0.875rem', color: '#374151', fontFamily: FONT, lineHeight: 1.7, margin: 0 }}>{tour.availableDates}</p>
+                </div>
+              )}
               {/* IMAGE GALLERY */}
               <div style={{ background: 'white', borderRadius: '14px', border: '1px solid #e2e8f0', overflow: 'hidden', marginBottom: '20px', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
                 <div style={{ width: '100%', height: '240px', background: 'linear-gradient(135deg, #0c4a6e, #0ea5e9)', overflow: 'hidden' }}>
@@ -506,13 +474,76 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
         </div>
       </div>
 
-      {/* REVIEWS SECTION — full width */}
+      {/* INCLUSIONS DETAIL — full width */}
+      {(tour.transport || tour.meals || tour.permits || tour.experiences || tour.flights || tour.insurance) && (
+        <div style={{ maxWidth: '1160px', margin: '0 auto', padding: isMobile ? '16px' : '24px', marginBottom: '16px' }}>
+          <div style={{ background: 'white', borderRadius: '14px', border: '1px solid #e2e8f0', padding: '24px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, marginBottom: '16px', paddingBottom: '10px', borderBottom: '2px solid #f1f5f9' }}>Inclusions Detail</h2>
+            <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '20px' }}>
+              {tour.transport && (
+                <div style={{ background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', overflow: 'hidden', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '16px', padding: '16px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+                  <div style={{ width: '120px', height: '120px', minWidth: '120px', backgroundImage: 'url(/images/transport.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', borderRadius: '8px' }} />
+                  <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                    <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0c1f32', fontFamily: FONT, margin: '0 0 8px' }}>Top Quality Motorcoach Transportation</h3>
+                    <p style={{ fontSize: '0.85rem', color: '#374151', fontFamily: FONT, margin: 0, lineHeight: 1.6 }}>Comfortable and reliable transportation throughout your journey with video and restroom equipped.</p>
+                  </div>
+                </div>
+              )}
+              {tour.meals && (
+                <div style={{ background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', overflow: 'hidden', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '16px', padding: '16px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+                  <div style={{ width: '120px', height: '120px', minWidth: '120px', backgroundImage: 'url(/images/meals.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', borderRadius: '8px' }} />
+                  <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                    <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0c1f32', fontFamily: FONT, margin: '0 0 8px' }}>Most of Your Meals Included</h3>
+                    <p style={{ fontSize: '0.85rem', color: '#374151', fontFamily: FONT, margin: 0, lineHeight: 1.6 }}>All breakfasts (except on departure day) and most dinners at quality local restaurants.</p>
+                  </div>
+                </div>
+              )}
+              {tour.permits && (
+                <div style={{ background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', overflow: 'hidden', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '16px', padding: '16px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+                  <div style={{ width: '120px', height: '120px', minWidth: '120px', backgroundImage: 'url(/images/visa.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', borderRadius: '8px' }} />
+                  <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                    <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0c1f32', fontFamily: FONT, margin: '0 0 8px' }}>Permits & Documentation</h3>
+                    <p style={{ fontSize: '0.85rem', color: '#374151', fontFamily: FONT, margin: 0, lineHeight: 1.6 }}>We handle all necessary visas, permits, and travel documentation so you can focus on enjoying your journey worry-free.</p>
+                  </div>
+                </div>
+              )}
+              {tour.experiences && (
+                <div style={{ background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', overflow: 'hidden', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '16px', padding: '16px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+                  <div style={{ width: '120px', height: '120px', minWidth: '120px', backgroundImage: 'url(/images/experiences.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', borderRadius: '8px' }} />
+                  <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                    <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0c1f32', fontFamily: FONT, margin: '0 0 8px' }}>Curated Experiences</h3>
+                    <p style={{ fontSize: '0.85rem', color: '#374151', fontFamily: FONT, margin: 0, lineHeight: 1.6 }}>From guided cultural tours to adventure activities, every experience is hand-picked to create lasting memories and deeper connections with each destination.</p>
+                  </div>
+                </div>
+              )}
+              {tour.flights && (
+                <div style={{ background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', overflow: 'hidden', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '16px', padding: '16px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+                  <div style={{ width: '120px', height: '120px', minWidth: '120px', backgroundImage: 'url(/images/airplane.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', borderRadius: '8px' }} />
+                  <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                    <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0c1f32', fontFamily: FONT, margin: '0 0 8px' }}>Flights</h3>
+                    <p style={{ fontSize: '0.85rem', color: '#374151', fontFamily: FONT, margin: 0, lineHeight: 1.6 }}>International and domestic flights are not included in the tour price. We recommend booking flights separately to ensure the best rates and schedules for your travel.</p>
+                  </div>
+                </div>
+              )}
+              {tour.insurance && (
+                <div style={{ background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', overflow: 'hidden', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '16px', padding: '16px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+                  <div style={{ width: '120px', height: '120px', minWidth: '120px', backgroundImage: 'url(/images/insurance.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', borderRadius: '8px' }} />
+                  <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                    <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0c1f32', fontFamily: FONT, margin: '0 0 8px' }}>Insurance</h3>
+                    <p style={{ fontSize: '0.85rem', color: '#374151', fontFamily: FONT, margin: 0, lineHeight: 1.6 }}>Comprehensive travel insurance is available to protect against unexpected events. We strongly recommend adding coverage for medical emergencies, trip cancellations, and travel delays.</p>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
       <div style={{ maxWidth: '1160px', margin: '0 auto', padding: isMobile ? '0 16px 24px' : '0 24px 48px' }}>
         <div style={{ background: 'white', borderRadius: '14px', border: '1px solid #e2e8f0', padding: isMobile ? '20px' : '32px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
 
           {/* Header row */}
           <div style={{ marginBottom: '24px' }}>
-            <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, margin: '0 0 4px' }}>Traveller Reviews</h2>
+            <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0c1f32', fontFamily: FONT, margin: '0 0 4px' }}>Traveller Reviews</h2>
             {avgRating > 0 && (
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 {[...Array(5)].map((_, i) => <HiStar key={i} size={16} style={{ color: i < Math.round(avgRating) ? '#f59e0b' : '#e2e8f0' }} />)}

@@ -140,6 +140,145 @@ const COUNTRY_HOTELS = [
   { title: 'Wellness Hideaways', desc: 'Recharge with wellness programs, yoga, and curated spa experiences.', img: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80' },
 ]
 
+const COUNTRY_VENUES = {
+  'visit-rw': [
+    { title: 'Kigali Convention Centre', desc: 'A modern event venue with premium meeting spaces, executive facilities, and a central city address.', img: '/images/Rwanda.jpg' },
+    { title: 'Amahoro National Stadium', desc: 'A flagship sports and event venue hosting large gatherings, performances, and community celebrations.', img: '/images/Rwanda.jpg' },
+    { title: 'Akagera Safari Camp', desc: 'An immersive outdoor venue for private retreats, safari experiences, and unforgettable group events.', img: '/images/Rwanda.jpg' },
+  ],
+  'visit-ke': [
+    { title: 'Sarit Centre', desc: 'A premier lifestyle and event venue for conferences, private events, and entertainment experiences.', img: '/images/Kenya.jpg' },
+    { title: 'KICC Nairobi', desc: 'Kenya’s leading convention venue with superior conference facilities and high-impact event support.', img: '/images/Kenya.jpg' },
+    { title: 'Masai Mara Bush Venue', desc: 'A scenic safari venue designed for exclusive retreats, incentives, and luxury outdoor experiences.', img: '/images/Kenya.jpg' },
+  ],
+  'visit-tz': [
+    { title: 'Dar es Salaam Conference Centre', desc: 'A flexible meeting venue for corporate events, private dinners, and high-profile conferences.', img: '/images/Tanzania.jpg' },
+    { title: 'Zanzibar Beach Lounge', desc: 'A breathtaking coastal venue ideal for weddings, destination events, and sunset celebrations.', img: '/images/Tanzania.jpg' },
+    { title: 'Serengeti Camp Events', desc: 'A luxury bush venue bringing iconic wildlife scenery into memorable safari gatherings.', img: '/images/Tanzania.jpg' },
+  ],
+  'visit-gh': [
+    { title: 'Accra International Conference Centre', desc: 'A major venue for trade shows, business forums, and cultural events in West Africa.', img: '/images/Ghana.jpg' },
+    { title: 'Cape Coast Event Grounds', desc: 'A coastal venue suited to scenic retreats, festivals, and destination meetings.', img: '/images/Ghana.jpg' },
+    { title: 'Kumasi Cultural Hall', desc: 'A vibrant event space for cultural showcases, private gatherings, and regional celebrations.', img: '/images/Ghana.jpg' },
+  ],
+  'visit-za': [
+    { title: 'Cape Town International Convention Centre', desc: 'A world-class venue for conferences, expos, and premium corporate events by the waterfront.', img: '/images/Southafrica.jpg' },
+    { title: 'Table Mountain Event Decks', desc: 'Iconic venue spaces with dramatic views designed for unforgettable destination occasions.', img: '/images/Southafrica.jpg' },
+    { title: 'Kruger Bush Lodge Venue', desc: 'An immersive safari setting for luxury offsite events and incentive travel experiences.', img: '/images/Southafrica.jpg' },
+  ],
+  'visit-ma': [
+    { title: 'Marrakech Convention Centre', desc: 'A top-tier venue for international gatherings, exhibitions, and elevated destination events.', img: '/images/Morroco.jpg' },
+    { title: 'Riad Courtyard Events', desc: 'Private luxury venues blending Moroccan design with intimate hospitality and ceremony settings.', img: '/images/Morroco.jpg' },
+    { title: 'Atlas Mountain Retreat Hall', desc: 'A beautiful mountain venue for wellness retreats, private dinners, and curated experiences.', img: '/images/Morroco.jpg' },
+  ],
+  'visit-ca': [
+    { title: 'Montreal Conference Centre', desc: 'A premier conference and event destination with facilities designed for high-impact gatherings.', img: '/images/Montreal.jpg' },
+    { title: 'Old Quebec Heritage Hall', desc: 'Charm-filled event spaces set amid historic architecture and picturesque European streetscapes.', img: '/images/Quebec City.jpg' },
+    { title: 'Canadian Rockies Lodge', desc: 'A scenic luxury venue for meetings, retreats, and incentive escapes in breathtaking mountain surroundings.', img: '/images/Laurentians.jpg' },
+  ],
+  'visit-us': [
+    { title: 'New York Midtown Convention Center', desc: 'City-center venue for meetings, exhibitions, and high-profile corporate events.', img: 'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=800&q=80' },
+    { title: 'Grand Canyon Lodge Events', desc: 'A memorable venue for outdoor gatherings and exclusive retreat experiences in the canyon landscape.', img: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80' },
+    { title: 'San Francisco Waterfront Pavilion', desc: 'A dynamic venue for networking events, destination trade shows, and coastal celebrations.', img: 'https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=800&q=80' },
+  ],
+  'visit-ug': [
+    { title: 'Kampala Serena Conference Hall', desc: 'A polished business venue ideal for meetings, conventions, and high-end corporate gatherings.', img: '/images/uganda.jpg' },
+    { title: 'Bwindi Retreat Lodge', desc: 'An intimate venue for private safari conferencing, staff retreats, and destination events.', img: '/images/uganda.jpg' },
+    { title: 'Queen Elizabeth Safari Pavilion', desc: 'A scenic wildlife venue for memorable leisure, networking, and incentive experiences.', img: '/images/uganda.jpg' },
+  ],
+  'visit-ng': [
+    { title: 'Lagos Business District Events Hall', desc: 'A sophisticated venue for conferences, brand showcases, and executive gatherings.', img: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg' },
+    { title: 'Lekki Waterfront Pavilion', desc: 'A modern coastal venue for social events, luxury launches, and destination celebrations.', img: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg' },
+    { title: 'Abuja Convention Place', desc: 'A central event venue designed for summits, trade fairs, and multi-day conferences.', img: '/images/al-abelarde-JTL1sXlJz2U-unsplash.jpg' },
+  ],
+  'visit-eg': [
+    { title: 'Cairo International Convention Centre', desc: 'A high-capacity venue for conferences, exhibitions, and landmark corporate events.', img: '/images/egypt.jpg' },
+    { title: 'Nile View Ballroom', desc: 'An elegant riverfront venue ideal for luxury receptions, gala dinners, and special celebrations.', img: '/images/egypt.jpg' },
+    { title: 'Sharm El Sheikh Beach Pavilion', desc: 'A resort destination venue for incentive programs and seaside events shaped by the Red Sea.', img: '/images/egypt.jpg' },
+  ],
+}
+
+export const CountryTabPage = ({ countrySlug, tab }) => {
+  const dataSlug = countrySlug.startsWith('discover-') ? `visit-${countrySlug.slice('discover-'.length)}` : countrySlug
+  const country = useCountryBySlug(COUNTRY_DB_SLUG_MAP[dataSlug] || dataSlug)
+  const countryName = country?.name || countrySlug
+
+  const tabItems = (() => {
+    if (tab === 'accommodations') {
+      return (COUNTRY_DATA[dataSlug]?.hotels || COUNTRY_HOTELS).map((item, index) => ({
+        title: item.title || item.name,
+        desc: item.desc || item.description,
+        image: item.img || item.image,
+        id: item.id || `${item.title}-${index}`,
+      }))
+    }
+
+    if (tab === 'venues') {
+      return (COUNTRY_VENUES[dataSlug] || []).map((item, index) => ({
+        title: item.title,
+        desc: item.desc,
+        image: item.img || item.image,
+        id: `${item.title}-${index}`,
+      }))
+    }
+
+    return (PLACES_BY_COUNTRY[dataSlug] || []).map((item) => ({
+      title: item.name,
+      desc: item.description,
+      image: item.image,
+      id: item.id,
+    }))
+  })()
+
+  const tabTitleMap = {
+    destinations: 'Destinations',
+    accommodations: 'Accommodations',
+    venues: 'Venues',
+  }
+
+  const heroLabel = tabTitleMap[tab] || 'Destinations'
+  const introText = {
+    destinations: `Explore the most iconic places, iconic landscapes, and unforgettable stops in ${countryName}.`,
+    accommodations: `Find refined stays, luxury hotels, and countryside retreats crafted for every style of travel in ${countryName}.`,
+    venues: `Discover exceptional meeting spaces, event venues, and inspiring destinations for conferences, gatherings, and private celebrations in ${countryName}.`,
+  }[tab] || `Explore ${countryName}.`
+
+  return (
+    <div style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: FONT }}>
+      <SubdomainNav label={countryName} showBackButton showCountryTabs countrySlug={countrySlug} activeTab={tab === 'destinations' ? '/destinations' : tab === 'accommodations' ? '/accommodations' : '/venues'} />
+      <section style={{ padding: '120px 24px 48px', background: 'linear-gradient(135deg, #0c1f32 0%, #0369a1 100%)', color: 'white' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '7px 18px', borderRadius: '9999px', background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.2)', marginBottom: '20px' }}>
+            <MapPin size={12} style={{ color: '#7dd3fc' }} />
+            <span style={{ fontSize: '0.7rem', fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase' }}>Forever Young Tours · {countryName}</span>
+          </div>
+          <h1 style={{ margin: 0, fontSize: 'clamp(2.3rem, 5vw, 4rem)', fontWeight: 900, letterSpacing: '-0.04em' }}>{heroLabel}</h1>
+          <p style={{ marginTop: '14px', maxWidth: '700px', fontSize: '1.02rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.86)' }}>{introText}</p>
+        </div>
+      </section>
+
+      <section style={{ padding: '48px 24px 90px' }}>
+        <div style={{ maxWidth: '1180px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '22px' }}>
+          {tabItems.length > 0 ? tabItems.map((item) => (
+            <div key={item.id} style={{ background: '#fff', borderRadius: '22px', overflow: 'hidden', border: '1px solid rgba(14,165,233,0.12)', boxShadow: '0 14px 36px rgba(15,23,42,0.08)' }}>
+              <img src={item.image} alt={item.title} style={{ display: 'block', width: '100%', height: '220px', objectFit: 'cover' }} loading="lazy" />
+              <div style={{ padding: '20px 18px 22px' }}>
+                <h3 style={{ margin: '0 0 8px', fontSize: '1.15rem', fontWeight: 800, color: '#0c1f32' }}>{item.title}</h3>
+                <p style={{ margin: 0, fontSize: '0.92rem', color: '#475569', lineHeight: 1.7 }}>{item.desc}</p>
+              </div>
+            </div>
+          )) : (
+            <div style={{ gridColumn: '1 / -1', textAlign: 'center', background: '#fff', borderRadius: '18px', padding: '32px', boxShadow: '0 10px 26px rgba(15,23,42,0.06)' }}>
+              <h3 style={{ margin: 0, color: '#0c1f32', fontSize: '1.4rem' }}>No {heroLabel.toLowerCase()} available yet.</h3>
+            </div>
+          )}
+        </div>
+      </section>
+      <Footer />
+    </div>
+  )
+}
+
 // ── COMPONENT: PLACES TO VISIT SECTION ──────────────────────────
 const PlacesToVisitSection = ({ places, countryName }) => {
   return (
@@ -1726,7 +1865,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
         }
       `}</style>
 
-      <SubdomainNav label={countryName} showBackButton />
+      <SubdomainNav label={countryName} showBackButton showCountryTabs countrySlug={countrySlug} />
 
       {/* ── HERO ── */}
       <section
@@ -1992,6 +2131,8 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
         </div>
       </section>
 
+     {/* ── DESTINATION TYPES ── */}
+      <DestinationTypeSection navigate={navigate} />
 
       {/* ── CULTURE ── */}
       {culture && (
@@ -2096,14 +2237,6 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
         />
       )}
 
-      {/* ── WHERE TO STAY ── */}
-      {HOTELS_BY_COUNTRY[dataSlug] && (
-        <HotelsSection 
-          hotels={HOTELS_BY_COUNTRY[dataSlug]}
-          countryName={countryName} 
-        />
-      )}
-
       {/* ── TRAVEL INFORMATION ── */}
       {travelInfo && (
         <section className="reveal-section cp-section-pad" style={{ background: '#ffffff' }}>
@@ -2142,8 +2275,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
         </section>
       )}
 
-      {/* ── DESTINATION TYPES ── */}
-      <DestinationTypeSection navigate={navigate} />
+      
 
       {/* Tours removed for country subdomains (show destination types instead) */}
 
