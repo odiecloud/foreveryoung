@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowRight, Clock, Users, MapPin, Star, Globe, Camera, Sun, Heart, Flag, Map as MapIcon, Search, ChevronLeft, ChevronRight } from 'lucide-react'
 import { HiMap, HiUserCircle, HiGlobeAlt, HiShieldCheck, HiPhone, HiTrophy, HiPresentationChartLine } from 'react-icons/hi2'
 import { GiEarthAfricaEurope } from 'react-icons/gi'
@@ -7,6 +7,7 @@ import { IoIosBoat } from 'react-icons/io'
 import { MdFamilyRestroom } from 'react-icons/md'
 import Footer from '../../../components/Footer'
 import SubdomainNav from '../SubdomainNav'
+import TourCard from '../../../components/TourCard'
 import CountryOpportunities from '../../../components/CountryOpportunities'
 import { useCountryBySlug, useToursByCountry, useToursByDestinationCountry } from '../../../hooks/useConvex'
 import useReveal from '../../../hooks/useReveal'
@@ -140,11 +141,40 @@ const COUNTRY_HOTELS = [
   { title: 'Wellness Hideaways', desc: 'Recharge with wellness programs, yoga, and curated spa experiences.', img: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80' },
 ]
 
+const COUNTRY_HOTELS_BY_COUNTRY = {
+  'visit-rw': [
+    { id: 1, name: 'Radisson Blu Hotel & Convention Centre, Kigali', description: "Kigali's premier luxury hotel offering world-class accommodation, fine dining restaurants, a state-of-the-art spa, and panoramic city views. The perfect base for exploring Rwanda's vibrant capital.", image: '/images/radisonn.webp' },
+    { id: 2, name: 'Kigali Marriott Hotel', description: "An iconic luxury property in the heart of Kigali featuring elegant rooms, exceptional dining, a full-service spa, and perfect access to the city's best attractions, shopping, and nightlife.", image: '/images/mariott.jpg' },
+    { id: 11, name: 'The Pinnacle Kigali', description: "A premium boutique lodge combining luxury accommodation with authentic Rwandan hospitality, offering stunning views, exceptional cuisine, and curated experiences that celebrate the country's rich culture and natural beauty.", image: '/images/the pinnaclei.jpg' },
+    { id: 10, name: "One&Only Gorilla's Nest", description: "An ultra-luxury wilderness retreat near Volcanoes National Park, offering exclusive gorilla trekking experiences, world-class hospitality, gourmet dining, and unparalleled immersion in Rwanda's pristine nature.", image: '/images/One&Only Gorilla\'s Nest.jpg' },
+    { id: 9, name: 'Hôtel des Mille Collines', description: 'A landmark Kigali hotel known for its iconic history, refined hospitality, and elegant rooms that combine comfort with timeless character.', image: '/images/swimming-pool-facade.jpg' },
+    { id: 3, name: 'Kivu Cleo Hotel', description: 'A refined lakeside stay offering peaceful views over Lake Kivu, relaxed luxury, and a calm atmosphere ideal for unwinding after days of adventure.', image: '/images/cleo-lake-kivu-hotel.jpg' },
+    { id: 4, name: 'Kivu Serena Hotel (Lake Kivu)', description: "A stylish lakeside retreat combining panoramic lake views, warm hospitality, and easy access to Rwanda's scenic western region and outdoor activities.", image: '/images/kivu serena.jpg' },
+    { id: 5, name: 'Akagera Game Lodge', description: "A classic safari lodge with unforgettable views, comfortable suites, and a front-row seat to Rwanda's dramatic wildlife and savannah landscapes.", image: '/images/Bisate-Lodge-1.jpeg' },
+    { id: 6, name: 'Kigali Serena Hotel', description: 'Luxury accommodation in the heart of the capital with elegant rooms, inspiring dining, and premium facilities for both business and leisure travelers.', image: '/images/serena.jpg' },
+    { id: 7, name: 'Onomo Hotel Kigali', description: 'A modern, comfortably stylish stay offering excellent value, contemporary design, and a central location for exploring Kigali’s business and cultural highlights.', image: '/images/onomo-hotel-kigali.jpg' },
+    { id: 8, name: 'Four Points by Sheraton Kigali', description: 'A polished city retreat with intuitive service, comfortable rooms, and a convenient base for meetings, shopping, and cultural discovery.', image: '/images/hotel-exterior-daytime.jpg' },
+  ],
+  'visit-ca': [
+    { id: 1, name: 'Fairmont Banff Springs', description: 'A castle-like luxury hotel in Banff with stunning mountain views, world-class amenities, and access to the Canadian Rockies.', image: '/images/felipe-souza-LxqlBRpTBvc-unsplash.jpg' },
+    { id: 2, name: 'Le Méridien Versailles', description: 'An elegant hotel in Montreal offering French-Canadian luxury, exceptional service, and prime access to the city’s culture and attractions.', image: '/images/sens-hotel-montreal-pic-1.jpg' },
+    { id: 3, name: 'Château Frontenac', description: 'An iconic historic hotel in Quebec City offering luxurious accommodation and commanding views of the St. Lawrence River.', image: '/images/clement-proust-mWcg6CsDS_g-unsplash.jpg' },
+  ],
+  'visit-us': [
+    { id: 1, name: 'The Plaza Hotel', description: 'A legendary luxury hotel on Fifth Avenue in New York City offering iconic views of Central Park and world-class hospitality.', image: '/images/jen-dries-xtuW2_Yj2ao-unsplash.jpg' },
+    { id: 2, name: 'Bellagio Las Vegas', description: 'A world-renowned luxury resort offering stunning fountains, fine dining, high-end shopping, and top entertainment on the Las Vegas Strip.', image: '/images/david-vives-4C30OtQ6gNQ-unsplash.jpg' },
+    { id: 3, name: 'Grand Canyon Village Hotel', description: "Located at the South Rim of the Grand Canyon, offering comfortable accommodation and direct access to one of Earth's natural wonders.", image: '/images/the-grand-hotel-at-the.jpg' },
+  ],
+}
+
 const COUNTRY_VENUES = {
   'visit-rw': [
-    { title: 'Kigali Convention Centre', desc: 'A modern event venue with premium meeting spaces, executive facilities, and a central city address.', img: '/images/Rwanda.jpg' },
-    { title: 'Amahoro National Stadium', desc: 'A flagship sports and event venue hosting large gatherings, performances, and community celebrations.', img: '/images/Rwanda.jpg' },
-    { title: 'Akagera Safari Camp', desc: 'An immersive outdoor venue for private retreats, safari experiences, and unforgettable group events.', img: '/images/Rwanda.jpg' },
+    { title: 'Norrsken Kigali', desc: 'A creative community and innovation venue in Kigali for founders, workshops, cultural programming, and thoughtful gatherings.', img: '/images/Norrsken Kigali.jpg' },
+    { title: 'Kigali Convention Centre', desc: 'A landmark dome-shaped venue with premium conference rooms, auditoriums, exhibition space, and executive facilities in the heart of Kigali.', img: '/images/Kigali Convention Centre.jpg' },
+    { title: 'Kigali Genocide Memorial', desc: 'A meaningful setting for remembrance, learning, and carefully guided cultural programs that connect visitors with Rwanda’s history.', img: '/images/Kigali Genocide Memorial.jpg' },
+    { title: 'BK Arena', desc: 'A modern Kigali arena for major concerts, sporting events, conferences, and high-energy community celebrations.', img: '/images/bk arena.jpg' },
+    { title: 'Intare Conference Arena', desc: 'A spacious Kigali event setting for conferences, private celebrations, launches, and destination meetings.', img: '/images/Intare Conference Arena.jpg' },
+    { title: 'Zaria Court Kigali', desc: 'A refined Kigali venue for private celebrations, elegant gatherings, receptions, and memorable events in a polished setting.', img: '/images/zaria court kigali.jpg' },
   ],
   'visit-ke': [
     { title: 'Sarit Centre', desc: 'A premier lifestyle and event venue for conferences, private events, and entertainment experiences.', img: '/images/Kenya.jpg' },
@@ -172,14 +202,18 @@ const COUNTRY_VENUES = {
     { title: 'Atlas Mountain Retreat Hall', desc: 'A beautiful mountain venue for wellness retreats, private dinners, and curated experiences.', img: '/images/Morroco.jpg' },
   ],
   'visit-ca': [
-    { title: 'Montreal Conference Centre', desc: 'A premier conference and event destination with facilities designed for high-impact gatherings.', img: '/images/Montreal.jpg' },
-    { title: 'Old Quebec Heritage Hall', desc: 'Charm-filled event spaces set amid historic architecture and picturesque European streetscapes.', img: '/images/Quebec City.jpg' },
-    { title: 'Canadian Rockies Lodge', desc: 'A scenic luxury venue for meetings, retreats, and incentive escapes in breathtaking mountain surroundings.', img: '/images/Laurentians.jpg' },
+    { title: 'Montreal Conference Centre', desc: 'A premier conference and event destination with facilities designed for high-impact gatherings.', img: '/images/Montreal Conference Centre.jpg' },
+    { title: 'Old Quebec Heritage Hall', desc: 'Charm-filled event spaces set amid historic architecture and picturesque European streetscapes.', img: '/images/Old Quebec Heritage Hall.jpg' },
+    { title: 'Canadian Rockies Lodge', desc: 'A scenic luxury venue for meetings, retreats, and incentive escapes in breathtaking mountain surroundings.', img: '/images/Canadian Rockies Lodge.jpg' },
+    { title: 'Toronto Metro Convention Centre', desc: 'A major downtown venue for conferences, exhibitions, product launches, and high-capacity business events.', img: '/images/Toronto Metro Convention Centre.jpg' },
+    { title: 'Vancouver Waterfront Pavilion', desc: 'A bright coastal venue for receptions, corporate retreats, and destination celebrations with mountain and harbor views.', img: '/images/Vancouver Waterfront Pavilion.jpg' },
   ],
   'visit-us': [
-    { title: 'New York Midtown Convention Center', desc: 'City-center venue for meetings, exhibitions, and high-profile corporate events.', img: 'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=800&q=80' },
-    { title: 'Grand Canyon Lodge Events', desc: 'A memorable venue for outdoor gatherings and exclusive retreat experiences in the canyon landscape.', img: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80' },
-    { title: 'San Francisco Waterfront Pavilion', desc: 'A dynamic venue for networking events, destination trade shows, and coastal celebrations.', img: 'https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=800&q=80' },
+    { title: 'New York Midtown Convention Center', desc: 'City-center venue for meetings, exhibitions, and high-profile corporate events.', img: '/images/New York Midtown Convention Center.jpg' },
+    { title: 'Grand Canyon Lodge Events', desc: 'A memorable venue for outdoor gatherings and exclusive retreat experiences in the canyon landscape.', img: '/images/Grand Canyon Lodge Events.jpg' },
+    { title: 'San Francisco Waterfront Pavilion', desc: 'A dynamic venue for networking events, destination trade shows, and coastal celebrations.', img: '/images/San Francisco Waterfront Pavilion.jpg' },
+    { title: 'Chicago Lakeside Forum', desc: 'A polished urban venue for conventions, executive gatherings, and waterfront celebrations in the heart of Chicago.', img: '/images/Chicago Lakeside Forum.jpg' },
+    { title: 'Miami Beach Event House', desc: 'A sunlit coastal venue for incentive travel, private dinners, brand events, and memorable celebrations.', img: '/images/Miami Beach Event House.jpg' },
   ],
   'visit-ug': [
     { title: 'Kampala Serena Conference Hall', desc: 'A polished business venue ideal for meetings, conventions, and high-end corporate gatherings.', img: '/images/uganda.jpg' },
@@ -199,13 +233,15 @@ const COUNTRY_VENUES = {
 }
 
 export const CountryTabPage = ({ countrySlug, tab }) => {
+  if (tab === 'tours') return <CountryToursPage countrySlug={countrySlug} />
+
   const dataSlug = countrySlug.startsWith('discover-') ? `visit-${countrySlug.slice('discover-'.length)}` : countrySlug
   const country = useCountryBySlug(COUNTRY_DB_SLUG_MAP[dataSlug] || dataSlug)
   const countryName = country?.name || countrySlug
 
   const tabItems = (() => {
     if (tab === 'accommodations') {
-      return (COUNTRY_DATA[dataSlug]?.hotels || COUNTRY_HOTELS).map((item, index) => ({
+      return (COUNTRY_HOTELS_BY_COUNTRY[dataSlug] || COUNTRY_HOTELS).map((item, index) => ({
         title: item.title || item.name,
         desc: item.desc || item.description,
         image: item.img || item.image,
@@ -244,8 +280,8 @@ export const CountryTabPage = ({ countrySlug, tab }) => {
   }[tab] || `Explore ${countryName}.`
 
   return (
-    <div style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: FONT }}>
-      <SubdomainNav label={countryName} showBackButton showCountryTabs countrySlug={countrySlug} activeTab={tab === 'destinations' ? '/destinations' : tab === 'accommodations' ? '/accommodations' : '/venues'} />
+    <div className={tab === 'venues' ? 'country-venues-page' : ''} style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: FONT }}>
+      <SubdomainNav label={countryName} showCountryTabs countrySlug={countrySlug} activeTab={tab === 'accommodations' ? '/accommodations' : tab === 'venues' ? '/venues' : '/'} />
       <section style={{ padding: '120px 24px 48px', background: 'linear-gradient(135deg, #0c1f32 0%, #0369a1 100%)', color: 'white' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '7px 18px', borderRadius: '9999px', background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.2)', marginBottom: '20px' }}>
@@ -257,12 +293,46 @@ export const CountryTabPage = ({ countrySlug, tab }) => {
         </div>
       </section>
 
-      <section style={{ padding: '48px 24px 90px' }}>
-        <div style={{ maxWidth: '1180px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '22px' }}>
-          {tabItems.length > 0 ? tabItems.map((item) => (
-            <div key={item.id} style={{ background: '#fff', borderRadius: '22px', overflow: 'hidden', border: '1px solid rgba(14,165,233,0.12)', boxShadow: '0 14px 36px rgba(15,23,42,0.08)' }}>
-              <img src={item.image} alt={item.title} style={{ display: 'block', width: '100%', height: '220px', objectFit: 'cover' }} loading="lazy" />
-              <div style={{ padding: '20px 18px 22px' }}>
+      {tab === 'accommodations' && (
+        <section style={{ padding: '48px 24px 18px' }}>
+          <div style={{ maxWidth: '1180px', margin: '0 auto' }}>
+            <div style={{ textAlign: 'center', marginBottom: '28px' }}>
+              <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#fef3c7', color: '#b45309', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '14px' }}>Luxury Accommodations</span>
+              <h2 style={{ margin: 0, fontSize: 'clamp(1.9rem, 4vw, 3rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em' }}>Where to Stay in {countryName}</h2>
+            </div>
+            <div className="country-hotel-rows">
+              {(COUNTRY_HOTELS_BY_COUNTRY[dataSlug] || COUNTRY_HOTELS).map((item, index) => (
+                <article key={item.id || `${item.title}-${index}`} className={`country-hotel-row${index % 2 ? ' reverse' : ''}`}>
+                  <div className="country-hotel-image"><img src={item.img || item.image} alt={item.title || item.name} loading="lazy" /></div>
+                  <div className="country-hotel-copy">
+                    <p className="country-hotel-kicker">{index % 2 ? 'Classic Accommodation' : 'Luxury Accommodation'} <span>in</span></p>
+                    <h3>{item.title || item.name}</h3>
+                    <p>{item.desc || item.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {tab === 'venues' && (
+        <section style={{ padding: '48px 24px 18px', background: '#f8fafc' }}>
+          <div style={{ maxWidth: '1180px', margin: '0 auto', textAlign: 'center' }}>
+            <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#dbeafe', color: '#1d4ed8', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '14px' }}>Featured Venues</span>
+            <h2 style={{ margin: 0, fontSize: 'clamp(1.9rem, 4vw, 3rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em' }}>Venues in {countryName}</h2>
+            <p style={{ maxWidth: '640px', margin: '14px auto 0', color: '#587089', fontSize: '1.02rem', lineHeight: 1.7 }}>Find distinctive spaces for conferences, celebrations, retreats, and unforgettable gatherings.</p>
+          </div>
+        </section>
+      )}
+
+      <section style={{ padding: tab === 'accommodations' ? '32px 24px 90px' : tab === 'venues' ? '18px 24px 90px' : '48px 24px 90px', display: tab === 'accommodations' ? 'none' : 'block' }}>
+        <div className={tab === 'venues' ? 'country-venues-grid' : ''} style={{ maxWidth: '1180px', margin: '0 auto', display: 'grid', gridTemplateColumns: tab === 'venues' ? 'repeat(3, minmax(0, 1fr))' : 'repeat(auto-fit, minmax(260px, 1fr))', gap: tab === 'venues' ? '30px' : '22px' }}>
+          {tabItems.length > 0 ? tabItems.map((item, index) => (
+            <div key={item.id} className={tab === 'venues' ? 'country-venue-card' : ''} style={{ background: '#fff', borderRadius: '22px', overflow: 'hidden', border: '1px solid rgba(14,165,233,0.12)', boxShadow: '0 14px 36px rgba(15,23,42,0.08)' }}>
+              <img src={item.image} alt={item.title} loading="lazy" />
+              <div className="country-venue-body" style={{ padding: '20px 18px 22px' }}>
+                {tab === 'venues' && <span className="country-venue-number">0{index + 1}</span>}
                 <h3 style={{ margin: '0 0 8px', fontSize: '1.15rem', fontWeight: 800, color: '#0c1f32' }}>{item.title}</h3>
                 <p style={{ margin: 0, fontSize: '0.92rem', color: '#475569', lineHeight: 1.7 }}>{item.desc}</p>
               </div>
@@ -274,6 +344,135 @@ export const CountryTabPage = ({ countrySlug, tab }) => {
           )}
         </div>
       </section>
+      <style>{`
+        .country-hotel-rows { display: grid; gap: 6px; }
+        .country-hotel-row { display: grid; grid-template-columns: 1.45fr 0.85fr; min-height: 360px; background: #fff; }
+        .country-hotel-row.reverse { grid-template-columns: 0.85fr 1.45fr; }
+        .country-hotel-row.reverse .country-hotel-image { order: 2; }
+        .country-hotel-row.reverse .country-hotel-copy { order: 1; }
+        .country-hotel-image { min-height: 360px; overflow: hidden; }
+        .country-hotel-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .country-hotel-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(28px, 5vw, 64px); }
+        .country-hotel-kicker { margin: 0 0 10px; color: #202020; font-size: 1rem; font-weight: 800; }
+        .country-hotel-kicker span { font-weight: 400; }
+        .country-hotel-copy h3 { margin: 0 0 30px; color: #363636; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 400; line-height: 1.08; }
+        .country-hotel-copy > p:not(.country-hotel-kicker) { margin: 0 0 28px; color: #475569; font-size: 1rem; line-height: 1.6; }
+        .country-venues-page .country-venues-grid { align-items: stretch; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+        .country-venue-card { position: relative; border: 1px solid rgba(226,232,240,0.95) !important; transition: transform 0.25s ease, box-shadow 0.25s ease; display: flex; flex-direction: column; min-height: 500px; }
+        .country-venue-card > img { display: block; width: 100%; height: 326px; object-fit: cover; flex: 0 0 326px; }
+        .country-venue-body { flex: 1; display: flex; flex-direction: column; }
+        .country-venue-body h3 { min-height: 48px; }
+        .country-venue-body p:last-child { flex: 1; }
+        .country-venue-card:hover { transform: translateY(-6px); box-shadow: 0 20px 42px rgba(14,165,233,0.18) !important; }
+        .country-venue-number { display: block; margin-bottom: 10px; color: #0ea5e9; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.16em; }
+        @media (max-width: 700px) {
+          .country-hotel-row, .country-hotel-row.reverse { grid-template-columns: 1fr; }
+          .country-hotel-row.reverse .country-hotel-image, .country-hotel-row.reverse .country-hotel-copy { order: initial; }
+          .country-hotel-image { min-height: 260px; }
+          .country-venues-page .country-venues-grid { grid-template-columns: 1fr !important; gap: 18px !important; }
+          .country-venue-card { min-height: 0; }
+          .country-venue-card > img { height: 260px; flex-basis: 260px; }
+        }
+        @media (min-width: 701px) and (max-width: 1050px) {
+          .country-venues-page .country-venues-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+        }
+      `}</style>
+      <Footer />
+    </div>
+  )
+}
+
+const CountryToursPage = ({ countrySlug }) => {
+  const [searchParams] = useSearchParams()
+  const navigate = useNavigate()
+  const dataSlug = countrySlug.startsWith('discover-') ? `visit-${countrySlug.slice('discover-'.length)}` : countrySlug
+  const data = COUNTRY_DATA[dataSlug] || {}
+  const queryCountrySlug = COUNTRY_DB_SLUG_MAP[dataSlug] || dataSlug
+  const country = useCountryBySlug(queryCountrySlug)
+  const countryName = country?.name || data.name || countrySlug
+  const idTours = useToursByCountry(country?._id)
+  const nameTours = useToursByDestinationCountry(countryName)
+  const category = searchParams.get('category')
+  const tours = useMemo(() => {
+    const unique = new Map()
+    ;[...(idTours || []), ...(nameTours || [])].forEach(tour => {
+      if (tour?._id) unique.set(tour._id, tour)
+    })
+    return Array.from(unique.values()).filter(tour => {
+      if (!category) return true
+      const tourCategory = tour.category?.endsWith('_tours') ? tour.category : `${tour.category}_tours`
+      return tour.category === category || tourCategory === category
+    })
+  }, [idTours, nameTours, category])
+
+  const categories = [
+    { label: 'All Categories', value: '' },
+    { label: 'Adventure', value: 'adventure_tours' },
+    { label: 'Cultural', value: 'cultural_tours' },
+    { label: 'City Breaks', value: 'city_break_tours' },
+    { label: 'Agro Tours', value: 'agro_tours' },
+    { label: 'Cruises', value: 'cruises_tours' },
+    { label: 'Rail Tours', value: 'rail_tours' },
+    { label: 'Conferences', value: 'conference_tours' },
+    { label: 'Sports', value: 'sports_tours' },
+    { label: 'Motorcoach', value: 'motorcoach_tours' },
+  ]
+
+  const setCategory = (value) => {
+    const path = `/subdomains/country/${countrySlug}/tours`
+    navigate(value ? `${path}?category=${encodeURIComponent(value)}` : path)
+  }
+
+  return (
+    <div style={{ minHeight: '100vh', background: '#eaf7ff', fontFamily: FONT }}>
+      <SubdomainNav label={countryName} showCountryTabs countrySlug={countrySlug} activeTab="/tours" />
+      <section style={{ padding: '120px 24px 48px', background: 'linear-gradient(135deg, #0c1f32 0%, #0369a1 100%)', color: 'white' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#bae6fd', marginBottom: '14px' }}>Forever Young Tours · {countryName}</div>
+          <h1 style={{ margin: 0, fontSize: 'clamp(2.3rem, 5vw, 4rem)', fontWeight: 900 }}>Tours in {countryName}</h1>
+          <p style={{ margin: '14px 0 0', maxWidth: '700px', fontSize: '1.02rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.86)' }}>
+            {category ? `Explore ${category.replaceAll('_', ' ')} in ${countryName}.` : `Explore every available tour in ${countryName}.`}
+          </p>
+        </div>
+      </section>
+      <section style={{ padding: '56px 24px 90px' }}>
+        <div className="country-tours-layout" style={{ maxWidth: '1180px', margin: '0 auto' }}>
+          <aside className="country-tours-filters" style={{ background: '#fff', border: '1px solid #dbe7f0', borderRadius: '18px', padding: '22px 18px', alignSelf: 'start' }}>
+            <h2 style={{ margin: '0 0 22px', fontSize: '1rem', color: '#10243a' }}>Filters</h2>
+            <p style={{ margin: '0 0 10px', fontSize: '0.7rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#94a3b8' }}>Category</p>
+            <div style={{ display: 'grid', gap: '4px' }}>
+              {categories.map(item => (
+                <button key={item.value} type="button" onClick={() => setCategory(item.value)} style={{ border: 0, borderRadius: '10px', padding: '10px 12px', textAlign: 'left', cursor: 'pointer', background: (category || '') === item.value ? 'linear-gradient(135deg,#0ea5e9,#0369a1)' : 'transparent', color: (category || '') === item.value ? '#fff' : '#374151', fontWeight: 700, fontFamily: FONT }}>
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </aside>
+          <div className="country-tours-results">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', color: '#64748b' }}>
+              <strong style={{ color: '#10243a' }}>{tours.length} tours</strong>
+              <span>{category ? categories.find(item => item.value === category)?.label || category : 'All categories'}</span>
+            </div>
+            {tours.length > 0 ? (
+              <div className="country-tour-cards" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '30px', width: '100%' }}>
+                {tours.map(tour => <TourCard key={tour._id} tour={tour} skipSubscription onViewDetails={() => navigate(buildCountryTourUrl(countrySlug, tour._id))} />)}
+              </div>
+            ) : (
+              <div style={{ background: '#fff', borderRadius: '18px', padding: '36px', color: '#0c1f32', textAlign: 'center' }}>
+                <h2 style={{ margin: 0 }}>No tours found for {countryName}.</h2>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+      <style>{`
+        .country-tours-layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 28px; }
+        .country-tour-cards { align-items: stretch; }
+        .country-tour-cards > * { min-width: 0; height: 100%; }
+        @media (max-width: 899px) { .country-tours-layout { grid-template-columns: 1fr; } .country-tours-filters { margin-bottom: 24px; } }
+        @media (min-width: 641px) and (max-width: 1100px) { .country-tour-cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+        @media (max-width: 640px) { .country-tour-cards { grid-template-columns: 1fr !important; gap: 18px !important; } }
+      `}</style>
       <Footer />
     </div>
   )
@@ -511,7 +710,7 @@ const HotelsSection = ({ hotels, countryName }) => {
 }
 
 // ── PER-COUNTRY REGIONS ──────────────────────────────────────────
-const DestinationTypeSection = ({ navigate }) => {
+const DestinationTypeSection = ({ navigate, countrySlug }) => {
   const [destIdx, setDestIdx] = useState(0)
   const [visibleCount, setVisibleCount] = useState(6)
 
@@ -636,12 +835,7 @@ const DestinationTypeSection = ({ navigate }) => {
                   key={item.title}
                   type="button"
                   onClick={() => {
-                    const targetUrl = getMainSiteToursCategoryUrl(item.value)
-                    if (typeof window !== 'undefined') {
-                      window.location.assign(targetUrl)
-                    } else {
-                      navigate(targetUrl)
-                    }
+                    navigate(`/subdomains/country/${countrySlug}/tours?category=${encodeURIComponent(item.value)}`)
                   }}
                   className="dest-type-card"
                   style={{
@@ -1774,7 +1968,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
       <style>{`
         .cp-tours-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+          grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 22px;
         }
         .cp-highlights-grid {
@@ -1855,6 +2049,9 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
           .cp-travel-info-grid { grid-template-columns: 1fr; gap: 12px; }
           .cp-content-cards { grid-template-columns: 1fr; gap: 14px; }
         }
+        @media (min-width: 641px) and (max-width: 1050px) {
+          .cp-tours-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
         @media (max-width: 420px) {
           .cp-section-pad { padding: 40px 14px; }
           .cp-highlights-grid { grid-template-columns: 1fr; }
@@ -1865,7 +2062,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
         }
       `}</style>
 
-      <SubdomainNav label={countryName} showBackButton showCountryTabs countrySlug={countrySlug} />
+      <SubdomainNav label={countryName} showBackButton showCountryTabs countrySlug={countrySlug} activeTab="/" />
 
       {/* ── HERO ── */}
       <section
@@ -2132,7 +2329,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
       </section>
 
      {/* ── DESTINATION TYPES ── */}
-      <DestinationTypeSection navigate={navigate} />
+      <DestinationTypeSection navigate={navigate} countrySlug={countrySlug} />
 
       {/* ── CULTURE ── */}
       {culture && (

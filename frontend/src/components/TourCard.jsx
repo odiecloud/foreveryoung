@@ -43,11 +43,21 @@ const resolveTourImage = (tour) => {
   return null
 }
 
-const TourCard = ({ tour, onViewDetails }) => {
+const TourCard = ({ tour, onViewDetails, skipSubscription = false }) => {
   const navigate = useNavigate()
   const { requireSubscription } = useRequireSubscription()
 
   const handleViewDetails = () => {
+    const openDetails = () => {
+      if (onViewDetails) onViewDetails(tour)
+      else navigate(`/tour/${tour._id}`)
+    }
+
+    if (skipSubscription) {
+      openDetails()
+      return
+    }
+
     if (onViewDetails) {
       requireSubscription(() => onViewDetails(tour))
     } else {

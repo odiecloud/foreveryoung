@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import SubdomainNav from './SubdomainNav'
 import TourDetail from '../TourDetail'
 import Footer from '../../components/Footer'
+import { buildSubdomainUrl } from '../../utils/subdomain'
 
 const LABEL_MAP = {
   'africa':        'Africa',
@@ -43,11 +44,17 @@ const SubdomainTourDetail = ({ subdomain }) => {
     window.location.href = mainSite ? `${mainSite}/contact` : '/contact'
   }
 
-  const handleBrowseTours = () => navigate('/')
+  const handleBrowseTours = () => navigate(buildSubdomainUrl(subdomain, '/tours'))
 
   return (
     <div>
-      <SubdomainNav label={label} showBackButton />
+      <SubdomainNav
+        label={label}
+        showBackButton
+        showCountryTabs={subdomain.startsWith('discover-')}
+        countrySlug={subdomain.startsWith('discover-') ? subdomain : ''}
+        activeTab={subdomain.startsWith('discover-') ? '/tours' : ''}
+      />
       <TourDetail
         onBookNow={handleBookNow}
         onContact={handleContact}

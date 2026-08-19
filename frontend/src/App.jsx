@@ -102,8 +102,8 @@ import { getSubdomainSlug } from './utils/subdomain'
 const GenericCountryDev = () => {
   const { countrySlug } = useParams()
   const location = useLocation()
-  const tab = location.pathname.endsWith('/accommodations') ? 'accommodations' : location.pathname.endsWith('/venues') ? 'venues' : 'destinations'
-  return location.pathname.endsWith('/destinations') || location.pathname.endsWith('/accommodations') || location.pathname.endsWith('/venues')
+  const tab = location.pathname.endsWith('/tours') ? 'tours' : location.pathname.endsWith('/accommodations') ? 'accommodations' : location.pathname.endsWith('/venues') ? 'venues' : 'destinations'
+  return location.pathname.endsWith('/tours') || location.pathname.endsWith('/destinations') || location.pathname.endsWith('/accommodations') || location.pathname.endsWith('/venues')
     ? <CountryTabPage countrySlug={countrySlug} tab={tab} />
     : <CountryPage countrySlug={countrySlug} />
 }
@@ -158,8 +158,8 @@ function ScrollToTop() {
 
 
 const SubdomainTourDetailDev = () => {
-  const { slug } = useParams()
-  return <SubdomainTourDetail subdomain={slug || 'africa'} />
+  const { slug, countrySlug } = useParams()
+  return <SubdomainTourDetail subdomain={slug || countrySlug || 'africa'} />
 }
 
 function App() {
@@ -363,6 +363,7 @@ function App() {
               {/* Universal fallback for all other discover-xx country slugs (dev only) */}
               <Route path="/subdomains/country/:countrySlug" element={<GenericCountryDev />} />
               <Route path="/subdomains/country/:countrySlug/destinations" element={<GenericCountryDev />} />
+              <Route path="/subdomains/country/:countrySlug/tours" element={<GenericCountryDev />} />
               <Route path="/subdomains/country/:countrySlug/accommodations" element={<GenericCountryDev />} />
               <Route path="/subdomains/country/:countrySlug/venues" element={<GenericCountryDev />} />
               <Route path="/subdomains/country/:countrySlug/tour/:tourId" element={<SubdomainTourDetailDev />} />

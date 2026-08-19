@@ -171,6 +171,7 @@ const SubdomainRouter = ({ subdomain }) => {
     <Routes>
       <Route path="/" element={PageElement} />
       <Route path="/destinations" element={<CountryTabPage countrySlug={normalized} tab="destinations" />} />
+      <Route path="/tours" element={<CountryTabPage countrySlug={normalized} tab="tours" />} />
       <Route path="/accommodations" element={<CountryTabPage countrySlug={normalized} tab="accommodations" />} />
       <Route path="/venues" element={<CountryTabPage countrySlug={normalized} tab="venues" />} />
       <Route path="/tour/:tourId" element={
