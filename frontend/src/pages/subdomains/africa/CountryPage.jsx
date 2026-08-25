@@ -179,7 +179,7 @@ const COUNTRY_VENUES = {
     { title: 'Norrsken Kigali', desc: 'A creative community and innovation venue in Kigali for founders, workshops, cultural programming, and thoughtful gatherings.', img: '/images/Norrsken Kigali.jpg' },
     { title: 'Kigali Convention Centre', desc: 'A landmark dome-shaped venue with premium conference rooms, auditoriums, exhibition space, and executive facilities in the heart of Kigali.', img: '/images/Kigali Convention Centre.jpg' },
     { title: 'Kigali Genocide Memorial', desc: 'A meaningful setting for remembrance, learning, and carefully guided cultural programs that connect visitors with Rwanda’s history.', img: '/images/Kigali Genocide Memorial.jpg' },
-    { title: 'BK Arena', desc: 'A modern Kigali arena for major concerts, sporting events, conferences, and high-energy community celebrations.', img: '/images/bk arena.jpg' },
+    { title: 'BK Arena', desc: 'A modern Kigali arena for major concerts, sporting events, conferences, and high-energy community celebrations.', img: '/images/BK Arena.jpg' },
     { title: 'Intare Conference Arena', desc: 'A spacious Kigali event setting for conferences, private celebrations, launches, and destination meetings.', img: '/images/Intare Conference Arena.jpg' },
     { title: 'Zaria Court Kigali', desc: 'A refined Kigali venue for private celebrations, elegant gatherings, receptions, and memorable events in a polished setting.', img: '/images/zaria court kigali.jpg' },
   ],
@@ -285,12 +285,18 @@ export const CountryTabPage = ({ countrySlug, tab }) => {
     accommodations: `Find refined stays, luxury hotels, and countryside retreats crafted for every style of travel in ${countryName}.`,
     venues: `Discover exceptional meeting spaces, event venues, and inspiring destinations for conferences, gatherings, and private celebrations in ${countryName}.`,
   }[tab] || `Explore ${countryName}.`
+  const heroImage = {
+    destinations: '/images/tours page.jpg',
+    accommodations: '/images/accomodation.jpg',
+    venues: '/images/venues.jpg',
+  }[tab] || '/images/tours page.jpg'
 
   return (
     <div className={tab === 'venues' ? 'country-venues-page' : ''} style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: FONT }}>
       <SubdomainNav label={countryName} showCountryTabs countrySlug={countrySlug} activeTab={tab === 'accommodations' ? '/accommodations' : tab === 'venues' ? '/venues' : '/'} />
-      <section style={{ padding: '120px 24px 48px', background: 'linear-gradient(135deg, #0c1f32 0%, #0369a1 100%)', color: 'white' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+      <section style={{ padding: '120px 24px 48px', position: 'relative', overflow: 'hidden', backgroundImage: `url("${heroImage}")`, backgroundSize: 'cover', backgroundPosition: 'center', color: 'white' }}>
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,31,50,0.82), rgba(3,105,161,0.48))' }} />
+        <div style={{ maxWidth: '1100px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '7px 18px', borderRadius: '9999px', background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.2)', marginBottom: '20px' }}>
             <MapPin size={12} style={{ color: '#7dd3fc' }} />
             <span style={{ fontSize: '0.7rem', fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase' }}>Forever Young Tours · {countryName}</span>
@@ -392,6 +398,7 @@ export const CountryTabPage = ({ countrySlug, tab }) => {
 const CountryToursPage = ({ countrySlug }) => {
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
+  const [tourSearch, setTourSearch] = useState('')
   const dataSlug = countrySlug.startsWith('discover-') ? `visit-${countrySlug.slice('discover-'.length)}` : countrySlug
   const data = COUNTRY_DATA[dataSlug] || {}
   const queryCountrySlug = COUNTRY_DB_SLUG_MAP[dataSlug] || dataSlug
@@ -405,12 +412,18 @@ const CountryToursPage = ({ countrySlug }) => {
     ;[...(idTours || []), ...(nameTours || [])].forEach(tour => {
       if (tour?._id) unique.set(tour._id, tour)
     })
+    const query = tourSearch.trim().toLowerCase()
     return Array.from(unique.values()).filter(tour => {
-      if (!category) return true
-      const tourCategory = tour.category?.endsWith('_tours') ? tour.category : `${tour.category}_tours`
-      return tour.category === category || tourCategory === category
+      if (category) {
+        const tourCategory = tour.category?.endsWith('_tours') ? tour.category : `${tour.category}_tours`
+        if (tour.category !== category && tourCategory !== category) return false
+      }
+      if (!query) return true
+      return [tour.name, tour.description, tour.destination, tour.destinationCountry]
+        .filter(Boolean)
+        .some(value => value.toLowerCase().includes(query))
     })
-  }, [idTours, nameTours, category])
+  }, [idTours, nameTours, category, tourSearch])
 
   const categories = [
     { label: 'All Categories', value: '' },
@@ -433,8 +446,9 @@ const CountryToursPage = ({ countrySlug }) => {
   return (
     <div style={{ minHeight: '100vh', background: '#eaf7ff', fontFamily: FONT }}>
       <SubdomainNav label={countryName} showCountryTabs countrySlug={countrySlug} activeTab="/tours" />
-      <section style={{ padding: '120px 24px 48px', background: 'linear-gradient(135deg, #0c1f32 0%, #0369a1 100%)', color: 'white' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+      <section style={{ padding: '120px 24px 48px', position: 'relative', overflow: 'hidden', backgroundImage: 'url("/images/tours page.jpg")', backgroundSize: 'cover', backgroundPosition: 'center', color: 'white' }}>
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,31,50,0.82), rgba(3,105,161,0.48))' }} />
+        <div style={{ maxWidth: '1100px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           <div style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#bae6fd', marginBottom: '14px' }}>Forever Young Tours · {countryName}</div>
           <h1 style={{ margin: 0, fontSize: 'clamp(2.3rem, 5vw, 4rem)', fontWeight: 900 }}>Tours in {countryName}</h1>
           <p style={{ margin: '14px 0 0', maxWidth: '700px', fontSize: '1.02rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.86)' }}>
@@ -442,8 +456,15 @@ const CountryToursPage = ({ countrySlug }) => {
           </p>
         </div>
       </section>
-      <section style={{ padding: '56px 24px 90px' }}>
+      <section style={{ padding: '40px 24px 90px' }}>
         <div className="country-tours-layout" style={{ maxWidth: '1180px', margin: '0 auto' }}>
+          <div className="country-tour-search" style={{ gridColumn: '1 / -1' }}>
+            <label htmlFor="country-tour-search" style={{ display: 'block', marginBottom: '8px', color: '#10243a', fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Search tours in {countryName}</label>
+            <div style={{ position: 'relative' }}>
+              <Search size={18} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
+              <input id="country-tour-search" type="search" value={tourSearch} onChange={event => setTourSearch(event.target.value)} placeholder={`Search ${countryName} tours...`} style={{ width: '100%', boxSizing: 'border-box', padding: '15px 18px 15px 46px', border: '1px solid #cbd5e1', borderRadius: '14px', background: '#fff', color: '#10243a', fontFamily: FONT, fontSize: '1rem', outline: 'none', boxShadow: '0 4px 16px rgba(15,23,42,0.06)' }} />
+            </div>
+          </div>
           <aside className="country-tours-filters" style={{ background: '#fff', border: '1px solid #dbe7f0', borderRadius: '18px', padding: '22px 18px', alignSelf: 'start' }}>
             <h2 style={{ margin: '0 0 22px', fontSize: '1rem', color: '#10243a' }}>Filters</h2>
             <p style={{ margin: '0 0 10px', fontSize: '0.7rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#94a3b8' }}>Category</p>
