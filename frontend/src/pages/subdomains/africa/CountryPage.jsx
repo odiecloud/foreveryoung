@@ -2331,7 +2331,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
             </button>
 
             <Link
-              to={`/tours/all?country=${encodeURIComponent(countryName)}`}
+              to={`/subdomains/country/${countrySlug}/tours`}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
