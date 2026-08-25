@@ -235,6 +235,7 @@ const SubdomainNav = ({ label, showBackButton = false, showCountryTabs = false, 
           .sn-country-icon { display: none !important; }
           .sn-mobile-nav { grid-template-columns: 1fr auto !important; }
           .sn-country-nav { grid-template-columns: 1fr auto auto !important; }
+          .sn-region-nav { grid-template-columns: auto 1fr auto !important; }
           .sn-mobile-menu-button { display: inline-flex; }
           .sn-mobile-overlay {
             position: fixed;
@@ -356,7 +357,7 @@ const SubdomainNav = ({ label, showBackButton = false, showCountryTabs = false, 
           </div>
         </>
       )}
-      <nav className={`sn-mobile-nav${showCountryTabs ? ' sn-country-nav' : ''}`} style={{
+      <nav className={`sn-mobile-nav${showCountryTabs ? ' sn-country-nav' : ' sn-region-nav'}`} style={{
         '--sn-text-color': isScrolled ? '#111827' : '#ffffff',
         '--sn-muted-text': isScrolled ? '#111827' : '#ffffff',
         '--sn-hover-color': isScrolled ? '#0284c7' : '#ffffff',
@@ -367,7 +368,7 @@ const SubdomainNav = ({ label, showBackButton = false, showCountryTabs = false, 
         position: 'fixed', top: 0, left: 0, right: 0, zIndex: languageMenuOpen && showCountryTabs ? 1105 : 1000,
         height: '72px',
         display: 'grid',
-        gridTemplateColumns: '1fr auto 1fr',
+        gridTemplateColumns: showCountryTabs ? '1fr auto 1fr' : 'auto 1fr auto',
         alignItems: 'center',
         padding: '0 clamp(14px, 4vw, 44px)',
         fontFamily: FONT,

@@ -573,7 +573,7 @@ const ContinentPage = ({
                 <div className="tours-search-stat"><strong translate="no">195+</strong><span>Countries</span></div>
                 <div className="tours-search-stat"><strong translate="no">7</strong><span>Continents</span></div>
                 <div className="tours-search-stat"><strong translate="no">25+</strong><span>Destination Types</span></div>
-                <div className="tours-search-stat tailor-made-stat"><strong>Tailor Made</strong><span>Just for You</span></div>
+                <div className="tours-search-stat tailor-made-stat"><strong>Made</strong><span>Just for You</span></div>
               </div>
             </div>
           </div>
