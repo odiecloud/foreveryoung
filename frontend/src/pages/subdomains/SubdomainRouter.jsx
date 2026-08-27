@@ -35,7 +35,7 @@ const COUNTRY_NAME_MAP = {
   'discover-st': 'São Tomé and Príncipe',
   // Middle East
   'discover-ae': 'United Arab Emirates', 'discover-sa': 'Saudi Arabia',
-  'discover-jo': 'Jordan',       'discover-om': 'Oman',          'discover-qa': 'Qatar',
+  'discover-jor': 'Jordan',       'discover-om': 'Oman',          'discover-qa': 'Qatar',
   'discover-il': 'Israel',       'discover-lb': 'Lebanon',
   // South Asia
   'discover-in': 'India',        'discover-np': 'Nepal',         'discover-lk': 'Sri Lanka',

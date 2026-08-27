@@ -53,6 +53,28 @@ const sanitizeTourPayload = (payload: any) => {
   return sanitized;
 };
 
+const assignCountryFromTourCode = async (payload: any) => {
+  if (payload.countryId || !/^JOR(?:-|$)/i.test(payload.tourCode || payload.slug || '')) return payload;
+
+  const jordan = await prisma.country.findFirst({
+    where: {
+      OR: [
+        { countryCode: { equals: 'JOR', mode: 'insensitive' } },
+        { name: { equals: 'Jordan', mode: 'insensitive' } },
+      ],
+    },
+    select: { id: true, regionId: true, name: true },
+  });
+
+  if (!jordan) return payload;
+  return {
+    ...payload,
+    countryId: jordan.id,
+    regionId: payload.regionId || jordan.regionId,
+    destinationCountry: payload.destinationCountry || jordan.name,
+  };
+};
+
 export const getTours = async (req: Request, res: Response) => {
   const status = req.query.status as string | undefined;
   const limit = Number(req.query.limit ?? 100);
@@ -117,13 +139,14 @@ export const getToursByRegion = async (req: Request, res: Response) => {
 
 export const getToursByDestinationCountry = async (req: Request, res: Response) => {
   const countryName = normalizeString(req.params.countryName);
+  const searchNames = countryName === 'jordan' ? ['jordan', 'jor'] : [countryName];
   const tours = await prisma.tour.findMany({
     where: {
       status: "active",
-      OR: [
-        { destinationCountry: { contains: countryName, mode: 'insensitive' } },
-        { destination: { contains: countryName, mode: 'insensitive' } },
-      ],
+      OR: searchNames.flatMap((name) => [
+        { destinationCountry: { contains: name, mode: 'insensitive' } },
+        { destination: { contains: name, mode: 'insensitive' } },
+      ]),
     },
     take: 500,
   });
@@ -195,14 +218,14 @@ export const searchTours = async (req: Request, res: Response) => {
 };
 
 export const createTour = async (req: Request, res: Response) => {
-  const payload = sanitizeTourPayload(req.body);
+  const payload = await assignCountryFromTourCode(sanitizeTourPayload(req.body));
   const created = await prisma.tour.create({ data: { ...payload, createdAt: new Date(), updatedAt: new Date() } as any });
   res.json(created);
 };
 
 export const updateTour = async (req: Request, res: Response) => {
   const id = req.params.id;
-  const payload = sanitizeTourPayload(req.body);
+  const payload = await assignCountryFromTourCode(sanitizeTourPayload(req.body));
   const updated = await prisma.tour.update({ where: { id }, data: { ...payload, updatedAt: new Date() } as any });
   res.json(updated);
 };

@@ -40,6 +40,7 @@ const VISIT_SLUG_COUNTRY_NAME: Record<string, string> = {
   'visit-eg': 'Egypt',
   'visit-ug': 'Uganda',
   'visit-ng': 'Nigeria',
+  'visit-jor': 'Jordan',
 };
 
 export const getCountryBySlug = async (req: Request, res: Response) => {

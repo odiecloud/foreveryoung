@@ -5,6 +5,7 @@ import Footer from '../../components/Footer'
 import SubdomainNav from './SubdomainNav'
 import { useRegionBySlug, useCountriesByRegion, useToursByRegionWithFallback } from '../../hooks/useApi'
 import useReveal from '../../hooks/useReveal'
+import { CONTINENT_COUNTRIES } from '../../data/continentCountries'
 
 const FONT = "'Inter', system-ui, sans-serif"
 
@@ -30,7 +31,7 @@ const NAVBAR_CONTINENTS = [
   { label: 'South America', slug: 'south-america' },
 ]
 
-const AVAILABLE_COUNTRIES = new Set(['Rwanda', 'United States', 'Canada'])
+const AVAILABLE_COUNTRIES = new Set(['Rwanda', 'United States', 'Canada', 'Jordan'])
 
 const SUBREGION_COUNTRIES = {
   'East Africa': ['Rwanda', 'Kenya', 'Tanzania', 'Uganda'],
@@ -126,7 +127,7 @@ const ContinentPage = ({
   // Derive country names from staticCountries if not explicitly provided
   const resolvedCountryNames = countryNames.length > 0
     ? countryNames
-    : staticCountries.map(c => c.name)
+    : CONTINENT_COUNTRIES[regionSlug] || staticCountries.map(c => c.name)
 
   const heroCountryList = useMemo(() => resolvedCountryNames, [resolvedCountryNames])
 
@@ -647,7 +648,7 @@ const ContinentPage = ({
                   'São Tomé and Príncipe': 'discover-st',
                   // Middle East
                   'United Arab Emirates': 'discover-ae', 'Saudi Arabia': 'discover-sa',
-                  'Jordan': 'discover-jo', 'Oman': 'discover-om', 'Qatar': 'discover-qa',
+                  'Jordan': 'discover-jor', 'Oman': 'discover-om', 'Qatar': 'discover-qa',
                   'Israel': 'discover-il', 'Lebanon': 'discover-lb',
                   // South Asia
                   'India': 'discover-in', 'Nepal': 'discover-np', 'Sri Lanka': 'discover-lk',
