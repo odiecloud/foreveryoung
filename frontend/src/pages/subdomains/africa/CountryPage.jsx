@@ -160,11 +160,6 @@ const COUNTRY_HOTELS_BY_COUNTRY = {
     { id: 11, name: 'The Pinnacle Kigali', description: "A premium boutique lodge combining luxury accommodation with authentic Rwandan hospitality, offering stunning views, exceptional cuisine, and curated experiences that celebrate the country's rich culture and natural beauty.", image: '/images/the pinnaclei.jpg' },
     { id: 10, name: "One&Only Gorilla's Nest", description: "An ultra-luxury wilderness retreat near Volcanoes National Park, offering exclusive gorilla trekking experiences, world-class hospitality, gourmet dining, and unparalleled immersion in Rwanda's pristine nature.", image: '/images/One&Only Gorilla\'s Nest.jpg' },
     { id: 9, name: 'Hôtel des Mille Collines', description: 'A landmark Kigali hotel known for its iconic history, refined hospitality, and elegant rooms that combine comfort with timeless character.', image: '/images/swimming-pool-facade.jpg' },
-    { id: 3, name: 'Kivu Cleo Hotel', description: 'A refined lakeside stay offering peaceful views over Lake Kivu, relaxed luxury, and a calm atmosphere ideal for unwinding after days of adventure.', image: '/images/cleo-lake-kivu-hotel.jpg' },
-    { id: 4, name: 'Kivu Serena Hotel (Lake Kivu)', description: "A stylish lakeside retreat combining panoramic lake views, warm hospitality, and easy access to Rwanda's scenic western region and outdoor activities.", image: '/images/kivu serena.jpg' },
-    { id: 5, name: 'Akagera Game Lodge', description: "A classic safari lodge with unforgettable views, comfortable suites, and a front-row seat to Rwanda's dramatic wildlife and savannah landscapes.", image: '/images/Bisate-Lodge-1.jpeg' },
-    { id: 6, name: 'Kigali Serena Hotel', description: 'Luxury accommodation in the heart of the capital with elegant rooms, inspiring dining, and premium facilities for both business and leisure travelers.', image: '/images/serena.jpg' },
-    { id: 7, name: 'Onomo Hotel Kigali', description: 'A modern, comfortably stylish stay offering excellent value, contemporary design, and a central location for exploring Kigali’s business and cultural highlights.', image: '/images/onomo-hotel-kigali.jpg' },
     { id: 8, name: 'Four Points by Sheraton Kigali', description: 'A polished city retreat with intuitive service, comfortable rooms, and a convenient base for meetings, shopping, and cultural discovery.', image: '/images/hotel-exterior-daytime.jpg' },
   ],
   'visit-ca': [
@@ -250,7 +245,7 @@ const COUNTRY_VENUES = {
 }
 
 export const CountryTabPage = ({ countrySlug, tab }) => {
-  if (tab === 'tours') return <CountryToursPage countrySlug={countrySlug} />
+  if (tab === 'tours' || tab === 'destinations') return <CountryToursPage countrySlug={countrySlug} />
 
   const dataSlug = countrySlug.startsWith('discover-') ? `visit-${countrySlug.slice('discover-'.length)}` : countrySlug
   const country = useCountryBySlug(COUNTRY_DB_SLUG_MAP[dataSlug] || dataSlug)
@@ -449,30 +444,30 @@ const CountryToursPage = ({ countrySlug }) => {
   ]
 
   const setCategory = (value) => {
-    const path = `/subdomains/country/${countrySlug}/tours`
+    const path = `/subdomains/country/${countrySlug}/destinations`
     navigate(value ? `${path}?category=${encodeURIComponent(value)}` : path)
   }
 
   return (
     <div style={{ minHeight: '100vh', background: '#eaf7ff', fontFamily: FONT }}>
-      <SubdomainNav label={countryName} showCountryTabs countrySlug={countrySlug} activeTab="/tours" />
+      <SubdomainNav label={countryName} showCountryTabs countrySlug={countrySlug} activeTab="/destinations" />
       <section style={{ padding: '120px 24px 48px', position: 'relative', overflow: 'hidden', backgroundImage: 'url("/images/tours page.jpg")', backgroundSize: 'cover', backgroundPosition: 'center', color: 'white' }}>
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,31,50,0.82), rgba(3,105,161,0.48))' }} />
         <div style={{ maxWidth: '1100px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           <div style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#bae6fd', marginBottom: '14px' }}>Forever Young Tours · {countryName}</div>
-          <h1 style={{ margin: 0, fontSize: 'clamp(2.3rem, 5vw, 4rem)', fontWeight: 900 }}>Tours in {countryName}</h1>
+          <h1 style={{ margin: 0, fontSize: 'clamp(2.3rem, 5vw, 4rem)', fontWeight: 900 }}>Destinations in {countryName}</h1>
           <p style={{ margin: '14px 0 0', maxWidth: '700px', fontSize: '1.02rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.86)' }}>
-            {category ? `Explore ${category.replaceAll('_', ' ')} in ${countryName}.` : `Explore every available tour in ${countryName}.`}
+            {category ? `Explore ${category.replaceAll('_', ' ')} in ${countryName}.` : `Explore every available destination in ${countryName}.`}
           </p>
         </div>
       </section>
       <section style={{ padding: '40px 24px 90px' }}>
         <div className="country-tours-layout" style={{ maxWidth: '1180px', margin: '0 auto' }}>
           <div className="country-tour-search" style={{ gridColumn: '1 / -1' }}>
-            <label htmlFor="country-tour-search" style={{ display: 'block', marginBottom: '8px', color: '#10243a', fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Search tours in {countryName}</label>
+            <label htmlFor="country-tour-search" style={{ display: 'block', marginBottom: '8px', color: '#10243a', fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Search destinations in {countryName}</label>
             <div style={{ position: 'relative' }}>
               <Search size={18} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
-              <input id="country-tour-search" type="search" value={tourSearch} onChange={event => setTourSearch(event.target.value)} placeholder={`Search ${countryName} tours...`} style={{ width: '100%', boxSizing: 'border-box', padding: '15px 18px 15px 46px', border: '1px solid #cbd5e1', borderRadius: '14px', background: '#fff', color: '#10243a', fontFamily: FONT, fontSize: '1rem', outline: 'none', boxShadow: '0 4px 16px rgba(15,23,42,0.06)' }} />
+              <input id="country-tour-search" type="search" value={tourSearch} onChange={event => setTourSearch(event.target.value)} placeholder={`Search ${countryName} destinations...`} style={{ width: '100%', boxSizing: 'border-box', padding: '15px 18px 15px 46px', border: '1px solid #cbd5e1', borderRadius: '14px', background: '#fff', color: '#10243a', fontFamily: FONT, fontSize: '1rem', outline: 'none', boxShadow: '0 4px 16px rgba(15,23,42,0.06)' }} />
             </div>
           </div>
           <aside className="country-tours-filters" style={{ background: '#fff', border: '1px solid #dbe7f0', borderRadius: '18px', padding: '22px 18px', alignSelf: 'start' }}>
@@ -488,7 +483,7 @@ const CountryToursPage = ({ countrySlug }) => {
           </aside>
           <div className="country-tours-results">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', color: '#64748b' }}>
-              <strong style={{ color: '#10243a' }}>{tours.length} tours</strong>
+              <strong style={{ color: '#10243a' }}>{tours.length} destinations</strong>
               <span>{category ? categories.find(item => item.value === category)?.label || category : 'All categories'}</span>
             </div>
             {tours.length > 0 ? (
@@ -497,7 +492,7 @@ const CountryToursPage = ({ countrySlug }) => {
               </div>
             ) : (
               <div style={{ background: '#fff', borderRadius: '18px', padding: '36px', color: '#0c1f32', textAlign: 'center' }}>
-                <h2 style={{ margin: 0 }}>No tours found for {countryName}.</h2>
+                <h2 style={{ margin: 0 }}>No destinations found for {countryName}.</h2>
               </div>
             )}
           </div>
@@ -517,48 +512,68 @@ const CountryToursPage = ({ countrySlug }) => {
 }
 
 // ── COMPONENT: PLACES TO VISIT SECTION ──────────────────────────
-const PlacesToVisitSection = ({ places, countryName }) => {
+const PlacesToVisitSection = ({ places, countryName, countrySlug }) => {
   return (
     <section className="reveal-section cp-section-pad" style={{ background: '#ffffff' }}>
       <style>{`
-        .places-visit-container { max-width: 1100px; margin: 0 auto; }
-        .places-visit-item { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 48px); align-items: center; margin-bottom: clamp(32px, 5vw, 56px); }
-        .places-visit-item:last-child { margin-bottom: 0; }
-        .places-visit-item.right { grid-template-columns: 1fr 1fr; }
-        .places-visit-item.right .places-visit-image { order: 2; }
-        .places-visit-item.right .places-visit-content { order: 1; }
-        .places-visit-image { overflow: hidden; border-radius: 20px; box-shadow: 0 12px 40px rgba(15,23,42,0.15); }
-        .places-visit-image img { width: 100%; height: 400px; object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.22,1,0.36,1); }
-        .places-visit-item:hover .places-visit-image img { transform: scale(1.05); }
-        .places-visit-content { padding: clamp(16px, 3vw, 24px); }
-        .places-visit-title { font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 900; color: #0c1f32; margin-bottom: 16px; line-height: 1.2; font-family: 'Inter', system-ui, sans-serif; }
-        .places-visit-desc { font-size: clamp(0.9rem, 1.5vw, 1.05rem); color: #475569; line-height: 1.8; font-family: 'Inter', system-ui, sans-serif; }
+        .places-visit-container { width: 100%; margin: 0; }
+        .places-visit-heading { max-width: 1100px; margin: 0 auto clamp(32px, 5vw, 48px); padding: 0 24px; text-align: center; }
+        .places-visit-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100vw; margin-left: 50%; transform: translateX(-50%); }
+        .places-visit-tile { display: block; min-width: 0; color: #0c1f32; text-decoration: none; background: white; }
+        .places-visit-tile-copy { min-height: 112px; padding: 18px 16px 14px; text-align: center; }
+        .places-visit-tile-kicker { display: block; margin-bottom: 8px; color: #1e293b; font-size: 0.72rem; font-family: ${FONT}; }
+        .places-visit-tile-title { margin: 0; font-size: clamp(1.05rem, 1.8vw, 1.45rem); font-weight: 400; line-height: 1.2; font-family: 'Inter', system-ui, sans-serif; }
+        .places-visit-tile-image { width: 100%; height: clamp(210px, 24vw, 330px); overflow: hidden; }
+        .places-visit-tile-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
+        .places-visit-tile:hover .places-visit-tile-image img { transform: scale(1.04); }
+        .places-visit-feature { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(24px, 5vw, 64px); align-items: center; margin-bottom: 28px; }
+        .places-visit-image { overflow: hidden; border-radius: 4px; box-shadow: 0 12px 40px rgba(15,23,42,0.15); }
+        .places-visit-image img { width: 100%; height: 380px; object-fit: cover; display: block; }
+        .places-visit-content { padding: clamp(8px, 2vw, 20px) 0; }
+        .places-visit-title { font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 900; color: #0c1f32; margin: 0 0 16px; line-height: 1.2; font-family: 'Inter', system-ui, sans-serif; }
+        .places-visit-desc { font-size: clamp(0.9rem, 1.5vw, 1.05rem); color: #475569; line-height: 1.8; font-family: 'Inter', system-ui, sans-serif; margin: 0; }
+        .places-visit-actions { display: flex; align-items: center; gap: 10px; margin-top: 24px; }
+        .places-visit-nav { width: 38px; height: 38px; border: 1px solid #cbd5e1; background: white; color: #0c1f32; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 50%; }
+        .places-visit-nav:disabled { opacity: 0.35; cursor: not-allowed; }
+        .places-visit-explore { display: inline-flex; align-items: center; gap: 7px; padding: 11px 18px; margin-top: 24px; background: #17243b; color: white; text-decoration: none; border-radius: 4px; font-weight: 800; font-size: 0.84rem; }
+        .culture-feature-image { animation: culture-image-in 0.45s ease both; }
+        @keyframes culture-image-in { from { opacity: 0.35; transform: scale(1.02); } to { opacity: 1; transform: scale(1); } }
         @media (max-width: 768px) {
-          .places-visit-item { grid-template-columns: 1fr; gap: 20px; }
-          .places-visit-item.right .places-visit-image { order: 1; }
-          .places-visit-item.right .places-visit-content { order: 2; }
-          .places-visit-content { padding: 0; }
-          .places-visit-image img { height: 300px; }
+          .places-visit-feature { grid-template-columns: 1fr; gap: 20px; }
+          .places-visit-image img { height: 270px; }
+          .places-visit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .places-visit-tile-copy { min-height: 92px; padding: 14px 8px 10px; }
+          .places-visit-tile-image { height: 220px; }
         }
+        @media (max-width: 480px) { .places-visit-tile-image { height: 170px; } .places-visit-tile-title { font-size: 0.95rem; } }
       `}</style>
       <div className="places-visit-container">
-        <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(32px, 5vw, 48px)' }}>
+        <div className="reveal-item places-visit-heading">
           <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#dbeafe', color: '#1d4ed8', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px', fontFamily: FONT }}>Explore & Discover</span>
           <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '16px', fontFamily: FONT }}>Top Destinations in {countryName}</h2>
           <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '640px', margin: '0 auto', lineHeight: 1.72, fontFamily: FONT }}>Discover {countryName}'s most iconic destinations.</p>
         </div>
-
-        {places.map((place) => (
-          <div key={place.id} className={`reveal-item places-visit-item ${place.position === 'right' ? 'right' : ''}`}>
-            <div className="places-visit-image">
-              <img src={place.image} alt={place.name} loading="lazy" />
-            </div>
-            <div className="places-visit-content">
-              <h3 className="places-visit-title">{place.name}</h3>
-              <p className="places-visit-desc">{place.description}</p>
-            </div>
+        <div className="reveal-item places-visit-feature">
+          <div className="places-visit-content">
+            <h3 className="places-visit-title">{places[0].name}</h3>
+            <p className="places-visit-desc">{places[0].description}</p>
+            <Link className="places-visit-explore" to={`/subdomains/country/${countrySlug}/destinations`}>Explore <ArrowRight size={14} /></Link>
           </div>
-        ))}
+          <div className="places-visit-image">
+            <img src={places[0].image} alt={places[0].name} loading="lazy" />
+          </div>
+        </div>
+        <div className="places-visit-grid" aria-label="Top destinations">
+          {places.slice(1, 5).map((place) => (
+            <Link key={place.id} className="places-visit-tile" to={`/subdomains/country/${countrySlug}/destinations`}>
+              <div className="places-visit-tile-copy">
+                <span className="places-visit-tile-kicker">{place.position === 'right' ? 'Other' : 'National Parks'}</span>
+                <h3 className="places-visit-tile-title">{place.name}</h3>
+              </div>
+              <div className="places-visit-tile-image"><img src={place.image} alt={place.name} loading="lazy" /></div>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -747,6 +762,111 @@ const HotelsSection = ({ hotels, countryName }) => {
   )
 }
 
+const CountryInfoCarousel = ({ items, countryName }) => {
+  const [startIndex, setStartIndex] = useState(0)
+  const [visibleCount, setVisibleCount] = useState(4)
+
+  useEffect(() => {
+    const update = () => setVisibleCount(window.innerWidth < 640 ? 1 : window.innerWidth < 980 ? 2 : 4)
+    update()
+    window.addEventListener('resize', update)
+    return () => window.removeEventListener('resize', update)
+  }, [])
+
+  const maxStart = Math.max(0, items.length - visibleCount)
+  useEffect(() => setStartIndex(index => Math.min(index, maxStart)), [maxStart])
+
+  return (
+    <section className="reveal-section cp-section-pad country-info-section" style={{ background: '#ffffff' }}>
+      <style>{`
+        .country-info-wrap { max-width: 1180px; margin: 0 auto; }
+        .country-info-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+        .country-info-header h2 { margin: 0; color: #0c1f32; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; letter-spacing: -0.04em; font-family: ${FONT}; }
+        .country-info-controls { display: flex; gap: 10px; flex-shrink: 0; }
+        .country-info-control { width: 42px; height: 34px; border: 1px solid #cbd5e1; border-radius: 18px; background: white; color: #0c1f32; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+        .country-info-control:disabled { opacity: 0.35; cursor: not-allowed; }
+        .country-info-viewport { overflow: hidden; }
+        .country-info-track { display: flex; gap: 18px; transition: transform 0.45s ease; }
+        .country-info-card { position: relative; flex: 0 0 calc((100% - 54px) / 4); height: 330px; overflow: hidden; border: 1px solid #e2e8f0; border-radius: 12px; background: white; box-shadow: 0 5px 18px rgba(15,23,42,0.08); }
+        .country-info-card img { width: 100%; height: 270px; object-fit: cover; display: block; }
+        .country-info-card-title { display: flex; align-items: center; min-height: 60px; padding: 0 16px; color: #0c1f32; font-size: 1.05rem; font-weight: 800; font-family: ${FONT}; }
+        .country-info-card-description { position: absolute; inset: 0 0 60px; z-index: 3; display: flex; align-items: flex-end; padding: 48px 16px 16px; color: white; background: linear-gradient(transparent, rgba(12,31,50,0.94)); font-size: 0.82rem; line-height: 1.55; font-family: ${FONT}; opacity: 0; transform: translateY(16px); transition: opacity 0.25s ease, transform 0.25s ease; }
+        .country-info-card:hover .country-info-card-description, .country-info-card:focus-within .country-info-card-description { opacity: 1; transform: translateY(0); }
+        @media (max-width: 979px) { .country-info-card { flex-basis: calc((100% - 18px) / 2); } }
+        @media (max-width: 639px) { .country-info-header { align-items: center; } .country-info-card { flex-basis: 100%; height: 300px; } }
+      `}</style>
+      <div className="country-info-wrap">
+        <div className="country-info-header">
+          <h2>Plan Your Journey to {countryName}</h2>
+          <div className="country-info-controls">
+            <button className="country-info-control" type="button" onClick={() => setStartIndex(index => Math.max(0, index - 1))} disabled={startIndex === 0} aria-label="Previous travel information"><ChevronLeft size={18} /></button>
+            <button className="country-info-control" type="button" onClick={() => setStartIndex(index => Math.min(maxStart, index + 1))} disabled={startIndex >= maxStart} aria-label="Next travel information"><ChevronRight size={18} /></button>
+          </div>
+        </div>
+        <div className="country-info-viewport">
+          <div className="country-info-track" style={{ transform: `translateX(calc(-${startIndex} * ((${100 / visibleCount}% ) + 18px)))` }}>
+            {items.map(item => (
+              <article key={item.title} className="country-info-card" tabIndex="0">
+                <img src={item.image} alt={item.title} loading="lazy" />
+                <div className="country-info-card-title">{item.title}</div>
+                <div className="country-info-card-description">{item.info}</div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const TasteCarousel = ({ dishes, countryName, getImage }) => {
+  const [startIndex, setStartIndex] = useState(0)
+  const visibleDishes = dishes.slice(startIndex, startIndex + 4)
+  const maxStart = Math.max(0, dishes.length - 4)
+
+  return (
+    <section className="reveal-section cp-section-pad taste-section" style={{ background: '#ffffff' }}>
+      <style>{`
+        .taste-wrap { max-width: 1240px; margin: 0 auto; }
+        .taste-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+        .taste-header h2 { margin: 0; color: #0c1f32; font-size: clamp(1.9rem, 4vw, 3.2rem); font-weight: 900; letter-spacing: -0.045em; font-family: ${FONT}; }
+        .taste-controls { display: flex; align-items: center; gap: 10px; }
+        .taste-control { width: 44px; height: 34px; border: 1px solid #cbd5e1; border-radius: 18px; background: white; color: #0c1f32; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+        .taste-control:disabled { opacity: 0.35; cursor: not-allowed; }
+        .taste-count { color: #475569; font: 0.72rem ${FONT}; white-space: nowrap; }
+        .taste-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 18px; }
+        .taste-card { min-width: 0; overflow: hidden; border: 1px solid #e2e8f0; border-radius: 12px; background: white; box-shadow: 0 5px 18px rgba(15,23,42,0.08); }
+        .taste-image { height: 310px; overflow: hidden; background: #e2e8f0; }
+        .taste-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform 0.35s ease; }
+        .taste-card:hover .taste-image img { transform: scale(1.04); }
+        .taste-card h3 { margin: 12px 10px 0; color: #0c1f32; font-size: 1.02rem; font-weight: 900; font-family: ${FONT}; }
+        .taste-card p { margin: 7px 10px 0; color: #64748b; font-size: 0.8rem; line-height: 1.55; font-family: ${FONT}; }
+        @media (max-width: 800px) { .taste-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .taste-image { height: 250px; } }
+        @media (max-width: 500px) { .taste-header { align-items: flex-start; flex-direction: column; } .taste-grid { grid-template-columns: 1fr; } .taste-image { height: 280px; } }
+      `}</style>
+      <div className="taste-wrap">
+        <div className="taste-header">
+          <h2>Taste of {countryName}</h2>
+          <div className="taste-controls">
+            <button className="taste-control" type="button" onClick={() => setStartIndex(index => Math.max(0, index - 1))} disabled={startIndex === 0} aria-label="Previous dishes"><ChevronLeft size={18} /></button>
+            <span className="taste-count">{String(startIndex + 1).padStart(2, '0')} | {String(dishes.length).padStart(2, '0')}</span>
+            <button className="taste-control" type="button" onClick={() => setStartIndex(index => Math.min(maxStart, index + 1))} disabled={startIndex >= maxStart} aria-label="Next dishes"><ChevronRight size={18} /></button>
+          </div>
+        </div>
+        <div className="taste-grid">
+          {visibleDishes.map(dish => (
+            <article key={dish.name} className="taste-card">
+              <div className="taste-image"><img src={getImage(dish.name)} alt={dish.name} loading="lazy" /></div>
+              <h3>{dish.name}</h3>
+              <p>{dish.desc}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 // ── PER-COUNTRY REGIONS ──────────────────────────────────────────
 const DestinationTypeSection = ({ navigate, countrySlug, tours = [], countryName = '', isLoading = false }) => {
   const [destIdx, setDestIdx] = useState(0)
@@ -905,7 +1025,7 @@ const DestinationTypeSection = ({ navigate, countrySlug, tours = [], countryName
                   key={item.title}
                   type="button"
                   onClick={() => {
-                    navigate(`/subdomains/country/${countrySlug}/tours?category=${encodeURIComponent(item.value)}`)
+                    navigate(`/subdomains/country/${countrySlug}/destinations?category=${encodeURIComponent(item.value)}`)
                   }}
                   className="dest-type-card"
                   style={{
@@ -927,7 +1047,7 @@ const DestinationTypeSection = ({ navigate, countrySlug, tours = [], countryName
                   </div>
                   <div style={{ fontFamily: FONT, fontSize: '0.95rem', fontWeight: 800, color: 'white', lineHeight: 1.3 }}>{item.title}</div>
                   <div style={{ fontFamily: FONT, fontSize: '0.8rem', fontWeight: 600, color: 'rgba(255,255,255,0.95)', letterSpacing: '0.03em' }}>
-                  {isLoading ? '…' : `${destCounts[item.value] || 0} ${destCounts[item.value] === 1 ? 'tour' : 'tours'}`}
+                  {isLoading ? '…' : `${destCounts[item.value] || 0} ${destCounts[item.value] === 1 ? 'destination' : 'destinations'}`}
                 </div>
                 </button>
               )
@@ -965,11 +1085,11 @@ const DestinationTypeSection = ({ navigate, countrySlug, tours = [], countryName
 
 const COUNTRY_REGIONS = {
   'visit-jor': [
-    { name: 'Amman', img: '/images/middleeast.jpg', desc: 'Jordan\'s welcoming capital, where Roman ruins, lively cafés, art galleries, and traditional markets meet a modern creative scene.' },
-    { name: 'Petra', img: '/images/middleeast.jpg', desc: 'The rose-red Nabataean city carved into sandstone cliffs, with the Siq, Treasury, Monastery, and unforgettable mountain trails.' },
-    { name: 'Wadi Rum', img: '/images/middleeast.jpg', desc: 'A vast desert of red sand and sculpted granite, explored by 4x4, camel, or starlit camp beneath exceptionally clear skies.' },
-    { name: 'Dead Sea', img: '/images/middleeast.jpg', desc: 'The lowest point on Earth, known for buoyant saltwater, mineral mud, warm resorts, and wide views across the Jordan Valley.' },
-    { name: 'Aqaba', img: '/images/middleeast.jpg', desc: 'Jordan\'s Red Sea gateway with coral reefs, warm water, seafood, and relaxed coastal access to the Gulf of Aqaba.' },
+    { name: 'Amman', img: '/images/W Amman.jpg', desc: 'Jordan\'s welcoming capital, where Roman ruins, lively cafés, art galleries, and traditional markets meet a modern creative scene.' },
+    { name: 'Petra', img: '/images/Mövenpick Resort Petra.jpg', desc: 'The rose-red Nabataean city carved into sandstone cliffs, with the Siq, Treasury, Monastery, and unforgettable mountain trails.' },
+    { name: 'Wadi Rum', img: '/images/sahara.jpg', desc: 'A vast desert of red sand and sculpted granite, explored by 4x4, camel, or starlit camp beneath exceptionally clear skies.' },
+    { name: 'Dead Sea', img: '/images/Kempinski Hotel Ishtar Dead Sea.jpg', desc: 'The lowest point on Earth, known for buoyant saltwater, mineral mud, warm resorts, and wide views across the Jordan Valley.' },
+    { name: 'Aqaba', img: '/images/pacific coast.jpg', desc: 'Jordan\'s Red Sea gateway with coral reefs, warm water, seafood, and relaxed coastal access to the Gulf of Aqaba.' },
   ],
   'visit-rw': [
     { name: 'Kigali', img: '/images/Rwanda.jpg', desc: 'The vibrant capital — one of Africa\'s cleanest cities, with world-class restaurants, museums, and the powerful Kigali Genocide Memorial.' },
@@ -1709,6 +1829,22 @@ const getContentCardImage = (countrySlug, section, title) => {
         'Akabenz': '/images/pork.jpg',
       },
     },
+    'visit-jor': {
+      culture: {
+        'Nabataean Heritage': '/images/tilework.jpg',
+        'Arabic Coffee': '/images/mint.jpg',
+        'Bedouin Traditions': '/images/sahara.jpg',
+        'Jordanian Craft': '/images/heritage.jpg',
+      },
+      food: {
+        'Mansaf': '/images/meals.jpg',
+        'Falafel & Hummus': '/images/flatbread.jpg',
+        'Maklouba': '/images/tagine.jpg',
+        'Fattoush': '/images/couscous.jpg',
+        'Mint Tea': '/images/mint tea.jpg',
+        'Knafeh': '/images/pudding.jpg',
+      },
+    },
     'visit-ke': {
       culture: {
         'Maasai Warriors': '/images/massai.jpg',
@@ -2090,6 +2226,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
 
   const regions = COUNTRY_REGIONS[dataSlug] || []
   const culture = COUNTRY_CULTURE[dataSlug] || null
+  const [cultureIdx, setCultureIdx] = useState(0)
   const food = COUNTRY_FOOD[dataSlug] || null
   const climate = COUNTRY_CLIMATE[dataSlug] || null
   const travelInfo = COUNTRY_TRAVEL_INFO[dataSlug] || null
@@ -2402,7 +2539,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
             </button>
 
             <Link
-              to={`/subdomains/country/${countrySlug}/tours`}
+              to={`/subdomains/country/${countrySlug}/destinations`}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -2418,47 +2555,11 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
                 boxShadow: '0 10px 30px rgba(0,0,0,0.18)',
               }}
             >
-              See {countryName} tours
+              See {countryName} destinations
             </Link>
           </div>
         </div>
 
-        {/* Scroll indicator */}
-        <div
-          style={{
-            position: 'absolute',
-            bottom: '28px',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: '6px',
-            opacity: 0.55,
-            zIndex: 10,
-          }}
-        >
-          <span
-            style={{
-              color: 'white',
-              fontSize: '0.62rem',
-              fontWeight: 700,
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-            }}
-          >
-            Scroll
-          </span>
-
-          <div
-            style={{
-              width: '1px',
-              height: '36px',
-              background:
-                'linear-gradient(to bottom, white, transparent)',
-            }}
-          />
-        </div>
       </section>
 
      {/* ── DESTINATION TYPES ── */}
@@ -2471,23 +2572,20 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
             <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(32px, 5vw, 48px)' }}>
               <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#f3e8ff', color: '#7c3aed', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px' }}>Culture & Heritage</span>
               <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '16px', fontFamily: FONT }}>{countryName} Culture</h2>
-              <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '640px', margin: '0 auto', lineHeight: 1.72 }}>{culture.overview}</p>
+              <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '640px', margin: '0 auto', lineHeight: 1.72 }}>Discover the traditions, stories, and heritage that shape {countryName}.</p>
             </div>
-            <div className="cp-content-cards">
-              {culture.items.map((item, i) => (
-                <div key={i} className="reveal-item cp-content-card">
-                  <img
-                    src={getContentCardImage(dataSlug, 'culture', item.title)}
-                    alt={item.title}
-                    className="cp-content-card-img"
-                    loading="lazy"
-                  />
-                  <div className="cp-content-card-body">
-                    <h3 className="cp-content-card-title" style={{ fontFamily: FONT }}>{item.title}</h3>
-                    <p className="cp-content-card-text" style={{ fontFamily: FONT }}>{item.desc}</p>
-                  </div>
+            <div className="reveal-item places-visit-feature">
+              <div className="places-visit-content">
+                <h3 className="places-visit-title">{culture.items[cultureIdx].title}</h3>
+                <p className="places-visit-desc">{culture.items[cultureIdx].desc}</p>
+                <div className="places-visit-actions">
+                  <button className="places-visit-nav" type="button" onClick={() => setCultureIdx(index => Math.max(0, index - 1))} disabled={cultureIdx === 0} aria-label="Previous culture highlight"><ChevronLeft size={18} /></button>
+                  <button className="places-visit-nav" type="button" onClick={() => setCultureIdx(index => Math.min(culture.items.length - 1, index + 1))} disabled={cultureIdx === culture.items.length - 1} aria-label="Next culture highlight"><ChevronRight size={18} /></button>
                 </div>
-              ))}
+              </div>
+              <div className="places-visit-image">
+                <img key={cultureIdx} className="culture-feature-image" src={getContentCardImage(dataSlug, 'culture', culture.items[cultureIdx].title)} alt={culture.items[cultureIdx].title} loading="lazy" />
+              </div>
             </div>
           </div>
         </section>
@@ -2495,31 +2593,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
 
       {/* ── FOOD & DRINK ── */}
       {food && (
-        <section className="reveal-section cp-section-pad" style={{ background: '#ffffff' }}>
-          <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-            <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(32px, 5vw, 48px)' }}>
-              <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#fef3c7', color: '#b45309', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px' }}>Food & Drink</span>
-              <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '16px', fontFamily: FONT }}>Taste of {countryName}</h2>
-              <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '640px', margin: '0 auto', lineHeight: 1.72 }}>{food.overview}</p>
-            </div>
-            <div className="cp-content-cards">
-              {food.dishes.map((dish, i) => (
-                <div key={i} className="reveal-item cp-content-card">
-                  <img
-                    src={getContentCardImage(dataSlug, 'food', dish.name)}
-                    alt={dish.name}
-                    className="cp-content-card-img"
-                    loading="lazy"
-                  />
-                  <div className="cp-content-card-body">
-                    <h3 className="cp-content-card-title" style={{ fontFamily: FONT }}>{dish.name}</h3>
-                    <p className="cp-content-card-text" style={{ fontFamily: FONT }}>{dish.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <TasteCarousel dishes={food.dishes} countryName={countryName} getImage={title => getContentCardImage(dataSlug, 'food', title)} />
       )}
 
       {/* ── CLIMATE ── */}
@@ -2563,46 +2637,20 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
       {PLACES_BY_COUNTRY[dataSlug] && (
         <PlacesToVisitSection 
           places={PLACES_BY_COUNTRY[dataSlug]}
-          countryName={countryName} 
+          countryName={countryName}
+          countrySlug={countrySlug}
         />
       )}
 
       {/* ── TRAVEL INFORMATION ── */}
       {travelInfo && (
-        <section className="reveal-section cp-section-pad" style={{ background: '#ffffff' }}>
-          <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-            <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(32px, 5vw, 48px)' }}>
-              <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#fef3c7', color: '#d97706', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px' }}>Travel Information</span>
-              <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '10px', fontFamily: FONT }}>Plan Your Journey to {countryName}</h2>
-              <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '500px', margin: '0 auto', lineHeight: 1.65 }}>Everything you need to know before visiting {countryName}.</p>
-            </div>
-            <div className="cp-content-cards">
-              {Object.values(travelInfo).map((item, i) => {
-                const travelImgs = {
-                  'Visa': '/images/visa.jpg',
-                  'Currency': '/images/currency.jpg',
-                  'Safety': '/images/police.jpg',
-                  'Language': '/images/language.jpg',
-                  'Health': '/images/vaccinee.jpg',
-                }
-                return (
-                  <div key={i} className="reveal-item cp-content-card">
-                    <img
-                      src={travelImgs[item.title] || COUNTRY_DATA[dataSlug]?.heroImage || '/images/damian-patkowski-T-LfvX-7IVg-unsplash.jpg'}
-                      alt={item.title}
-                      className="cp-content-card-img"
-                      loading="lazy"
-                    />
-                    <div className="cp-content-card-body">
-                      <h3 className="cp-content-card-title" style={{ fontFamily: FONT }}>{item.title}</h3>
-                      <p className="cp-content-card-text" style={{ fontFamily: FONT }}>{item.info}</p>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-        </section>
+        <CountryInfoCarousel
+          countryName={countryName}
+          items={Object.values(travelInfo).map(item => ({
+            ...item,
+            image: ({ Visa: '/images/visa.jpg', Currency: '/images/currency.jpg', Safety: '/images/police.jpg', Language: '/images/language.jpg', Health: '/images/vaccinee.jpg' })[item.title] || COUNTRY_DATA[dataSlug]?.heroImage || '/images/damian-patkowski-T-LfvX-7IVg-unsplash.jpg',
+          }))}
+        />
       )}
 
       

@@ -24,7 +24,7 @@ const SubdomainNav = ({ label, showBackButton = false, showCountryTabs = false, 
   
   const countryTabs = [
     { label: 'Home', path: '/' },
-    { label: 'Tours', path: '/tours' },
+    { label: 'Destinations', path: '/destinations' },
     { label: 'Accommodations', path: '/accommodations' },
     { label: 'Venues', path: '/venues' },
   ]

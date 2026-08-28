@@ -777,7 +777,6 @@ const AllTours = () => {
             >
               {pagedTours.map(tour => {
                 const imgSrc     = resolveImage(tour)
-                const tourPrice  = tour.price ?? tour.basePrice ?? null
                 const isWishlisted = wishlist.has(tour._id)
                 const nc         = normaliseCat(tour.category)
                 const grad       = catGradient(nc)
@@ -910,20 +909,8 @@ const AllTours = () => {
                         )}
                       </div>
 
-                      {/* ── PRICE + CTA ── */}
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', marginTop: 'auto' }}>
-                        <div>
-                          {tourPrice ? (
-                            <>
-                              <span style={{ display: 'block', fontSize: '0.62rem', color: '#94a3b8', fontFamily: FONT, fontWeight: 500, lineHeight: 1, marginBottom: '2px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>from</span>
-                              <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: '1.22rem', color: '#0c1f32', lineHeight: 1, letterSpacing: '-0.02em' }}>
-                                ${tourPrice.toLocaleString()}
-                              </span>
-                            </>
-                          ) : (
-                            <span style={{ fontSize: '0.74rem', color: '#94a3b8', fontFamily: FONT, fontStyle: 'italic' }}>Price on request</span>
-                          )}
-                        </div>
+                      {/* ── CTA ── */}
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '12px', marginTop: 'auto' }}>
                         <Link
                           to={`/tour/${tour._id}`}
                           style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '10px 20px', borderRadius: '9999px', background: 'linear-gradient(135deg,#0ea5e9,#0369a1)', color: 'white', fontSize: '0.8rem', fontWeight: 700, textDecoration: 'none', fontFamily: FONT, boxShadow: '0 4px 14px rgba(14,165,233,0.32)', transition: 'transform 0.15s, box-shadow 0.15s', whiteSpace: 'nowrap' }}

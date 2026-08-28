@@ -94,6 +94,7 @@ import SouthAmerica from './pages/subdomains/south-america/SouthAmerica'
 import CentralAmerica from './pages/subdomains/central-america/CentralAmerica'
 import Oceania from './pages/subdomains/oceania/Oceania'
 import MiddleEast from './pages/subdomains/middle-east/MiddleEast'
+import Jordan from './pages/subdomains/middle-east/jordan'
 import CountryPage, { CountryTabPage } from './pages/subdomains/africa/CountryPage'
 import { getSubdomainSlug } from './utils/subdomain'
 
@@ -101,7 +102,7 @@ import { getSubdomainSlug } from './utils/subdomain'
 const GenericCountryDev = () => {
   const { countrySlug } = useParams()
   const location = useLocation()
-  const tab = location.pathname.endsWith('/tours') ? 'tours' : location.pathname.endsWith('/accommodations') ? 'accommodations' : location.pathname.endsWith('/venues') ? 'venues' : 'destinations'
+  const tab = location.pathname.endsWith('/tours') || location.pathname.endsWith('/destinations') ? 'destinations' : location.pathname.endsWith('/accommodations') ? 'accommodations' : location.pathname.endsWith('/venues') ? 'venues' : 'destinations'
   return location.pathname.endsWith('/tours') || location.pathname.endsWith('/destinations') || location.pathname.endsWith('/accommodations') || location.pathname.endsWith('/venues')
     ? <CountryTabPage countrySlug={countrySlug} tab={tab} />
     : <CountryPage countrySlug={countrySlug} />
@@ -344,6 +345,7 @@ function App() {
               <Route path="/subdomains/central-america" element={<CentralAmerica />} />
               <Route path="/subdomains/oceania" element={<Oceania />} />
               <Route path="/subdomains/middle-east" element={<MiddleEast />} />
+              <Route path="/subdomains/middle-east/jordan" element={<Jordan />} />
               {/* African country pages — path mirrors subdomain slug */}
               <Route path="/subdomains/africa/rwanda" element={<Rwanda />} />
               <Route path="/subdomains/africa/kenya" element={<Kenya />} />
@@ -359,6 +361,7 @@ function App() {
               <Route path="/subdomains/country/discover-eg" element={<Egypt />} />
               <Route path="/subdomains/country/discover-ca" element={<Canada />} />
               <Route path="/subdomains/country/discover-us" element={<UnitedStates />} />
+              <Route path="/subdomains/country/discover-jor" element={<Jordan />} />
               {/* Universal fallback for all other discover-xx country slugs (dev only) */}
               <Route path="/subdomains/country/:countrySlug" element={<GenericCountryDev />} />
               <Route path="/subdomains/country/:countrySlug/destinations" element={<GenericCountryDev />} />

@@ -103,6 +103,7 @@ const PAGE_MAP = {
   'discover-eg': lazy(() => import('./africa/egypt')),
   'discover-ca': lazy(() => import('./north-america/canada')),
   'discover-us': lazy(() => import('./north-america/usa')),
+  'discover-jor': lazy(() => import('./middle-east/jordan')),
 }
 
 const LABEL_MAP = {
