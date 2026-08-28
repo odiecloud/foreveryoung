@@ -1632,7 +1632,7 @@ const COUNTRY_TRAVEL_INFO = {
 
 const COUNTRY_DATA = {
   'visit-jor': {
-    name: 'Jordan', heroImage: '/images/middleeast.jpg',
+    name: 'Jordan', heroImage: '/images/jordan.jpg',
     description: 'A remarkable crossroads of ancient civilizations, welcoming cities, desert landscapes, and Red Sea shores, where Petra, Wadi Rum, the Dead Sea, and Amman create an unforgettable journey.',
     highlights: [
       { icon: 'globe', title: 'Petra', desc: 'Walk through the Siq to Petra\'s rose-red Treasury, then explore the Monastery and mountain trails of the Nabataean capital.' },
@@ -1831,18 +1831,18 @@ const getContentCardImage = (countrySlug, section, title) => {
     },
     'visit-jor': {
       culture: {
-        'Nabataean Heritage': '/images/tilework.jpg',
-        'Arabic Coffee': '/images/mint.jpg',
-        'Bedouin Traditions': '/images/sahara.jpg',
-        'Jordanian Craft': '/images/heritage.jpg',
+        'Nabataean Heritage': '/images/Nabataean Heritag.jpg',
+        'Arabic Coffee': '/images/Arabic Coffee.jpg',
+        'Bedouin Traditions': '/images/Bedouin Traditions.jpg',
+        'Jordanian Craft': '/images/Jordanian Craft.jpg',
       },
       food: {
-        'Mansaf': '/images/meals.jpg',
-        'Falafel & Hummus': '/images/flatbread.jpg',
-        'Maklouba': '/images/tagine.jpg',
-        'Fattoush': '/images/couscous.jpg',
-        'Mint Tea': '/images/mint tea.jpg',
-        'Knafeh': '/images/pudding.jpg',
+        'Mansaf': '/images/Mansaf.jpg',
+        'Falafel & Hummus': '/images/Falafel.jpg',
+        'Maklouba': '/images/Maklouba.jpg',
+        'Fattoush': '/images/Fattoush.jpg',
+        'Mint Tea': '/images/Mint Tea.jpg',
+        'Knafeh': '/images/Knafeh.jpg',
       },
     },
     'visit-ke': {

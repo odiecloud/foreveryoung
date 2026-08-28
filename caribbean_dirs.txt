@@ -1,0 +1,10 @@
+﻿
+
+    Directory: C:\Users\hp\OneDrive\Documents\Projects\foreveryoung\frontend\src\pages\subdomains\caribbean
+
+
+Mode                 LastWriteTime         Length Name                                                                                                                                       
+----                 -------------         ------ ----                                                                                                                                       
+-a----         8/10/2026   1:51 PM           2479 Caribbean.jsx                                                                                                                              
+
+
