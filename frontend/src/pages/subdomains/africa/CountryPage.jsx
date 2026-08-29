@@ -527,6 +527,8 @@ const PlacesToVisitSection = ({ places, countryName, countrySlug }) => {
         .places-visit-tile-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
         .places-visit-tile:hover .places-visit-tile-image img { transform: scale(1.04); }
         .places-visit-feature { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(24px, 5vw, 64px); align-items: center; margin-bottom: 28px; }
+        .culture-feature-layout .places-visit-content { order: 1; }
+        .culture-feature-layout .places-visit-image { order: 2; }
         .places-visit-image { overflow: hidden; border-radius: 4px; box-shadow: 0 12px 40px rgba(15,23,42,0.15); }
         .places-visit-image img { width: 100%; height: 380px; object-fit: cover; display: block; }
         .places-visit-content { padding: clamp(8px, 2vw, 20px) 0; }
@@ -777,37 +779,109 @@ const CountryInfoCarousel = ({ items, countryName }) => {
   useEffect(() => setStartIndex(index => Math.min(index, maxStart)), [maxStart])
 
   return (
-    <section className="reveal-section cp-section-pad country-info-section" style={{ background: '#ffffff' }}>
+    <section className="reveal-section cp-section-pad country-info-section" style={{ background: '#f3efe9' }}>
       <style>{`
-        .country-info-wrap { max-width: 1180px; margin: 0 auto; }
-        .country-info-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
-        .country-info-header h2 { margin: 0; color: #0c1f32; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; letter-spacing: -0.04em; font-family: ${FONT}; }
+        .country-info-wrap { max-width: 1280px; margin: 0 auto; }
+        .country-info-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
+        .country-info-header-text { flex: 1; min-width: 0; }
+        .country-info-header h2 { margin: 0; color: #0f1c2b; font-size: clamp(1.7rem, 2.6vw, 2.8rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.12; font-family: ${FONT}; }
+        .country-info-header-copy {
+          margin: 10px 0 0;
+          color: #587089;
+          font-size: clamp(0.88rem, 1.4vw, 1.02rem);
+          line-height: 1.7;
+          font-family: ${FONT};
+          max-width: 680px;
+        }
         .country-info-controls { display: flex; gap: 10px; flex-shrink: 0; }
-        .country-info-control { width: 42px; height: 34px; border: 1px solid #cbd5e1; border-radius: 18px; background: white; color: #0c1f32; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+        .country-info-control { width: 42px; height: 34px; border: 1px solid #d7d1c8; border-radius: 18px; background: rgba(255, 255, 255, 0.7); color: #0f1c2b; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .country-info-control:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(15, 23, 42, 0.08); }
         .country-info-control:disabled { opacity: 0.35; cursor: not-allowed; }
         .country-info-viewport { overflow: hidden; }
-        .country-info-track { display: flex; gap: 18px; transition: transform 0.45s ease; }
-        .country-info-card { position: relative; flex: 0 0 calc((100% - 54px) / 4); height: 330px; overflow: hidden; border: 1px solid #e2e8f0; border-radius: 12px; background: white; box-shadow: 0 5px 18px rgba(15,23,42,0.08); }
-        .country-info-card img { width: 100%; height: 270px; object-fit: cover; display: block; }
-        .country-info-card-title { display: flex; align-items: center; min-height: 60px; padding: 0 16px; color: #0c1f32; font-size: 1.05rem; font-weight: 800; font-family: ${FONT}; }
-        .country-info-card-description { position: absolute; inset: 0 0 60px; z-index: 3; display: flex; align-items: flex-end; padding: 48px 16px 16px; color: white; background: linear-gradient(transparent, rgba(12,31,50,0.94)); font-size: 0.82rem; line-height: 1.55; font-family: ${FONT}; opacity: 0; transform: translateY(16px); transition: opacity 0.25s ease, transform 0.25s ease; }
-        .country-info-card:hover .country-info-card-description, .country-info-card:focus-within .country-info-card-description { opacity: 1; transform: translateY(0); }
-        @media (max-width: 979px) { .country-info-card { flex-basis: calc((100% - 18px) / 2); } }
-        @media (max-width: 639px) { .country-info-header { align-items: center; } .country-info-card { flex-basis: 100%; height: 300px; } }
+        .country-info-grid {
+          display: flex;
+          align-items: stretch;
+          gap: 28px;
+          transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+          will-change: transform;
+        }
+        .country-info-card {
+          flex: 0 0 calc((100% - ((var(--cards-per-view) - 1) * 28px)) / var(--cards-per-view));
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+          min-height: 100%;
+          padding: 14px 14px 16px;
+          overflow: hidden;
+          border: 1px solid #e7e0d4;
+          border-radius: 20px;
+          background: #ffffff;
+          box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+          transition: transform 0.28s ease, box-shadow 0.28s ease;
+        }
+        .country-info-card:hover, .country-info-card:focus-within { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(15, 23, 42, 0.09); }
+        .country-info-image-wrap {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 285 / 348;
+          overflow: hidden;
+          border-radius: 16px;
+          background: #e5e7eb;
+        }
+        .country-info-card img {
+          width: 100%;
+          height: 100%;
+          display: block;
+          object-fit: cover;
+          transition: transform 0.45s ease;
+        }
+        .country-info-card:hover img, .country-info-card:focus-within img { transform: scale(1.05); }
+        .country-info-card-title {
+          margin-top: 16px;
+          color: #0f1c2b;
+          font-size: clamp(1.05rem, 0.8vw + 0.7rem, 1.35rem);
+          font-weight: 800;
+          letter-spacing: -0.03em;
+          line-height: 1.25;
+          font-family: ${FONT};
+          margin-bottom: 8px;
+        }
+        .country-info-card-description {
+          margin: 0;
+          color: #4b5563;
+          font-size: 0.82rem;
+          line-height: 1.56;
+          font-family: ${FONT};
+          display: block;
+          overflow: visible;
+        }
+        @media (max-width: 979px) {
+          .country-info-card { flex-basis: calc((100% - 28px) / 2); }
+        }
+        @media (max-width: 639px) {
+          .country-info-header { align-items: center; }
+          .country-info-card { flex-basis: 100%; }
+          .country-info-card { padding: 12px 12px 16px; }
+        }
       `}</style>
       <div className="country-info-wrap">
         <div className="country-info-header">
-          <h2>Plan Your Journey to {countryName}</h2>
+          <div className="country-info-header-text">
+            <h2>Plan Your Journey to {countryName}</h2>
+            <p className="country-info-header-copy">Explore the places, experiences, and first stops that make {countryName} unforgettable.</p>
+          </div>
           <div className="country-info-controls">
             <button className="country-info-control" type="button" onClick={() => setStartIndex(index => Math.max(0, index - 1))} disabled={startIndex === 0} aria-label="Previous travel information"><ChevronLeft size={18} /></button>
             <button className="country-info-control" type="button" onClick={() => setStartIndex(index => Math.min(maxStart, index + 1))} disabled={startIndex >= maxStart} aria-label="Next travel information"><ChevronRight size={18} /></button>
           </div>
         </div>
         <div className="country-info-viewport">
-          <div className="country-info-track" style={{ transform: `translateX(calc(-${startIndex} * ((${100 / visibleCount}% ) + 18px)))` }}>
+          <div className="country-info-grid" style={{ transform: `translateX(-${startIndex * (100 / visibleCount)}%)`, '--cards-per-view': visibleCount }}>
             {items.map(item => (
               <article key={item.title} className="country-info-card" tabIndex="0">
-                <img src={item.image} alt={item.title} loading="lazy" />
+                <div className="country-info-image-wrap">
+                  <img src={item.image} alt={item.title} loading="lazy" />
+                </div>
                 <div className="country-info-card-title">{item.title}</div>
                 <div className="country-info-card-description">{item.info}</div>
               </article>
@@ -821,46 +895,156 @@ const CountryInfoCarousel = ({ items, countryName }) => {
 
 const TasteCarousel = ({ dishes, countryName, getImage }) => {
   const [startIndex, setStartIndex] = useState(0)
-  const visibleDishes = dishes.slice(startIndex, startIndex + 4)
-  const maxStart = Math.max(0, dishes.length - 4)
+  const [viewportWidth, setViewportWidth] = useState(1280)
+
+  useEffect(() => {
+    const update = () => setViewportWidth(window.innerWidth)
+    update()
+    window.addEventListener('resize', update)
+    return () => window.removeEventListener('resize', update)
+  }, [])
+
+  const getCardWidth = index => {
+    if (viewportWidth < 480) return index % 3 === 1 ? 170 : index % 3 === 0 ? 320 : 260
+    if (viewportWidth < 768) return index % 3 === 1 ? 190 : index % 3 === 0 ? 380 : 300
+    return index % 3 === 1 ? 250 : index % 3 === 0 ? 480 : 430
+  }
+
+  const maxStart = Math.max(0, dishes.length - 3)
+  const offsetPixels = dishes.slice(0, startIndex).reduce((sum, _, index) => sum + getCardWidth(index) + 20, 0)
 
   return (
     <section className="reveal-section cp-section-pad taste-section" style={{ background: '#ffffff' }}>
       <style>{`
         .taste-wrap { max-width: 1240px; margin: 0 auto; }
-        .taste-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
-        .taste-header h2 { margin: 0; color: #0c1f32; font-size: clamp(1.9rem, 4vw, 3.2rem); font-weight: 900; letter-spacing: -0.045em; font-family: ${FONT}; }
+        .taste-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+        .taste-header-text { flex: 1; min-width: 0; }
+        .taste-header h2 { margin: 0; color: #0c1f32; font-size: clamp(1.7rem, 2.6vw, 2.8rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.12; font-family: ${FONT}; }
+        .taste-header-copy {
+          margin: 10px 0 0;
+          color: #587089;
+          font-size: clamp(0.88rem, 1.4vw, 1.02rem);
+          line-height: 1.7;
+          font-family: ${FONT};
+          max-width: 680px;
+        }
         .taste-controls { display: flex; align-items: center; gap: 10px; }
-        .taste-control { width: 44px; height: 34px; border: 1px solid #cbd5e1; border-radius: 18px; background: white; color: #0c1f32; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+        .taste-control { width: 70px; height: 35px; border: 1px solid #d4d7dc; border-radius: 999px; background: rgba(255,255,255,0.35); color: #0c1f32; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+        .taste-control:hover:not(:disabled) { transform: translateY(-1px); border-color: #b8bcc4; box-shadow: 0 8px 20px rgba(15,23,42,0.06); }
         .taste-control:disabled { opacity: 0.35; cursor: not-allowed; }
-        .taste-count { color: #475569; font: 0.72rem ${FONT}; white-space: nowrap; }
-        .taste-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 18px; }
-        .taste-card { min-width: 0; overflow: hidden; border: 1px solid #e2e8f0; border-radius: 12px; background: white; box-shadow: 0 5px 18px rgba(15,23,42,0.08); }
-        .taste-image { height: 310px; overflow: hidden; background: #e2e8f0; }
-        .taste-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform 0.35s ease; }
-        .taste-card:hover .taste-image img { transform: scale(1.04); }
-        .taste-card h3 { margin: 12px 10px 0; color: #0c1f32; font-size: 1.02rem; font-weight: 900; font-family: ${FONT}; }
-        .taste-card p { margin: 7px 10px 0; color: #64748b; font-size: 0.8rem; line-height: 1.55; font-family: ${FONT}; }
-        @media (max-width: 800px) { .taste-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .taste-image { height: 250px; } }
-        @media (max-width: 500px) { .taste-header { align-items: flex-start; flex-direction: column; } .taste-grid { grid-template-columns: 1fr; } .taste-image { height: 280px; } }
+        .taste-count { color: #475569; font: 700 0.76rem/1 ${FONT}; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+        .taste-carousel-viewport { overflow: hidden; }
+        .taste-carousel-track {
+          display: flex;
+          align-items: flex-start;
+          gap: 20px;
+          transition: transform 0.5s ease;
+          will-change: transform;
+        }
+        .taste-slide {
+          display: flex;
+          align-items: flex-start;
+          gap: 20px;
+          flex: 0 0 auto;
+        }
+        .taste-card {
+          position: relative;
+          flex: 0 0 auto;
+          overflow: hidden;
+          border-radius: 12px;
+          background: #fff;
+          box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .taste-card:hover { transform: translateY(-3px); box-shadow: 0 16px 26px rgba(15, 23, 42, 0.1); }
+        .taste-card--wide { width: 480px; height: 383px; }
+        .taste-card--tall { width: 250px; height: 430px; }
+        .taste-card--wide-short { width: 430px; height: 300px; }
+        .taste-card-image,
+        .taste-card-overlay { width: 100%; height: 100%; }
+        .taste-card-image { overflow: hidden; }
+        .taste-card-image img {
+          width: 100%;
+          height: 100%;
+          display: block;
+          object-fit: cover;
+          transition: transform 0.55s ease;
+        }
+        .taste-card:hover .taste-card-image img { transform: scale(1.18); }
+        .taste-card-overlay {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: flex-end;
+          padding: 18px 18px 14px;
+          background: linear-gradient(180deg, rgba(8,15,20,0.06) 0%, rgba(8,15,20,0.72) 100%);
+          opacity: 0;
+          transition: opacity 0.28s ease;
+        }
+        .taste-card:hover .taste-card-overlay,
+        .taste-card:focus-within .taste-card-overlay { opacity: 1; }
+        .taste-card-copy {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          color: #fff;
+          text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+        }
+        .taste-card-name {
+          margin: 0;
+          font-size: 1.05rem;
+          font-weight: 800;
+          line-height: 1.2;
+          letter-spacing: -0.02em;
+          font-family: ${FONT};
+        }
+        .taste-card-desc {
+          margin: 0;
+          font-size: 0.82rem;
+          line-height: 1.55;
+          font-family: ${FONT};
+          max-width: 28ch;
+        }
+        @media (max-width: 767px) {
+          .taste-header { align-items: flex-start; flex-direction: column; }
+          .taste-control { width: 60px; }
+          .taste-card--wide { width: 320px; height: 240px; }
+          .taste-card--wide-short { width: 280px; height: 240px; }
+          .taste-card--tall { width: 170px; height: 240px; }
+          .taste-card-overlay { padding: 14px 14px 12px; }
+          .taste-card-desc { max-width: 22ch; }
+        }
       `}</style>
       <div className="taste-wrap">
         <div className="taste-header">
-          <h2>Taste of {countryName}</h2>
+          <div className="taste-header-text">
+            <h2>Taste of {countryName}</h2>
+            <p className="taste-header-copy">Sample the local flavours, seasonal favourites, and signature dishes that define {countryName}'s culinary identity.</p>
+          </div>
           <div className="taste-controls">
             <button className="taste-control" type="button" onClick={() => setStartIndex(index => Math.max(0, index - 1))} disabled={startIndex === 0} aria-label="Previous dishes"><ChevronLeft size={18} /></button>
             <span className="taste-count">{String(startIndex + 1).padStart(2, '0')} | {String(dishes.length).padStart(2, '0')}</span>
             <button className="taste-control" type="button" onClick={() => setStartIndex(index => Math.min(maxStart, index + 1))} disabled={startIndex >= maxStart} aria-label="Next dishes"><ChevronRight size={18} /></button>
           </div>
         </div>
-        <div className="taste-grid">
-          {visibleDishes.map(dish => (
-            <article key={dish.name} className="taste-card">
-              <div className="taste-image"><img src={getImage(dish.name)} alt={dish.name} loading="lazy" /></div>
-              <h3>{dish.name}</h3>
-              <p>{dish.desc}</p>
-            </article>
-          ))}
+
+        <div className="taste-carousel-viewport">
+          <div className="taste-carousel-track" style={{ transform: `translateX(-${offsetPixels}px)` }}>
+            {dishes.map((dish, index) => {
+              const cardVariant = index % 3 === 0 ? 'wide' : index % 3 === 1 ? 'tall' : 'wide-short'
+              return (
+                <article key={`${dish.name}-${index}`} className={`taste-card taste-card--${cardVariant}`}>
+                  <div className="taste-card-image"><img src={getImage(dish.name)} alt={dish.name} loading="lazy" /></div>
+                  <div className="taste-card-overlay">
+                    <div className="taste-card-copy">
+                      <h3 className="taste-card-name">{dish.name}</h3>
+                      <p className="taste-card-desc">{dish.description || dish.desc || 'A local favourite to savour while exploring the country.'}</p>
+                    </div>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>
@@ -994,7 +1178,7 @@ const DestinationTypeSection = ({ navigate, countrySlug, tours = [], countryName
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px' }}>
         <div className="dest-type-header">
           <div className="dest-type-head-text">
-            <h2 style={{ fontFamily: FONT, fontSize: 'clamp(1.5rem,2vw,2.2rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.02em', margin: 0, textAlign: 'center' }}>Explore by Destination Type</h2>
+            <h2 style={{ fontFamily: FONT, fontSize: 'clamp(1.7rem, 2.6vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.02em', margin: 0, textAlign: 'center' }}>Explore by Destination Type</h2>
             <p style={{ maxWidth: '720px', fontFamily: FONT, color: '#475569', fontSize: '1rem', lineHeight: 1.7, margin: '10px auto 0', textAlign: 'center' }}>Find your perfect travel style from our curated categories.</p>
           </div>
           <div className="dest-nav-control">
@@ -1831,16 +2015,16 @@ const getContentCardImage = (countrySlug, section, title) => {
     },
     'visit-jor': {
       culture: {
-        'Nabataean Heritage': '/images/Nabataean Heritag.jpg',
+        'Nabataean Heritage': '/images/Nabataean Heritage.jpg',
         'Arabic Coffee': '/images/Arabic Coffee.jpg',
         'Bedouin Traditions': '/images/Bedouin Traditions.jpg',
         'Jordanian Craft': '/images/Jordanian Craft.jpg',
       },
       food: {
-        'Mansaf': '/images/Mansaf.jpg',
-        'Falafel & Hummus': '/images/Falafel.jpg',
-        'Maklouba': '/images/Maklouba.jpg',
         'Fattoush': '/images/Fattoush.jpg',
+        'Mansaf': '/images/Mansaf.jpg',
+        'Falafel & Hummus': '/images/Falafel & Hummus.jpg',
+        'Maklouba': '/images/Maklouba.jpg',
         'Mint Tea': '/images/Mint Tea.jpg',
         'Knafeh': '/images/Knafeh.jpg',
       },
@@ -2571,10 +2755,10 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
           <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
             <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(32px, 5vw, 48px)' }}>
               <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#f3e8ff', color: '#7c3aed', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px' }}>Culture & Heritage</span>
-              <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '16px', fontFamily: FONT }}>{countryName} Culture</h2>
+              <h2 style={{ fontSize: 'clamp(1.7rem, 2.6vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '16px', fontFamily: FONT }}>{countryName} Culture</h2>
               <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '640px', margin: '0 auto', lineHeight: 1.72 }}>Discover the traditions, stories, and heritage that shape {countryName}.</p>
             </div>
-            <div className="reveal-item places-visit-feature">
+            <div className="reveal-item places-visit-feature culture-feature-layout">
               <div className="places-visit-content">
                 <h3 className="places-visit-title">{culture.items[cultureIdx].title}</h3>
                 <p className="places-visit-desc">{culture.items[cultureIdx].desc}</p>
@@ -2602,7 +2786,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
           <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
             <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(32px, 5vw, 48px)' }}>
               <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#dbeafe', color: '#1d4ed8', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px' }}>Climate & Best Time</span>
-              <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '16px', fontFamily: FONT }}>When to Visit {countryName}</h2>
+              <h2 style={{ fontSize: 'clamp(1.7rem, 2.6vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '16px', fontFamily: FONT }}>When to Visit {countryName}</h2>
               <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '640px', margin: '0 auto', lineHeight: 1.72 }}>{climate.overview}</p>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '18px', marginBottom: '28px' }}>
