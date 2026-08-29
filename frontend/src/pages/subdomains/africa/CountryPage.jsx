@@ -529,11 +529,19 @@ const PlacesToVisitSection = ({ places, countryName, countrySlug }) => {
         .places-visit-feature { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(24px, 5vw, 64px); align-items: center; margin-bottom: 28px; }
         .culture-feature-layout .places-visit-content { order: 1; }
         .culture-feature-layout .places-visit-image { order: 2; }
-        .places-visit-image { overflow: hidden; border-radius: 4px; box-shadow: 0 12px 40px rgba(15,23,42,0.15); }
-        .places-visit-image img { width: 100%; height: 380px; object-fit: cover; display: block; }
+        .places-visit-image { overflow: hidden; border-radius: 22px; box-shadow: 0 12px 40px rgba(15,23,42,0.15); background: #e5e7eb; }
+        .places-visit-image img {
+          width: 100%;
+          height: 380px;
+          object-fit: cover;
+          display: block;
+          border-radius: 22px;
+          filter: saturate(1.05) contrast(1.02) brightness(0.96);
+          transform: scale(1.01);
+        }
         .places-visit-content { padding: clamp(8px, 2vw, 20px) 0; }
         .places-visit-title { font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 900; color: #0c1f32; margin: 0 0 16px; line-height: 1.2; font-family: 'Inter', system-ui, sans-serif; }
-        .places-visit-desc { font-size: clamp(0.9rem, 1.5vw, 1.05rem); color: #475569; line-height: 1.8; font-family: 'Inter', system-ui, sans-serif; margin: 0; }
+        .places-visit-desc { font-size: clamp(1rem, 1.6vw, 1.18rem); color: #475569; line-height: 1.85; font-family: 'Inter', system-ui, sans-serif; margin: 0; max-width: 42rem; }
         .places-visit-actions { display: flex; align-items: center; gap: 10px; margin-top: 24px; }
         .places-visit-nav { width: 38px; height: 38px; border: 1px solid #cbd5e1; background: white; color: #0c1f32; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 50%; }
         .places-visit-nav:disabled { opacity: 0.35; cursor: not-allowed; }
@@ -542,7 +550,8 @@ const PlacesToVisitSection = ({ places, countryName, countrySlug }) => {
         @keyframes culture-image-in { from { opacity: 0.35; transform: scale(1.02); } to { opacity: 1; transform: scale(1); } }
         @media (max-width: 768px) {
           .places-visit-feature { grid-template-columns: 1fr; gap: 20px; }
-          .places-visit-image img { height: 270px; }
+          .places-visit-image { border-radius: 18px; }
+          .places-visit-image img { height: 270px; border-radius: 18px; }
           .places-visit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
           .places-visit-tile-copy { min-height: 92px; padding: 14px 8px 10px; }
           .places-visit-tile-image { height: 220px; }
@@ -767,15 +776,29 @@ const HotelsSection = ({ hotels, countryName }) => {
 const CountryInfoCarousel = ({ items, countryName }) => {
   const [startIndex, setStartIndex] = useState(0)
   const [visibleCount, setVisibleCount] = useState(4)
+  const [viewportWidth, setViewportWidth] = useState(1280)
 
   useEffect(() => {
-    const update = () => setVisibleCount(window.innerWidth < 640 ? 1 : window.innerWidth < 980 ? 2 : 4)
+    const update = () => {
+      const nextWidth = window.innerWidth
+      setViewportWidth(nextWidth)
+      setVisibleCount(nextWidth < 640 ? 1 : nextWidth < 980 ? 2 : 4)
+    }
     update()
     window.addEventListener('resize', update)
     return () => window.removeEventListener('resize', update)
   }, [])
 
   const maxStart = Math.max(0, items.length - visibleCount)
+  const gap = 28
+  const getCardWidth = () => {
+    const availableWidth = Math.min(viewportWidth, 1280) - 48
+    if (viewportWidth < 640) return Math.max(220, availableWidth)
+    if (viewportWidth < 980) return Math.max(220, (availableWidth - gap) / 2)
+    return Math.max(220, (availableWidth - gap * (visibleCount - 1)) / visibleCount)
+  }
+  const offsetPixels = startIndex * (getCardWidth() + gap)
+
   useEffect(() => setStartIndex(index => Math.min(index, maxStart)), [maxStart])
 
   return (
@@ -806,7 +829,8 @@ const CountryInfoCarousel = ({ items, countryName }) => {
           will-change: transform;
         }
         .country-info-card {
-          flex: 0 0 calc((100% - ((var(--cards-per-view) - 1) * 28px)) / var(--cards-per-view));
+          flex: 0 0 auto;
+          width: var(--card-width);
           display: flex;
           flex-direction: column;
           height: 100%;
@@ -856,11 +880,10 @@ const CountryInfoCarousel = ({ items, countryName }) => {
           overflow: visible;
         }
         @media (max-width: 979px) {
-          .country-info-card { flex-basis: calc((100% - 28px) / 2); }
+          .country-info-header { flex-direction: column; }
         }
         @media (max-width: 639px) {
           .country-info-header { align-items: center; }
-          .country-info-card { flex-basis: 100%; }
           .country-info-card { padding: 12px 12px 16px; }
         }
       `}</style>
@@ -876,7 +899,7 @@ const CountryInfoCarousel = ({ items, countryName }) => {
           </div>
         </div>
         <div className="country-info-viewport">
-          <div className="country-info-grid" style={{ transform: `translateX(-${startIndex * (100 / visibleCount)}%)`, '--cards-per-view': visibleCount }}>
+          <div className="country-info-grid" style={{ transform: `translateX(-${offsetPixels}px)`, '--card-width': `${getCardWidth()}px` }}>
             {items.map(item => (
               <article key={item.title} className="country-info-card" tabIndex="0">
                 <div className="country-info-image-wrap">
@@ -904,13 +927,15 @@ const TasteCarousel = ({ dishes, countryName, getImage }) => {
     return () => window.removeEventListener('resize', update)
   }, [])
 
+  const visibleCount = viewportWidth < 480 ? 1 : viewportWidth < 768 ? 2 : 3
+
   const getCardWidth = index => {
-    if (viewportWidth < 480) return index % 3 === 1 ? 170 : index % 3 === 0 ? 320 : 260
-    if (viewportWidth < 768) return index % 3 === 1 ? 190 : index % 3 === 0 ? 380 : 300
+    if (viewportWidth < 480) return index % 3 === 1 ? 150 : index % 3 === 0 ? 240 : 200
+    if (viewportWidth < 768) return index % 3 === 1 ? 180 : index % 3 === 0 ? 300 : 260
     return index % 3 === 1 ? 250 : index % 3 === 0 ? 480 : 430
   }
 
-  const maxStart = Math.max(0, dishes.length - 3)
+  const maxStart = Math.max(0, dishes.length - visibleCount)
   const offsetPixels = dishes.slice(0, startIndex).reduce((sum, _, index) => sum + getCardWidth(index) + 20, 0)
 
   return (
@@ -1007,6 +1032,7 @@ const TasteCarousel = ({ dishes, countryName, getImage }) => {
         }
         @media (max-width: 767px) {
           .taste-header { align-items: flex-start; flex-direction: column; }
+          .taste-header-copy { max-width: 100%; }
           .taste-control { width: 60px; }
           .taste-card--wide { width: 320px; height: 240px; }
           .taste-card--wide-short { width: 280px; height: 240px; }
@@ -1357,21 +1383,21 @@ const COUNTRY_REGIONS = {
 // ── PER-COUNTRY CULTURE ───────────────────────────────────────────
 const COUNTRY_CULTURE = {
   'visit-jor': {
-    overview: 'Jordanian culture blends ancient Nabataean heritage, Bedouin traditions, Islamic history, and modern Arab life. Hospitality is central: sharing coffee, tea, and food is a genuine way Jordanians welcome visitors.',
+    overview: 'Jordanian culture is deeply shaped by its geographical position between desert, mountain, and river valley, creating a heritage that unites Nabataean history, Arab traditions, Bedouin hospitality, and modern urban life. Hospitality is not just a custom here — it is a social value, and a shared cup of coffee, a meal, or a conversation often becomes the first bridge between visitors and locals. The country\'s cultural identity is rooted in respect for elders, generosity to guests, and a strong sense of place that still links ancient cities like Petra to contemporary Amman life.',
     items: [
-      { emoji: '🏛️', title: 'Nabataean Heritage', desc: 'Petra and the wider kingdom preserve the engineering, trade, and stone-carving legacy of the Nabataeans.' },
-      { emoji: '☕', title: 'Arabic Coffee', desc: 'Lightly spiced Arabic coffee is served as a gesture of welcome, often alongside dates and conversation.' },
-      { emoji: '🐪', title: 'Bedouin Traditions', desc: 'Bedouin music, poetry, weaving, and desert knowledge remain living traditions, especially around Wadi Rum.' },
-      { emoji: '🧿', title: 'Jordanian Craft', desc: 'Embroidery, mosaics, ceramics, and olive-wood carving connect contemporary makers with Jordan\'s long artistic history.' },
+      { emoji: '🏛️', title: 'Nabataean Heritage', desc: 'Petra and nearby archaeological sites preserve the sophisticated engineering, trade networks, and artistic traditions of the Nabataeans, whose cities transformed the desert into a thriving crossroads of commerce and culture. Their carved facades, water systems, and urban planning still shape the image of Jordan as a land of ancient innovation and resilience. Visiting Petra is not only seeing stonework; it is stepping into one of the great cultural capitals of the ancient world.' },
+      { emoji: '☕', title: 'Arabic Coffee', desc: 'Arabic coffee, or qahwa, is more than a drink in Jordan — it is a ritual of welcome, trust, and hospitality. It is traditionally brewed with cardamom, served in small cups, and offered alongside dates or sweets to guests in homes, shops, and desert camps. This simple act reflects the deeper Jordanian value of making others feel seen, respected, and cared for from the very first moment of arrival.' },
+      { emoji: '🐪', title: 'Bedouin Traditions', desc: 'Bedouin communities have shaped Jordan\'s understanding of the desert, identity, and collective memory for centuries. Their music, poetry, storytelling, weaving, and navigational knowledge remain living traditions, especially around Wadi Rum and the eastern desert. A Bedouin camp experience reveals a culture built on generosity, simplicity, and an intimate understanding of land, weather, and community that still feels remarkably alive today.' },
+      { emoji: '🧿', title: 'Jordanian Craft', desc: 'Jordanian crafting traditions span embroidery, ceramics, glasswork, mosaics, and olive-wood carving, each reflecting regional styles passed down through families and villages. These crafts connect contemporary makers with deeper histories of trade, faith, and artistic expression across the Levant. In markets and artisan workshops, visitors can see how heritage is preserved not as a relic, but as a living practice that continues to inspire modern design, goods, and neighbourhood culture.' },
     ],
   },
   'visit-rw': {
-    overview: 'Rwanda\'s culture is defined by unity, resilience, and a deep respect for community. The concept of "Ndi Umunyarwanda" (I am Rwandan) transcends ethnic divisions and drives the nation\'s remarkable post-1994 transformation.',
+    overview: 'Rwanda\'s culture is defined by unity, resilience, and a deep respect for community, shaped by a long history of social organisation and the extraordinary strength of the country\'s post-1994 renewal. The phrase "Ndi Umunyarwanda" captures the national idea that identity is shared and collective, encouraging Rwandans to move forward together while honouring memory, dignity, and progress. This cultural ethos is visible in everything from village life and national festivals to the way public institutions, education, and local traditions continue to support healing and national pride.',
     items: [
-      { emoji: '🥁', title: 'Intore Dance', desc: 'Rwanda\'s traditional warrior dance — a powerful performance of drumming, singing, and acrobatic movement performed at national celebrations.' },
-      { emoji: '🧺', title: 'Imigongo Art', desc: 'Unique geometric cow-dung art painted in black, white, and red — a centuries-old Rwandan tradition now sold worldwide.' },
-      { emoji: '🌿', title: 'Umuganda', desc: 'Monthly community work day where all Rwandans come together to clean, build, and improve their communities — a powerful national tradition.' },
-      { emoji: '🎋', title: 'Umuganura', desc: 'Rwanda\'s national harvest festival — a celebration of gratitude, food, and cultural heritage held every August.' },
+      { emoji: '🥁', title: 'Intore Dance', desc: 'Intore dance is one of Rwanda\'s most expressive cultural traditions, combining drumming, precise choreography, and striking athletic movement to celebrate courage, discipline, and heritage. Traditionally performed at ceremonies, national celebrations, and cultural events, it reflects both the pride of the royal past and the unity of modern Rwanda. Watching the energy of the dancers is to understand how movement, music, and memory remain central to Rwandan identity.' },
+      { emoji: '🧺', title: 'Imigongo Art', desc: 'Imigongo is a uniquely Rwandan visual art form made from cow dung, ash, and natural pigments, arranged into geometric patterns that are both symbolic and deeply rooted in local storytelling. Once associated with traditional homes and ceremonial spaces, the art has been revived and celebrated on the international stage as a powerful expression of cultural continuity. It speaks to how Rwanda preserves memory through craftsmanship, turning everyday materials into enduring expressions of identity and ingenuity.' },
+      { emoji: '🌿', title: 'Umuganda', desc: 'Umuganda is one of Rwanda\'s most distinctive civic traditions — a monthly day of community service where neighbours work together on clean-up, construction, and neighbourhood improvement. More than a practical task, it is a visible demonstration of national responsibility, collective discipline, and social trust. The tradition shows how Rwanda integrates culture with governance, turning everyday cooperation into a foundation for a cleaner, stronger, and more united society.' },
+      { emoji: '🎋', title: 'Umuganura', desc: 'Umuganura, Rwanda\'s national harvest festival, is a joyful celebration of gratitude, abundance, and community ties. Families gather to honour the year\'s harvest, share food, celebrate local customs, and reflect on the values of discipline, stewardship, and togetherness. It is a vivid reminder that Rwanda\'s culture is not only about heritage; it is also about living in harmony with land, family, and future generations.' },
     ],
   },
   'visit-ke': {
@@ -1420,21 +1446,21 @@ const COUNTRY_CULTURE = {
     ],
   },
   'visit-ca': {
-    overview: 'Quebec\'s culture is a rich blend of French heritage, Indigenous traditions, and modern Canadian cosmopolitanism — centred on food, festivals, and warm hospitality.',
+    overview: 'Canada\'s culture is a layered story of Indigenous heritage, French and British traditions, immigrant communities, and distinctive regional identities. In Quebec, that heritage is particularly vivid — shaped by the language, food, and rhythms of everyday life that make the province feel both deeply rooted and distinctly cosmopolitan. From public festivals and street cafés to old stone neighborhoods and family traditions, Canadian culture is best understood as a welcoming mosaic where local pride and multicultural exchange coexist beautifully.',
     items: [
-      { title: 'Francophone Flair', desc: 'French is everywhere in Quebec — from café conversations to street signs and the joie de vivre of local culture.' },
-      { title: 'Festival City', desc: 'Montreal hosts major festivals year-round — jazz, comedy, film, and Nuit Blanche light installations in summer.' },
-      { title: 'Heritage Architecture', desc: 'Quebec City\'s Old Town is North America\'s only fortified city, with narrow streets, stone churches and European charm.' },
-      { title: 'Sugar Shack Season', desc: 'Spring means cabane à sucre feasts — maple syrup taffy, pea soup, and traditional Québécois hospitality.' },
+      { title: 'Francophone Flair', desc: 'French is not just a language in Quebec; it is part of the province\'s identity, shaping the way people greet each other, celebrate, dine, and inhabit the city. The atmosphere of Montréal and Québec City is filled with café culture, sidewalk conversations, and a sense of joie de vivre that feels distinctly European yet unmistakably local. This Francophone heritage gives the region its warm, expressive rhythm and social elegance.' },
+      { title: 'Festival City', desc: 'Montreal is known for the sheer scale and creativity of its festivals, which turn the city into a year-round cultural stage. From jazz and comedy to electronic music, film, and visual arts, these events bring together residents and visitors in a shared public celebration of creativity. The festival culture is part of daily life here, making culture feel open, social, and deeply inclusive.' },
+      { title: 'Heritage Architecture', desc: 'Québec City’s historic core is one of North America\'s most atmospheric urban spaces, with stone walls, elegant churches, cobbled streets, and architecture that feels lifted from old Europe. The city\'s heritage reflects centuries of military strategy, colonial ambition, and urban refinement, while still feeling alive and contemporary. Walking the old quarter is a full sensory experience — a history lesson told through texture, atmosphere, and layered design.' },
+      { title: 'Sugar Shack Season', desc: 'The cabane à sucre tradition is one of the most beloved expressions of Québec culture, especially in spring. Families and friends gather for maple treats, hearty meals, music, and storytelling in settings that feel both rustic and festive. Beyond the food itself, the tradition celebrates generosity, seasonal rhythm, and the pleasure of gathering around a shared table — a very Canadian and very Québécois form of hospitality.' },
     ],
   },
   'visit-us': {
-    overview: 'The United States is a cultural mosaic of music, food, festivals, and neighbourhoods — every region offers a different American story.',
+    overview: 'The United States is a cultural mosaic shaped by migration, regional identity, music, food, and public celebration. Every state offers a different version of the American story, from the jazz traditions of New Orleans and the creative energy of New York to the hospitality of the South and the outdoor culture of the West. American culture is defined not by one single tradition, but by a constant mix of languages, neighbourhoods, foods, and local rituals that make each place feel distinct while still connected to the broader national story.',
     items: [
-      { title: 'Music Capitals', desc: 'From Nashville country and New Orleans jazz to New York hip-hop, American music scenes are world-famous and endlessly creative.' },
-      { title: 'Iconic Cities', desc: 'Each city feels like its own world — New York, Los Angeles, Chicago, and New Orleans all offer unique culinary and cultural experiences.' },
-      { title: 'Regional Traditions', desc: 'Southern hospitality, New England seafood, Pacific Coast cool, and Midwestern festivals showcase America’s regional identity.' },
-      { title: 'Festivals & Holidays', desc: 'Mardi Gras, Fourth of July fireworks, state fairs, and film festivals celebrate community, creativity, and American spirit.' },
+      { title: 'Music Capitals', desc: 'American music has shaped global culture for generations, and no country has had such a powerful impact on world music scenes. Nashville turned country music into a national language of storytelling, New Orleans gave jazz its soul, Chicago defined blues, and New York became a powerhouse for hip-hop and experimental sounds. The result is a culture where music is inseparable from identity, nightlife, and community pride.' },
+      { title: 'Iconic Cities', desc: 'The United States is defined by cities that each feel like their own universe. New York brings scale, ambition, and creative intensity; Los Angeles embodies entertainment and image-making; Chicago offers a deep-rooted cultural and architectural identity; and New Orleans carries a powerful mix of music, food, and history. These urban centers create a national culture that is layered, energetic, and constantly evolving.' },
+      { title: 'Regional Traditions', desc: 'American identity is often strongest in its regional character — from Southern hospitality and barbecue culture to New England seafood traditions, Western ranching stories, and the distinctive urban pace of the Pacific Coast. These local customs give the country a kaleidoscopic cultural texture, where food, dialects, festivals, and everyday behavior vary dramatically from one place to another while remaining tied to a shared national fabric.' },
+      { title: 'Festivals & Holidays', desc: 'From Mardi Gras and Fourth of July fireworks to state fairs, film festivals, and neighbourhood parades, American culture is deeply shaped by public celebration. These traditions bring people together across backgrounds, creating moments of collective joy, civic pride, and shared memory. They also show how the U.S. values community rituals as part of everyday life, turning dates on the calendar into cultural events with huge social meaning.' },
     ],
   },
   'visit-ug': {
@@ -2225,6 +2251,13 @@ const PLACES_BY_COUNTRY = {
     { id: 3, name: 'Mole National Park', description: 'Ghana\'s largest wildlife sanctuary — elephants, antelopes, baboons, and over 300 bird species. Premier safari destination.', image: '/images/Ghana.jpg', position: 'left' },
     { id: 4, name: 'Accra', description: 'Vibrant capital city with world-class Afrobeats music scene, art galleries, and incredible street food. Pulsating urban energy.', image: '/images/Ghana.jpg', position: 'right' },
   ],
+  'visit-jor': [
+    { id: 1, name: 'Petra', description: 'An ancient Nabataean city and one of the New Seven Wonders of the World, featuring the iconic Treasury and Monastery.', image: '/images/petra.jpg', position: 'left' },
+    { id: 2, name: 'Wadi Rum', description: 'A protected desert valley with dramatic red sand dunes, towering sandstone mountains, and Bedouin desert camps.', image: '/images/wadi rum.jpg', position: 'right' },
+    { id: 3, name: 'The Dead Sea', description: 'The lowest point on Earth, where the extremely high salt content allows visitors to effortlessly float on the water\'s surface.', image: '/images/dead sea.jpg', position: 'left' },
+    { id: 4, name: 'Jerash', description: 'An ancient city containing some of the best-preserved Roman architectural ruins outside of Italy, including grand theaters and colonnaded streets.', image: '/images/jerash.jpg', position: 'right' },
+    { id: 5, name: 'Amman', description: 'The vibrant capital city, blending modern life with historic sites like the Amman Citadel and the Roman Theater.', image: '/images/amman.jpg', position: 'left' },
+  ],
   'visit-za': [
     { id: 1, name: 'Cape Town', description: 'One of the world\'s most beautiful cities — Table Mountain, Boulders Beach penguins, and Cape Winelands. Iconic destination.', image: '/images/Southafrica.jpg', position: 'left' },
     { id: 2, name: 'Kruger National Park', description: 'Africa\'s premier safari destination — 20,000 sq km of wilderness with the Big Five and 500+ bird species. World-class game viewing.', image: '/images/Southafrica.jpg', position: 'right' },
@@ -2242,12 +2275,14 @@ const PLACES_BY_COUNTRY = {
     { id: 2, name: 'Montreal', description: 'Vibrant cultural hub with French heritage, historic architecture, world-class dining, and vibrant neighborhoods. Sophisticated urban experience.', image: '/images/michael-descharles-NMkECjnU0IY-unsplash.jpg', position: 'right' },
     { id: 3, name: 'Québec City', description: 'Charming historic streets, 17th-century fortifications, and the iconic Château Frontenac. European charm in North America.', image: '/images/nathan-feyssat-tKhphNkxK00-unsplash.jpg', position: 'left' },
     { id: 4, name: 'Rocky Mountains', description: 'Banff and Lake Louise offer stunning alpine scenery, hiking, and natural beauty. Dramatic mountain landscapes.', image: '/images/matthew-fournier-ycv7guIlR9c-unsplash.jpg', position: 'right' },
+    { id: 5, name: 'Banff National Park', description: 'A breathtaking alpine destination with turquoise lakes, mountain vistas, and year-round outdoor adventures. A showcase of Canada\'s wild beauty.', image: '/images/banff national park.jpg', position: 'left' },
   ],
   'visit-us': [
     { id: 1, name: 'Grand Canyon', description: 'One of Earth\'s most awe-inspiring natural wonders — vast canyons, dramatic vistas, and world-class hiking. Unforgettable landscape.', image: '/images/leon-jl-_0aOFIW34rw-unsplash.jpg', position: 'left' },
     { id: 2, name: 'New York City', description: 'The iconic American metropolis — Times Square, Broadway, world-class museums, and legendary dining. Energy and excitement.', image: '/images/jan-folwarczny-ZXBPMnNVtlE-unsplash.jpg', position: 'right' },
     { id: 3, name: 'Yellowstone', description: 'America\'s first national park — geysers, hot springs, waterfalls, and abundant wildlife. Natural thermal wonders.', image: '/images/harrison-hargrave-Gj0jLzQLPrQ-unsplash.jpg', position: 'left' },
     { id: 4, name: 'Las Vegas', description: 'The entertainment capital — world-class shows, casinos, restaurants, and nearby natural attractions. Vegas magic and excitement.', image: '/images/julian-paefgen-uxU_jyu9e7U-unsplash.jpg', position: 'right' },
+    { id: 5, name: 'San Francisco', description: 'A cinematic city of steep streets, iconic bridges, diverse neighborhoods, and unforgettable Bay views. A must-see American classic.', image: '/images/san fransisco.jpg', position: 'left' },
   ],
   'visit-ug': [
     { id: 1, name: 'Bwindi Forest', description: 'Home to almost half the world\'s remaining mountain gorillas — a once-in-a-lifetime trekking experience. Intimate wildlife encounter.', image: '/images/uganda.jpg', position: 'left' },
