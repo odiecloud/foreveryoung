@@ -306,8 +306,8 @@ export const CountryTabPage = ({ countrySlug, tab }) => {
             <MapPin size={12} style={{ color: '#7dd3fc' }} />
             <span style={{ fontSize: '0.7rem', fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase' }}>Forever Young Tours · {countryName}</span>
           </div>
-          <h1 style={{ margin: 0, fontSize: 'clamp(2.3rem, 5vw, 4rem)', fontWeight: 900, letterSpacing: '-0.04em' }}>{heroLabel}</h1>
-          <p style={{ marginTop: '14px', maxWidth: '700px', fontSize: '1.02rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.86)' }}>{introText}</p>
+          <h1 style={{ margin: 0, fontSize: 'clamp(2.1rem, 3.6vw, 3.1rem)', fontWeight: 900, letterSpacing: '-0.04em' }}>{heroLabel}</h1>
+          <p style={{ marginTop: '14px', maxWidth: '700px', fontSize: '1rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.86)' }}>{introText}</p>
         </div>
       </section>
 
@@ -316,7 +316,7 @@ export const CountryTabPage = ({ countrySlug, tab }) => {
           <div style={{ maxWidth: '1180px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: '28px' }}>
               <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#fef3c7', color: '#b45309', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '14px' }}>Luxury Accommodations</span>
-              <h2 style={{ margin: 0, fontSize: 'clamp(1.9rem, 4vw, 3rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em' }}>Where to Stay in {countryName}</h2>
+              <h2 className="country-section-title">Where to Stay in {countryName}</h2>
             </div>
             <div className="country-hotel-rows">
               {(COUNTRY_HOTELS_BY_COUNTRY[dataSlug] || COUNTRY_HOTELS).map((item, index) => (
@@ -338,7 +338,7 @@ export const CountryTabPage = ({ countrySlug, tab }) => {
         <section style={{ padding: '48px 24px 18px', background: '#f8fafc' }}>
           <div style={{ maxWidth: '1180px', margin: '0 auto', textAlign: 'center' }}>
             <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#dbeafe', color: '#1d4ed8', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '14px' }}>Featured Venues</span>
-            <h2 style={{ margin: 0, fontSize: 'clamp(1.9rem, 4vw, 3rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em' }}>Venues in {countryName}</h2>
+            <h2 className="country-section-title">Venues in {countryName}</h2>
             <p style={{ maxWidth: '640px', margin: '14px auto 0', color: '#587089', fontSize: '1.02rem', lineHeight: 1.7 }}>Find distinctive spaces for conferences, celebrations, retreats, and unforgettable gatherings.</p>
           </div>
         </section>
@@ -455,8 +455,8 @@ const CountryToursPage = ({ countrySlug }) => {
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(12,31,50,0.82), rgba(3,105,161,0.48))' }} />
         <div style={{ maxWidth: '1100px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           <div style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#bae6fd', marginBottom: '14px' }}>Forever Young Tours · {countryName}</div>
-          <h1 style={{ margin: 0, fontSize: 'clamp(2.3rem, 5vw, 4rem)', fontWeight: 900 }}>Destinations in {countryName}</h1>
-          <p style={{ margin: '14px 0 0', maxWidth: '700px', fontSize: '1.02rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.86)' }}>
+          <h1 style={{ margin: 0, fontSize: 'clamp(2.1rem, 3.6vw, 3.1rem)', fontWeight: 900 }}>Destinations in {countryName}</h1>
+          <p style={{ margin: '14px 0 0', maxWidth: '700px', fontSize: '1rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.86)' }}>
             {category ? `Explore ${category.replaceAll('_', ' ')} in ${countryName}.` : `Explore every available destination in ${countryName}.`}
           </p>
         </div>
@@ -522,7 +522,7 @@ const PlacesToVisitSection = ({ places, countryName, countrySlug }) => {
         .places-visit-tile { display: block; min-width: 0; color: #0c1f32; text-decoration: none; background: white; }
         .places-visit-tile-copy { min-height: 112px; padding: 18px 16px 14px; text-align: center; }
         .places-visit-tile-kicker { display: block; margin-bottom: 8px; color: #1e293b; font-size: 0.72rem; font-family: ${FONT}; }
-        .places-visit-tile-title { margin: 0; font-size: clamp(1.05rem, 1.8vw, 1.45rem); font-weight: 400; line-height: 1.2; font-family: 'Inter', system-ui, sans-serif; }
+        .places-visit-tile-title { margin: 0; font-size: clamp(0.95rem, 1.5vw, 1.2rem); font-weight: 700; line-height: 1.25; font-family: 'Inter', system-ui, sans-serif; }
         .places-visit-tile-image { width: 100%; height: clamp(210px, 24vw, 330px); overflow: hidden; }
         .places-visit-tile-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
         .places-visit-tile:hover .places-visit-tile-image img { transform: scale(1.04); }
@@ -534,14 +534,15 @@ const PlacesToVisitSection = ({ places, countryName, countrySlug }) => {
           width: 100%;
           height: 380px;
           object-fit: cover;
+          object-position: center;
           display: block;
           border-radius: 22px;
-          filter: saturate(1.05) contrast(1.02) brightness(0.96);
-          transform: scale(1.01);
+          filter: none;
+          transform: none;
         }
         .places-visit-content { padding: clamp(8px, 2vw, 20px) 0; }
-        .places-visit-title { font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 900; color: #0c1f32; margin: 0 0 16px; line-height: 1.2; font-family: 'Inter', system-ui, sans-serif; }
-        .places-visit-desc { font-size: clamp(1rem, 1.6vw, 1.18rem); color: #475569; line-height: 1.85; font-family: 'Inter', system-ui, sans-serif; margin: 0; max-width: 42rem; }
+        .places-visit-title { font-size: clamp(1.32rem, 2.5vw, 1.9rem); font-weight: 900; color: #0c1f32; margin: 0 0 16px; line-height: 1.2; font-family: 'Inter', system-ui, sans-serif; }
+        .places-visit-desc { font-size: clamp(0.88rem, 1.45vw, 1rem); color: #475569; line-height: 1.75; font-family: 'Inter', system-ui, sans-serif; margin: 0; max-width: 42rem; }
         .places-visit-actions { display: flex; align-items: center; gap: 10px; margin-top: 24px; }
         .places-visit-nav { width: 38px; height: 38px; border: 1px solid #cbd5e1; background: white; color: #0c1f32; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 50%; }
         .places-visit-nav:disabled { opacity: 0.35; cursor: not-allowed; }
@@ -561,8 +562,8 @@ const PlacesToVisitSection = ({ places, countryName, countrySlug }) => {
       <div className="places-visit-container">
         <div className="reveal-item places-visit-heading">
           <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#dbeafe', color: '#1d4ed8', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px', fontFamily: FONT }}>Explore & Discover</span>
-          <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '16px', fontFamily: FONT }}>Top Destinations in {countryName}</h2>
-          <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '640px', margin: '0 auto', lineHeight: 1.72, fontFamily: FONT }}>Discover {countryName}'s most iconic destinations.</p>
+          <h2 className="country-section-title" style={{ marginBottom: '16px' }}>Top Destinations in {countryName}</h2>
+          <p className="country-section-copy" style={{ maxWidth: '640px', margin: '0 auto' }}>Discover {countryName}'s most iconic destinations.</p>
         </div>
         <div className="reveal-item places-visit-feature">
           <div className="places-visit-content">
@@ -721,7 +722,7 @@ const HotelsSection = ({ hotels, countryName }) => {
       <div className="hotels-container">
         <div className="hotels-header reveal-item">
           <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#fef08a', color: '#b45309', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px', fontFamily: FONT }}>Luxury Accommodations</span>
-          <h2 style={{ fontSize: 'clamp(1.7rem, 4vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '12px', fontFamily: FONT }}>Where to Stay in {countryName}</h2>
+          <h2 className="country-section-title" style={{ marginBottom: '12px' }}>Where to Stay in {countryName}</h2>
           <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '600px', margin: '0 auto', lineHeight: 1.72, fontFamily: FONT }}>Experience world-class hospitality at the finest hotels and luxury retreats.</p>
         </div>
 
@@ -807,12 +808,20 @@ const CountryInfoCarousel = ({ items, countryName }) => {
         .country-info-wrap { max-width: 1280px; margin: 0 auto; }
         .country-info-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
         .country-info-header-text { flex: 1; min-width: 0; }
-        .country-info-header h2 { margin: 0; color: #0f1c2b; font-size: clamp(1.7rem, 2.6vw, 2.8rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.12; font-family: ${FONT}; }
+        .country-info-header h2 {
+          margin: 0;
+          color: #0f1c2b;
+          font-size: clamp(2.05rem, 2.65vw, 2.8rem);
+          font-weight: 900;
+          letter-spacing: -0.03em;
+          line-height: 1.12;
+          font-family: ${FONT};
+        }
         .country-info-header-copy {
           margin: 10px 0 0;
           color: #587089;
-          font-size: clamp(0.88rem, 1.4vw, 1.02rem);
-          line-height: 1.7;
+          font-size: clamp(0.9rem, 1.15vw, 1.05rem);
+          line-height: 1.72;
           font-family: ${FONT};
           max-width: 680px;
         }
@@ -890,7 +899,7 @@ const CountryInfoCarousel = ({ items, countryName }) => {
       <div className="country-info-wrap">
         <div className="country-info-header">
           <div className="country-info-header-text">
-            <h2>Plan Your Journey to {countryName}</h2>
+            <h2 className="country-section-title" style={{ fontSize: 'clamp(2.05rem, 2.65vw, 2.8rem)' }}>Plan Your Journey to {countryName}</h2>
             <p className="country-info-header-copy">Explore the places, experiences, and first stops that make {countryName} unforgettable.</p>
           </div>
           <div className="country-info-controls">
@@ -927,16 +936,22 @@ const TasteCarousel = ({ dishes, countryName, getImage }) => {
     return () => window.removeEventListener('resize', update)
   }, [])
 
-  const visibleCount = viewportWidth < 480 ? 1 : viewportWidth < 768 ? 2 : 3
+  const visibleCount = viewportWidth < 480 ? 1 : viewportWidth < 760 ? 2 : 3
 
   const getCardWidth = index => {
-    if (viewportWidth < 480) return index % 3 === 1 ? 150 : index % 3 === 0 ? 240 : 200
-    if (viewportWidth < 768) return index % 3 === 1 ? 180 : index % 3 === 0 ? 300 : 260
+    if (viewportWidth < 420) return index % 3 === 1 ? 150 : index % 3 === 0 ? 240 : 210
+    if (viewportWidth < 560) return index % 3 === 1 ? 170 : index % 3 === 0 ? 280 : 230
+    if (viewportWidth < 760) return index % 3 === 1 ? 190 : index % 3 === 0 ? 320 : 270
     return index % 3 === 1 ? 250 : index % 3 === 0 ? 480 : 430
   }
 
-  const maxStart = Math.max(0, dishes.length - visibleCount)
-  const offsetPixels = dishes.slice(0, startIndex).reduce((sum, _, index) => sum + getCardWidth(index) + 20, 0)
+  const maxStart = Math.max(0, dishes.length - 1)
+  const rawOffsetPixels = dishes.slice(0, startIndex).reduce((sum, _, index) => sum + getCardWidth(index) + 20, 0)
+  const offsetPixels = rawOffsetPixels
+
+  useEffect(() => {
+    setStartIndex(current => Math.min(current, maxStart))
+  }, [maxStart])
 
   return (
     <section className="reveal-section cp-section-pad taste-section" style={{ background: '#ffffff' }}>
@@ -944,12 +959,20 @@ const TasteCarousel = ({ dishes, countryName, getImage }) => {
         .taste-wrap { max-width: 1240px; margin: 0 auto; }
         .taste-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
         .taste-header-text { flex: 1; min-width: 0; }
-        .taste-header h2 { margin: 0; color: #0c1f32; font-size: clamp(1.7rem, 2.6vw, 2.8rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.12; font-family: ${FONT}; }
+        .taste-header h2 {
+          margin: 0;
+          color: #0c1f32;
+          font-size: clamp(2.05rem, 2.65vw, 2.8rem);
+          font-weight: 900;
+          letter-spacing: -0.03em;
+          line-height: 1.12;
+          font-family: ${FONT};
+        }
         .taste-header-copy {
           margin: 10px 0 0;
           color: #587089;
-          font-size: clamp(0.88rem, 1.4vw, 1.02rem);
-          line-height: 1.7;
+          font-size: clamp(0.9rem, 1.15vw, 1.05rem);
+          line-height: 1.72;
           font-family: ${FONT};
           max-width: 680px;
         }
@@ -957,7 +980,6 @@ const TasteCarousel = ({ dishes, countryName, getImage }) => {
         .taste-control { width: 70px; height: 35px; border: 1px solid #d4d7dc; border-radius: 999px; background: rgba(255,255,255,0.35); color: #0c1f32; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
         .taste-control:hover:not(:disabled) { transform: translateY(-1px); border-color: #b8bcc4; box-shadow: 0 8px 20px rgba(15,23,42,0.06); }
         .taste-control:disabled { opacity: 0.35; cursor: not-allowed; }
-        .taste-count { color: #475569; font: 700 0.76rem/1 ${FONT}; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
         .taste-carousel-viewport { overflow: hidden; }
         .taste-carousel-track {
           display: flex;
@@ -1006,8 +1028,13 @@ const TasteCarousel = ({ dishes, countryName, getImage }) => {
           opacity: 0;
           transition: opacity 0.28s ease;
         }
-        .taste-card:hover .taste-card-overlay,
-        .taste-card:focus-within .taste-card-overlay { opacity: 1; }
+        @media (hover: hover) and (pointer: fine) {
+          .taste-card:hover .taste-card-overlay,
+          .taste-card:focus-within .taste-card-overlay { opacity: 1; }
+        }
+        @media (hover: none), (pointer: coarse) {
+          .taste-card-overlay { opacity: 1; }
+        }
         .taste-card-copy {
           display: flex;
           flex-direction: column;
@@ -1033,23 +1060,30 @@ const TasteCarousel = ({ dishes, countryName, getImage }) => {
         @media (max-width: 767px) {
           .taste-header { align-items: flex-start; flex-direction: column; }
           .taste-header-copy { max-width: 100%; }
+          .taste-controls { width: 100%; justify-content: flex-end; }
           .taste-control { width: 60px; }
-          .taste-card--wide { width: 320px; height: 240px; }
-          .taste-card--wide-short { width: 280px; height: 240px; }
-          .taste-card--tall { width: 170px; height: 240px; }
-          .taste-card-overlay { padding: 14px 14px 12px; }
-          .taste-card-desc { max-width: 22ch; }
+          .taste-card--wide { width: min(74vw, 320px); height: 240px; }
+          .taste-card--wide-short { width: min(66vw, 280px); height: 220px; }
+          .taste-card--tall { width: min(42vw, 170px); height: 240px; }
+          .taste-card-overlay {
+            opacity: 1;
+            padding: 14px 14px 12px;
+            background: linear-gradient(180deg, rgba(8,15,20,0.08) 0%, rgba(8,15,20,0.72) 100%);
+          }
+          .taste-card-image img { transform: none; }
+          .taste-card:hover .taste-card-image img { transform: none; }
+          .taste-card-name { font-size: 0.96rem; }
+          .taste-card-desc { max-width: 22ch; font-size: 0.73rem; line-height: 1.45; }
         }
       `}</style>
       <div className="taste-wrap">
         <div className="taste-header">
           <div className="taste-header-text">
-            <h2>Taste of {countryName}</h2>
+            <h2 className="country-section-title">Taste of {countryName}</h2>
             <p className="taste-header-copy">Sample the local flavours, seasonal favourites, and signature dishes that define {countryName}'s culinary identity.</p>
           </div>
           <div className="taste-controls">
             <button className="taste-control" type="button" onClick={() => setStartIndex(index => Math.max(0, index - 1))} disabled={startIndex === 0} aria-label="Previous dishes"><ChevronLeft size={18} /></button>
-            <span className="taste-count">{String(startIndex + 1).padStart(2, '0')} | {String(dishes.length).padStart(2, '0')}</span>
             <button className="taste-control" type="button" onClick={() => setStartIndex(index => Math.min(maxStart, index + 1))} disabled={startIndex >= maxStart} aria-label="Next dishes"><ChevronRight size={18} /></button>
           </div>
         </div>
@@ -1204,8 +1238,8 @@ const DestinationTypeSection = ({ navigate, countrySlug, tours = [], countryName
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px' }}>
         <div className="dest-type-header">
           <div className="dest-type-head-text">
-            <h2 style={{ fontFamily: FONT, fontSize: 'clamp(1.7rem, 2.6vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.02em', margin: 0, textAlign: 'center' }}>Explore by Destination Type</h2>
-            <p style={{ maxWidth: '720px', fontFamily: FONT, color: '#475569', fontSize: '1rem', lineHeight: 1.7, margin: '10px auto 0', textAlign: 'center' }}>Find your perfect travel style from our curated categories.</p>
+            <h2 className="country-section-title" style={{ textAlign: 'center', fontSize: 'clamp(2.05rem, 2.65vw, 2.8rem)' }}>Explore by Destination Type</h2>
+            <p className="country-section-copy" style={{ maxWidth: '720px', margin: '10px auto 0', textAlign: 'center' }}>Find your perfect travel style from our curated categories.</p>
           </div>
           <div className="dest-nav-control">
             <button
@@ -2025,9 +2059,9 @@ const getContentCardImage = (countrySlug, section, title) => {
   const contentImageMap = {
     'visit-rw': {
       culture: {
+        'Umuganda': '/images/umuganda.jpg',
         'Intore Dance': '/images/intore.jpg',
         'Imigongo Art': '/images/dusabimana-aimable-UESQyiAKakY-unsplash.jpg',
-        'Umuganda': '/images/umuganda.jpg',
         'Umuganura': '/images/umuganura.jpg',
       },
       food: {
@@ -2154,8 +2188,8 @@ const getContentCardImage = (countrySlug, section, title) => {
     'visit-us': {
       culture: {
         'Music Capitals': '/images/music center.jpg',
-        'Iconic Cities': '/images/las vegas.jpg',
-        'Regional Traditions': '/images/pacific coast.jpg',
+        'Iconic Cities': '/images/iconic cities.jpg',
+        'Regional Traditions': '/images/ranching.jpg',
         'Festivals & Holidays': '/images/4th.jpg',
       },
       food: {
@@ -2514,6 +2548,23 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
           line-height: 1.6;
         }
         .cp-section-pad { padding: 80px 24px; }
+        .country-section-title {
+          margin: 0;
+          color: #0c1f32;
+          font-family: ${FONT};
+          font-size: clamp(2.05rem, 2.65vw, 2.8rem);
+          font-weight: 900;
+          letter-spacing: -0.03em;
+          line-height: 1.12;
+        }
+        .country-section-copy {
+          margin: 10px 0 0;
+          color: #587089;
+          font-family: ${FONT};
+          font-size: clamp(0.9rem, 1.15vw, 1.05rem);
+          line-height: 1.72;
+          max-width: 680px;
+        }
         .cp-filter-bar {
           display: flex;
           flex-wrap: wrap;
@@ -2790,8 +2841,8 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
           <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
             <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(32px, 5vw, 48px)' }}>
               <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#f3e8ff', color: '#7c3aed', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px' }}>Culture & Heritage</span>
-              <h2 style={{ fontSize: 'clamp(1.7rem, 2.6vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '16px', fontFamily: FONT }}>{countryName} Culture</h2>
-              <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '640px', margin: '0 auto', lineHeight: 1.72 }}>Discover the traditions, stories, and heritage that shape {countryName}.</p>
+              <h2 className="country-section-title" style={{ marginBottom: '16px' }}>{countryName} Culture</h2>
+              <p className="country-section-copy" style={{ maxWidth: '640px', margin: '0 auto' }}>Discover the traditions, stories, and heritage that shape {countryName}.</p>
             </div>
             <div className="reveal-item places-visit-feature culture-feature-layout">
               <div className="places-visit-content">
@@ -2821,7 +2872,7 @@ const CountryPage = ({ countrySlug, regionName = 'Africa' }) => {
           <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
             <div className="reveal-item" style={{ textAlign: 'center', marginBottom: 'clamp(32px, 5vw, 48px)' }}>
               <span style={{ display: 'inline-block', padding: '5px 16px', borderRadius: '9999px', background: '#dbeafe', color: '#1d4ed8', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '12px' }}>Climate & Best Time</span>
-              <h2 style={{ fontSize: 'clamp(1.7rem, 2.6vw, 2.8rem)', fontWeight: 900, color: '#0c1f32', letterSpacing: '-0.03em', marginBottom: '16px', fontFamily: FONT }}>When to Visit {countryName}</h2>
+              <h2 className="country-section-title" style={{ marginBottom: '16px' }}>When to Visit {countryName}</h2>
               <p style={{ fontSize: 'clamp(0.88rem, 2vw, 1.05rem)', color: '#587089', maxWidth: '640px', margin: '0 auto', lineHeight: 1.72 }}>{climate.overview}</p>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '18px', marginBottom: '28px' }}>
