@@ -5,7 +5,6 @@ import { Instagram, Linkedin } from 'lucide-react'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 const BG = '#0d1f2d'
-const DIVIDER = 'rgba(255,255,255,0.08)'
 const TEXT_MUTED = 'rgba(255,255,255,0.5)'
 const TEXT_LINK = 'rgba(255,255,255,0.65)'
 const TEXT_HOVER = '#7dd3fc'
@@ -53,7 +52,7 @@ const Footer = () => {
           {/* Left: Logo + Description */}
           <div className="footer-brand" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '16px', flex: '0 0 auto' }}>
             <div>
-              <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width: '180px', height: 'auto' }} />
+              <img src="/images/fytlogo.png" alt="Forever Young Tours" style={{ width: '180px', height: 'auto' }} />
             </div>
             <div style={{ maxWidth: '320px' }}>
               <p style={{ fontSize: '0.9rem', fontWeight: 400, color: TEXT_MUTED, lineHeight: 1.6, margin: 0 }}>Curated global tours, cultural discovery, and premium travel experiences—built for explorers who live bold.</p>
@@ -107,9 +106,6 @@ const Footer = () => {
             </div>
           </div>
         </div>
-
-        {/* DIVIDER */}
-        <div style={{ height: '1px', background: DIVIDER }} />
 
         {/* BOTTOM ROW — Copyright left, Legal links right */}
         <div className="footer-bottom" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', padding: '20px 0' }}>

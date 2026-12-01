@@ -383,7 +383,7 @@ const SubdomainNav = ({ label, showBackButton = false, showCountryTabs = false, 
         <div style={{ display: 'flex', alignItems: 'center', justifySelf: 'start' }}>
           <a href={getMainSiteUrl('/')} onClick={handleLogoClick} style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none', minWidth: 0, flexShrink: 1 }}>
             <img
-              src="/images/FYT_Logo.png"
+              src="/images/fytlogo.png"
               alt="Forever Young Tours"
               className="sn-logo"
               style={{ width: 'auto', objectFit: 'contain', flexShrink: 0, transition: 'filter 0.35s ease' }}

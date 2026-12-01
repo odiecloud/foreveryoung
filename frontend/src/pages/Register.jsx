@@ -135,7 +135,7 @@ const Register = () => {
         {/* Logo + Hero */}
         <div className="auth-brand-content" style={{ position:'relative', zIndex:1, padding: '48px 0' }}>
           <div style={{ display:'flex', alignItems:'center', gap:'14px', marginBottom:'22px' }}>
-            <img src="/images/FYT_Logo.png" alt="Forever Young Travels" style={{ width:'60px', height:'60px', objectFit:'contain' }} />
+            <img src="/images/fytlogo.png" alt="Forever Young Travels" style={{ width:'60px', height:'60px', objectFit:'contain' }} />
             <span style={{ fontSize:'1.3rem', fontWeight:900, color:'white', letterSpacing:'-0.01em' }}>Forever Young Tours</span>
           </div>
           <div style={{ width:'100%', maxWidth:'520px' }}>
@@ -184,7 +184,7 @@ const Register = () => {
           {/* Mobile-only brand header */}
           <div className="auth-mobile-brand">
             <Link to="/" aria-label="Go to home page" style={{ display:'inline-flex' }}>
-              <img src="/images/FYT_Logo.png" alt="Forever Young Tours" style={{ width:'68px', height:'68px', objectFit:'contain' }} />
+              <img src="/images/fytlogo.png" alt="Forever Young Tours" style={{ width:'68px', height:'68px', objectFit:'contain' }} />
             </Link>
           </div>
 
