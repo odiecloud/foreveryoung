@@ -55,7 +55,7 @@ const Footer = () => {
               <img src="/images/fytlogo.png" alt="Forever Young Tours" style={{ width: '180px', height: 'auto' }} />
             </div>
             <div style={{ maxWidth: '320px' }}>
-              <p style={{ fontSize: '0.9rem', fontWeight: 400, color: TEXT_MUTED, lineHeight: 1.6, margin: 0 }}>Curated global tours, cultural discovery, and premium travel experiences—built for explorers who live bold.</p>
+              <p style={{ fontSize: '0.9rem', fontWeight: 400, color: TEXT_MUTED, lineHeight: 1.6, margin: 0 }}>Curated global tours, cultural discovery, and premium travel experiences built for explorers who live bold.</p>
             </div>
           </div>
 
