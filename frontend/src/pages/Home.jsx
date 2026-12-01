@@ -683,7 +683,7 @@ const Home = () => {
         <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 2 }} />
         <div className="max-w-6xl w-full relative" style={{ padding: '0 24px', margin: '0 auto', zIndex: 3 }}>
           <div style={{ maxWidth: '760px', marginBottom: '32px' }} className="hero-text-wrap">
-            <h1 className="font-black text-white mb-4" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(1.8rem, 3.5vw, 2.7rem)', lineHeight: 1.05, letterSpacing: '-0.02em', textShadow: '0 16px 36px rgba(15,23,42,0.28)' }}>
+            <h1 className="font-black text-white mb-4" style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(2.1rem, 4vw, 3.1rem)', lineHeight: 1.05, letterSpacing: '-0.02em', textShadow: '0 16px 36px rgba(15,23,42,0.28)' }}>
               Discover 10,000+ <span style={{ color: '#7dd3fc' }}>Destinations</span> Across All Continents
             </h1>
             <p style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(0.95rem, 2vw, 1.1rem)', color: 'rgba(255,255,255,0.88)', lineHeight: 1.6, margin: 0 }}>
