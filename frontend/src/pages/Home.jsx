@@ -1269,8 +1269,8 @@ const Home = () => {
             <p style={{ fontFamily:'Inter,sans-serif', fontSize:'1rem', color:'#475569', lineHeight:1.75, maxWidth:'580px', margin:'0 0 32px' }}>
               Explore destinations, compare tours, and ask a travel advisor about your next trip.</p>
             <div style={{ display:'flex', gap:'14px', flexWrap:'wrap' }}>
-              <a href="/contact" style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'14px 28px', borderRadius:'9999px', background:'linear-gradient(135deg,#0ea5e9,#0369a1)', color:'white', fontFamily:'Inter,sans-serif', fontWeight:800, fontSize:'0.95rem', textDecoration:'none', boxShadow:'0 8px 24px rgba(14,165,233,0.18)' }}>
-                Plan a Trip <ArrowRight size={16} />
+              <a href="/book-travel" style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'14px 28px', borderRadius:'9999px', background:'linear-gradient(135deg,#0ea5e9,#0369a1)', color:'white', fontFamily:'Inter,sans-serif', fontWeight:800, fontSize:'0.95rem', textDecoration:'none', boxShadow:'0 8px 24px rgba(14,165,233,0.18)' }}>
+                Book Travel <ArrowRight size={16} />
               </a>
               <a href="/tours/all" style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'14px 28px', borderRadius:'9999px', background:'#f8fafc', border:'1.5px solid #cbd5e1', color:'#0c1f32', fontFamily:'Inter,sans-serif', fontWeight:700, fontSize:'0.95rem', textDecoration:'none' }}>
                 Explore Tours

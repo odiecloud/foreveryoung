@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "adventure",
+    "label": "Adventure",
+    "description": "Hiking, wildlife and active itineraries.",
+    "catalogCategory": "adventure_tours"
+  },
+  {
+    "slug": "agro-tours",
+    "label": "Agro-Tours",
+    "description": "Farm visits, coffee estates and food traditions.",
+    "catalogCategory": "agro_tours"
+  },
+  {
+    "slug": "city-breaks",
+    "label": "City Breaks",
+    "description": "Short stays built around neighborhoods, food and culture.",
+    "catalogCategory": "city_break_tours"
+  },
+  {
+    "slug": "conferences",
+    "label": "Conferences",
+    "description": "Group travel, venues and transfers for conferences.",
+    "catalogCategory": "conference_tours"
+  },
+  {
+    "slug": "cruises",
+    "label": "Cruises",
+    "description": "Ocean, river and lake itineraries.",
+    "catalogCategory": "cruises_tours"
+  },
+  {
+    "slug": "cultural-exchanges",
+    "label": "Cultural Exchanges",
+    "description": "Trips centered on local communities, arts and traditions.",
+    "catalogCategory": "cultural_tours"
+  },
+  {
+    "slug": "expos",
+    "label": "Expos",
+    "description": "Travel and accommodation planning for exhibitions."
+  },
+  {
+    "slug": "heritage-tours",
+    "label": "Heritage Tours",
+    "description": "Historic sites, museums and family heritage itineraries.",
+    "catalogCategory": "cultural_tours"
+  },
+  {
+    "slug": "motor-coach-tours",
+    "label": "Motor Coach Tours",
+    "description": "Coach itineraries for groups and multi-stop journeys.",
+    "catalogCategory": "motorcoach_tours"
+  },
+  {
+    "slug": "rail-tours",
+    "label": "Rail Tours",
+    "description": "Scenic routes and multi-city journeys by train.",
+    "catalogCategory": "rail_tours"
+  },
+  {
+    "slug": "sports-tours",
+    "label": "Sports Tours",
+    "description": "Trip planning for sporting events and fan groups.",
+    "catalogCategory": "sports_tours"
+  },
+  {
+    "slug": "design-a-tour",
+    "label": "Design a Tour",
+    "description": "Build a private itinerary around your dates, budget and interests."
+  }
+]

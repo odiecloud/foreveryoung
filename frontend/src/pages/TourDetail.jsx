@@ -1,3 +1,4 @@
+import bookingCategories from '../data/bookingCategories.json'
 import React, { useContext, useState, useEffect, useRef } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useTourById, useTourReviews } from '../hooks/useApi'
@@ -237,9 +238,10 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
   })()
   const images = [...(imgSrc ? [imgSrc] : []), ...galleryImages]
   const price = tour.price ?? tour.basePrice
+  const bookingCategory = bookingCategories.find(item => item.catalogCategory === tour.category)?.slug || 'design-a-tour'
   const handleBookNow = onBookNowProp
     ? () => onBookNowProp(tourId)
-    : () => { if (user) navigate('/dashboard'); else navigate('/login') }
+    : () => navigate(`/book-travel/${bookingCategory}?tour=${encodeURIComponent(tour.name || '')}`)
   const handleShare = () => {
     if (navigator.share) {
       navigator.share({ title: tour.name, url: window.location.href })
@@ -281,7 +283,7 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
         </div>
       )}
       <button onClick={handleBookNow} style={{ width: '100%', padding: '14px', background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', color: 'white', border: 'none', borderRadius: '10px', fontWeight: 800, cursor: 'pointer', fontSize: '1rem', fontFamily: FONT, boxShadow: '0 4px 16px rgba(14,165,233,0.35)', marginBottom: '10px' }}>
-        Book Now
+        Request Booking
       </button>
       <button onClick={() => onContactProp ? onContactProp() : navigate('/contact')} style={{ width: '100%', padding: '12px', background: 'transparent', color: '#0369a1', border: '2px solid #bae6fd', borderRadius: '10px', fontWeight: 700, cursor: 'pointer', fontSize: '0.9rem', fontFamily: FONT }}>
         <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
@@ -596,7 +598,7 @@ const TourDetail = ({ onBookNow: onBookNowProp, onContact: onContactProp, onBrow
       {isMobile && stickyBarVisible && (
         <div style={{ position: 'fixed', bottom: 0, left: 0, right: 0, background: 'white', borderTop: '1px solid #e2e8f0', padding: '12px 16px', display: 'flex', gap: '10px', alignItems: 'center', zIndex: 50, boxShadow: '0 -4px 16px rgba(0,0,0,0.1)' }}>
           <button onClick={handleBookNow} style={{ flex: 1, padding: '14px', background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', color: 'white', border: 'none', borderRadius: '9px', fontWeight: 800, cursor: 'pointer', fontSize: '0.95rem', fontFamily: FONT }}>
-            Book Now
+            Request Booking
           </button>
           <button onClick={() => onContactProp ? onContactProp() : navigate('/contact')} style={{ flex: 1, padding: '14px', background: 'transparent', color: '#0369a1', border: '2px solid #bae6fd', borderRadius: '9px', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem', fontFamily: FONT }}>
             Contact

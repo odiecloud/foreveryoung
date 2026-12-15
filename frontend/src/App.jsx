@@ -11,6 +11,8 @@ import ProtectedRoute from './components/ProtectedRoute'
 
 // Main Pages
 import Home from './pages/Home'
+import BookTravel from './pages/BookTravel'
+import TravelInformation from './pages/TravelInformation'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import Privacy from './pages/Privacy'
@@ -184,6 +186,11 @@ function App() {
               <Route element={<MainLayout />}>
                 {/* Home */}
                 <Route path="/" element={<Home />} />
+                <Route path="/book-travel" element={<BookTravel />} />
+                <Route path="/book-travel/:category" element={<BookTravel />} />
+                <Route path="/booking-help" element={<TravelInformation page="booking" />} />
+                <Route path="/accessible-travel" element={<TravelInformation page="accessibility" />} />
+                <Route path="/sitemap" element={<TravelInformation page="sitemap" />} />
 
                 {/* Solutions & Related */}
                 <Route path="/solutions" element={<Solutions />} />
@@ -226,7 +233,7 @@ function App() {
                 <Route path="/about/governance" element={<Governance />} />
                 <Route path="/about/careers" element={<AboutCareers />} />
 
-                <Route path="/membership" element={<Navigate to="/contact" replace />} />
+                <Route path="/membership" element={<Navigate to="/book-travel" replace />} />
                 <Route path="/solutions/*" element={<Navigate to="/tours/all" replace />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
 

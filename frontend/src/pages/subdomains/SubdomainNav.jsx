@@ -448,8 +448,8 @@ const SubdomainNav = ({ label, showBackButton = false, showCountryTabs = false, 
               <div className="sn-language-menu-footer">The whole page will translate into the selected language.</div>
             </div>
           </div>
-          <a href={getMainSiteUrl('/contact')} className="sn-book-btn">
-            Plan a Trip
+          <a href={getMainSiteUrl('/book-travel')} className="sn-book-btn">
+            Book Travel
           </a>
         </div>
         {showCountryTabs && (
