@@ -4,7 +4,7 @@ const isLocalHost = (host) => {
 }
 
 const getRootDomain = (host) => {
-  if (!host || isLocalHost(host)) return null
+  if (!host || isLocalHost(host) || host.endsWith('.forveryoungtours.pages.dev') || host === 'forveryoungtours.pages.dev') return null
 
   const parts = host.split('.').filter(Boolean)
   if (parts.length < 2) return host

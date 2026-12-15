@@ -193,13 +193,6 @@ function App() {
                 <Route path="/sitemap" element={<TravelInformation page="sitemap" />} />
 
                 {/* Solutions & Related */}
-                <Route path="/solutions" element={<Solutions />} />
-                <Route path="/solutions/trade" element={<Trade />} />
-                <Route path="/solutions/business-opportunities" element={<BusinessOpportunities />} />
-                <Route path="/solutions/investment" element={<Investment />} />
-                <Route path="/solutions/manufacturing" element={<Manufacturing />} />
-                <Route path="/solutions/careers" element={<CareerOpportunities />} />
-                <Route path="/solutions/partnerships" element={<Partnerships />} />
 
                 {/* Tours & Travel */}
                 <Route path="/tours" element={<Navigate to="/tours/all" replace />} />
@@ -222,32 +215,20 @@ function App() {
                 <Route path="/resources/health-safety" element={<HealthSafety />} />
                 <Route path="/resources/packing-lists" element={<PackingLists />} />
                 <Route path="/resources/faqs" element={<FAQs />} />
-                <Route path="/resources/affiliate-toolkit" element={<AffiliateToolkit />} />
 
                 {/* About */}
                 <Route path="/about" element={<About />} />
-                <Route path="/about/company-overview" element={<CompanyOverview />} />
-                <Route path="/about/vision-mission" element={<VisionMission />} />
-                <Route path="/about/odie-cloud" element={<ODIECLOUDEcosystem />} />
-                <Route path="/about/leadership" element={<Leadership />} />
-                <Route path="/about/governance" element={<Governance />} />
-                <Route path="/about/careers" element={<AboutCareers />} />
 
                 <Route path="/membership" element={<Navigate to="/book-travel" replace />} />
                 <Route path="/solutions/*" element={<Navigate to="/tours/all" replace />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
 
                 {/* Other Pages */}
-                <Route path="/shop" element={<Shop />} />
                 <Route path="/blog" element={<Blog />} />
                 <Route path="/calendar" element={<Calendar />} />
-                <Route path="/membership" element={<Membership />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/press" element={<Press />} />
                 <Route path="/experiences" element={<Experiences />} />
-                <Route path="/become-an-advisor" element={<BecomeAnAdvisor />} />
-                <Route path="/become-a-partner" element={<BecomeAnAdvisor />} />
-                <Route path="/opportunities" element={<Opportunities />} />
 
                 {/* Legal Pages */}
                 <Route path="/privacy" element={<Privacy />} />
@@ -277,12 +258,6 @@ function App() {
                 <Route path="/events/sporting-events" element={<SportingEvents />} />
 
                 {/* Careers */}
-                <Route path="/careers" element={<Careers />} />
-                <Route path="/careers/employment" element={<Employment />} />
-                <Route path="/careers/internships" element={<Internships />} />
-                <Route path="/careers/apprenticeships" element={<Apprenticeships />} />
-                <Route path="/careers/entrepreneurship" element={<Entrepreneurship />} />
-                <Route path="/careers/developer-network" element={<DeveloperNetwork />} />
               </Route>
 
               {/* Auth Pages — full-screen, no navbar/footer */}
