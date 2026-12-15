@@ -1,11 +1,11 @@
 # Forever Young Tours launch delivery plan
 
-**Proposed public launch readiness date:** 30 April 2027  
-**Proposed controlled pilot:** 15 March through 16 April 2027  
+**Production operational deadline:** 31 January 2027  
+**Three-month proof of concept:** 1 February through 30 April 2027  
 **Africa Week launch window:** 3–4 June 2027  
 **Working baseline:** 15 December 2026
 
-These dates are planning targets. FYT leadership should confirm supplier readiness, operational capacity and acceptance ownership before treating them as commitments.
+January 31 and the three-month proof-of-concept period are executive requirements. Interim dates are delivery targets. Supplier access, merchant approval and operational coverage are prerequisites for the agreed first bookable product.
 
 ## Verified baseline
 
@@ -35,13 +35,15 @@ Benchmark task completion, pricing clarity, fulfillment and support. Use the Nex
 
 | Target | Deliverable | Evidence |
 | --- | --- | --- |
-| 18 December 2026 | Assign decision owners, inventory all routes and integrations, record live/preview state, supplier dependencies and known defects | One approved register with owner, due date, severity and proof per item |
-| 15 January 2027 | Release the tested travel-only navigation and inquiry baseline, independently of payment scope | Same release candidate verified in preview, home and footer render, sitemap works, synthetic request stored against an isolated database, production smoke check and documented rollback |
-| 12 February 2027 | Publish launch inventory with verified prices, departures, capacity, inclusions, eligibility and cancellation terms | FYT Operations approves product data and can close a departure or mark it sold out |
-| 12 March 2027 | Complete reservation, payment and servicing for one FYT-operated tour | Payment sandbox success and failure, pending/confirmed status, supplier or operations confirmation, voucher, cancellation, refund and reconciliation |
-| 15 March–16 April 2027 | Run a controlled pilot with FYT Operations and representative travelers | Every pilot request traces through a receipt or exception to an owner and outcome |
-| 30 April 2027 | Production acceptance for the verified launch scope | Signed technical, operational, finance and business release decision. No unresolved blocking defects |
-| May 2027 | Stabilization, staff rehearsal, and launch readiness review | Support duties assigned, incident rehearsal, reconciliation and refund checks, verified website links and communications |
+| 18 December 2026 | Confirm the launch tour, approval owners, Cloudflare deployment access and payment/supplier dependencies | Release register, decision owners and credentials provisioned through approved account controls |
+| 8 January 2027 | Verify the storefront, inquiry flow, production publishing path and launch inventory | Browser smoke passes, preview saves a synthetic request, FYT Operations signs off on departures and terms |
+| 15 January 2027 | Exercise booking, hosted payment and fulfillment in a test environment | Success, decline, expired price, duplicate retries and failed fulfillment have recorded outcomes |
+| 22 January 2027 | Rehearse support, booking retrieval, cancellation, refund and settlement reconciliation | Demonstrated customer and operations flows with named exception owners |
+| 29 January 2027 | Target production cutover | Verified preview, release approval, production smoke, and named rollback owner |
+| 31 January 2027 | Fully operational deadline for the approved launch scope | Buyer can discover, book and receive a confirmed itinerary for a supported product, and FYT can service it |
+| 1 February–30 April 2027 | Three calendar months of proof of concept | Monthly review of valid demand, confirmed bookings, successful fulfillment, payment and refund exceptions, customer support time, and net contribution |
+| May 2027 | Stabilize proven services and rehearse Africa Week | Approved performance evidence, event readiness and open exceptions assigned |
+| 3–4 June 2027 | Africa Week launch | Public demonstration backed by completed proof-of-concept results |
 
 ## Booking acceptance
 
@@ -66,6 +68,20 @@ Keep public status wording explicit: **Request Trip**, **Check Availability**, a
 - **Finance owner to be named:** Confirm settlement, refund handling, reconciliation and exception treatment.
 
 Each Friday, demonstrate a customer journey from the actual preview, then show the backing booking or payment evidence with synthetic data. Report owner, due date, pass/fail, the evidence link, and the current blocker. Escalate blocking defects the day they are found. A completed ticket requires a working demonstration or reproducible test and acceptance by the responsible owner. Keep the release candidate commit, build result, preview deployment, test evidence, and active production deployment in the same release record.
+
+## Codex delivery and AI operations
+
+Codex owns the technical delivery workflow in this repository: source changes, automated tests, preview, release execution, post-release verification and incident fixes when authorized access is available. FYT Operations owns inventory accuracy, supplier commitments, traveler fulfillment and support decisions. FYT Finance owns settlement, disputes and refunds. The launch scope requires an approved hosted payment provider, confirmed supplier capacity and a staffed support route.
+
+| Agent function | Automated responsibility | Escalation |
+| --- | --- | --- |
+| Build and QA | Build each PR, exercise homepage/footer and booking entry points, and report failure evidence before packaging | Block a failing release and assign a technical owner |
+| Release | Verify the exact Cloudflare preview, confirm environment isolation, record commit and deployment IDs, and run production smoke checks | Stop on failed validation, and use the approved incident process for restoring production |
+| Site monitoring | Check public availability and critical routes and track errors and booking API health | Notify the named FYT incident owner. Synthetic submissions stay in the preview environment |
+| Booking operations | Track new and aging requests and report failed or uncertain fulfillment | Escalate customer exceptions and supplier decisions to FYT Operations |
+| Finance monitoring | Flag payments, orders and refunds that do not reconcile | Finance authorizes money movement and resolves disputes |
+
+Initial automation runs in GitHub Actions. Production monitoring and operational agents require a durable execution environment, scoped service identities, an approved alert destination and named on-call coverage. This plan does not imply those agents have been deployed.
 
 ## Supplier qualification
 
