@@ -45,3 +45,11 @@ jobs:
           name: fyt-cloudflare-pages
           path: frontend/dist
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fyt-pages-application
+          path: |
+            frontend/dist/index.html
+            frontend/dist/assets
+            frontend/dist/_worker.js
+          if-no-files-found: error
