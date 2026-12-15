@@ -862,7 +862,7 @@ const Home = () => {
               
               <div style={{ fontSize: '1.05rem', color: '#587089', fontFamily: 'Inter, sans-serif', lineHeight: 1.8, marginBottom: '16px' }}>
                 <p style={{ marginBottom: '16px' }}>
-                 Work with Mylon Oderson Wason, an independent travel advisor with InteleTravel, to explore destinations and plan a trip that fits your dates, interests, and budget.
+                 Explore destinations with Forever Young Tours and plan a trip that fits your dates, interests, and budget.
                </p>
               </div>
             </div>
