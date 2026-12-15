@@ -8,7 +8,7 @@ const pageErrors = []
 page.on('pageerror', error => pageErrors.push(error.message))
 
 async function open(path) {
-  const response = await page.goto(new URL(path, origin))
+  const response = await page.goto(new URL(path, origin).href)
   assert.equal(response?.status(), 200, path)
 }
 
