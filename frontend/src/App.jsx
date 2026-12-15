@@ -93,11 +93,11 @@ const GenericCountryDev = () => {
 }
 
 // Africa Regions
-import EastAfrica from './pages/Subdomains/africa/regions/EastAfrica'
-import WestAfrica from './pages/Subdomains/africa/regions/WestAfrica'
-import NorthAfrica from './pages/Subdomains/africa/regions/NorthAfrica'
-import CentralAfrica from './pages/Subdomains/africa/regions/CentralAfrica'
-import SouthernAfrica from './pages/Subdomains/africa/regions/SouthernAfrica'
+import EastAfrica from './pages/subdomains/africa/regions/EastAfrica'
+import WestAfrica from './pages/subdomains/africa/regions/WestAfrica'
+import NorthAfrica from './pages/subdomains/africa/regions/NorthAfrica'
+import CentralAfrica from './pages/subdomains/africa/regions/CentralAfrica'
+import SouthernAfrica from './pages/subdomains/africa/regions/SouthernAfrica'
 
 // Experiences Sub-pages
 import Adventure from './pages/Experiences/Adventure'
