@@ -171,21 +171,6 @@ const Contact = () => {
 
             {/* CONTACT INFO */}
             <div className="space-y-8">
-              {/* EMAIL */}
-              <div className="card hover:shadow-2xl transition-all duration-300">
-                <div className="flex gap-4">
-                  <div className="p-4 rounded-xl bg-gradient-to-br from-sky-100 to-blue-100 flex-shrink-0">
-                    <Mail className="w-6 h-6 text-sky-600" />
-                  </div>
-                  <div>
-                    <h4 className="font-black text-gray-900 mb-2" style={{ fontFamily: 'Inter, sans-serif' }}>Email</h4>
-                    <a href="mailto:info@iforeveryoungtours.com" className="text-gray-600 text-sm font-semibold hover:text-sky-600 transition">
-                      info@iforeveryoungtours.com
-                    </a>
-                  </div>
-                </div>
-              </div>
-
               {/* PHONE */}
               <div className="card hover:shadow-2xl transition-all duration-300">
                 <div className="flex gap-4">

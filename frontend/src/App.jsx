@@ -18,15 +18,8 @@ import Terms from './pages/Terms'
 import Disclaimers from './pages/Disclaimers'
 import Contact from './pages/Contact'
 import Press from './pages/Press'
-import Solutions from './pages/Solutions'
 
 // Solutions Pages
-import Trade from './pages/Solutions/Trade'
-import BusinessOpportunities from './pages/Solutions/BusinessOpportunities'
-import Investment from './pages/Solutions/Investment'
-import Manufacturing from './pages/Solutions/Manufacturing'
-import CareerOpportunities from './pages/Solutions/CareerOpportunities'
-import Partnerships from './pages/Solutions/Partnerships'
 
 // Tours & Travel Pages
 import Tours from './pages/Tours'
@@ -49,24 +42,13 @@ import VisaRequirements from './pages/Resources/VisaRequirements'
 import HealthSafety from './pages/Resources/HealthSafety'
 import PackingLists from './pages/Resources/PackingLists'
 import FAQs from './pages/Resources/FAQs'
-import AffiliateToolkit from './pages/Resources/AffiliateToolkit'
 
 // About Pages
 import About from './pages/About'
-import CompanyOverview from './pages/About/CompanyOverview'
-import VisionMission from './pages/About/VisionMission'
-import ODIECLOUDEcosystem from './pages/About/ODIECLOUDEcosystem'
-import Leadership from './pages/About/Leadership'
-import Governance from './pages/About/Governance'
-import AboutCareers from './pages/About/Careers'
 
 // Other Pages
-import Shop from './pages/Shop'
 import Blog from './pages/Blog'
 import Calendar from './pages/Calendar'
-import Membership from './pages/Membership'
-import BecomeAnAdvisor from './pages/BecomeAnAdvisor'
-import Opportunities from './pages/Opportunities'
 import Experiences from './pages/Experiences'
 import AdminDashboard from './pages/Admin/Dashboard'
 import TourManagement from './pages/Admin/TourManagement'
@@ -138,12 +120,6 @@ import CulturalEvents from './pages/Events/CulturalEvents'
 import SportingEvents from './pages/Events/SportingEvents'
 
 // Careers
-import Careers from './pages/Careers/index'
-import Employment from './pages/Careers/Employment'
-import Internships from './pages/Careers/Internships'
-import Apprenticeships from './pages/Careers/Apprenticeships'
-import Entrepreneurship from './pages/Careers/Entrepreneurship'
-import DeveloperNetwork from './pages/Careers/DeveloperNetwork'
 
 // Scroll to top component
 function ScrollToTop() {
@@ -249,6 +225,10 @@ function App() {
                 <Route path="/about/leadership" element={<Leadership />} />
                 <Route path="/about/governance" element={<Governance />} />
                 <Route path="/about/careers" element={<AboutCareers />} />
+
+                <Route path="/membership" element={<Navigate to="/contact" replace />} />
+                <Route path="/solutions/*" element={<Navigate to="/tours/all" replace />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
 
                 {/* Other Pages */}
                 <Route path="/shop" element={<Shop />} />

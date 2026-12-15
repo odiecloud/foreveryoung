@@ -1,7 +1,5 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { HiPhone, HiMail, HiLocationMarker } from 'react-icons/hi'
-import { Instagram, Linkedin } from 'lucide-react'
 
 const FONT = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 const BG = '#0d1f2d'
@@ -62,18 +60,8 @@ const Footer = () => {
           {/* Right: All Footer Links Horizontally */}
           <div className="footer-columns" style={{ display: 'flex', gap: '36px', flexWrap: 'nowrap', overflowX: 'auto', flex: '1', justifyContent: 'flex-start' }}>
             <div>
-              <ColHeading>Ecosystem</ColHeading>
-              <FooterLink to="/solutions/business-opportunities">Business Opportunities</FooterLink>
-              <FooterLink to="/solutions/investment">Investment</FooterLink>
-              <FooterLink to="/solutions/manufacturing">Manufacturing</FooterLink>
-              <FooterLink to="/solutions/trade">Trade</FooterLink>
-              <FooterLink to="/solutions/careers">Careers</FooterLink>
-            </div>
-
-            <div>
               <ColHeading>Quick Links</ColHeading>
               <FooterLink to="/tours/all">Explore Tours</FooterLink>
-              <FooterLink to="/solutions">Solutions</FooterLink>
               <FooterLink to="/travel">Travel Services</FooterLink>
               <FooterLink to="/calendar">Tour Calendar</FooterLink>
               <FooterLink to="/blog">Blog</FooterLink>
@@ -81,10 +69,7 @@ const Footer = () => {
 
             <div>
               <ColHeading>Services</ColHeading>
-              <FooterLink to="/tours/all">Group Travel & Tours</FooterLink>
-              <FooterLink to="/solutions/technology">Technology Services</FooterLink>
-              <FooterLink to="/solutions/business-opportunities">Business Development</FooterLink>
-              <FooterLink to="/solutions/investment">Investment Banking</FooterLink>
+              <FooterLink to="/tours/group-travel">Group Travel & Tours</FooterLink>
             </div>
 
             <div>
@@ -92,17 +77,13 @@ const Footer = () => {
               <FooterLink to="/privacy">Privacy Policy</FooterLink>
               <FooterLink to="/terms">Terms & Conditions</FooterLink>
               <FooterLink to="/disclaimers">Disclaimers</FooterLink>
-              <FooterLink to="/about/governance">Compliance</FooterLink>
             </div>
 
             <div>
               <ColHeading>Actions</ColHeading>
-              <FooterLink to="/membership">Become a Member</FooterLink>
               <FooterLink to="/tours/all">Explore Tours</FooterLink>
-              <FooterLink to="/solutions/partnerships">Join as a Partner</FooterLink>
               <FooterLink to="/about">About Us</FooterLink>
               <FooterLink to="/contact">Contact</FooterLink>
-              <FooterLink to="/membership">Membership</FooterLink>
             </div>
           </div>
         </div>
@@ -111,27 +92,8 @@ const Footer = () => {
         <div className="footer-bottom" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', padding: '20px 0' }}>
           <div style={{ flex: 1, minWidth: '280px' }}>
             <p style={{ color: TEXT_MUTED, fontSize: '0.85rem', margin: '3px 0 0', lineHeight: 1.5 }}>
-              Member of the ODIECLOUD²π Ecosystem and Oderson Holdings subsidiaries.
+              Mylon Oderson Wason, Independent Travel Advisor with InteleTravel.
             </p>
-            <p style={{ color: TEXT_MUTED, fontSize: '0.85rem', margin: '3px 0 0', lineHeight: 1.5 }}>
-              Forever Young Tours is a Registered Trademark and Service Mark of Oderson Holdings Ltd.
-            </p>
-            <p style={{ color: TEXT_MUTED, fontSize: '0.85rem', margin: '3px 0 0', lineHeight: 1.5 }}>
-              © Copyright The UnWilling Affiliate. All Rights Reserved.
-            </p>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', minWidth: '180px' }}>
-            <a href="https://www.instagram.com/iforeveryoungtours/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '40px', height: '40px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.16)', color: 'white', background: 'rgba(255,255,255,0.06)', transition: 'background 0.2s, transform 0.2s' }} onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.12)'; e.currentTarget.style.transform = 'scale(1.05)' }} onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; e.currentTarget.style.transform = 'scale(1)' }}>
-              <Instagram size={18} />
-            </a>
-            <a href="https://www.linkedin.com/company/iforeveryoungtours/posts/?feedView=all" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '40px', height: '40px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.16)', color: 'white', background: 'rgba(255,255,255,0.06)', transition: 'background 0.2s, transform 0.2s' }} onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.12)'; e.currentTarget.style.transform = 'scale(1.05)' }} onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; e.currentTarget.style.transform = 'scale(1)' }}>
-              <Linkedin size={18} />
-            </a>
-          </div>
-          <div className="footer-logo-container" style={{ display: 'flex', gap: '20px', alignItems: 'center', justifyContent: 'center' }}>
-            <div style={{ marginTop: '20px' }}>
-              <img src="/images/Powered_By_ODIEBOARD.png" alt="Powered by ODIEBOARD" style={{ height: '140px', width: 'auto', opacity: 0.85 }} />
-            </div>
           </div>
         </div>
 

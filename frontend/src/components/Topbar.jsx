@@ -10,8 +10,8 @@ const messages = [
     short: 'Join premium travel experiences.'
   },
   {
-    full: 'Book your adventure today and unlock exclusive member benefits.',
-    short: 'Book now. Unlock member benefits.'
+    full: 'Talk to your travel advisor about your next trip.',
+    short: 'Plan your next trip.'
   },
   {
     full: 'Limited spots available — secure your journey now.',

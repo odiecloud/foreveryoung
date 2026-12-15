@@ -48,7 +48,7 @@ const Navbar = ({ topbarVisible }) => {
   const languageMenuRef = useRef(null)
   const { language, setLanguage, supportedLanguages } = useTranslation()
 
-  const DARK_HERO_PAGES = ['/', '/tours', '/travel', '/calendar', '/membership', '/blog', '/tours/all', '/tours/signature-circuits', '/tours/by-country', '/tours/by-category', '/tours/group-travel', '/tours/custom-tours', '/tours/corporate-mice', '/tours/travel-services']
+  const DARK_HERO_PAGES = ['/', '/tours', '/travel', '/calendar', '/blog', '/tours/all', '/tours/signature-circuits', '/tours/by-country', '/tours/by-category', '/tours/group-travel', '/tours/custom-tours', '/tours/corporate-mice', '/tours/travel-services']
   const forceOpaque = !DARK_HERO_PAGES.includes(location.pathname)
 
   useEffect(() => {
@@ -143,11 +143,9 @@ const Navbar = ({ topbarVisible }) => {
       ]
     },
     { label: 'Blog', to: '/blog', hasDropdown: false },
-    { label: 'Shop', to: 'https://shop.iforeveryoungtours.com/', external: true, hasDropdown: false },
     {
       label: 'Resources', to: '/resources', hasDropdown: true,
       dropdownItems: [
-        { label: 'Affiliate Toolkit', to: '/resources/affiliate-toolkit', icon: <HiCog size={18} /> },
         { label: 'Experiences', to: '/experiences', icon: <HiSparkles size={18} /> },
         { label: 'FAQs', to: '/resources/faqs', icon: <HiQuestionMarkCircle size={18} /> },
         { label: 'Health & Safety', to: '/resources/health-safety', icon: <HiHeart size={18} /> },
@@ -156,20 +154,13 @@ const Navbar = ({ topbarVisible }) => {
         { label: 'Travel Guides', to: '/resources/travel-guides', icon: <HiBookOpen size={18} /> },
         { label: 'Visa & Entry Requirements', to: '/resources/visa-requirements', icon: <HiShieldCheck size={18} /> },
         { label: 'Events', to: '/events', icon: <HiAnnotation size={18} /> },
-        { label: 'Careers', to: '/careers', icon: <HiInboxIn size={18} /> },
       ]
     }, 
     { label: 'Calendar', to: '/calendar', hasDropdown: false },
     {
       label: 'About', to: '/about', hasDropdown: true,
       dropdownItems: [
-        { label: 'Careers', to: '/about/careers', icon: <HiUserAdd size={18} /> },
-        { label: 'Company Overview', to: '/about/company-overview', icon: <HiInformationCircle size={18} /> },
         { label: 'Contact Us', to: '/contact', icon: <HiMail size={18} /> },
-        { label: 'Governance', to: '/about/governance', icon: <HiScale size={18} /> },
-        { label: 'Leadership', to: '/about/leadership', icon: <HiCheckCircle size={18} /> },
-        { label: 'ODIECLOUD Ecosystem', to: '/about/odie-cloud', icon: <HiGlobe size={18} /> },
-        { label: 'Vision & Mission', to: '/about/vision-mission', icon: <HiLightningBolt size={18} /> },
       ]
     },
   ]
@@ -662,7 +653,7 @@ const Navbar = ({ topbarVisible }) => {
             >
               <HiGlobeAlt style={{ width: '20px', height: '20px' }} />
             </button>
-            <a href="mailto:info@iforeveryoungtours.com" title="Email"
+            <a href="/contact" aria-label="Contact Forever Young Tours" title="Contact"
               style={{ width: '34px', height: '34px', borderRadius: '8px', color: '#64748b', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f8fafc', textDecoration: 'none' }}
             >
               <HiMail style={{ width: '20px', height: '20px' }} />
@@ -670,10 +661,10 @@ const Navbar = ({ topbarVisible }) => {
           </div>
 
           <div className="fyt-drawer-footer">
-            <Link to="/membership"
+            <Link to="/contact"
               onClick={() => { setMobileMenuOpen(false); setActiveSubmenu(null) }}
               style={{ display: 'block', padding: '12px', borderRadius: '12px', background: 'linear-gradient(135deg,#0ea5e9,#0369a1)', color: 'white', fontFamily: FONT, fontSize: '0.88rem', fontWeight: 800, textAlign: 'center', textDecoration: 'none', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
-            >Become a Member</Link>
+            >Plan a Trip</Link>
           </div>
         </div>
 
@@ -807,16 +798,16 @@ const Navbar = ({ topbarVisible }) => {
               >
                 <HiGlobeAlt style={{ width: '20px', height: '20px' }} />
               </button>
-              <a href="mailto:info@iforeveryoungtours.com" title="Email"
+              <a href="/contact" aria-label="Contact Forever Young Tours" title="Contact"
                 style={{ width: '34px', height: '34px', borderRadius: '8px', color: iconColor, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'color 0.2s, background 0.2s' }}
                 onMouseEnter={e => { e.currentTarget.style.color = hoverColor; e.currentTarget.style.background = hoverBg }}
                 onMouseLeave={e => { e.currentTarget.style.color = iconColor; e.currentTarget.style.background = 'transparent' }}
               ><HiMail style={{ width: '20px', height: '20px' }} /></a>
-              <Link to="/membership"
+              <Link to="/contact"
                 style={{ fontFamily: FONT, fontSize: '13px', fontWeight: 700, padding: '9px 20px', borderRadius: '9999px', background: 'linear-gradient(135deg, #0ea5e9, #0369a1)', color: 'white', textDecoration: 'none', whiteSpace: 'nowrap', boxShadow: '0 4px 16px rgba(14,165,233,0.25)', transition: 'transform 0.2s, box-shadow 0.2s' }}
                 onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 6px 24px rgba(14,165,233,0.35)' }}
                 onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(14,165,233,0.25)' }}
-              >Become a Member</Link>
+              >Plan a Trip</Link>
             </div>
           </div>
 
@@ -847,7 +838,7 @@ const Navbar = ({ topbarVisible }) => {
                 >
                   <HiGlobeAlt style={{ width: '20px', height: '20px' }} />
                 </button>
-                <a href="mailto:info@iforeveryoungtours.com" title="Email"
+                <a href="/contact" aria-label="Contact Forever Young Tours" title="Contact"
                   style={{ width: '34px', height: '34px', borderRadius: '8px', color: iconColor, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'color 0.2s, background 0.2s' }}
                   onMouseEnter={e => { e.currentTarget.style.color = hoverColor; e.currentTarget.style.background = hoverBg }}
                   onMouseLeave={e => { e.currentTarget.style.color = iconColor; e.currentTarget.style.background = 'transparent' }}

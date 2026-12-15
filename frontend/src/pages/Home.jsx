@@ -4,7 +4,6 @@ import LoadingSpinner from '../components/LoadingSpinner'
 import { useFeaturedTours, useFeaturedCountries, useRegionsWithCountries, useCountries, useRegions, useTours } from '../hooks/useApi'
 import FeaturedDestination from '../components/FeaturedDestination'
 import SearchBar from '../components/SearchBar'
-import FeaturedOpportunities from '../components/FeaturedOpportunities'
 import { CheckCircle, Zap, Globe, Star, ArrowRight, Briefcase, Lightbulb, Users, TrendingUp, MapPin, Clock, Search, Mountain, Ship, Building2, Leaf, Trophy, Mic2, Bus, Train, Calendar, ChevronLeft, ChevronRight } from 'lucide-react'
 import { HiMap, HiFlag, HiBuildingOffice2, HiSparkles, HiGlobeAlt, HiTicket, HiTrophy, HiMicrophone, HiPresentationChartLine, HiTruck, HiUserCircle, HiShieldCheck, HiPhone } from 'react-icons/hi2'
 import { GiJourney, GiEarthAfricaEurope } from 'react-icons/gi'
@@ -601,25 +600,15 @@ const Home = () => {
   ]
 
   const whyChooseUs = [
-    { title: 'Trade', desc: 'Access international markets, connect with global suppliers, and expand your business network across continents', img: 'wolfgang-weiser-V7mYpUD1q3o-unsplash.jpg', href: '/solutions/trade' },
-    { title: 'Business Opportunities', desc: 'Discover vetted partnerships, enterprise collaborations, and growth strategies through immersive business travel', img: 'charles-forerunner-3fPXt37X6UQ-unsplash.jpg', href: '/solutions/business-opportunities' },
-    { title: 'Investment', desc: 'Evaluate real estate, project funding, and portfolio opportunities while experiencing destinations firsthand', img: 'aidan-tottori-J-38P6-oIeQ-unsplash.jpg', href: '/solutions/investment' },
-    { title: 'Manufacturing', desc: 'Explore production facilities, meet suppliers, and develop manufacturing partnerships with premium quality assurance', img: 'ant-rozetsky-SLIFI67jv5k-unsplash.jpg', href: '/solutions/manufacturing' },
-    { title: 'Careers', desc: 'Network with global professionals, attend conferences, and unlock international career advancement opportunities', img: 'alex-kotliarskyi-QBpZGqEMsKg-unsplash.jpg', href: '/careers' },
-    { title: 'Partnerships', desc: 'Build strategic alliances with world-class brands, destinations, and service providers to grow together globally', img: 'rock-staar-NzIV4vOBA7s-unsplash.jpg', href: '/partnerships' }
+    { title: 'Guided Tours', desc: 'Explore destinations and compare guided itineraries.', img: 'Rwanda.jpg', href: '/tours/all' },
+    { title: 'Group Travel', desc: 'Plan a shared itinerary for your family, friends, or group.', img: 'Kenya.jpg', href: '/tours/group-travel' },
+    { title: 'Custom Trips', desc: 'Speak with a travel advisor about your dates, interests, and budget.', img: 'stlucia.jpg', href: '/tours/custom-tours' }
   ]
 
   const testimonials = [
     { name: 'Aline M.', country: 'Rwanda', trip: 'Rwanda Signature Circuit', quote: 'Perfectly organized and deeply meaningful. Every detail was handled with care — from the gorilla trekking permits to the lodge transfers. I felt supported the entire journey and came home a different person.', rating: 5 },
     { name: 'David K.', country: 'United Kingdom', trip: 'Morocco Cultural Journey', quote: 'Culture, comfort, and a smooth itinerary. The guides were exceptional — knowledgeable, warm, and genuinely passionate about sharing their country. Exactly what I wanted from a premium travel experience.', rating: 5 },
     { name: 'Sophie T.', country: 'United States', trip: 'Caribbean Cruise Escape', quote: 'Effortless luxury from start to finish. The planning was flawless, the community of fellow travelers was incredible, and the destinations exceeded every expectation. Already planning my next trip.', rating: 5 }
-  ]
-
-  const economicGatewayItems = [
-    { title: 'Trade Opportunities', desc: 'Connect with global suppliers and markets', icon: Briefcase },
-    { title: 'Investment Opportunities', desc: 'Access vetted investment projects', icon: TrendingUp },
-    { title: 'Manufacturing Partnerships', desc: 'Identify production opportunities', icon: Lightbulb },
-    { title: 'Business Expansion', desc: 'Enter new markets through our networks', icon: Users }
   ]
 
   return (
@@ -873,8 +862,8 @@ const Home = () => {
               
               <div style={{ fontSize: '1.05rem', color: '#587089', fontFamily: 'Inter, sans-serif', lineHeight: 1.8, marginBottom: '16px' }}>
                 <p style={{ marginBottom: '16px' }}>
-                 Forever Young Tours provides premium, curated travel through exclusive partnerships with elite resorts and vetted global destinations. Their expert team handles all logistics and personalized itineraries, ensuring a seamless experience for luxury, culture, or business travel. By blending high-end comfort with authentic exploration, they remove the stress of planning so you can focus on making memories and unlocking new opportunities.
-                </p>
+                 Work with Mylon Oderson Wason, an independent travel advisor with InteleTravel, to explore destinations and plan a trip that fits your dates, interests, and budget.
+               </p>
               </div>
             </div>
 
@@ -1278,11 +1267,10 @@ const Home = () => {
               The World Is Waiting.<br />Are You Ready?
             </h2>
             <p style={{ fontFamily:'Inter,sans-serif', fontSize:'1rem', color:'#475569', lineHeight:1.75, maxWidth:'580px', margin:'0 0 32px' }}>
-              Join thousands of explorers who have discovered premium destinations, cultural experiences, and life-changing journeys through Forever Young Tours.
-            </p>
+              Explore destinations, compare tours, and ask a travel advisor about your next trip.</p>
             <div style={{ display:'flex', gap:'14px', flexWrap:'wrap' }}>
-              <a href="/membership" style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'14px 28px', borderRadius:'9999px', background:'linear-gradient(135deg,#0ea5e9,#0369a1)', color:'white', fontFamily:'Inter,sans-serif', fontWeight:800, fontSize:'0.95rem', textDecoration:'none', boxShadow:'0 8px 24px rgba(14,165,233,0.18)' }}>
-                Become a Member <ArrowRight size={16} />
+              <a href="/contact" style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'14px 28px', borderRadius:'9999px', background:'linear-gradient(135deg,#0ea5e9,#0369a1)', color:'white', fontFamily:'Inter,sans-serif', fontWeight:800, fontSize:'0.95rem', textDecoration:'none', boxShadow:'0 8px 24px rgba(14,165,233,0.18)' }}>
+                Plan a Trip <ArrowRight size={16} />
               </a>
               <a href="/tours/all" style={{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'14px 28px', borderRadius:'9999px', background:'#f8fafc', border:'1.5px solid #cbd5e1', color:'#0c1f32', fontFamily:'Inter,sans-serif', fontWeight:700, fontSize:'0.95rem', textDecoration:'none' }}>
                 Explore Tours
