@@ -4,7 +4,7 @@ const isLocalHost = (host) => {
 }
 
 const getRootDomain = (host) => {
-  if (!host || isLocalHost(host)) return null
+  if (!host || isLocalHost(host) || host.endsWith('.forveryoungtours.pages.dev') || host === 'forveryoungtours.pages.dev') return null
 
   const parts = host.split('.').filter(Boolean)
   if (parts.length < 2) return host
@@ -16,7 +16,7 @@ const getRootDomain = (host) => {
 export const getSubdomainSlug = () => {
   if (typeof window === 'undefined') return null
   const host = window.location.hostname
-  if (!host || isLocalHost(host)) return null
+  if (!host || isLocalHost(host) || host === 'forveryoungtours.pages.dev' || host.endsWith('.forveryoungtours.pages.dev')) return null
 
   const parts = host.split('.').filter(Boolean)
   if (parts.length < 3) return null

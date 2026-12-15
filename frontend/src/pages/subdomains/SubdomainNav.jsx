@@ -350,7 +350,7 @@ const SubdomainNav = ({ label, showBackButton = false, showCountryTabs = false, 
               >
                 <HiGlobeAlt size={20} />
               </button>
-              <a href="mailto:info@iforeveryoungtours.com" className="sn-mobile-drawer-icon" aria-label="Email Forever Young Tours" title="Email">
+              <a href={getMainSiteUrl('/contact')} className="sn-mobile-drawer-icon" aria-label="Contact Forever Young Tours" title="Contact">
                 <HiMail size={20} />
               </a>
             </div>
@@ -409,7 +409,7 @@ const SubdomainNav = ({ label, showBackButton = false, showCountryTabs = false, 
         )}
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0, justifySelf: 'end' }}>
-          <a href="mailto:info@iforeveryoungtours.com" className={`sn-contact-btn${showCountryTabs ? ' sn-country-icon' : ''}`} aria-label="Email Forever Young Tours" title="Email">
+          <a href={getMainSiteUrl('/contact')} className={`sn-contact-btn${showCountryTabs ? ' sn-country-icon' : ''}`} aria-label="Contact Forever Young Tours" title="Contact">
             <HiMail size={20} />
           </a>
           <div ref={languageMenuRef} style={{ position: 'relative' }}>
@@ -448,8 +448,8 @@ const SubdomainNav = ({ label, showBackButton = false, showCountryTabs = false, 
               <div className="sn-language-menu-footer">The whole page will translate into the selected language.</div>
             </div>
           </div>
-          <a href={getMainSiteUrl('/membership')} className="sn-book-btn">
-            Book Now
+          <a href={getMainSiteUrl('/book-travel')} className="sn-book-btn">
+            Book Travel
           </a>
         </div>
         {showCountryTabs && (

@@ -1,0 +1,66 @@
+name: FYT frontend build
+
+on:
+  pull_request:
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/fyt-frontend.yml'
+  push:
+    branches: [review/fyt-travel-only]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/fyt-frontend.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run build
+      - name: Bundle Pages advanced-mode worker
+        run: |
+          cat > booking-worker.mjs <<'EOF'
+          import { onRequestPost } from './functions/api/booking-requests.js'
+          export default {
+            fetch(request, env) {
+              if (new URL(request.url).pathname !== '/api/booking-requests') return env.ASSETS.fetch(request)
+              if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } })
+              return onRequestPost({ request, env })
+            },
+          }
+          EOF
+          npx --no-install esbuild booking-worker.mjs --bundle --format=esm --platform=browser --outfile=dist/_worker.js
+      - name: Verify rendered customer journeys
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.2
+          npx --no-install playwright install --with-deps chromium
+          npm run preview -- --host 127.0.0.1 > /tmp/fyt-vite-preview.log 2>&1 &
+          for attempt in {1..20}; do
+            if curl -fsS http://127.0.0.1:4173/ > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4173/ > /dev/null
+          node scripts/verify-storefront.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fyt-cloudflare-pages
+          path: frontend/dist
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fyt-pages-application
+          path: |
+            frontend/dist/index.html
+            frontend/dist/assets
+            frontend/dist/_worker.js
+          if-no-files-found: error

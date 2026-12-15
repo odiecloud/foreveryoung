@@ -191,7 +191,6 @@ const Travel = () => {
             {[
               { title: 'Corporate Groups', desc: 'Team building, executive retreats, business conferences' },
               { title: 'Associations', desc: 'Member travel programs, annual conventions, networking events' },
-              { title: 'Investors', desc: 'Tour consortiums, investment exploration, market research' },
               { title: 'Educational Groups', desc: 'School programs, university partnerships, learning experiences' }
             ].map((group, idx) => (
               <div

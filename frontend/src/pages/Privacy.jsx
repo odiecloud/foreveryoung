@@ -25,7 +25,7 @@ const Privacy = () => {
                 { title: 'How We Use Your Information', body: 'We use collected information to process bookings and provide travel services, send updates about your tours and bookings, improve our services and website, respond to inquiries and support requests, send promotional content (with your consent), and comply with legal obligations.' },
                 { title: 'Data Security', body: 'We implement appropriate security measures to protect your personal information. However, no method of transmission over the Internet is 100% secure. We encourage you to use strong passwords and protect your account information.' },
                 { title: 'Your Rights', body: 'You have the right to access, correct, or delete your personal information. To exercise these rights, please contact us at privacy@iforeveryoungtours.com.' },
-                { title: 'Contact Us', body: 'If you have questions about this Privacy Policy, please contact us at info@iforeveryoungtours.com or through our contact form.' }
+                { title: 'Contact Us', body: 'If you have questions about this Privacy Policy, please contact us through our contact form.' }
               ].map((section, i) => (
                 <div key={i}>
                   <h2 className="text-2xl font-black text-gray-900 mb-3" style={{ fontFamily: 'Inter, sans-serif' }}>{section.title}</h2>

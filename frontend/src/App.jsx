@@ -11,6 +11,8 @@ import ProtectedRoute from './components/ProtectedRoute'
 
 // Main Pages
 import Home from './pages/Home'
+import BookTravel from './pages/BookTravel'
+import TravelInformation from './pages/TravelInformation'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import Privacy from './pages/Privacy'
@@ -18,15 +20,8 @@ import Terms from './pages/Terms'
 import Disclaimers from './pages/Disclaimers'
 import Contact from './pages/Contact'
 import Press from './pages/Press'
-import Solutions from './pages/Solutions'
 
 // Solutions Pages
-import Trade from './pages/Solutions/Trade'
-import BusinessOpportunities from './pages/Solutions/BusinessOpportunities'
-import Investment from './pages/Solutions/Investment'
-import Manufacturing from './pages/Solutions/Manufacturing'
-import CareerOpportunities from './pages/Solutions/CareerOpportunities'
-import Partnerships from './pages/Solutions/Partnerships'
 
 // Tours & Travel Pages
 import Tours from './pages/Tours'
@@ -49,24 +44,13 @@ import VisaRequirements from './pages/Resources/VisaRequirements'
 import HealthSafety from './pages/Resources/HealthSafety'
 import PackingLists from './pages/Resources/PackingLists'
 import FAQs from './pages/Resources/FAQs'
-import AffiliateToolkit from './pages/Resources/AffiliateToolkit'
 
 // About Pages
 import About from './pages/About'
-import CompanyOverview from './pages/About/CompanyOverview'
-import VisionMission from './pages/About/VisionMission'
-import ODIECLOUDEcosystem from './pages/About/ODIECLOUDEcosystem'
-import Leadership from './pages/About/Leadership'
-import Governance from './pages/About/Governance'
-import AboutCareers from './pages/About/Careers'
 
 // Other Pages
-import Shop from './pages/Shop'
 import Blog from './pages/Blog'
 import Calendar from './pages/Calendar'
-import Membership from './pages/Membership'
-import BecomeAnAdvisor from './pages/BecomeAnAdvisor'
-import Opportunities from './pages/Opportunities'
 import Experiences from './pages/Experiences'
 import AdminDashboard from './pages/Admin/Dashboard'
 import TourManagement from './pages/Admin/TourManagement'
@@ -109,11 +93,11 @@ const GenericCountryDev = () => {
 }
 
 // Africa Regions
-import EastAfrica from './pages/Subdomains/africa/regions/EastAfrica'
-import WestAfrica from './pages/Subdomains/africa/regions/WestAfrica'
-import NorthAfrica from './pages/Subdomains/africa/regions/NorthAfrica'
-import CentralAfrica from './pages/Subdomains/africa/regions/CentralAfrica'
-import SouthernAfrica from './pages/Subdomains/africa/regions/SouthernAfrica'
+import EastAfrica from './pages/subdomains/africa/regions/EastAfrica'
+import WestAfrica from './pages/subdomains/africa/regions/WestAfrica'
+import NorthAfrica from './pages/subdomains/africa/regions/NorthAfrica'
+import CentralAfrica from './pages/subdomains/africa/regions/CentralAfrica'
+import SouthernAfrica from './pages/subdomains/africa/regions/SouthernAfrica'
 
 // Experiences Sub-pages
 import Adventure from './pages/Experiences/Adventure'
@@ -138,12 +122,6 @@ import CulturalEvents from './pages/Events/CulturalEvents'
 import SportingEvents from './pages/Events/SportingEvents'
 
 // Careers
-import Careers from './pages/Careers/index'
-import Employment from './pages/Careers/Employment'
-import Internships from './pages/Careers/Internships'
-import Apprenticeships from './pages/Careers/Apprenticeships'
-import Entrepreneurship from './pages/Careers/Entrepreneurship'
-import DeveloperNetwork from './pages/Careers/DeveloperNetwork'
 
 // Scroll to top component
 function ScrollToTop() {
@@ -208,15 +186,13 @@ function App() {
               <Route element={<MainLayout />}>
                 {/* Home */}
                 <Route path="/" element={<Home />} />
+                <Route path="/book-travel" element={<BookTravel />} />
+                <Route path="/book-travel/:category" element={<BookTravel />} />
+                <Route path="/booking-help" element={<TravelInformation page="booking" />} />
+                <Route path="/accessible-travel" element={<TravelInformation page="accessibility" />} />
+                <Route path="/sitemap" element={<TravelInformation page="sitemap" />} />
 
                 {/* Solutions & Related */}
-                <Route path="/solutions" element={<Solutions />} />
-                <Route path="/solutions/trade" element={<Trade />} />
-                <Route path="/solutions/business-opportunities" element={<BusinessOpportunities />} />
-                <Route path="/solutions/investment" element={<Investment />} />
-                <Route path="/solutions/manufacturing" element={<Manufacturing />} />
-                <Route path="/solutions/careers" element={<CareerOpportunities />} />
-                <Route path="/solutions/partnerships" element={<Partnerships />} />
 
                 {/* Tours & Travel */}
                 <Route path="/tours" element={<Navigate to="/tours/all" replace />} />
@@ -239,28 +215,20 @@ function App() {
                 <Route path="/resources/health-safety" element={<HealthSafety />} />
                 <Route path="/resources/packing-lists" element={<PackingLists />} />
                 <Route path="/resources/faqs" element={<FAQs />} />
-                <Route path="/resources/affiliate-toolkit" element={<AffiliateToolkit />} />
 
                 {/* About */}
                 <Route path="/about" element={<About />} />
-                <Route path="/about/company-overview" element={<CompanyOverview />} />
-                <Route path="/about/vision-mission" element={<VisionMission />} />
-                <Route path="/about/odie-cloud" element={<ODIECLOUDEcosystem />} />
-                <Route path="/about/leadership" element={<Leadership />} />
-                <Route path="/about/governance" element={<Governance />} />
-                <Route path="/about/careers" element={<AboutCareers />} />
+
+                <Route path="/membership" element={<Navigate to="/book-travel" replace />} />
+                <Route path="/solutions/*" element={<Navigate to="/tours/all" replace />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
 
                 {/* Other Pages */}
-                <Route path="/shop" element={<Shop />} />
                 <Route path="/blog" element={<Blog />} />
                 <Route path="/calendar" element={<Calendar />} />
-                <Route path="/membership" element={<Membership />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/press" element={<Press />} />
                 <Route path="/experiences" element={<Experiences />} />
-                <Route path="/become-an-advisor" element={<BecomeAnAdvisor />} />
-                <Route path="/become-a-partner" element={<BecomeAnAdvisor />} />
-                <Route path="/opportunities" element={<Opportunities />} />
 
                 {/* Legal Pages */}
                 <Route path="/privacy" element={<Privacy />} />
@@ -290,12 +258,6 @@ function App() {
                 <Route path="/events/sporting-events" element={<SportingEvents />} />
 
                 {/* Careers */}
-                <Route path="/careers" element={<Careers />} />
-                <Route path="/careers/employment" element={<Employment />} />
-                <Route path="/careers/internships" element={<Internships />} />
-                <Route path="/careers/apprenticeships" element={<Apprenticeships />} />
-                <Route path="/careers/entrepreneurship" element={<Entrepreneurship />} />
-                <Route path="/careers/developer-network" element={<DeveloperNetwork />} />
               </Route>
 
               {/* Auth Pages — full-screen, no navbar/footer */}

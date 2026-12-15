@@ -1,0 +1,292 @@
+{
+  "Start here": [
+    {
+      "path": "/",
+      "label": "Home"
+    },
+    {
+      "path": "/about",
+      "label": "About"
+    },
+    {
+      "path": "/contact",
+      "label": "Contact"
+    },
+    {
+      "path": "/blog",
+      "label": "Blog"
+    },
+    {
+      "path": "/calendar",
+      "label": "Calendar"
+    }
+  ],
+  "Book and plan": [
+    {
+      "path": "/book-travel",
+      "label": "Book Travel"
+    },
+    {
+      "path": "/book-travel/adventure",
+      "label": "Adventure"
+    },
+    {
+      "path": "/book-travel/agro-tours",
+      "label": "Agro-Tours"
+    },
+    {
+      "path": "/book-travel/city-breaks",
+      "label": "City Breaks"
+    },
+    {
+      "path": "/book-travel/conferences",
+      "label": "Conferences"
+    },
+    {
+      "path": "/book-travel/cruises",
+      "label": "Cruises"
+    },
+    {
+      "path": "/book-travel/cultural-exchanges",
+      "label": "Cultural Exchanges"
+    },
+    {
+      "path": "/book-travel/expos",
+      "label": "Expos"
+    },
+    {
+      "path": "/book-travel/heritage-tours",
+      "label": "Heritage Tours"
+    },
+    {
+      "path": "/book-travel/motor-coach-tours",
+      "label": "Motor Coach Tours"
+    },
+    {
+      "path": "/book-travel/rail-tours",
+      "label": "Rail Tours"
+    },
+    {
+      "path": "/book-travel/sports-tours",
+      "label": "Sports Tours"
+    },
+    {
+      "path": "/book-travel/design-a-tour",
+      "label": "Design a Tour"
+    },
+    {
+      "path": "/booking-help",
+      "label": "Booking Help"
+    },
+    {
+      "path": "/accessible-travel",
+      "label": "Accessible Travel"
+    }
+  ],
+  "Tours and travel": [
+    {
+      "path": "/tours/all",
+      "label": "All Tours"
+    },
+    {
+      "path": "/tours/signature-circuits",
+      "label": "Signature Circuits"
+    },
+    {
+      "path": "/tours/by-country",
+      "label": "By Country"
+    },
+    {
+      "path": "/tours/by-category",
+      "label": "By Category"
+    },
+    {
+      "path": "/tours/group-travel",
+      "label": "Group Travel"
+    },
+    {
+      "path": "/tours/custom-tours",
+      "label": "Custom Tours"
+    },
+    {
+      "path": "/tours/corporate-mice",
+      "label": "Corporate and Event Travel"
+    },
+    {
+      "path": "/tours/travel-services",
+      "label": "Travel Services"
+    },
+    {
+      "path": "/travel",
+      "label": "Travel"
+    },
+    {
+      "path": "/create-your-own-tour",
+      "label": "Create Your Own Tour"
+    }
+  ],
+  "Destinations": [
+    {
+      "path": "/discover/africa",
+      "label": "Africa"
+    },
+    {
+      "path": "/discover/caribbean",
+      "label": "Caribbean"
+    },
+    {
+      "path": "/discover/europe",
+      "label": "Europe"
+    },
+    {
+      "path": "/discover/asia",
+      "label": "Asia"
+    },
+    {
+      "path": "/discover/middle-east",
+      "label": "Middle East"
+    },
+    {
+      "path": "/discover/north-america",
+      "label": "North America"
+    },
+    {
+      "path": "/discover/south-america",
+      "label": "South America"
+    },
+    {
+      "path": "/discover/central-america",
+      "label": "Central America"
+    },
+    {
+      "path": "/discover/oceania",
+      "label": "Oceania"
+    }
+  ],
+  "Experiences and events": [
+    {
+      "path": "/experiences",
+      "label": "Experiences"
+    },
+    {
+      "path": "/experiences/adventure",
+      "label": "Adventure"
+    },
+    {
+      "path": "/experiences/agro",
+      "label": "Agro"
+    },
+    {
+      "path": "/experiences/culture",
+      "label": "Culture"
+    },
+    {
+      "path": "/experiences/city-breaks",
+      "label": "City Breaks"
+    },
+    {
+      "path": "/experiences/conferences",
+      "label": "Conferences"
+    },
+    {
+      "path": "/experiences/expos",
+      "label": "Expos"
+    },
+    {
+      "path": "/experiences/cruises",
+      "label": "Cruises"
+    },
+    {
+      "path": "/experiences/rail",
+      "label": "Rail"
+    },
+    {
+      "path": "/experiences/motorcoach",
+      "label": "Motorcoach"
+    },
+    {
+      "path": "/experiences/corporate",
+      "label": "Corporate"
+    },
+    {
+      "path": "/experiences/custom",
+      "label": "Custom"
+    },
+    {
+      "path": "/events",
+      "label": "Events"
+    },
+    {
+      "path": "/events/conferences",
+      "label": "Conferences"
+    },
+    {
+      "path": "/events/expos",
+      "label": "Expos"
+    },
+    {
+      "path": "/events/festivals",
+      "label": "Festivals"
+    },
+    {
+      "path": "/events/trade-shows",
+      "label": "Trade Shows"
+    },
+    {
+      "path": "/events/cultural-events",
+      "label": "Cultural Events"
+    },
+    {
+      "path": "/events/sporting-events",
+      "label": "Sporting Events"
+    }
+  ],
+  "Traveler resources": [
+    {
+      "path": "/resources",
+      "label": "Resources"
+    },
+    {
+      "path": "/resources/travel-guides",
+      "label": "Travel Guides"
+    },
+    {
+      "path": "/resources/visa-requirements",
+      "label": "Visa Requirements"
+    },
+    {
+      "path": "/resources/health-safety",
+      "label": "Health Safety"
+    },
+    {
+      "path": "/resources/packing-lists",
+      "label": "Packing Lists"
+    },
+    {
+      "path": "/resources/faqs",
+      "label": "Frequently Asked Questions"
+    },
+    {
+      "path": "/resources/affiliate-toolkit",
+      "label": "Affiliate Toolkit"
+    }
+  ],
+  "Policies and site information": [
+    {
+      "path": "/privacy",
+      "label": "Privacy"
+    },
+    {
+      "path": "/terms",
+      "label": "Terms"
+    },
+    {
+      "path": "/disclaimers",
+      "label": "Disclaimers"
+    },
+    {
+      "path": "/sitemap",
+      "label": "Sitemap"
+    }
+  ]
+}
