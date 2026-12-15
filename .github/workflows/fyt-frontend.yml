@@ -27,7 +27,19 @@ jobs:
           node-version: '22'
       - run: npm ci
       - run: npm run build
-      - run: npx --no-install wrangler pages functions build functions --outfile dist/_worker.js
+      - name: Bundle Pages advanced-mode worker
+        run: |
+          cat > booking-worker.mjs <<'EOF'
+          import { onRequestPost } from './functions/api/booking-requests.js'
+          export default {
+            fetch(request, env) {
+              if (new URL(request.url).pathname !== '/api/booking-requests') return env.ASSETS.fetch(request)
+              if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } })
+              return onRequestPost({ request, env })
+            },
+          }
+          EOF
+          npx --no-install esbuild booking-worker.mjs --bundle --format=esm --platform=browser --outfile=dist/_worker.js
       - uses: actions/upload-artifact@v4
         with:
           name: fyt-cloudflare-pages
